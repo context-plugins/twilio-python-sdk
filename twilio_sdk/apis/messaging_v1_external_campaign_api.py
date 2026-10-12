@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.messaging_v1_external_campaign import MessagingV1ExternalCampaign
 from ..server.server import Server
@@ -41,16 +43,19 @@ class MessagingV1ExternalCampaignApi:
                 the campaign being registered is undergoing CNP migration. It is important for the user to first trigger
                 the CNP migration process for said campaign in their CSP portal and have Twilio accept the sharing
                 request, before making this api call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_external_campaign(
-            campaign_id, messaging_service_sid, cnp_migration=cnp_migration, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_external_campaign(
+                campaign_id, messaging_service_sid, cnp_migration=cnp_migration, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1ExternalCampaignApiWithRawResponse:
@@ -79,18 +84,19 @@ class AsyncMessagingV1ExternalCampaignApi:
                 the campaign being registered is undergoing CNP migration. It is important for the user to first trigger
                 the CNP migration process for said campaign in their CSP portal and have Twilio accept the sharing
                 request, before making this api call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_external_campaign(
                 campaign_id, messaging_service_sid, cnp_migration=cnp_migration, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1ExternalCampaignApiWithRawResponse:
@@ -116,7 +122,8 @@ class MessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[RawClient
                 the campaign being registered is undergoing CNP migration. It is important for the user to first trigger
                 the CNP migration process for said campaign in their CSP portal and have Twilio accept the sharing
                 request, before making this api call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -125,11 +132,9 @@ class MessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[RawClient
             url_template=self._server.default1("/v1/Services/PreregisteredUsa2p"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CampaignId", campaign_id),
-                    param[str]("MessagingServiceSid", messaging_service_sid),
-                    param[bool | None]("CnpMigration", cnp_migration),
-                ],
+                param[str]("CampaignId", campaign_id),
+                param[str]("MessagingServiceSid", messaging_service_sid),
+                param[bool | None]("CnpMigration", cnp_migration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ExternalCampaign],
@@ -157,7 +162,8 @@ class AsyncMessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[Asyn
                 the campaign being registered is undergoing CNP migration. It is important for the user to first trigger
                 the CNP migration process for said campaign in their CSP portal and have Twilio accept the sharing
                 request, before making this api call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -166,14 +172,12 @@ class AsyncMessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default1("/v1/Services/PreregisteredUsa2p"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CampaignId", campaign_id),
-                    param[str]("MessagingServiceSid", messaging_service_sid),
-                    param[bool | None]("CnpMigration", cnp_migration),
-                ],
+                param[str]("CampaignId", campaign_id),
+                param[str]("MessagingServiceSid", messaging_service_sid),
+                param[bool | None]("CnpMigration", cnp_migration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ExternalCampaign],
+            decoder=async_json_decoder[MessagingV1ExternalCampaign],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

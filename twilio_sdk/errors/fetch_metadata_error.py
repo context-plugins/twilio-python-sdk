@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError, decode_json
+from ..core import ErrorMapper, RawError, decode_json
 from ..models.v3_insights_domains_conversations_metadata400_error1 import (
     V3InsightsDomainsConversationsMetadata400Error1,
 )
@@ -24,16 +24,16 @@ FetchMetadataErrorBody: TypeAlias = (
 
 @dataclass(frozen=True, slots=True)
 class _FetchMetadataError:
-    def map(self, response: HttpResponse) -> FetchMetadataErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> FetchMetadataErrorBody:
+        match status_code:
             case 400:
-                return decode_json[V3InsightsDomainsConversationsMetadata400Error1](response)
+                return decode_json[V3InsightsDomainsConversationsMetadata400Error1](content)
             case 429:
-                return decode_json[V3InsightsDomainsConversationsMetadata429Error1](response)
+                return decode_json[V3InsightsDomainsConversationsMetadata429Error1](content)
             case 500:
-                return decode_json[V3InsightsDomainsConversationsMetadata500Error1](response)
+                return decode_json[V3InsightsDomainsConversationsMetadata500Error1](content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 fetch_metadata_error_mapper: Final[ErrorMapper[FetchMetadataErrorBody]] = _FetchMetadataError()

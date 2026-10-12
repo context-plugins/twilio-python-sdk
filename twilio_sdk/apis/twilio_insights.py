@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_query_results_error import CreateQueryResultsErrorBody, create_query_results_error_mapper
 from ..errors.fetch_metadata_error import FetchMetadataErrorBody, fetch_metadata_error_mapper
@@ -38,7 +40,8 @@ class TwilioInsights:
         Args:
             body: The request body.
             page_size: Number of items per page
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful query response
@@ -48,15 +51,16 @@ class TwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
                 V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
                 RawError``."""
-        return self._with_raw_response.create_query_results(
-            body, page_size=page_size, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_query_results(body, page_size=page_size, request_options=request_options)
+        )
 
     def fetch_metadata(self, *, request_options: RequestOptionsOrDict | None = None) -> InsightsMetadataResponse:
         """Fetch Metadata for the Conversations domain.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             successful operation
@@ -66,7 +70,7 @@ class TwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400Error1 |
                 V3InsightsDomainsConversationsMetadata429Error1 | V3InsightsDomainsConversationsMetadata500Error1 |
                 RawError``."""
-        return self._with_raw_response.fetch_metadata(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_metadata(request_options=request_options))
 
     def fetch_query_results(
         self, page_token: str, *, request_options: RequestOptionsOrDict | None = None
@@ -75,7 +79,8 @@ class TwilioInsights:
 
         Args:
             page_token: Pagination token
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful query response
@@ -85,7 +90,7 @@ class TwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
                 V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
                 RawError``."""
-        return self._with_raw_response.fetch_query_results(page_token, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_query_results(page_token, request_options=request_options))
 
     @property
     def with_raw_response(self) -> TwilioInsightsWithRawResponse:
@@ -108,7 +113,8 @@ class AsyncTwilioInsights:
         Args:
             body: The request body.
             page_size: Number of items per page
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful query response
@@ -118,17 +124,18 @@ class AsyncTwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
                 V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
                 RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_query_results(
                 body, page_size=page_size, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_metadata(self, *, request_options: RequestOptionsOrDict | None = None) -> InsightsMetadataResponse:
         """Fetch Metadata for the Conversations domain.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             successful operation
@@ -138,7 +145,7 @@ class AsyncTwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400Error1 |
                 V3InsightsDomainsConversationsMetadata429Error1 | V3InsightsDomainsConversationsMetadata500Error1 |
                 RawError``."""
-        return (await self._with_raw_response.fetch_metadata(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_metadata(request_options=request_options))
 
     async def fetch_query_results(
         self, page_token: str, *, request_options: RequestOptionsOrDict | None = None
@@ -147,7 +154,8 @@ class AsyncTwilioInsights:
 
         Args:
             page_token: Pagination token
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Successful query response
@@ -157,7 +165,7 @@ class AsyncTwilioInsights:
                 Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
                 V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
                 RawError``."""
-        return (await self._with_raw_response.fetch_query_results(page_token, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_query_results(page_token, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncTwilioInsightsWithRawResponse:
@@ -177,7 +185,8 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         Args:
             body: The request body.
             page_size: Number of items per page
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -199,7 +208,8 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         """Fetch Metadata for the Conversations domain.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -219,7 +229,8 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
         Args:
             page_token: Pagination token
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -247,7 +258,8 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         Args:
             body: The request body.
             page_size: Number of items per page
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -258,7 +270,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InsightsQueryRequest | InsightsQueryRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsQueryResponse],
+            decoder=async_json_decoder[InsightsQueryResponse],
             error_mapper=create_query_results_error_mapper,
             request_options=request_options,
         )
@@ -269,7 +281,8 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         """Fetch Metadata for the Conversations domain.
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -277,7 +290,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default14("/v3/InsightsDomains/Conversations/Metadata"),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsMetadataResponse],
+            decoder=async_json_decoder[InsightsMetadataResponse],
             error_mapper=fetch_metadata_error_mapper,
             request_options=request_options,
         )
@@ -289,7 +302,8 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
 
         Args:
             page_token: Pagination token
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -298,7 +312,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default14("/v3/InsightsDomains/Conversations/Query"),
             query_params=[param[str]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsQueryResponse],
+            decoder=async_json_decoder[InsightsQueryResponse],
             error_mapper=fetch_query_results_error_mapper,
             request_options=request_options,
         )

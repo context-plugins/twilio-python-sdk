@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.taskrouter_v1_workspace_worker_workers_real_time_statistics import (
     TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics,
@@ -35,16 +37,19 @@ class TaskrouterV1WorkersRealTimeStatistics:
             workspace_sid: The SID of the Workspace with the resource to fetch.
             task_channel: Only calculate real-time statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_workers_real_time_statistics(
-            workspace_sid, task_channel=task_channel, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_workers_real_time_statistics(
+                workspace_sid, task_channel=task_channel, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1WorkersRealTimeStatisticsWithRawResponse:
@@ -68,18 +73,19 @@ class AsyncTaskrouterV1WorkersRealTimeStatistics:
             workspace_sid: The SID of the Workspace with the resource to fetch.
             task_channel: Only calculate real-time statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_workers_real_time_statistics(
                 workspace_sid, task_channel=task_channel, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1WorkersRealTimeStatisticsWithRawResponse:
@@ -100,7 +106,8 @@ class TaskrouterV1WorkersRealTimeStatisticsWithRawResponse(SecuredRawResponse[Ra
             workspace_sid: The SID of the Workspace with the resource to fetch.
             task_channel: Only calculate real-time statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -132,7 +139,8 @@ class AsyncTaskrouterV1WorkersRealTimeStatisticsWithRawResponse(
             workspace_sid: The SID of the Workspace with the resource to fetch.
             task_channel: Only calculate real-time statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -142,7 +150,7 @@ class AsyncTaskrouterV1WorkersRealTimeStatisticsWithRawResponse(
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[param[str | None]("TaskChannel", task_channel)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

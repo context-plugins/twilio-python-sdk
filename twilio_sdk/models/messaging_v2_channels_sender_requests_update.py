@@ -23,8 +23,6 @@ class MessagingV2ChannelsSenderRequestsUpdate(SdkBaseModel):
 
 
 class MessagingV2ChannelsSenderRequestsUpdateDict(TypedDict):
-    configuration: NotRequired[
-        MessagingV2ChannelsSenderConfiguration | MessagingV2ChannelsSenderConfigurationDict | None
-    ]
-    webhook: NotRequired[MessagingV2ChannelsSenderWebhook | MessagingV2ChannelsSenderWebhookDict | None]
-    profile: NotRequired[MessagingV2ChannelsSenderProfile | MessagingV2ChannelsSenderProfileDict | None]
+    configuration: NotRequired[MessagingV2ChannelsSenderConfigurationDict | None]
+    webhook: NotRequired[MessagingV2ChannelsSenderWebhookDict | None]
+    profile: NotRequired[MessagingV2ChannelsSenderProfileDict | None]

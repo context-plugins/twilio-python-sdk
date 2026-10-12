@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.call_enum_event import CallEnumEventOrStr
@@ -38,16 +40,19 @@ class TaskrouterV1TaskReservation:
             workspace_sid: The SID of the Workspace with the TaskReservation resource to fetch.
             task_sid: The SID of the reserved Task resource with the TaskReservation resource to fetch.
             sid: The SID of the TaskReservation resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_task_reservation(
-            workspace_sid, task_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_task_reservation(
+                workspace_sid, task_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_task_reservation(
         self,
@@ -72,23 +77,26 @@ class TaskrouterV1TaskReservation:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_task_reservation(
-            workspace_sid,
-            task_sid,
-            reservation_status=reservation_status,
-            worker_sid=worker_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_task_reservation(
+                workspace_sid,
+                task_sid,
+                reservation_status=reservation_status,
+                worker_sid=worker_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_task_reservation(
         self,
@@ -257,74 +265,77 @@ class TaskrouterV1TaskReservation:
             beep_on_customer_entrance: Whether to play a notification beep when the customer joins.
             jitter_buffer_size: The jitter buffer size for conference. Can be: ``small``, ``medium``, ``large``,
                 ``off``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_task_reservation(
-            workspace_sid,
-            task_sid,
-            sid,
-            if_match=if_match,
-            reservation_status=reservation_status,
-            worker_activity_sid=worker_activity_sid,
-            instruction=instruction,
-            dequeue_post_work_activity_sid=dequeue_post_work_activity_sid,
-            dequeue_from=dequeue_from,
-            dequeue_record=dequeue_record,
-            dequeue_timeout=dequeue_timeout,
-            dequeue_to=dequeue_to,
-            dequeue_status_callback_url=dequeue_status_callback_url,
-            call_from=call_from,
-            call_record=call_record,
-            call_timeout=call_timeout,
-            call_to=call_to,
-            call_url=call_url,
-            call_status_callback_url=call_status_callback_url,
-            call_accept=call_accept,
-            redirect_call_sid=redirect_call_sid,
-            redirect_accept=redirect_accept,
-            redirect_url=redirect_url,
-            to=to,
-            from_=from_,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            status_callback_event=status_callback_event,
-            timeout=timeout,
-            record=record,
-            muted=muted,
-            beep=beep,
-            start_conference_on_enter=start_conference_on_enter,
-            end_conference_on_exit=end_conference_on_exit,
-            wait_url=wait_url,
-            wait_method=wait_method,
-            early_media=early_media,
-            max_participants=max_participants,
-            conference_status_callback=conference_status_callback,
-            conference_status_callback_method=conference_status_callback_method,
-            conference_status_callback_event=conference_status_callback_event,
-            conference_record=conference_record,
-            conference_trim=conference_trim,
-            recording_channels=recording_channels,
-            recording_status_callback=recording_status_callback,
-            recording_status_callback_method=recording_status_callback_method,
-            conference_recording_status_callback=conference_recording_status_callback,
-            conference_recording_status_callback_method=conference_recording_status_callback_method,
-            region=region,
-            sip_auth_username=sip_auth_username,
-            sip_auth_password=sip_auth_password,
-            dequeue_status_callback_event=dequeue_status_callback_event,
-            post_work_activity_sid=post_work_activity_sid,
-            supervisor_mode=supervisor_mode,
-            supervisor=supervisor,
-            end_conference_on_customer_exit=end_conference_on_customer_exit,
-            beep_on_customer_entrance=beep_on_customer_entrance,
-            jitter_buffer_size=jitter_buffer_size,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_task_reservation(
+                workspace_sid,
+                task_sid,
+                sid,
+                if_match=if_match,
+                reservation_status=reservation_status,
+                worker_activity_sid=worker_activity_sid,
+                instruction=instruction,
+                dequeue_post_work_activity_sid=dequeue_post_work_activity_sid,
+                dequeue_from=dequeue_from,
+                dequeue_record=dequeue_record,
+                dequeue_timeout=dequeue_timeout,
+                dequeue_to=dequeue_to,
+                dequeue_status_callback_url=dequeue_status_callback_url,
+                call_from=call_from,
+                call_record=call_record,
+                call_timeout=call_timeout,
+                call_to=call_to,
+                call_url=call_url,
+                call_status_callback_url=call_status_callback_url,
+                call_accept=call_accept,
+                redirect_call_sid=redirect_call_sid,
+                redirect_accept=redirect_accept,
+                redirect_url=redirect_url,
+                to=to,
+                from_=from_,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                status_callback_event=status_callback_event,
+                timeout=timeout,
+                record=record,
+                muted=muted,
+                beep=beep,
+                start_conference_on_enter=start_conference_on_enter,
+                end_conference_on_exit=end_conference_on_exit,
+                wait_url=wait_url,
+                wait_method=wait_method,
+                early_media=early_media,
+                max_participants=max_participants,
+                conference_status_callback=conference_status_callback,
+                conference_status_callback_method=conference_status_callback_method,
+                conference_status_callback_event=conference_status_callback_event,
+                conference_record=conference_record,
+                conference_trim=conference_trim,
+                recording_channels=recording_channels,
+                recording_status_callback=recording_status_callback,
+                recording_status_callback_method=recording_status_callback_method,
+                conference_recording_status_callback=conference_recording_status_callback,
+                conference_recording_status_callback_method=conference_recording_status_callback_method,
+                region=region,
+                sip_auth_username=sip_auth_username,
+                sip_auth_password=sip_auth_password,
+                dequeue_status_callback_event=dequeue_status_callback_event,
+                post_work_activity_sid=post_work_activity_sid,
+                supervisor_mode=supervisor_mode,
+                supervisor=supervisor,
+                end_conference_on_customer_exit=end_conference_on_customer_exit,
+                beep_on_customer_entrance=beep_on_customer_entrance,
+                jitter_buffer_size=jitter_buffer_size,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1TaskReservationWithRawResponse:
@@ -344,18 +355,19 @@ class AsyncTaskrouterV1TaskReservation:
             workspace_sid: The SID of the Workspace with the TaskReservation resource to fetch.
             task_sid: The SID of the reserved Task resource with the TaskReservation resource to fetch.
             sid: The SID of the TaskReservation resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_task_reservation(
                 workspace_sid, task_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_task_reservation(
         self,
@@ -380,14 +392,15 @@ class AsyncTaskrouterV1TaskReservation:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_task_reservation(
                 workspace_sid,
                 task_sid,
@@ -397,8 +410,8 @@ class AsyncTaskrouterV1TaskReservation:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_task_reservation(
         self,
@@ -567,14 +580,15 @@ class AsyncTaskrouterV1TaskReservation:
             beep_on_customer_entrance: Whether to play a notification beep when the customer joins.
             jitter_buffer_size: The jitter buffer size for conference. Can be: ``small``, ``medium``, ``large``,
                 ``off``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_task_reservation(
                 workspace_sid,
                 task_sid,
@@ -635,8 +649,8 @@ class AsyncTaskrouterV1TaskReservation:
                 beep_on_customer_entrance=beep_on_customer_entrance,
                 jitter_buffer_size=jitter_buffer_size,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1TaskReservationWithRawResponse:
@@ -653,7 +667,8 @@ class TaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[RawClient, S
             workspace_sid: The SID of the Workspace with the TaskReservation resource to fetch.
             task_sid: The SID of the reserved Task resource with the TaskReservation resource to fetch.
             sid: The SID of the TaskReservation resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -692,7 +707,8 @@ class TaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[RawClient, S
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -880,7 +896,8 @@ class TaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[RawClient, S
             beep_on_customer_entrance: Whether to play a notification beep when the customer joins.
             jitter_buffer_size: The jitter buffer size for conference. Can be: ``small``, ``medium``, ``large``,
                 ``off``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -892,70 +909,68 @@ class TaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[RawClient, S
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[TaskReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
-                    param[str | None]("WorkerActivitySid", worker_activity_sid),
-                    param[str | None]("Instruction", instruction),
-                    param[str | None]("DequeuePostWorkActivitySid", dequeue_post_work_activity_sid),
-                    param[str | None]("DequeueFrom", dequeue_from),
-                    param[str | None]("DequeueRecord", dequeue_record),
-                    param[int | None]("DequeueTimeout", dequeue_timeout),
-                    param[str | None]("DequeueTo", dequeue_to),
-                    param[str | None]("DequeueStatusCallbackUrl", dequeue_status_callback_url),
-                    param[str | None]("CallFrom", call_from),
-                    param[str | None]("CallRecord", call_record),
-                    param[int | None]("CallTimeout", call_timeout),
-                    param[str | None]("CallTo", call_to),
-                    param[str | None]("CallUrl", call_url),
-                    param[str | None]("CallStatusCallbackUrl", call_status_callback_url),
-                    param[bool | None]("CallAccept", call_accept),
-                    param[str | None]("RedirectCallSid", redirect_call_sid),
-                    param[bool | None]("RedirectAccept", redirect_accept),
-                    param[str | None]("RedirectUrl", redirect_url),
-                    param[str | None]("To", to),
-                    param[str | None]("From", from_),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[bool | None]("Muted", muted),
-                    param[str | None]("Beep", beep),
-                    param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("EarlyMedia", early_media),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "ConferenceStatusCallbackMethod", conference_status_callback_method
-                    ),
-                    param[list[TaskReservationEnumConferenceEventOrStr] | None](
-                        "ConferenceStatusCallbackEvent", conference_status_callback_event
-                    ),
-                    param[str | None]("ConferenceRecord", conference_record),
-                    param[str | None]("ConferenceTrim", conference_trim),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
-                    ),
-                    param[str | None]("Region", region),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[list[str] | None]("DequeueStatusCallbackEvent", dequeue_status_callback_event),
-                    param[str | None]("PostWorkActivitySid", post_work_activity_sid),
-                    param[TaskReservationEnumSupervisorModeOrStr | None]("SupervisorMode", supervisor_mode),
-                    param[str | None]("Supervisor", supervisor),
-                    param[bool | None]("EndConferenceOnCustomerExit", end_conference_on_customer_exit),
-                    param[bool | None]("BeepOnCustomerEntrance", beep_on_customer_entrance),
-                    param[str | None]("JitterBufferSize", jitter_buffer_size),
-                ],
+                param[TaskReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
+                param[str | None]("WorkerActivitySid", worker_activity_sid),
+                param[str | None]("Instruction", instruction),
+                param[str | None]("DequeuePostWorkActivitySid", dequeue_post_work_activity_sid),
+                param[str | None]("DequeueFrom", dequeue_from),
+                param[str | None]("DequeueRecord", dequeue_record),
+                param[int | None]("DequeueTimeout", dequeue_timeout),
+                param[str | None]("DequeueTo", dequeue_to),
+                param[str | None]("DequeueStatusCallbackUrl", dequeue_status_callback_url),
+                param[str | None]("CallFrom", call_from),
+                param[str | None]("CallRecord", call_record),
+                param[int | None]("CallTimeout", call_timeout),
+                param[str | None]("CallTo", call_to),
+                param[str | None]("CallUrl", call_url),
+                param[str | None]("CallStatusCallbackUrl", call_status_callback_url),
+                param[bool | None]("CallAccept", call_accept),
+                param[str | None]("RedirectCallSid", redirect_call_sid),
+                param[bool | None]("RedirectAccept", redirect_accept),
+                param[str | None]("RedirectUrl", redirect_url),
+                param[str | None]("To", to),
+                param[str | None]("From", from_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[bool | None]("Muted", muted),
+                param[str | None]("Beep", beep),
+                param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[str | None]("WaitUrl", wait_url),
+                param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("EarlyMedia", early_media),
+                param[int | None]("MaxParticipants", max_participants),
+                param[str | None]("ConferenceStatusCallback", conference_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "ConferenceStatusCallbackMethod", conference_status_callback_method
+                ),
+                param[list[TaskReservationEnumConferenceEventOrStr] | None](
+                    "ConferenceStatusCallbackEvent", conference_status_callback_event
+                ),
+                param[str | None]("ConferenceRecord", conference_record),
+                param[str | None]("ConferenceTrim", conference_trim),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
+                ),
+                param[str | None]("Region", region),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[list[str] | None]("DequeueStatusCallbackEvent", dequeue_status_callback_event),
+                param[str | None]("PostWorkActivitySid", post_work_activity_sid),
+                param[TaskReservationEnumSupervisorModeOrStr | None]("SupervisorMode", supervisor_mode),
+                param[str | None]("Supervisor", supervisor),
+                param[bool | None]("EndConferenceOnCustomerExit", end_conference_on_customer_exit),
+                param[bool | None]("BeepOnCustomerEntrance", beep_on_customer_entrance),
+                param[str | None]("JitterBufferSize", jitter_buffer_size),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTaskTaskReservation],
@@ -974,7 +989,8 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
             workspace_sid: The SID of the Workspace with the TaskReservation resource to fetch.
             task_sid: The SID of the reserved Task resource with the TaskReservation resource to fetch.
             sid: The SID of the TaskReservation resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -985,7 +1001,7 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
                 param[str]("WorkspaceSid", workspace_sid), param[str]("TaskSid", task_sid), param[str]("Sid", sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskTaskReservation],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskTaskReservation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1013,7 +1029,8 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1029,7 +1046,7 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTaskReservationResponse],
+            decoder=async_json_decoder[ListTaskReservationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1201,7 +1218,8 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
             beep_on_customer_entrance: Whether to play a notification beep when the customer joins.
             jitter_buffer_size: The jitter buffer size for conference. Can be: ``small``, ``medium``, ``large``,
                 ``off``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1213,73 +1231,71 @@ class AsyncTaskrouterV1TaskReservationWithRawResponse(SecuredRawResponse[AsyncRa
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[TaskReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
-                    param[str | None]("WorkerActivitySid", worker_activity_sid),
-                    param[str | None]("Instruction", instruction),
-                    param[str | None]("DequeuePostWorkActivitySid", dequeue_post_work_activity_sid),
-                    param[str | None]("DequeueFrom", dequeue_from),
-                    param[str | None]("DequeueRecord", dequeue_record),
-                    param[int | None]("DequeueTimeout", dequeue_timeout),
-                    param[str | None]("DequeueTo", dequeue_to),
-                    param[str | None]("DequeueStatusCallbackUrl", dequeue_status_callback_url),
-                    param[str | None]("CallFrom", call_from),
-                    param[str | None]("CallRecord", call_record),
-                    param[int | None]("CallTimeout", call_timeout),
-                    param[str | None]("CallTo", call_to),
-                    param[str | None]("CallUrl", call_url),
-                    param[str | None]("CallStatusCallbackUrl", call_status_callback_url),
-                    param[bool | None]("CallAccept", call_accept),
-                    param[str | None]("RedirectCallSid", redirect_call_sid),
-                    param[bool | None]("RedirectAccept", redirect_accept),
-                    param[str | None]("RedirectUrl", redirect_url),
-                    param[str | None]("To", to),
-                    param[str | None]("From", from_),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[bool | None]("Muted", muted),
-                    param[str | None]("Beep", beep),
-                    param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("EarlyMedia", early_media),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "ConferenceStatusCallbackMethod", conference_status_callback_method
-                    ),
-                    param[list[TaskReservationEnumConferenceEventOrStr] | None](
-                        "ConferenceStatusCallbackEvent", conference_status_callback_event
-                    ),
-                    param[str | None]("ConferenceRecord", conference_record),
-                    param[str | None]("ConferenceTrim", conference_trim),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None](
-                        "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
-                    ),
-                    param[str | None]("Region", region),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[list[str] | None]("DequeueStatusCallbackEvent", dequeue_status_callback_event),
-                    param[str | None]("PostWorkActivitySid", post_work_activity_sid),
-                    param[TaskReservationEnumSupervisorModeOrStr | None]("SupervisorMode", supervisor_mode),
-                    param[str | None]("Supervisor", supervisor),
-                    param[bool | None]("EndConferenceOnCustomerExit", end_conference_on_customer_exit),
-                    param[bool | None]("BeepOnCustomerEntrance", beep_on_customer_entrance),
-                    param[str | None]("JitterBufferSize", jitter_buffer_size),
-                ],
+                param[TaskReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
+                param[str | None]("WorkerActivitySid", worker_activity_sid),
+                param[str | None]("Instruction", instruction),
+                param[str | None]("DequeuePostWorkActivitySid", dequeue_post_work_activity_sid),
+                param[str | None]("DequeueFrom", dequeue_from),
+                param[str | None]("DequeueRecord", dequeue_record),
+                param[int | None]("DequeueTimeout", dequeue_timeout),
+                param[str | None]("DequeueTo", dequeue_to),
+                param[str | None]("DequeueStatusCallbackUrl", dequeue_status_callback_url),
+                param[str | None]("CallFrom", call_from),
+                param[str | None]("CallRecord", call_record),
+                param[int | None]("CallTimeout", call_timeout),
+                param[str | None]("CallTo", call_to),
+                param[str | None]("CallUrl", call_url),
+                param[str | None]("CallStatusCallbackUrl", call_status_callback_url),
+                param[bool | None]("CallAccept", call_accept),
+                param[str | None]("RedirectCallSid", redirect_call_sid),
+                param[bool | None]("RedirectAccept", redirect_accept),
+                param[str | None]("RedirectUrl", redirect_url),
+                param[str | None]("To", to),
+                param[str | None]("From", from_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[bool | None]("Muted", muted),
+                param[str | None]("Beep", beep),
+                param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[str | None]("WaitUrl", wait_url),
+                param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("EarlyMedia", early_media),
+                param[int | None]("MaxParticipants", max_participants),
+                param[str | None]("ConferenceStatusCallback", conference_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "ConferenceStatusCallbackMethod", conference_status_callback_method
+                ),
+                param[list[TaskReservationEnumConferenceEventOrStr] | None](
+                    "ConferenceStatusCallbackEvent", conference_status_callback_event
+                ),
+                param[str | None]("ConferenceRecord", conference_record),
+                param[str | None]("ConferenceTrim", conference_trim),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None](
+                    "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
+                ),
+                param[str | None]("Region", region),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[list[str] | None]("DequeueStatusCallbackEvent", dequeue_status_callback_event),
+                param[str | None]("PostWorkActivitySid", post_work_activity_sid),
+                param[TaskReservationEnumSupervisorModeOrStr | None]("SupervisorMode", supervisor_mode),
+                param[str | None]("Supervisor", supervisor),
+                param[bool | None]("EndConferenceOnCustomerExit", end_conference_on_customer_exit),
+                param[bool | None]("BeepOnCustomerEntrance", beep_on_customer_entrance),
+                param[str | None]("JitterBufferSize", jitter_buffer_size),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskTaskReservation],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskTaskReservation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

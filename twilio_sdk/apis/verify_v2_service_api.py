@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_service_response1 import ListServiceResponse1
 from ..models.verify_v2_service import VerifyV2Service
@@ -119,70 +122,75 @@ class VerifyV2ServiceApi:
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service2(
-            friendly_name,
-            code_length=code_length,
-            lookup_enabled=lookup_enabled,
-            skip_sms_to_landlines=skip_sms_to_landlines,
-            dtmf_input_required=dtmf_input_required,
-            tts_name=tts_name,
-            psd2_enabled=psd2_enabled,
-            do_not_share_warning_enabled=do_not_share_warning_enabled,
-            custom_code_enabled=custom_code_enabled,
-            push_include_date=push_include_date,
-            push_apn_credential_sid=push_apn_credential_sid,
-            push_fcm_credential_sid=push_fcm_credential_sid,
-            totp_issuer=totp_issuer,
-            totp_time_step=totp_time_step,
-            totp_code_length=totp_code_length,
-            totp_skew=totp_skew,
-            default_template_sid=default_template_sid,
-            whatsapp_msg_service_sid=whatsapp_msg_service_sid,
-            whatsapp_from=whatsapp_from,
-            passkeys_relying_party_id=passkeys_relying_party_id,
-            passkeys_relying_party_name=passkeys_relying_party_name,
-            passkeys_relying_party_origins=passkeys_relying_party_origins,
-            passkeys_authenticator_attachment=passkeys_authenticator_attachment,
-            passkeys_discoverable_credentials=passkeys_discoverable_credentials,
-            passkeys_user_verification=passkeys_user_verification,
-            verify_event_subscription_enabled=verify_event_subscription_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service2(
+                friendly_name,
+                code_length=code_length,
+                lookup_enabled=lookup_enabled,
+                skip_sms_to_landlines=skip_sms_to_landlines,
+                dtmf_input_required=dtmf_input_required,
+                tts_name=tts_name,
+                psd2_enabled=psd2_enabled,
+                do_not_share_warning_enabled=do_not_share_warning_enabled,
+                custom_code_enabled=custom_code_enabled,
+                push_include_date=push_include_date,
+                push_apn_credential_sid=push_apn_credential_sid,
+                push_fcm_credential_sid=push_fcm_credential_sid,
+                totp_issuer=totp_issuer,
+                totp_time_step=totp_time_step,
+                totp_code_length=totp_code_length,
+                totp_skew=totp_skew,
+                default_template_sid=default_template_sid,
+                whatsapp_msg_service_sid=whatsapp_msg_service_sid,
+                whatsapp_from=whatsapp_from,
+                passkeys_relying_party_id=passkeys_relying_party_id,
+                passkeys_relying_party_name=passkeys_relying_party_name,
+                passkeys_relying_party_origins=passkeys_relying_party_origins,
+                passkeys_authenticator_attachment=passkeys_authenticator_attachment,
+                passkeys_discoverable_credentials=passkeys_discoverable_credentials,
+                passkeys_user_verification=passkeys_user_verification,
+                verify_event_subscription_enabled=verify_event_subscription_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Verification Service Instance.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_service2(sid, request_options=request_options))
 
     def fetch_service2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VerifyV2Service:
         """Fetch specific Verification Service Instance.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_service2(sid, request_options=request_options))
 
     def list_service2(
         self,
@@ -198,16 +206,19 @@ class VerifyV2ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service2(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service2(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_service2(
         self,
@@ -303,43 +314,46 @@ class VerifyV2ServiceApi:
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service2(
-            sid,
-            friendly_name=friendly_name,
-            code_length=code_length,
-            lookup_enabled=lookup_enabled,
-            skip_sms_to_landlines=skip_sms_to_landlines,
-            dtmf_input_required=dtmf_input_required,
-            tts_name=tts_name,
-            psd2_enabled=psd2_enabled,
-            do_not_share_warning_enabled=do_not_share_warning_enabled,
-            custom_code_enabled=custom_code_enabled,
-            push_include_date=push_include_date,
-            push_apn_credential_sid=push_apn_credential_sid,
-            push_fcm_credential_sid=push_fcm_credential_sid,
-            totp_issuer=totp_issuer,
-            totp_time_step=totp_time_step,
-            totp_code_length=totp_code_length,
-            totp_skew=totp_skew,
-            default_template_sid=default_template_sid,
-            whatsapp_msg_service_sid=whatsapp_msg_service_sid,
-            whatsapp_from=whatsapp_from,
-            passkeys_relying_party_id=passkeys_relying_party_id,
-            passkeys_relying_party_name=passkeys_relying_party_name,
-            passkeys_relying_party_origins=passkeys_relying_party_origins,
-            passkeys_authenticator_attachment=passkeys_authenticator_attachment,
-            passkeys_discoverable_credentials=passkeys_discoverable_credentials,
-            passkeys_user_verification=passkeys_user_verification,
-            verify_event_subscription_enabled=verify_event_subscription_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service2(
+                sid,
+                friendly_name=friendly_name,
+                code_length=code_length,
+                lookup_enabled=lookup_enabled,
+                skip_sms_to_landlines=skip_sms_to_landlines,
+                dtmf_input_required=dtmf_input_required,
+                tts_name=tts_name,
+                psd2_enabled=psd2_enabled,
+                do_not_share_warning_enabled=do_not_share_warning_enabled,
+                custom_code_enabled=custom_code_enabled,
+                push_include_date=push_include_date,
+                push_apn_credential_sid=push_apn_credential_sid,
+                push_fcm_credential_sid=push_fcm_credential_sid,
+                totp_issuer=totp_issuer,
+                totp_time_step=totp_time_step,
+                totp_code_length=totp_code_length,
+                totp_skew=totp_skew,
+                default_template_sid=default_template_sid,
+                whatsapp_msg_service_sid=whatsapp_msg_service_sid,
+                whatsapp_from=whatsapp_from,
+                passkeys_relying_party_id=passkeys_relying_party_id,
+                passkeys_relying_party_name=passkeys_relying_party_name,
+                passkeys_relying_party_origins=passkeys_relying_party_origins,
+                passkeys_authenticator_attachment=passkeys_authenticator_attachment,
+                passkeys_discoverable_credentials=passkeys_discoverable_credentials,
+                passkeys_user_verification=passkeys_user_verification,
+                verify_event_subscription_enabled=verify_event_subscription_enabled,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2ServiceApiWithRawResponse:
@@ -444,14 +458,15 @@ class AsyncVerifyV2ServiceApi:
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service2(
                 friendly_name,
                 code_length=code_length,
@@ -480,36 +495,38 @@ class AsyncVerifyV2ServiceApi:
                 passkeys_user_verification=passkeys_user_verification,
                 verify_event_subscription_enabled=verify_event_subscription_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Verification Service Instance.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_service2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_service2(sid, request_options=request_options))
 
     async def fetch_service2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VerifyV2Service:
         """Fetch specific Verification Service Instance.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_service2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_service2(sid, request_options=request_options))
 
     async def list_service2(
         self,
@@ -525,18 +542,19 @@ class AsyncVerifyV2ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service2(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service2(
         self,
@@ -632,14 +650,15 @@ class AsyncVerifyV2ServiceApi:
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service2(
                 sid,
                 friendly_name=friendly_name,
@@ -669,8 +688,8 @@ class AsyncVerifyV2ServiceApi:
                 passkeys_user_verification=passkeys_user_verification,
                 verify_event_subscription_enabled=verify_event_subscription_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2ServiceApiWithRawResponse:
@@ -772,7 +791,8 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -781,34 +801,32 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             url_template=self._server.default3("/v2/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[int | None]("CodeLength", code_length),
-                    param[bool | None]("LookupEnabled", lookup_enabled),
-                    param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
-                    param[bool | None]("DtmfInputRequired", dtmf_input_required),
-                    param[str | None]("TtsName", tts_name),
-                    param[bool | None]("Psd2Enabled", psd2_enabled),
-                    param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
-                    param[bool | None]("CustomCodeEnabled", custom_code_enabled),
-                    param[bool | None]("Push.IncludeDate", push_include_date),
-                    param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
-                    param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
-                    param[str | None]("Totp.Issuer", totp_issuer),
-                    param[int | None]("Totp.TimeStep", totp_time_step),
-                    param[int | None]("Totp.CodeLength", totp_code_length),
-                    param[int | None]("Totp.Skew", totp_skew),
-                    param[str | None]("DefaultTemplateSid", default_template_sid),
-                    param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
-                    param[str | None]("Whatsapp.From", whatsapp_from),
-                    param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
-                    param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
-                    param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
-                    param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
-                    param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
-                    param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
-                    param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[int | None]("CodeLength", code_length),
+                param[bool | None]("LookupEnabled", lookup_enabled),
+                param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
+                param[bool | None]("DtmfInputRequired", dtmf_input_required),
+                param[str | None]("TtsName", tts_name),
+                param[bool | None]("Psd2Enabled", psd2_enabled),
+                param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
+                param[bool | None]("CustomCodeEnabled", custom_code_enabled),
+                param[bool | None]("Push.IncludeDate", push_include_date),
+                param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
+                param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
+                param[str | None]("Totp.Issuer", totp_issuer),
+                param[int | None]("Totp.TimeStep", totp_time_step),
+                param[int | None]("Totp.CodeLength", totp_code_length),
+                param[int | None]("Totp.Skew", totp_skew),
+                param[str | None]("DefaultTemplateSid", default_template_sid),
+                param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
+                param[str | None]("Whatsapp.From", whatsapp_from),
+                param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
+                param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
+                param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
+                param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
+                param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
+                param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
+                param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2Service],
@@ -823,7 +841,8 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -845,7 +864,8 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -873,7 +893,8 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -985,7 +1006,8 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -995,34 +1017,32 @@ class VerifyV2ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[int | None]("CodeLength", code_length),
-                    param[bool | None]("LookupEnabled", lookup_enabled),
-                    param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
-                    param[bool | None]("DtmfInputRequired", dtmf_input_required),
-                    param[str | None]("TtsName", tts_name),
-                    param[bool | None]("Psd2Enabled", psd2_enabled),
-                    param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
-                    param[bool | None]("CustomCodeEnabled", custom_code_enabled),
-                    param[bool | None]("Push.IncludeDate", push_include_date),
-                    param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
-                    param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
-                    param[str | None]("Totp.Issuer", totp_issuer),
-                    param[int | None]("Totp.TimeStep", totp_time_step),
-                    param[int | None]("Totp.CodeLength", totp_code_length),
-                    param[int | None]("Totp.Skew", totp_skew),
-                    param[str | None]("DefaultTemplateSid", default_template_sid),
-                    param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
-                    param[str | None]("Whatsapp.From", whatsapp_from),
-                    param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
-                    param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
-                    param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
-                    param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
-                    param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
-                    param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
-                    param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[int | None]("CodeLength", code_length),
+                param[bool | None]("LookupEnabled", lookup_enabled),
+                param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
+                param[bool | None]("DtmfInputRequired", dtmf_input_required),
+                param[str | None]("TtsName", tts_name),
+                param[bool | None]("Psd2Enabled", psd2_enabled),
+                param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
+                param[bool | None]("CustomCodeEnabled", custom_code_enabled),
+                param[bool | None]("Push.IncludeDate", push_include_date),
+                param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
+                param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
+                param[str | None]("Totp.Issuer", totp_issuer),
+                param[int | None]("Totp.TimeStep", totp_time_step),
+                param[int | None]("Totp.CodeLength", totp_code_length),
+                param[int | None]("Totp.Skew", totp_skew),
+                param[str | None]("DefaultTemplateSid", default_template_sid),
+                param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
+                param[str | None]("Whatsapp.From", whatsapp_from),
+                param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
+                param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
+                param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
+                param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
+                param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
+                param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
+                param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2Service],
@@ -1126,7 +1146,8 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1135,37 +1156,35 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default3("/v2/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[int | None]("CodeLength", code_length),
-                    param[bool | None]("LookupEnabled", lookup_enabled),
-                    param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
-                    param[bool | None]("DtmfInputRequired", dtmf_input_required),
-                    param[str | None]("TtsName", tts_name),
-                    param[bool | None]("Psd2Enabled", psd2_enabled),
-                    param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
-                    param[bool | None]("CustomCodeEnabled", custom_code_enabled),
-                    param[bool | None]("Push.IncludeDate", push_include_date),
-                    param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
-                    param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
-                    param[str | None]("Totp.Issuer", totp_issuer),
-                    param[int | None]("Totp.TimeStep", totp_time_step),
-                    param[int | None]("Totp.CodeLength", totp_code_length),
-                    param[int | None]("Totp.Skew", totp_skew),
-                    param[str | None]("DefaultTemplateSid", default_template_sid),
-                    param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
-                    param[str | None]("Whatsapp.From", whatsapp_from),
-                    param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
-                    param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
-                    param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
-                    param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
-                    param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
-                    param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
-                    param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[int | None]("CodeLength", code_length),
+                param[bool | None]("LookupEnabled", lookup_enabled),
+                param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
+                param[bool | None]("DtmfInputRequired", dtmf_input_required),
+                param[str | None]("TtsName", tts_name),
+                param[bool | None]("Psd2Enabled", psd2_enabled),
+                param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
+                param[bool | None]("CustomCodeEnabled", custom_code_enabled),
+                param[bool | None]("Push.IncludeDate", push_include_date),
+                param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
+                param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
+                param[str | None]("Totp.Issuer", totp_issuer),
+                param[int | None]("Totp.TimeStep", totp_time_step),
+                param[int | None]("Totp.CodeLength", totp_code_length),
+                param[int | None]("Totp.Skew", totp_skew),
+                param[str | None]("DefaultTemplateSid", default_template_sid),
+                param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
+                param[str | None]("Whatsapp.From", whatsapp_from),
+                param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
+                param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
+                param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
+                param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
+                param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
+                param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
+                param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2Service],
+            decoder=async_json_decoder[VerifyV2Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1177,7 +1196,8 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1187,7 +1207,7 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1199,7 +1219,8 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Verification Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1208,7 +1229,7 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default3("/v2/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2Service],
+            decoder=async_json_decoder[VerifyV2Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1227,7 +1248,8 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1240,7 +1262,7 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse1],
+            decoder=async_json_decoder[ListServiceResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1339,7 +1361,8 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 or ``discouraged``.
             verify_event_subscription_enabled: Whether to allow verifications from the service to reach the
                 stream-events sinks if configured
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1349,37 +1372,35 @@ class AsyncVerifyV2ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[int | None]("CodeLength", code_length),
-                    param[bool | None]("LookupEnabled", lookup_enabled),
-                    param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
-                    param[bool | None]("DtmfInputRequired", dtmf_input_required),
-                    param[str | None]("TtsName", tts_name),
-                    param[bool | None]("Psd2Enabled", psd2_enabled),
-                    param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
-                    param[bool | None]("CustomCodeEnabled", custom_code_enabled),
-                    param[bool | None]("Push.IncludeDate", push_include_date),
-                    param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
-                    param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
-                    param[str | None]("Totp.Issuer", totp_issuer),
-                    param[int | None]("Totp.TimeStep", totp_time_step),
-                    param[int | None]("Totp.CodeLength", totp_code_length),
-                    param[int | None]("Totp.Skew", totp_skew),
-                    param[str | None]("DefaultTemplateSid", default_template_sid),
-                    param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
-                    param[str | None]("Whatsapp.From", whatsapp_from),
-                    param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
-                    param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
-                    param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
-                    param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
-                    param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
-                    param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
-                    param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[int | None]("CodeLength", code_length),
+                param[bool | None]("LookupEnabled", lookup_enabled),
+                param[bool | None]("SkipSmsToLandlines", skip_sms_to_landlines),
+                param[bool | None]("DtmfInputRequired", dtmf_input_required),
+                param[str | None]("TtsName", tts_name),
+                param[bool | None]("Psd2Enabled", psd2_enabled),
+                param[bool | None]("DoNotShareWarningEnabled", do_not_share_warning_enabled),
+                param[bool | None]("CustomCodeEnabled", custom_code_enabled),
+                param[bool | None]("Push.IncludeDate", push_include_date),
+                param[str | None]("Push.ApnCredentialSid", push_apn_credential_sid),
+                param[str | None]("Push.FcmCredentialSid", push_fcm_credential_sid),
+                param[str | None]("Totp.Issuer", totp_issuer),
+                param[int | None]("Totp.TimeStep", totp_time_step),
+                param[int | None]("Totp.CodeLength", totp_code_length),
+                param[int | None]("Totp.Skew", totp_skew),
+                param[str | None]("DefaultTemplateSid", default_template_sid),
+                param[str | None]("Whatsapp.MsgServiceSid", whatsapp_msg_service_sid),
+                param[str | None]("Whatsapp.From", whatsapp_from),
+                param[str | None]("Passkeys.RelyingParty.Id", passkeys_relying_party_id),
+                param[str | None]("Passkeys.RelyingParty.Name", passkeys_relying_party_name),
+                param[str | None]("Passkeys.RelyingParty.Origins", passkeys_relying_party_origins),
+                param[str | None]("Passkeys.AuthenticatorAttachment", passkeys_authenticator_attachment),
+                param[str | None]("Passkeys.DiscoverableCredentials", passkeys_discoverable_credentials),
+                param[str | None]("Passkeys.UserVerification", passkeys_user_verification),
+                param[bool | None]("VerifyEventSubscriptionEnabled", verify_event_subscription_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2Service],
+            decoder=async_json_decoder[VerifyV2Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

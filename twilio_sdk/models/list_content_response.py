@@ -13,5 +13,5 @@ class ListContentResponse(SdkBaseModel):
 
 
 class ListContentResponseDict(TypedDict):
-    contents: NotRequired[list[ContentV1Content | ContentV1ContentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    contents: NotRequired[list[ContentV1ContentDict]]
+    meta: NotRequired[MetaDict]

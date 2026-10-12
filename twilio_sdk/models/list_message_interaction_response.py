@@ -16,9 +16,5 @@ class ListMessageInteractionResponse(SdkBaseModel):
 
 
 class ListMessageInteractionResponseDict(TypedDict):
-    interactions: NotRequired[
-        list[
-            ProxyV1ServiceSessionParticipantMessageInteraction | ProxyV1ServiceSessionParticipantMessageInteractionDict
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    interactions: NotRequired[list[ProxyV1ServiceSessionParticipantMessageInteractionDict]]
+    meta: NotRequired[MetaDict]

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import SdkBaseModel
 from .enums.business_identity import BusinessIdentityOrStr
 from .enums.message_purpose import MessagePurposeOrStr
 
@@ -32,7 +32,7 @@ class CreateRegistrationRequest(SdkBaseModel):
     customer_profile_bundle_sid: str
     """Bundle SID of customer's profile"""
 
-    isv_opt_in_consent: Optional[bool] = UNSET
+    isv_opt_in_consent: bool = True
     """ISV opt-in consent flag. Defaults to true if not provided. Only rejected when explicitly set to false for ISV
     customers registering in Australia."""
 

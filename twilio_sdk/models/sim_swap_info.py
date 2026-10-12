@@ -15,7 +15,7 @@ class SimSwapInfo(SdkBaseModel):
 
 
 class SimSwapInfoDict(TypedDict):
-    last_sim_swap: NotRequired[LastSimSwapInfo | LastSimSwapInfoDict]
+    last_sim_swap: NotRequired[LastSimSwapInfoDict]
     carrier_name: NotRequired[str]
     mobile_country_code: NotRequired[str]
     mobile_network_code: NotRequired[str]

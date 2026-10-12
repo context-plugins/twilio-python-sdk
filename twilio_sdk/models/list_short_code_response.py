@@ -27,4 +27,4 @@ class ListShortCodeResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    short_codes: NotRequired[list[ApiV2010AccountShortCode | ApiV2010AccountShortCodeDict]]
+    short_codes: NotRequired[list[ApiV2010AccountShortCodeDict]]

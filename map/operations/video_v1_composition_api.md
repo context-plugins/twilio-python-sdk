@@ -11,9 +11,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /v1/Compositions`
 - **Auth**: `account_sid_auth_token`
 - **Server**: `default6`
-- **Signature**: `def create_composition(room_sid: str, *, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format: CompositionEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def create_composition(room_sid: str, *, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `room_sid`
-- **Params**: `room_sid` — form field `RoomSid` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `resolution` — form field `Resolution` · `format` — form field `Format` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod` · `trim` — form field `Trim`
+- **Params**: `room_sid` — form field `RoomSid` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `resolution` — form field `Resolution` · `format_` — form field `Format` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod` · `trim` — form field `Trim`
 - **Returns (parsed)**: `VideoV1Composition`
 - **Returns (raw)**: `ApiResult[VideoV1Composition, RawError]`
 - **Error**: `RawError` — **Case B**

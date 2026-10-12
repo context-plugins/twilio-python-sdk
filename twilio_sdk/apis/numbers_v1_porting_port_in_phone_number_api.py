@@ -10,10 +10,13 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.numbers_v1_porting_port_in_phone_number import NumbersV1PortingPortInPhoneNumber
 from ..server.server import Server
@@ -32,16 +35,19 @@ class NumbersV1PortingPortInPhoneNumberApi:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Port In request phone number. This is a unique identifier of the phone
                 number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_porting_port_in_phone_number(
-            port_in_request_sid, phone_number_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_porting_port_in_phone_number(
+                port_in_request_sid, phone_number_sid, request_options=request_options
+            ),
+        )
 
     def fetch_porting_port_in_phone_number(
         self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -51,16 +57,19 @@ class NumbersV1PortingPortInPhoneNumberApi:
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Phone number. This is a unique identifier of the phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_porting_port_in_phone_number(
-            port_in_request_sid, phone_number_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_porting_port_in_phone_number(
+                port_in_request_sid, phone_number_sid, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1PortingPortInPhoneNumberApiWithRawResponse:
@@ -80,18 +89,19 @@ class AsyncNumbersV1PortingPortInPhoneNumberApi:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Port In request phone number. This is a unique identifier of the phone
                 number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_porting_port_in_phone_number(
                 port_in_request_sid, phone_number_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_porting_port_in_phone_number(
         self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -101,18 +111,19 @@ class AsyncNumbersV1PortingPortInPhoneNumberApi:
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Phone number. This is a unique identifier of the phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_porting_port_in_phone_number(
                 port_in_request_sid, phone_number_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse:
@@ -129,7 +140,8 @@ class NumbersV1PortingPortInPhoneNumberApiWithRawResponse(SecuredRawResponse[Raw
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Port In request phone number. This is a unique identifier of the phone
                 number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -154,7 +166,8 @@ class NumbersV1PortingPortInPhoneNumberApiWithRawResponse(SecuredRawResponse[Raw
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Phone number. This is a unique identifier of the phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -183,7 +196,8 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Port In request phone number. This is a unique identifier of the phone
                 number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -195,7 +209,7 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -208,7 +222,8 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
             phone_number_sid: The SID of the Phone number. This is a unique identifier of the phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -219,7 +234,7 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
                 param[str]("PortInRequestSid", port_in_request_sid), param[str]("PhoneNumberSid", phone_number_sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1PortingPortInPhoneNumber],
+            decoder=async_json_decoder[NumbersV1PortingPortInPhoneNumber],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

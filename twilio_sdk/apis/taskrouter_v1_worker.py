@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_worker_response import ListWorkerResponse
 from ..models.taskrouter_v1_workspace_worker import TaskrouterV1WorkspaceWorker
@@ -46,20 +49,23 @@ class TaskrouterV1Worker:
             attributes: A valid JSON string that describes the new Worker. For example: ``{ "email": "Bob@example.com",
                 "phone": "+5095551234" }``. This data is passed to the ``assignment_callback_url`` when TaskRouter
                 assigns a Task to the Worker. Defaults to {}.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_worker(
-            workspace_sid,
-            friendly_name,
-            activity_sid=activity_sid,
-            attributes=attributes,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_worker(
+                workspace_sid,
+                friendly_name,
+                activity_sid=activity_sid,
+                attributes=attributes,
+                request_options=request_options,
+            ),
+        )
 
     def delete_worker(
         self,
@@ -75,16 +81,19 @@ class TaskrouterV1Worker:
             workspace_sid: The SID of the Workspace with the Worker to delete.
             sid: The SID of the Worker resource to delete.
             if_match: The If-Match HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_worker(
-            workspace_sid, sid, if_match=if_match, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_worker(
+                workspace_sid, sid, if_match=if_match, request_options=request_options
+            ),
+        )
 
     def fetch_worker(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -94,14 +103,15 @@ class TaskrouterV1Worker:
         Args:
             workspace_sid: The SID of the Workspace with the Worker to fetch.
             sid: The SID of the Worker resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_worker(workspace_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_worker(workspace_sid, sid, request_options=request_options))
 
     def list_worker(
         self,
@@ -139,28 +149,31 @@ class TaskrouterV1Worker:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_worker(
-            workspace_sid,
-            activity_name=activity_name,
-            activity_sid=activity_sid,
-            available=available,
-            friendly_name=friendly_name,
-            target_workers_expression=target_workers_expression,
-            task_queue_name=task_queue_name,
-            task_queue_sid=task_queue_sid,
-            ordering=ordering,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_worker(
+                workspace_sid,
+                activity_name=activity_name,
+                activity_sid=activity_sid,
+                available=available,
+                friendly_name=friendly_name,
+                target_workers_expression=target_workers_expression,
+                task_queue_name=task_queue_name,
+                task_queue_sid=task_queue_sid,
+                ordering=ordering,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_worker(
         self,
@@ -190,23 +203,26 @@ class TaskrouterV1Worker:
             reject_pending_reservations: Whether to reject the Worker's pending reservations. This option is only valid
                 if the Worker's new `Activity <https://www.twilio.com/docs/taskrouter/api/activity>`__ resource has its
                 ``availability`` property set to ``False``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_worker(
-            workspace_sid,
-            sid,
-            if_match=if_match,
-            activity_sid=activity_sid,
-            attributes=attributes,
-            friendly_name=friendly_name,
-            reject_pending_reservations=reject_pending_reservations,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_worker(
+                workspace_sid,
+                sid,
+                if_match=if_match,
+                activity_sid=activity_sid,
+                attributes=attributes,
+                friendly_name=friendly_name,
+                reject_pending_reservations=reject_pending_reservations,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1WorkerWithRawResponse:
@@ -238,22 +254,23 @@ class AsyncTaskrouterV1Worker:
             attributes: A valid JSON string that describes the new Worker. For example: ``{ "email": "Bob@example.com",
                 "phone": "+5095551234" }``. This data is passed to the ``assignment_callback_url`` when TaskRouter
                 assigns a Task to the Worker. Defaults to {}.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_worker(
                 workspace_sid,
                 friendly_name,
                 activity_sid=activity_sid,
                 attributes=attributes,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_worker(
         self,
@@ -269,18 +286,19 @@ class AsyncTaskrouterV1Worker:
             workspace_sid: The SID of the Workspace with the Worker to delete.
             sid: The SID of the Worker resource to delete.
             if_match: The If-Match HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_worker(
                 workspace_sid, sid, if_match=if_match, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_worker(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -290,16 +308,15 @@ class AsyncTaskrouterV1Worker:
         Args:
             workspace_sid: The SID of the Workspace with the Worker to fetch.
             sid: The SID of the Worker resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_worker(workspace_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_worker(workspace_sid, sid, request_options=request_options))
 
     async def list_worker(
         self,
@@ -337,14 +354,15 @@ class AsyncTaskrouterV1Worker:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_worker(
                 workspace_sid,
                 activity_name=activity_name,
@@ -359,8 +377,8 @@ class AsyncTaskrouterV1Worker:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_worker(
         self,
@@ -390,14 +408,15 @@ class AsyncTaskrouterV1Worker:
             reject_pending_reservations: Whether to reject the Worker's pending reservations. This option is only valid
                 if the Worker's new `Activity <https://www.twilio.com/docs/taskrouter/api/activity>`__ resource has its
                 ``availability`` property set to ``False``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_worker(
                 workspace_sid,
                 sid,
@@ -407,8 +426,8 @@ class AsyncTaskrouterV1Worker:
                 friendly_name=friendly_name,
                 reject_pending_reservations=reject_pending_reservations,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1WorkerWithRawResponse:
@@ -437,7 +456,8 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             attributes: A valid JSON string that describes the new Worker. For example: ``{ "email": "Bob@example.com",
                 "phone": "+5095551234" }``. This data is passed to the ``assignment_callback_url`` when TaskRouter
                 assigns a Task to the Worker. Defaults to {}.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -447,11 +467,9 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("ActivitySid", activity_sid),
-                    param[str | None]("Attributes", attributes),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("ActivitySid", activity_sid),
+                param[str | None]("Attributes", attributes),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceWorker],
@@ -473,7 +491,8 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             workspace_sid: The SID of the Workspace with the Worker to delete.
             sid: The SID of the Worker resource to delete.
             if_match: The If-Match HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -496,7 +515,8 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         Args:
             workspace_sid: The SID of the Workspace with the Worker to fetch.
             sid: The SID of the Worker resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -546,7 +566,8 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -601,7 +622,8 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             reject_pending_reservations: Whether to reject the Worker's pending reservations. This option is only valid
                 if the Worker's new `Activity <https://www.twilio.com/docs/taskrouter/api/activity>`__ resource has its
                 ``availability`` property set to ``False``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -611,12 +633,10 @@ class TaskrouterV1WorkerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("ActivitySid", activity_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("RejectPendingReservations", reject_pending_reservations),
-                ],
+                param[str | None]("ActivitySid", activity_sid),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("RejectPendingReservations", reject_pending_reservations),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceWorker],
@@ -647,7 +667,8 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             attributes: A valid JSON string that describes the new Worker. For example: ``{ "email": "Bob@example.com",
                 "phone": "+5095551234" }``. This data is passed to the ``assignment_callback_url`` when TaskRouter
                 assigns a Task to the Worker. Defaults to {}.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -657,14 +678,12 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("ActivitySid", activity_sid),
-                    param[str | None]("Attributes", attributes),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("ActivitySid", activity_sid),
+                param[str | None]("Attributes", attributes),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorker],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorker],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -683,7 +702,8 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             workspace_sid: The SID of the Workspace with the Worker to delete.
             sid: The SID of the Worker resource to delete.
             if_match: The If-Match HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -693,7 +713,7 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -706,7 +726,8 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         Args:
             workspace_sid: The SID of the Workspace with the Worker to fetch.
             sid: The SID of the Worker resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -715,7 +736,7 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorker],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorker],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -756,7 +777,8 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -778,7 +800,7 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListWorkerResponse],
+            decoder=async_json_decoder[ListWorkerResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -811,7 +833,8 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             reject_pending_reservations: Whether to reject the Worker's pending reservations. This option is only valid
                 if the Worker's new `Activity <https://www.twilio.com/docs/taskrouter/api/activity>`__ resource has its
                 ``availability`` property set to ``False``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -821,15 +844,13 @@ class AsyncTaskrouterV1WorkerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("ActivitySid", activity_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("RejectPendingReservations", reject_pending_reservations),
-                ],
+                param[str | None]("ActivitySid", activity_sid),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("RejectPendingReservations", reject_pending_reservations),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorker],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorker],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

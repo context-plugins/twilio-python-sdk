@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.authenticator_attachment import AuthenticatorAttachmentOrStr
-from .enums.type import TypeOrStr
+from .enums.type import Type, TypeOrStr
 from .response import Response, ResponseDict
 
 
@@ -22,7 +22,7 @@ class VerifyPasskeysFactorRequest(SdkBaseModel):
     """A string that indicates the mechanism by which the WebAuthn implementation is attached to the authenticator at
     the time the associated ``navigator.credentials.create()`` or ``navigator.credentials.get()`` call completes."""
 
-    type_: Optional[TypeOrStr] = Field(default=UNSET, alias="type")
+    type_: TypeOrStr = Field(default=Type.PUBLIC_KEY, alias="type")
     """The valid credential types supported by the API. The values of this enumeration are used for versioning the
     ``AuthenticatorAssertion`` and ``AuthenticatorAttestation`` structures according to the type of the
     authenticator."""
@@ -38,4 +38,4 @@ class VerifyPasskeysFactorRequestDict(TypedDict):
     raw_id: NotRequired[str]
     authenticator_attachment: NotRequired[AuthenticatorAttachmentOrStr]
     type_: NotRequired[TypeOrStr]
-    response: Response | ResponseDict
+    response: ResponseDict

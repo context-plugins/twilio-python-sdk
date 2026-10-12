@@ -48,7 +48,7 @@ class LosingCarrierInformationDict(TypedDict):
     account_number: NotRequired[str]
     account_telephone_number: NotRequired[str]
     address_sid: NotRequired[str]
-    address: NotRequired[Address | AddressDict]
+    address: NotRequired[AddressDict]
     authorized_representative: str
     authorized_representative_email: EmailStr
     customer_type: NotRequired[CustomerTypeOrStr]

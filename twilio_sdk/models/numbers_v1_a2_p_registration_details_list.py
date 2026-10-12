@@ -11,4 +11,4 @@ class NumbersV1A2PRegistrationDetailsList(SdkBaseModel):
 
 
 class NumbersV1A2PRegistrationDetailsListDict(TypedDict):
-    data: list[NumbersV1A2PRegistrationDetails | NumbersV1A2PRegistrationDetailsDict]
+    data: list[NumbersV1A2PRegistrationDetailsDict]

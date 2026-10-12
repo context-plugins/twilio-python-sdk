@@ -47,7 +47,7 @@ class MessagingV1BrandRegistrations(SdkBaseModel):
     failure_reason: OptionalNullable[str] = UNSET
     """DEPRECATED. A reason why brand registration has failed. Only applicable when status is FAILED."""
 
-    errors: Optional[list[Any | None]] = UNSET
+    errors: OptionalNullable[list[Any]] = UNSET
     """A list of errors that occurred during the brand registration process."""
 
     url: OptionalNullable[str] = UNSET
@@ -57,7 +57,7 @@ class MessagingV1BrandRegistrations(SdkBaseModel):
     """The secondary vetting score if it was done. Otherwise, it will be the brand score if it's returned from TCR. It
     may be null if no score is available."""
 
-    brand_feedback: Optional[list[BrandRegistrationsEnumBrandFeedbackOrStr | None]] = UNSET
+    brand_feedback: OptionalNullable[list[BrandRegistrationsEnumBrandFeedbackOrStr]] = UNSET
     """DEPRECATED. Feedback on how to improve brand score"""
 
     identity_status: Optional[BrandRegistrationsEnumIdentityStatusOrStr] = UNSET
@@ -94,10 +94,10 @@ class MessagingV1BrandRegistrationsDict(TypedDict):
     status: NotRequired[BrandRegistrationsEnumStatusOrStr]
     tcr_id: NotRequired[str | None]
     failure_reason: NotRequired[str | None]
-    errors: NotRequired[list[Any | None]]
+    errors: NotRequired[list[Any] | None]
     url: NotRequired[str | None]
     brand_score: NotRequired[int | None]
-    brand_feedback: NotRequired[list[BrandRegistrationsEnumBrandFeedbackOrStr | None]]
+    brand_feedback: NotRequired[list[BrandRegistrationsEnumBrandFeedbackOrStr] | None]
     identity_status: NotRequired[BrandRegistrationsEnumIdentityStatusOrStr]
     russell_3000: NotRequired[bool | None]
     government_entity: NotRequired[bool | None]

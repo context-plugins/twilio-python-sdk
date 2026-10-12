@@ -15,5 +15,5 @@ class InsightsV2CreateAccountReportRequest(SdkBaseModel):
 
 
 class InsightsV2CreateAccountReportRequestDict(TypedDict):
-    time_range: NotRequired[TimeRange | TimeRangeDict]
-    filters: NotRequired[list[ReportFilter | ReportFilterDict]]
+    time_range: NotRequired[TimeRangeDict]
+    filters: NotRequired[list[ReportFilterDict]]

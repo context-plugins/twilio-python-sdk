@@ -27,7 +27,7 @@ class ProxyV1Service(SdkBaseModel):
     callback_url: OptionalNullable[str] = UNSET
     """The URL we call when the interaction status changes."""
 
-    default_ttl: Optional[int] = UNSET
+    default_ttl: int = 0
     """The default ``ttl`` value for Sessions created in the Service. The TTL (time to live) is measured in seconds
     after the Session's last create or last Interaction. The default value of ``0`` indicates an unlimited Session
     length. You can override a Session's default TTL value by setting its ``ttl`` value."""

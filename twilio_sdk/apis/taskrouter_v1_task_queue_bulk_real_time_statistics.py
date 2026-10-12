@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.taskrouter_v1_workspace_task_queue_task_queue_bulk_real_time_statistics import (
     TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics,
@@ -35,16 +37,19 @@ class TaskrouterV1TaskQueueBulkRealTimeStatistics:
         Args:
             workspace_sid: The unique SID identifier of the Workspace.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_task_queue_bulk_real_time_statistics(
-            workspace_sid, body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_task_queue_bulk_real_time_statistics(
+                workspace_sid, body=body, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse:
@@ -64,18 +69,19 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatistics:
         Args:
             workspace_sid: The unique SID identifier of the Workspace.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_task_queue_bulk_real_time_statistics(
                 workspace_sid, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse:
@@ -92,7 +98,8 @@ class TaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(SecuredRawRespo
         Args:
             workspace_sid: The unique SID identifier of the Workspace.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -121,7 +128,8 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(
         Args:
             workspace_sid: The unique SID identifier of the Workspace.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -132,7 +140,7 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Any | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

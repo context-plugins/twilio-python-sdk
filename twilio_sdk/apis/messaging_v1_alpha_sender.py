@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_alpha_sender_response import ListAlphaSenderResponse
 from ..models.messaging_v1_service_alpha_sender import MessagingV1ServiceAlphaSender
@@ -36,16 +39,17 @@ class MessagingV1AlphaSender:
             alpha_sender: The Alphanumeric Sender ID string. Can be up to 11 characters long. Valid characters are A-Z,
                 a-z, 0-9, space, hyphen ``-``, plus ``+``, underscore ``_`` and ampersand ``&``. This value cannot
                 contain only numbers.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_alpha_sender(
-            service_sid, alpha_sender, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_alpha_sender(service_sid, alpha_sender, request_options=request_options)
+        )
 
     def delete_alpha_sender(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -56,14 +60,15 @@ class MessagingV1AlphaSender:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to delete
                 the resource from.
             sid: The SID of the AlphaSender resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_alpha_sender(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_alpha_sender(service_sid, sid, request_options=request_options))
 
     def fetch_alpha_sender(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -74,14 +79,15 @@ class MessagingV1AlphaSender:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to fetch
                 the resource from.
             sid: The SID of the AlphaSender resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_alpha_sender(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_alpha_sender(service_sid, sid, request_options=request_options))
 
     def list_alpha_sender(
         self,
@@ -100,16 +106,19 @@ class MessagingV1AlphaSender:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_alpha_sender(
-            service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_alpha_sender(
+                service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1AlphaSenderWithRawResponse:
@@ -131,18 +140,19 @@ class AsyncMessagingV1AlphaSender:
             alpha_sender: The Alphanumeric Sender ID string. Can be up to 11 characters long. Valid characters are A-Z,
                 a-z, 0-9, space, hyphen ``-``, plus ``+``, underscore ``_`` and ampersand ``&``. This value cannot
                 contain only numbers.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_alpha_sender(
                 service_sid, alpha_sender, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_alpha_sender(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -153,16 +163,17 @@ class AsyncMessagingV1AlphaSender:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to delete
                 the resource from.
             sid: The SID of the AlphaSender resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_alpha_sender(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_alpha_sender(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -173,16 +184,17 @@ class AsyncMessagingV1AlphaSender:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to fetch
                 the resource from.
             sid: The SID of the AlphaSender resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_alpha_sender(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_alpha_sender(
         self,
@@ -201,18 +213,19 @@ class AsyncMessagingV1AlphaSender:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_alpha_sender(
                 service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1AlphaSenderWithRawResponse:
@@ -231,7 +244,8 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             alpha_sender: The Alphanumeric Sender ID string. Can be up to 11 characters long. Valid characters are A-Z,
                 a-z, 0-9, space, hyphen ``-``, plus ``+``, underscore ``_`` and ampersand ``&``. This value cannot
                 contain only numbers.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -240,7 +254,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("AlphaSender", alpha_sender)]),
+            body=form_body(param[str]("AlphaSender", alpha_sender)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceAlphaSender],
             error_mapper=raw_error_response,
@@ -256,7 +270,8 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to delete
                 the resource from.
             sid: The SID of the AlphaSender resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -280,7 +295,8 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to fetch
                 the resource from.
             sid: The SID of the AlphaSender resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -311,7 +327,8 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -343,7 +360,8 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             alpha_sender: The Alphanumeric Sender ID string. Can be up to 11 characters long. Valid characters are A-Z,
                 a-z, 0-9, space, hyphen ``-``, plus ``+``, underscore ``_`` and ampersand ``&``. This value cannot
                 contain only numbers.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -352,9 +370,9 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("AlphaSender", alpha_sender)]),
+            body=form_body(param[str]("AlphaSender", alpha_sender)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ServiceAlphaSender],
+            decoder=async_json_decoder[MessagingV1ServiceAlphaSender],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -368,7 +386,8 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to delete
                 the resource from.
             sid: The SID of the AlphaSender resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -378,7 +397,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -392,7 +411,8 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             service_sid: The SID of the `Service <https://www.twilio.com/docs/chat/rest/service-resource>`__ to fetch
                 the resource from.
             sid: The SID of the AlphaSender resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -401,7 +421,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ServiceAlphaSender],
+            decoder=async_json_decoder[MessagingV1ServiceAlphaSender],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -423,7 +443,8 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -437,7 +458,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListAlphaSenderResponse],
+            decoder=async_json_decoder[ListAlphaSenderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -15,7 +15,5 @@ class ListAvailablePhoneNumberCountryResponse(SdkBaseModel):
 
 
 class ListAvailablePhoneNumberCountryResponseDict(TypedDict):
-    countries: NotRequired[
-        list[ApiV2010AccountAvailablePhoneNumberCountry | ApiV2010AccountAvailablePhoneNumberCountryDict]
-    ]
+    countries: NotRequired[list[ApiV2010AccountAvailablePhoneNumberCountryDict]]
     uri: NotRequired[str | None]

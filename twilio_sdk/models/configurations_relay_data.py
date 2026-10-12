@@ -19,4 +19,4 @@ class ConfigurationsRelayData(SdkBaseModel):
 class ConfigurationsRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    configurations: ConfigurationEvent | ConfigurationEventDict
+    configurations: ConfigurationEventDict

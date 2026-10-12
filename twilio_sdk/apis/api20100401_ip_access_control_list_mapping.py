@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_sip_sip_domain_sip_ip_access_control_list_mapping import (
     ApiV2010AccountSipSipDomainSipIpAccessControlListMapping,
@@ -41,16 +44,19 @@ class Api20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             ip_access_control_list_sid: The unique id of the IP access control list to map to the SIP domain.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_sip_ip_access_control_list_mapping(
-            account_sid, domain_sid, ip_access_control_list_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sip_ip_access_control_list_mapping(
+                account_sid, domain_sid, ip_access_control_list_sid, request_options=request_options
+            ),
+        )
 
     def delete_sip_ip_access_control_list_mapping(
         self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -61,16 +67,19 @@ class Api20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sip_ip_access_control_list_mapping(
-            account_sid, domain_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_sip_ip_access_control_list_mapping(
+                account_sid, domain_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_sip_ip_access_control_list_mapping(
         self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -81,16 +90,19 @@ class Api20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sip_ip_access_control_list_mapping(
-            account_sid, domain_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_sip_ip_access_control_list_mapping(
+                account_sid, domain_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_sip_ip_access_control_list_mapping(
         self,
@@ -110,21 +122,24 @@ class Api20100401IpAccessControlListMapping:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sip_ip_access_control_list_mapping(
-            account_sid,
-            domain_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sip_ip_access_control_list_mapping(
+                account_sid,
+                domain_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401IpAccessControlListMappingWithRawResponse:
@@ -149,18 +164,19 @@ class AsyncApi20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             ip_access_control_list_sid: The unique id of the IP access control list to map to the SIP domain.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sip_ip_access_control_list_mapping(
                 account_sid, domain_sid, ip_access_control_list_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_sip_ip_access_control_list_mapping(
         self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -171,18 +187,19 @@ class AsyncApi20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sip_ip_access_control_list_mapping(
                 account_sid, domain_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_sip_ip_access_control_list_mapping(
         self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -193,18 +210,19 @@ class AsyncApi20100401IpAccessControlListMapping:
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_sip_ip_access_control_list_mapping(
                 account_sid, domain_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_sip_ip_access_control_list_mapping(
         self,
@@ -224,14 +242,15 @@ class AsyncApi20100401IpAccessControlListMapping:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sip_ip_access_control_list_mapping(
                 account_sid,
                 domain_sid,
@@ -239,8 +258,8 @@ class AsyncApi20100401IpAccessControlListMapping:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401IpAccessControlListMappingWithRawResponse:
@@ -262,7 +281,8 @@ class Api20100401IpAccessControlListMappingWithRawResponse(SecuredRawResponse[Ra
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             ip_access_control_list_sid: The unique id of the IP access control list to map to the SIP domain.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -273,7 +293,7 @@ class Api20100401IpAccessControlListMappingWithRawResponse(SecuredRawResponse[Ra
             ),
             path_params=[param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("IpAccessControlListSid", ip_access_control_list_sid)]),
+            body=form_body(param[str]("IpAccessControlListSid", ip_access_control_list_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipDomainSipIpAccessControlListMapping],
             error_mapper=raw_error_response,
@@ -289,7 +309,8 @@ class Api20100401IpAccessControlListMappingWithRawResponse(SecuredRawResponse[Ra
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -317,7 +338,8 @@ class Api20100401IpAccessControlListMappingWithRawResponse(SecuredRawResponse[Ra
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -353,7 +375,8 @@ class Api20100401IpAccessControlListMappingWithRawResponse(SecuredRawResponse[Ra
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -392,7 +415,8 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             ip_access_control_list_sid: The unique id of the IP access control list to map to the SIP domain.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -403,9 +427,9 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             ),
             path_params=[param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("IpAccessControlListSid", ip_access_control_list_sid)]),
+            body=form_body(param[str]("IpAccessControlListSid", ip_access_control_list_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipDomainSipIpAccessControlListMapping],
+            decoder=async_json_decoder[ApiV2010AccountSipSipDomainSipIpAccessControlListMapping],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -419,7 +443,8 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -433,7 +458,7 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -447,7 +472,8 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             account_sid: The unique id of the Account that is responsible for this resource.
             domain_sid: A 34 character string that uniquely identifies the SIP domain.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -460,7 +486,7 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
                 param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipDomainSipIpAccessControlListMapping],
+            decoder=async_json_decoder[ApiV2010AccountSipSipDomainSipIpAccessControlListMapping],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -483,7 +509,8 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -499,7 +526,7 @@ class AsyncApi20100401IpAccessControlListMappingWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSipIpAccessControlListMappingResponse],
+            decoder=async_json_decoder[ListSipIpAccessControlListMappingResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

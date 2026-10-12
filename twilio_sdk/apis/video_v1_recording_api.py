@@ -11,10 +11,13 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.recording_enum_status1 import RecordingEnumStatus1OrStr
 from ..models.enums.recording_enum_type import RecordingEnumTypeOrStr
@@ -32,28 +35,30 @@ class VideoV1RecordingApi:
 
         Args:
             sid: The SID of the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_recording2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_recording2(sid, request_options=request_options))
 
     def fetch_recording2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VideoV1Recording:
         """Returns a single Recording resource identified by a Recording SID.
 
         Args:
             sid: The SID of the Recording resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_recording2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_recording2(sid, request_options=request_options))
 
     def list_recording2(
         self,
@@ -86,25 +91,28 @@ class VideoV1RecordingApi:
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_recording2(
-            status=status,
-            source_sid=source_sid,
-            grouping_sid=grouping_sid,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            media_type=media_type,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_recording2(
+                status=status,
+                source_sid=source_sid,
+                grouping_sid=grouping_sid,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                media_type=media_type,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1RecordingApiWithRawResponse:
@@ -120,14 +128,15 @@ class AsyncVideoV1RecordingApi:
 
         Args:
             sid: The SID of the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_recording2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_recording2(sid, request_options=request_options))
 
     async def fetch_recording2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -136,14 +145,15 @@ class AsyncVideoV1RecordingApi:
 
         Args:
             sid: The SID of the Recording resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_recording2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_recording2(sid, request_options=request_options))
 
     async def list_recording2(
         self,
@@ -176,14 +186,15 @@ class AsyncVideoV1RecordingApi:
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_recording2(
                 status=status,
                 source_sid=source_sid,
@@ -195,8 +206,8 @@ class AsyncVideoV1RecordingApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1RecordingApiWithRawResponse:
@@ -211,7 +222,8 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
         Args:
             sid: The SID of the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -233,7 +245,8 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
         Args:
             sid: The SID of the Recording resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -278,7 +291,8 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -311,7 +325,8 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
 
         Args:
             sid: The SID of the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -321,7 +336,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -333,7 +348,8 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
 
         Args:
             sid: The SID of the Recording resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -342,7 +358,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default6("/v1/Recordings/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Recording],
+            decoder=async_json_decoder[VideoV1Recording],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -378,7 +394,8 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -397,7 +414,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRecordingResponse1],
+            decoder=async_json_decoder[ListRecordingResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

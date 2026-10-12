@@ -16,9 +16,5 @@ class ListTrustProductEntityAssignmentResponse(SdkBaseModel):
 
 
 class ListTrustProductEntityAssignmentResponseDict(TypedDict):
-    results: NotRequired[
-        list[
-            TrusthubV1TrustProductTrustProductEntityAssignment | TrusthubV1TrustProductTrustProductEntityAssignmentDict
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1TrustProductTrustProductEntityAssignmentDict]]
+    meta: NotRequired[MetaDict]

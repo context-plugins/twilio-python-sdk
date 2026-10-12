@@ -13,5 +13,5 @@ class V2ConversationsResponse(SdkBaseModel):
 
 
 class V2ConversationsResponseDict(TypedDict):
-    conversations: list[ConversationsV2Conversation | ConversationsV2ConversationDict]
-    meta: Meta1 | Meta1Dict
+    conversations: list[ConversationsV2ConversationDict]
+    meta: Meta1Dict

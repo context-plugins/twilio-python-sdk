@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.call_summaries_enum_answered_by import CallSummariesEnumAnsweredByOrStr
 from ..models.enums.call_summaries_enum_processing_state_request import CallSummariesEnumProcessingStateRequestOrStr
@@ -141,55 +143,58 @@ class InsightsV1CallSummariesApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_call_summaries(
-            from_=from_,
-            to=to,
-            from_carrier=from_carrier,
-            to_carrier=to_carrier,
-            from_country_code=from_country_code,
-            to_country_code=to_country_code,
-            verified_caller=verified_caller,
-            has_tag=has_tag,
-            start_time=start_time,
-            end_time=end_time,
-            call_type=call_type,
-            call_state=call_state,
-            direction=direction,
-            processing_state=processing_state,
-            sort_by=sort_by,
-            subaccount=subaccount,
-            abnormal_session=abnormal_session,
-            answered_by=answered_by,
-            answered_by_annotation=answered_by_annotation,
-            connectivity_issue_annotation=connectivity_issue_annotation,
-            quality_issue_annotation=quality_issue_annotation,
-            spam_annotation=spam_annotation,
-            call_score_annotation=call_score_annotation,
-            branded_enabled=branded_enabled,
-            voice_integrity_enabled=voice_integrity_enabled,
-            branded_bundle_sid=branded_bundle_sid,
-            branded_logo=branded_logo,
-            branded_type=branded_type,
-            branded_use_case=branded_use_case,
-            branded_call_reason=branded_call_reason,
-            voice_integrity_bundle_sid=voice_integrity_bundle_sid,
-            voice_integrity_use_case=voice_integrity_use_case,
-            business_profile_identity=business_profile_identity,
-            business_profile_industry=business_profile_industry,
-            business_profile_bundle_sid=business_profile_bundle_sid,
-            business_profile_type=business_profile_type,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_call_summaries(
+                from_=from_,
+                to=to,
+                from_carrier=from_carrier,
+                to_carrier=to_carrier,
+                from_country_code=from_country_code,
+                to_country_code=to_country_code,
+                verified_caller=verified_caller,
+                has_tag=has_tag,
+                start_time=start_time,
+                end_time=end_time,
+                call_type=call_type,
+                call_state=call_state,
+                direction=direction,
+                processing_state=processing_state,
+                sort_by=sort_by,
+                subaccount=subaccount,
+                abnormal_session=abnormal_session,
+                answered_by=answered_by,
+                answered_by_annotation=answered_by_annotation,
+                connectivity_issue_annotation=connectivity_issue_annotation,
+                quality_issue_annotation=quality_issue_annotation,
+                spam_annotation=spam_annotation,
+                call_score_annotation=call_score_annotation,
+                branded_enabled=branded_enabled,
+                voice_integrity_enabled=voice_integrity_enabled,
+                branded_bundle_sid=branded_bundle_sid,
+                branded_logo=branded_logo,
+                branded_type=branded_type,
+                branded_use_case=branded_use_case,
+                branded_call_reason=branded_call_reason,
+                voice_integrity_bundle_sid=voice_integrity_bundle_sid,
+                voice_integrity_use_case=voice_integrity_use_case,
+                business_profile_identity=business_profile_identity,
+                business_profile_industry=business_profile_industry,
+                business_profile_bundle_sid=business_profile_bundle_sid,
+                business_profile_type=business_profile_type,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1CallSummariesApiWithRawResponse:
@@ -318,14 +323,15 @@ class AsyncInsightsV1CallSummariesApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_call_summaries(
                 from_=from_,
                 to=to,
@@ -367,8 +373,8 @@ class AsyncInsightsV1CallSummariesApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1CallSummariesApiWithRawResponse:
@@ -494,7 +500,8 @@ class InsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[RawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -668,7 +675,8 @@ class AsyncInsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[AsyncRaw
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -717,7 +725,7 @@ class AsyncInsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCallSummariesResponse],
+            decoder=async_json_decoder[ListCallSummariesResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

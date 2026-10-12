@@ -12,4 +12,4 @@ class SupportedMessageTypes(SdkBaseModel):
 
 
 class SupportedMessageTypesDict(TypedDict):
-    message_types: list[MessageTypeConfig | MessageTypeConfigDict]
+    message_types: list[MessageTypeConfigDict]

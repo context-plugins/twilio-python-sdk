@@ -24,7 +24,7 @@ class NumbersV2RegulatoryComplianceBundleEvaluation(SdkBaseModel):
     status: Optional[EvaluationEnumStatusOrStr] = UNSET
     """The compliance status of the Evaluation resource."""
 
-    results: Optional[list[Any | None]] = UNSET
+    results: OptionalNullable[list[Any]] = UNSET
     """The results of the Evaluation which includes the valid and invalid attributes."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -37,6 +37,6 @@ class NumbersV2RegulatoryComplianceBundleEvaluationDict(TypedDict):
     regulation_sid: NotRequired[str | None]
     bundle_sid: NotRequired[str | None]
     status: NotRequired[EvaluationEnumStatusOrStr]
-    results: NotRequired[list[Any | None]]
+    results: NotRequired[list[Any] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

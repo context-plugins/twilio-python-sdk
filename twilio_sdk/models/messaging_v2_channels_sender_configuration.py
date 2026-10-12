@@ -4,7 +4,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, SdkBaseModel
 from .enums.account_type import AccountTypeOrStr
-from .enums.verification_method import VerificationMethodOrStr
+from .enums.verification_method import VerificationMethod, VerificationMethodOrStr
 
 
 class MessagingV2ChannelsSenderConfiguration(SdkBaseModel):
@@ -13,7 +13,7 @@ class MessagingV2ChannelsSenderConfiguration(SdkBaseModel):
     waba_id: OptionalNullable[str] = UNSET
     """The ID of the WhatsApp Business Account (WABA) to use for this sender."""
 
-    verification_method: OptionalNullable[VerificationMethodOrStr] = UNSET
+    verification_method: VerificationMethodOrStr | None = VerificationMethod.SMS
     """The verification method."""
 
     verification_code: OptionalNullable[str] = UNSET

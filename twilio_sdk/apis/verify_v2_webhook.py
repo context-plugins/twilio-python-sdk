@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.webhook_enum_status import WebhookEnumStatusOrStr
 from ..models.enums.webhook_enum_version import WebhookEnumVersionOrStr
@@ -49,22 +52,25 @@ class VerifyV2Webhook:
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_webhook(
-            service_sid,
-            friendly_name,
-            event_types,
-            webhook_url,
-            status=status,
-            version=version,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_webhook(
+                service_sid,
+                friendly_name,
+                event_types,
+                webhook_url,
+                status=status,
+                version=version,
+                request_options=request_options,
+            ),
+        )
 
     def delete_webhook(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -74,14 +80,15 @@ class VerifyV2Webhook:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_webhook(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_webhook(service_sid, sid, request_options=request_options))
 
     def fetch_webhook(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -91,14 +98,15 @@ class VerifyV2Webhook:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_webhook(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_webhook(service_sid, sid, request_options=request_options))
 
     def list_webhook(
         self,
@@ -116,16 +124,19 @@ class VerifyV2Webhook:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_webhook(
-            service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_webhook(
+                service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_webhook(
         self,
@@ -151,23 +162,26 @@ class VerifyV2Webhook:
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_webhook(
-            service_sid,
-            sid,
-            friendly_name=friendly_name,
-            event_types=event_types,
-            webhook_url=webhook_url,
-            status=status,
-            version=version,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_webhook(
+                service_sid,
+                sid,
+                friendly_name=friendly_name,
+                event_types=event_types,
+                webhook_url=webhook_url,
+                status=status,
+                version=version,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2WebhookWithRawResponse:
@@ -200,14 +214,15 @@ class AsyncVerifyV2Webhook:
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_webhook(
                 service_sid,
                 friendly_name,
@@ -216,8 +231,8 @@ class AsyncVerifyV2Webhook:
                 status=status,
                 version=version,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_webhook(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -227,16 +242,15 @@ class AsyncVerifyV2Webhook:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_webhook(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_webhook(service_sid, sid, request_options=request_options))
 
     async def fetch_webhook(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -246,14 +260,15 @@ class AsyncVerifyV2Webhook:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_webhook(service_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_webhook(service_sid, sid, request_options=request_options))
 
     async def list_webhook(
         self,
@@ -271,18 +286,19 @@ class AsyncVerifyV2Webhook:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_webhook(
                 service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_webhook(
         self,
@@ -308,14 +324,15 @@ class AsyncVerifyV2Webhook:
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_webhook(
                 service_sid,
                 sid,
@@ -325,8 +342,8 @@ class AsyncVerifyV2Webhook:
                 status=status,
                 version=version,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2WebhookWithRawResponse:
@@ -356,7 +373,8 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -366,13 +384,11 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[list[str]]("EventTypes", event_types),
-                    param[str]("WebhookUrl", webhook_url),
-                    param[WebhookEnumStatusOrStr | None]("Status", status),
-                    param[WebhookEnumVersionOrStr | None]("Version", version),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[list[str]]("EventTypes", event_types),
+                param[str]("WebhookUrl", webhook_url),
+                param[WebhookEnumStatusOrStr | None]("Status", status),
+                param[WebhookEnumVersionOrStr | None]("Version", version),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceWebhook],
@@ -388,7 +404,8 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -411,7 +428,8 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -441,7 +459,8 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -484,7 +503,8 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -494,13 +514,11 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[list[str] | None]("EventTypes", event_types),
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[WebhookEnumStatusOrStr | None]("Status", status),
-                    param[WebhookEnumVersionOrStr | None]("Version", version),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[list[str] | None]("EventTypes", event_types),
+                param[str | None]("WebhookUrl", webhook_url),
+                param[WebhookEnumStatusOrStr | None]("Status", status),
+                param[WebhookEnumVersionOrStr | None]("Version", version),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceWebhook],
@@ -532,7 +550,8 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -542,16 +561,14 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[list[str]]("EventTypes", event_types),
-                    param[str]("WebhookUrl", webhook_url),
-                    param[WebhookEnumStatusOrStr | None]("Status", status),
-                    param[WebhookEnumVersionOrStr | None]("Version", version),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[list[str]]("EventTypes", event_types),
+                param[str]("WebhookUrl", webhook_url),
+                param[WebhookEnumStatusOrStr | None]("Status", status),
+                param[WebhookEnumVersionOrStr | None]("Version", version),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceWebhook],
+            decoder=async_json_decoder[VerifyV2ServiceWebhook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -564,7 +581,8 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -574,7 +592,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -587,7 +605,8 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: The Twilio-provided string that uniquely identifies the Webhook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -596,7 +615,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceWebhook],
+            decoder=async_json_decoder[VerifyV2ServiceWebhook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -617,7 +636,8 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -631,7 +651,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListWebhookResponse],
+            decoder=async_json_decoder[ListWebhookResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -660,7 +680,8 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             status: The webhook status. Default value is ``enabled``. One of: ``enabled`` or ``disabled``
             version: The webhook version. Default value is ``v2`` which includes all the latest fields. Version ``v1``
                 is legacy and may be removed in the future.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -670,16 +691,14 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[list[str] | None]("EventTypes", event_types),
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[WebhookEnumStatusOrStr | None]("Status", status),
-                    param[WebhookEnumVersionOrStr | None]("Version", version),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[list[str] | None]("EventTypes", event_types),
+                param[str | None]("WebhookUrl", webhook_url),
+                param[WebhookEnumStatusOrStr | None]("Status", status),
+                param[WebhookEnumVersionOrStr | None]("Version", version),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceWebhook],
+            decoder=async_json_decoder[VerifyV2ServiceWebhook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

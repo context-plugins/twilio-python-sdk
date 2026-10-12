@@ -16,9 +16,5 @@ class ListConversationParticipantResponse(SdkBaseModel):
 
 
 class ListConversationParticipantResponseDict(TypedDict):
-    participants: NotRequired[
-        list[
-            ConversationsV1ConversationConversationParticipant | ConversationsV1ConversationConversationParticipantDict
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[ConversationsV1ConversationConversationParticipantDict]]
+    meta: NotRequired[MetaDict]

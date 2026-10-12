@@ -2,17 +2,17 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class VerifyV2VerificationAttemptsSummary(SdkBaseModel):
-    total_attempts: Optional[int] = UNSET
+    total_attempts: int = 0
     """Total of attempts made according to the provided filters"""
 
-    total_converted: Optional[int] = UNSET
+    total_converted: int = 0
     """Total of attempts made that were confirmed by the end user, according to the provided filters."""
 
-    total_unconverted: Optional[int] = UNSET
+    total_unconverted: int = 0
     """Total of attempts made that were not confirmed by the end user, according to the provided filters."""
 
     conversion_rate_percentage: OptionalNullable[str] = UNSET

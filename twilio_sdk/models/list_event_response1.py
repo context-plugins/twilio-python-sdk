@@ -13,5 +13,5 @@ class ListEventResponse1(SdkBaseModel):
 
 
 class ListEventResponse1Dict(TypedDict):
-    events: NotRequired[list[InsightsV1CallEvent | InsightsV1CallEventDict]]
-    meta: NotRequired[Meta | MetaDict]
+    events: NotRequired[list[InsightsV1CallEventDict]]
+    meta: NotRequired[MetaDict]

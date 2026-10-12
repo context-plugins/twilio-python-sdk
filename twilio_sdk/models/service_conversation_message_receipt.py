@@ -38,7 +38,7 @@ class ServiceConversationMessageReceipt(SdkBaseModel):
     status: Optional[ServiceConversationMessageReceiptEnumDeliveryStatusOrStr] = UNSET
     """The message delivery status, can be ``read``, ``failed``, ``delivered``, ``undelivered``, ``sent`` or null."""
 
-    error_code: Optional[int] = UNSET
+    error_code: int = 0
     """The message `delivery error code
     <https://www.twilio.com/docs/sms/api/message-resource#delivery-related-errors>`__ for a ``failed`` status,"""
 

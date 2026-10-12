@@ -16,7 +16,5 @@ class ListConversationMessageResponse(SdkBaseModel):
 
 
 class ListConversationMessageResponseDict(TypedDict):
-    messages: NotRequired[
-        list[ConversationsV1ConversationConversationMessage | ConversationsV1ConversationConversationMessageDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    messages: NotRequired[list[ConversationsV1ConversationConversationMessageDict]]
+    meta: NotRequired[MetaDict]

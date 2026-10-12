@@ -27,4 +27,4 @@ class ListCallEventResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    events: NotRequired[list[ApiV2010AccountCallCallEvent | ApiV2010AccountCallCallEventDict]]
+    events: NotRequired[list[ApiV2010AccountCallCallEventDict]]

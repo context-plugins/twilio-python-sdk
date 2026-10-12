@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v2_web_channel import FlexV2WebChannel
 from ..server.server import Server
@@ -50,22 +52,25 @@ class FlexV2WebChannels:
             pre_engagement_data: The pre-engagement data.
             identity: The Identity of the guest user. See the `Conversation User Resource
                 <https://www.twilio.com/docs/conversations/api/user-resource>`__ for an example.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_web_channel2(
-            address_sid,
-            ui_version=ui_version,
-            chat_friendly_name=chat_friendly_name,
-            customer_friendly_name=customer_friendly_name,
-            pre_engagement_data=pre_engagement_data,
-            identity=identity,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_web_channel2(
+                address_sid,
+                ui_version=ui_version,
+                chat_friendly_name=chat_friendly_name,
+                customer_friendly_name=customer_friendly_name,
+                pre_engagement_data=pre_engagement_data,
+                identity=identity,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV2WebChannelsWithRawResponse:
@@ -103,14 +108,15 @@ class AsyncFlexV2WebChannels:
             pre_engagement_data: The pre-engagement data.
             identity: The Identity of the guest user. See the `Conversation User Resource
                 <https://www.twilio.com/docs/conversations/api/user-resource>`__ for an example.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_web_channel2(
                 address_sid,
                 ui_version=ui_version,
@@ -119,8 +125,8 @@ class AsyncFlexV2WebChannels:
                 pre_engagement_data=pre_engagement_data,
                 identity=identity,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV2WebChannelsWithRawResponse:
@@ -155,7 +161,8 @@ class FlexV2WebChannelsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             pre_engagement_data: The pre-engagement data.
             identity: The Identity of the guest user. See the `Conversation User Resource
                 <https://www.twilio.com/docs/conversations/api/user-resource>`__ for an example.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -164,13 +171,11 @@ class FlexV2WebChannelsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default13("/v2/WebChats"),
             headers=[param[str | None]("Ui-Version", ui_version), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("AddressSid", address_sid),
-                    param[str | None]("ChatFriendlyName", chat_friendly_name),
-                    param[str | None]("CustomerFriendlyName", customer_friendly_name),
-                    param[str | None]("PreEngagementData", pre_engagement_data),
-                    param[str | None]("Identity", identity),
-                ],
+                param[str]("AddressSid", address_sid),
+                param[str | None]("ChatFriendlyName", chat_friendly_name),
+                param[str | None]("CustomerFriendlyName", customer_friendly_name),
+                param[str | None]("PreEngagementData", pre_engagement_data),
+                param[str | None]("Identity", identity),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV2WebChannel],
@@ -207,7 +212,8 @@ class AsyncFlexV2WebChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             pre_engagement_data: The pre-engagement data.
             identity: The Identity of the guest user. See the `Conversation User Resource
                 <https://www.twilio.com/docs/conversations/api/user-resource>`__ for an example.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -216,16 +222,14 @@ class AsyncFlexV2WebChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default13("/v2/WebChats"),
             headers=[param[str | None]("Ui-Version", ui_version), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("AddressSid", address_sid),
-                    param[str | None]("ChatFriendlyName", chat_friendly_name),
-                    param[str | None]("CustomerFriendlyName", customer_friendly_name),
-                    param[str | None]("PreEngagementData", pre_engagement_data),
-                    param[str | None]("Identity", identity),
-                ],
+                param[str]("AddressSid", address_sid),
+                param[str | None]("ChatFriendlyName", chat_friendly_name),
+                param[str | None]("CustomerFriendlyName", customer_friendly_name),
+                param[str | None]("PreEngagementData", pre_engagement_data),
+                param[str | None]("Identity", identity),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV2WebChannel],
+            decoder=async_json_decoder[FlexV2WebChannel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

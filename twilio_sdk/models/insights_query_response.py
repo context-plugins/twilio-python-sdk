@@ -24,4 +24,4 @@ class InsightsQueryResponse(SdkBaseModel):
 class InsightsQueryResponseDict(TypedDict):
     domain: NotRequired[str]
     items: NotRequired[list[Any]]
-    meta: NotRequired[PaginationMeta1 | PaginationMeta1Dict]
+    meta: NotRequired[PaginationMeta1Dict]

@@ -29,5 +29,5 @@ class InsightsV2InboundPhoneNumberReportDict(TypedDict):
     handle: NotRequired[str]
     total_calls: NotRequired[int]
     call_answer_score: NotRequired[float]
-    call_state_percentage: NotRequired[CallStatePercentage | CallStatePercentageDict]
+    call_state_percentage: NotRequired[CallStatePercentageDict]
     silent_calls_percentage: NotRequired[float]

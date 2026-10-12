@@ -16,12 +16,5 @@ class ListCustomerProfileEntityAssignmentResponse(SdkBaseModel):
 
 
 class ListCustomerProfileEntityAssignmentResponseDict(TypedDict):
-    results: NotRequired[
-        list[
-            (
-                TrusthubV1CustomerProfileCustomerProfileEntityAssignment
-                | TrusthubV1CustomerProfileCustomerProfileEntityAssignmentDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1CustomerProfileCustomerProfileEntityAssignmentDict]]
+    meta: NotRequired[MetaDict]

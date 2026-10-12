@@ -20,4 +20,4 @@ class TwilioCardDict(TypedDict):
     title: NotRequired[str]
     subtitle: NotRequired[str]
     media: NotRequired[list[str]]
-    actions: NotRequired[list[CardAction | CardActionDict]]
+    actions: NotRequired[list[CardActionDict]]

@@ -55,10 +55,10 @@ class VideoV1Room(SdkBaseModel):
     """Type of room. Use ``group`` for new implementations. ``go``, ``peer-to-peer``, and ``group-small`` are
     deprecated."""
 
-    max_participants: Optional[int] = UNSET
+    max_participants: int = 0
     """The maximum number of concurrent Participants allowed in the room."""
 
-    max_participant_duration: Optional[int] = UNSET
+    max_participant_duration: int = 0
     """The maximum number of seconds a Participant can be connected to the room. The maximum possible value is 86400
     seconds (24 hours). The default is 14400 seconds (4 hours)."""
 
@@ -71,7 +71,7 @@ class VideoV1Room(SdkBaseModel):
     record_participants_on_connect: OptionalNullable[bool] = UNSET
     """Whether to start recording when Participants connect."""
 
-    video_codecs: Optional[list[RoomEnumVideoCodecOrStr | None]] = UNSET
+    video_codecs: OptionalNullable[list[RoomEnumVideoCodecOrStr]] = UNSET
     """An array of the video codecs that are supported when publishing a track in the room. Can be: ``VP8`` and
     ``H264``."""
 
@@ -83,11 +83,11 @@ class VideoV1Room(SdkBaseModel):
     """When set to true, indicates that the participants in the room will only publish audio. No video tracks will be
     allowed."""
 
-    empty_room_timeout: Optional[int] = UNSET
+    empty_room_timeout: int = 0
     """Specifies how long (in minutes) a room will remain active after last participant leaves. Can be configured when
     creating a room via REST API. For Ad-Hoc rooms this value cannot be changed."""
 
-    unused_room_timeout: Optional[int] = UNSET
+    unused_room_timeout: int = 0
     """Specifies how long (in minutes) a room will remain active if no one joins. Can be configured when creating a room
     via REST API. For Ad-Hoc rooms this value cannot be changed."""
 
@@ -118,7 +118,7 @@ class VideoV1RoomDict(TypedDict):
     max_participant_duration: NotRequired[int]
     max_concurrent_published_tracks: NotRequired[int | None]
     record_participants_on_connect: NotRequired[bool | None]
-    video_codecs: NotRequired[list[RoomEnumVideoCodecOrStr | None]]
+    video_codecs: NotRequired[list[RoomEnumVideoCodecOrStr] | None]
     media_region: NotRequired[str | None]
     audio_only: NotRequired[bool | None]
     empty_room_timeout: NotRequired[int]

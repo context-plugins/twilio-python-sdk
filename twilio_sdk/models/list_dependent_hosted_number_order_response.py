@@ -16,12 +16,5 @@ class ListDependentHostedNumberOrderResponse(SdkBaseModel):
 
 
 class ListDependentHostedNumberOrderResponseDict(TypedDict):
-    items: NotRequired[
-        list[
-            (
-                NumbersV2AuthorizationDocumentDependentHostedNumberOrder
-                | NumbersV2AuthorizationDocumentDependentHostedNumberOrderDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    items: NotRequired[list[NumbersV2AuthorizationDocumentDependentHostedNumberOrderDict]]
+    meta: NotRequired[MetaDict]

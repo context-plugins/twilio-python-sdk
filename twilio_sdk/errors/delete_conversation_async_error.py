@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError, decode_json
+from ..core import ErrorMapper, RawError, decode_json
 from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
 
 DeleteConversationAsyncErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
@@ -11,12 +11,12 @@ DeleteConversationAsyncErrorBody: TypeAlias = AccountsCallsRecordingsSidJson2010
 
 @dataclass(frozen=True, slots=True)
 class _DeleteConversationAsyncError:
-    def map(self, response: HttpResponse) -> DeleteConversationAsyncErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> DeleteConversationAsyncErrorBody:
+        match status_code:
             case 400 | 404 | 409 | 429 | 500 | 503:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](response)
+                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 delete_conversation_async_error_mapper: Final[

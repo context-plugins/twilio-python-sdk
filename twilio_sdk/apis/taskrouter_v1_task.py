@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.task_enum_status import TaskEnumStatusOrStr
 from ..models.list_task_response import ListTaskResponse
@@ -71,26 +74,29 @@ class TaskrouterV1Task:
                 capacity and availability. The default value of ``IgnoreCapacity`` is ``true`` when the
                 ``RoutingTarget`` is set to a Worker SID.
             task_queue_sid: The SID of the TaskQueue in which the Task belongs
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_task(
-            workspace_sid,
-            timeout=timeout,
-            priority=priority,
-            task_channel=task_channel,
-            workflow_sid=workflow_sid,
-            attributes=attributes,
-            virtual_start_time=virtual_start_time,
-            routing_target=routing_target,
-            ignore_capacity=ignore_capacity,
-            task_queue_sid=task_queue_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_task(
+                workspace_sid,
+                timeout=timeout,
+                priority=priority,
+                task_channel=task_channel,
+                workflow_sid=workflow_sid,
+                attributes=attributes,
+                virtual_start_time=virtual_start_time,
+                routing_target=routing_target,
+                ignore_capacity=ignore_capacity,
+                task_queue_sid=task_queue_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_task(
         self,
@@ -109,16 +115,17 @@ class TaskrouterV1Task:
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag>`__ header of the Task matches the
                 provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match header
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_task(
-            workspace_sid, sid, if_match=if_match, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_task(workspace_sid, sid, if_match=if_match, request_options=request_options)
+        )
 
     def fetch_task(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -128,14 +135,15 @@ class TaskrouterV1Task:
         Args:
             workspace_sid: The SID of the Workspace with the Task to fetch.
             sid: The SID of the Task resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_task(workspace_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_task(workspace_sid, sid, request_options=request_options))
 
     def list_task(
         self,
@@ -188,30 +196,33 @@ class TaskrouterV1Task:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_task(
-            workspace_sid,
-            priority=priority,
-            assignment_status=assignment_status,
-            workflow_sid=workflow_sid,
-            workflow_name=workflow_name,
-            task_queue_sid=task_queue_sid,
-            task_queue_name=task_queue_name,
-            evaluate_task_attributes=evaluate_task_attributes,
-            routing_target=routing_target,
-            ordering=ordering,
-            has_addons=has_addons,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_task(
+                workspace_sid,
+                priority=priority,
+                assignment_status=assignment_status,
+                workflow_sid=workflow_sid,
+                workflow_name=workflow_name,
+                task_queue_sid=task_queue_sid,
+                task_queue_name=task_queue_name,
+                evaluate_task_attributes=evaluate_task_attributes,
+                routing_target=routing_target,
+                ordering=ordering,
+                has_addons=has_addons,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_task(
         self,
@@ -247,25 +258,28 @@ class TaskrouterV1Task:
                 TaskChannel's SID or its ``unique_name``, such as ``voice``, ``sms``, or ``default``.
             virtual_start_time: The task's new virtual start time value. When supplied, the Task takes on the specified
                 virtual start time. Value can't be in the future or before the year of 1900.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_task(
-            workspace_sid,
-            sid,
-            if_match=if_match,
-            attributes=attributes,
-            assignment_status=assignment_status,
-            reason=reason,
-            priority=priority,
-            task_channel=task_channel,
-            virtual_start_time=virtual_start_time,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_task(
+                workspace_sid,
+                sid,
+                if_match=if_match,
+                attributes=attributes,
+                assignment_status=assignment_status,
+                reason=reason,
+                priority=priority,
+                task_channel=task_channel,
+                virtual_start_time=virtual_start_time,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1TaskWithRawResponse:
@@ -320,14 +334,15 @@ class AsyncTaskrouterV1Task:
                 capacity and availability. The default value of ``IgnoreCapacity`` is ``true`` when the
                 ``RoutingTarget`` is set to a Worker SID.
             task_queue_sid: The SID of the TaskQueue in which the Task belongs
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_task(
                 workspace_sid,
                 timeout=timeout,
@@ -340,8 +355,8 @@ class AsyncTaskrouterV1Task:
                 ignore_capacity=ignore_capacity,
                 task_queue_sid=task_queue_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_task(
         self,
@@ -360,18 +375,19 @@ class AsyncTaskrouterV1Task:
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag>`__ header of the Task matches the
                 provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match header
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_task(
                 workspace_sid, sid, if_match=if_match, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_task(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -381,14 +397,15 @@ class AsyncTaskrouterV1Task:
         Args:
             workspace_sid: The SID of the Workspace with the Task to fetch.
             sid: The SID of the Task resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_task(workspace_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_task(workspace_sid, sid, request_options=request_options))
 
     async def list_task(
         self,
@@ -441,14 +458,15 @@ class AsyncTaskrouterV1Task:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_task(
                 workspace_sid,
                 priority=priority,
@@ -465,8 +483,8 @@ class AsyncTaskrouterV1Task:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_task(
         self,
@@ -502,14 +520,15 @@ class AsyncTaskrouterV1Task:
                 TaskChannel's SID or its ``unique_name``, such as ``voice``, ``sms``, or ``default``.
             virtual_start_time: The task's new virtual start time value. When supplied, the Task takes on the specified
                 virtual start time. Value can't be in the future or before the year of 1900.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_task(
                 workspace_sid,
                 sid,
@@ -521,8 +540,8 @@ class AsyncTaskrouterV1Task:
                 task_channel=task_channel,
                 virtual_start_time=virtual_start_time,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1TaskWithRawResponse:
@@ -574,7 +593,8 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 capacity and availability. The default value of ``IgnoreCapacity`` is ``true`` when the
                 ``RoutingTarget`` is set to a Worker SID.
             task_queue_sid: The SID of the TaskQueue in which the Task belongs
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -584,17 +604,15 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[int | None]("Timeout", timeout),
-                    param[int | None]("Priority", priority),
-                    param[str | None]("TaskChannel", task_channel),
-                    param[str | None]("WorkflowSid", workflow_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
-                    param[str | None]("RoutingTarget", routing_target),
-                    param[str | None]("IgnoreCapacity", ignore_capacity),
-                    param[str | None]("TaskQueueSid", task_queue_sid),
-                ],
+                param[int | None]("Timeout", timeout),
+                param[int | None]("Priority", priority),
+                param[str | None]("TaskChannel", task_channel),
+                param[str | None]("WorkflowSid", workflow_sid),
+                param[str | None]("Attributes", attributes),
+                param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
+                param[str | None]("RoutingTarget", routing_target),
+                param[str | None]("IgnoreCapacity", ignore_capacity),
+                param[str | None]("TaskQueueSid", task_queue_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTask],
@@ -619,7 +637,8 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag>`__ header of the Task matches the
                 provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match header
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -642,7 +661,8 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
         Args:
             workspace_sid: The SID of the Workspace with the Task to fetch.
             sid: The SID of the Task resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -707,7 +727,8 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -770,7 +791,8 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 TaskChannel's SID or its ``unique_name``, such as ``voice``, ``sms``, or ``default``.
             virtual_start_time: The task's new virtual start time value. When supplied, the Task takes on the specified
                 virtual start time. Value can't be in the future or before the year of 1900.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -780,14 +802,12 @@ class TaskrouterV1TaskWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Attributes", attributes),
-                    param[TaskEnumStatusOrStr | None]("AssignmentStatus", assignment_status),
-                    param[str | None]("Reason", reason),
-                    param[int | None]("Priority", priority),
-                    param[str | None]("TaskChannel", task_channel),
-                    param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
-                ],
+                param[str | None]("Attributes", attributes),
+                param[TaskEnumStatusOrStr | None]("AssignmentStatus", assignment_status),
+                param[str | None]("Reason", reason),
+                param[int | None]("Priority", priority),
+                param[str | None]("TaskChannel", task_channel),
+                param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTask],
@@ -841,7 +861,8 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 capacity and availability. The default value of ``IgnoreCapacity`` is ``true`` when the
                 ``RoutingTarget`` is set to a Worker SID.
             task_queue_sid: The SID of the TaskQueue in which the Task belongs
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -851,20 +872,18 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[int | None]("Timeout", timeout),
-                    param[int | None]("Priority", priority),
-                    param[str | None]("TaskChannel", task_channel),
-                    param[str | None]("WorkflowSid", workflow_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
-                    param[str | None]("RoutingTarget", routing_target),
-                    param[str | None]("IgnoreCapacity", ignore_capacity),
-                    param[str | None]("TaskQueueSid", task_queue_sid),
-                ],
+                param[int | None]("Timeout", timeout),
+                param[int | None]("Priority", priority),
+                param[str | None]("TaskChannel", task_channel),
+                param[str | None]("WorkflowSid", workflow_sid),
+                param[str | None]("Attributes", attributes),
+                param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
+                param[str | None]("RoutingTarget", routing_target),
+                param[str | None]("IgnoreCapacity", ignore_capacity),
+                param[str | None]("TaskQueueSid", task_queue_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTask],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTask],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -886,7 +905,8 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag>`__ header of the Task matches the
                 provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match header
                 <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -896,7 +916,7 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -909,7 +929,8 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         Args:
             workspace_sid: The SID of the Workspace with the Task to fetch.
             sid: The SID of the Task resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -918,7 +939,7 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Tasks/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTask],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTask],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -974,7 +995,8 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -998,7 +1020,7 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTaskResponse],
+            decoder=async_json_decoder[ListTaskResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1037,7 +1059,8 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 TaskChannel's SID or its ``unique_name``, such as ``voice``, ``sms``, or ``default``.
             virtual_start_time: The task's new virtual start time value. When supplied, the Task takes on the specified
                 virtual start time. Value can't be in the future or before the year of 1900.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1047,17 +1070,15 @@ class AsyncTaskrouterV1TaskWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Attributes", attributes),
-                    param[TaskEnumStatusOrStr | None]("AssignmentStatus", assignment_status),
-                    param[str | None]("Reason", reason),
-                    param[int | None]("Priority", priority),
-                    param[str | None]("TaskChannel", task_channel),
-                    param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
-                ],
+                param[str | None]("Attributes", attributes),
+                param[TaskEnumStatusOrStr | None]("AssignmentStatus", assignment_status),
+                param[str | None]("Reason", reason),
+                param[int | None]("Priority", priority),
+                param[str | None]("TaskChannel", task_channel),
+                param[RFC3339DateTime | None]("VirtualStartTime", virtual_start_time),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTask],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTask],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

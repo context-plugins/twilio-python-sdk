@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class MessagingV1ServiceShortCode(SdkBaseModel):
@@ -30,7 +30,7 @@ class MessagingV1ServiceShortCode(SdkBaseModel):
     country_code: OptionalNullable[str] = UNSET
     """The 2-character `ISO Country Code <https://www.iso.org/iso-3166-country-codes.html>`__ of the number."""
 
-    capabilities: Optional[list[str | None]] = UNSET
+    capabilities: OptionalNullable[list[str]] = UNSET
     """An array of values that describe whether the number can receive calls or messages. Can be: ``SMS`` and
     ``MMS``."""
 
@@ -46,5 +46,5 @@ class MessagingV1ServiceShortCodeDict(TypedDict):
     date_updated: NotRequired[RFC3339DateTime | None]
     short_code: NotRequired[str | None]
     country_code: NotRequired[str | None]
-    capabilities: NotRequired[list[str | None]]
+    capabilities: NotRequired[list[str] | None]
     url: NotRequired[str | None]

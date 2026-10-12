@@ -25,7 +25,7 @@ class NumbersV2AuthorizationDocument(SdkBaseModel):
     email: OptionalNullable[str] = UNSET
     """Email that this AuthorizationDocument will be sent to for signing."""
 
-    cc_emails: Optional[list[str | None]] = UNSET
+    cc_emails: OptionalNullable[list[str]] = UNSET
     """Email recipients who will be informed when an Authorization Document has been sent and signed."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -44,7 +44,7 @@ class NumbersV2AuthorizationDocumentDict(TypedDict):
     address_sid: NotRequired[str | None]
     status: NotRequired[AuthorizationDocumentEnumStatusOrStr]
     email: NotRequired[str | None]
-    cc_emails: NotRequired[list[str | None]]
+    cc_emails: NotRequired[list[str] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

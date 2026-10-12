@@ -13,5 +13,5 @@ class ListUserResponse(SdkBaseModel):
 
 
 class ListUserResponseDict(TypedDict):
-    users: NotRequired[list[ConversationsV1User | ConversationsV1UserDict]]
-    meta: NotRequired[Meta | MetaDict]
+    users: NotRequired[list[ConversationsV1UserDict]]
+    meta: NotRequired[MetaDict]

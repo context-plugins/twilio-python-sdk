@@ -16,7 +16,5 @@ class ListDocumentPermissionResponse(SdkBaseModel):
 
 
 class ListDocumentPermissionResponseDict(TypedDict):
-    permissions: NotRequired[
-        list[SyncV1ServiceDocumentDocumentPermission | SyncV1ServiceDocumentDocumentPermissionDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    permissions: NotRequired[list[SyncV1ServiceDocumentDocumentPermissionDict]]
+    meta: NotRequired[MetaDict]

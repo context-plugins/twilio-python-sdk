@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.video_v1_recording_settings import VideoV1RecordingSettings
 from ..server.server import Server
@@ -48,22 +50,25 @@ class VideoV1RecordingSettingsApi:
             aws_storage_enabled: Whether all recordings should be written to the ``aws_s3_url``. When ``false``, all
                 recordings are stored in our cloud.
             encryption_enabled: Whether all recordings should be stored in an encrypted form. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_recording_settings(
-            friendly_name,
-            aws_credentials_sid=aws_credentials_sid,
-            encryption_key_sid=encryption_key_sid,
-            aws_s3_url=aws_s3_url,
-            aws_storage_enabled=aws_storage_enabled,
-            encryption_enabled=encryption_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_recording_settings(
+                friendly_name,
+                aws_credentials_sid=aws_credentials_sid,
+                encryption_key_sid=encryption_key_sid,
+                aws_s3_url=aws_s3_url,
+                aws_storage_enabled=aws_storage_enabled,
+                encryption_enabled=encryption_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_recording_settings(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -71,14 +76,15 @@ class VideoV1RecordingSettingsApi:
         """Recording settings
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_recording_settings(request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_recording_settings(request_options=request_options))
 
     @property
     def with_raw_response(self) -> VideoV1RecordingSettingsApiWithRawResponse:
@@ -114,14 +120,15 @@ class AsyncVideoV1RecordingSettingsApi:
             aws_storage_enabled: Whether all recordings should be written to the ``aws_s3_url``. When ``false``, all
                 recordings are stored in our cloud.
             encryption_enabled: Whether all recordings should be stored in an encrypted form. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_recording_settings(
                 friendly_name,
                 aws_credentials_sid=aws_credentials_sid,
@@ -130,8 +137,8 @@ class AsyncVideoV1RecordingSettingsApi:
                 aws_storage_enabled=aws_storage_enabled,
                 encryption_enabled=encryption_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_recording_settings(
         self, *, request_options: RequestOptionsOrDict | None = None
@@ -139,14 +146,15 @@ class AsyncVideoV1RecordingSettingsApi:
         """Recording settings
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_recording_settings(request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_recording_settings(request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncVideoV1RecordingSettingsApiWithRawResponse:
@@ -179,7 +187,8 @@ class VideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[RawClient, S
             aws_storage_enabled: Whether all recordings should be written to the ``aws_s3_url``. When ``false``, all
                 recordings are stored in our cloud.
             encryption_enabled: Whether all recordings should be stored in an encrypted form. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -188,14 +197,12 @@ class VideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[RawClient, S
             url_template=self._server.default6("/v1/RecordingSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("AwsCredentialsSid", aws_credentials_sid),
-                    param[str | None]("EncryptionKeySid", encryption_key_sid),
-                    param[str | None]("AwsS3Url", aws_s3_url),
-                    param[bool | None]("AwsStorageEnabled", aws_storage_enabled),
-                    param[bool | None]("EncryptionEnabled", encryption_enabled),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("AwsCredentialsSid", aws_credentials_sid),
+                param[str | None]("EncryptionKeySid", encryption_key_sid),
+                param[str | None]("AwsS3Url", aws_s3_url),
+                param[bool | None]("AwsStorageEnabled", aws_storage_enabled),
+                param[bool | None]("EncryptionEnabled", encryption_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RecordingSettings],
@@ -209,7 +216,8 @@ class VideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[RawClient, S
         """Recording settings
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -249,7 +257,8 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
             aws_storage_enabled: Whether all recordings should be written to the ``aws_s3_url``. When ``false``, all
                 recordings are stored in our cloud.
             encryption_enabled: Whether all recordings should be stored in an encrypted form. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -258,17 +267,15 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
             url_template=self._server.default6("/v1/RecordingSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("AwsCredentialsSid", aws_credentials_sid),
-                    param[str | None]("EncryptionKeySid", encryption_key_sid),
-                    param[str | None]("AwsS3Url", aws_s3_url),
-                    param[bool | None]("AwsStorageEnabled", aws_storage_enabled),
-                    param[bool | None]("EncryptionEnabled", encryption_enabled),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("AwsCredentialsSid", aws_credentials_sid),
+                param[str | None]("EncryptionKeySid", encryption_key_sid),
+                param[str | None]("AwsS3Url", aws_s3_url),
+                param[bool | None]("AwsStorageEnabled", aws_storage_enabled),
+                param[bool | None]("EncryptionEnabled", encryption_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RecordingSettings],
+            decoder=async_json_decoder[VideoV1RecordingSettings],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -279,7 +286,8 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
         """Recording settings
 
         Args:
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -287,7 +295,7 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
             http_method="GET",
             url_template=self._server.default6("/v1/RecordingSettings/Default"),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RecordingSettings],
+            decoder=async_json_decoder[VideoV1RecordingSettings],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

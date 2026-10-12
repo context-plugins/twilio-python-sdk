@@ -16,5 +16,5 @@ class ListSigningRequestConfigurationResponse(SdkBaseModel):
 
 
 class ListSigningRequestConfigurationResponseDict(TypedDict):
-    configurations: NotRequired[list[NumbersV1SigningRequestConfiguration | NumbersV1SigningRequestConfigurationDict]]
-    meta: NotRequired[Meta | MetaDict]
+    configurations: NotRequired[list[NumbersV1SigningRequestConfigurationDict]]
+    meta: NotRequired[MetaDict]

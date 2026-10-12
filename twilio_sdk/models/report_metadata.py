@@ -20,4 +20,4 @@ class ReportMetadata(SdkBaseModel):
 class ReportMetadataDict(TypedDict):
     start_datetime: NotRequired[RFC3339DateTime]
     end_datetime: NotRequired[RFC3339DateTime]
-    filters: NotRequired[list[ReportFilter | ReportFilterDict]]
+    filters: NotRequired[list[ReportFilterDict]]

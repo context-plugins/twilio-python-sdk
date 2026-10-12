@@ -16,5 +16,5 @@ class ListExecutionStepResponse(SdkBaseModel):
 
 
 class ListExecutionStepResponseDict(TypedDict):
-    steps: NotRequired[list[StudioV1FlowExecutionExecutionStep | StudioV1FlowExecutionExecutionStepDict]]
-    meta: NotRequired[Meta | MetaDict]
+    steps: NotRequired[list[StudioV1FlowExecutionExecutionStepDict]]
+    meta: NotRequired[MetaDict]

@@ -19,4 +19,4 @@ class InterruptRelayData(SdkBaseModel):
 class InterruptRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    interrupt: InterruptEvent | InterruptEventDict
+    interrupt: InterruptEventDict

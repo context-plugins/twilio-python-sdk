@@ -4,14 +4,14 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the TaskQueue resource."""
 
-    avg_task_acceptance_time: Optional[int] = UNSET
+    avg_task_acceptance_time: int = 0
     """The average time in seconds between Task creation and acceptance."""
 
     start_time: OptionalNullable[RFC3339DateTime] = UNSET
@@ -22,22 +22,22 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics(SdkBaseModel):
     """The end of the interval during which these statistics were calculated, in `ISO 8601
     <https://en.wikipedia.org/wiki/ISO_8601>`__ format."""
 
-    reservations_created: Optional[int] = UNSET
+    reservations_created: int = 0
     """The total number of Reservations created for Tasks in the TaskQueue."""
 
-    reservations_accepted: Optional[int] = UNSET
+    reservations_accepted: int = 0
     """The total number of Reservations accepted for Tasks in the TaskQueue."""
 
-    reservations_rejected: Optional[int] = UNSET
+    reservations_rejected: int = 0
     """The total number of Reservations rejected for Tasks in the TaskQueue."""
 
-    reservations_timed_out: Optional[int] = UNSET
+    reservations_timed_out: int = 0
     """The total number of Reservations that timed out for Tasks in the TaskQueue."""
 
-    reservations_canceled: Optional[int] = UNSET
+    reservations_canceled: int = 0
     """The total number of Reservations canceled for Tasks in the TaskQueue."""
 
-    reservations_rescinded: Optional[int] = UNSET
+    reservations_rescinded: int = 0
     """The total number of Reservations rescinded."""
 
     split_by_wait_time: OptionalNullable[Any] = UNSET
@@ -59,19 +59,19 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics(SdkBaseModel):
     """The relative wait duration statistics (``avg``, ``min``, ``max``, ``total``) for Tasks accepted while in the
     TaskQueue. Calculation is based on the time when the Tasks entered the TaskQueue."""
 
-    tasks_canceled: Optional[int] = UNSET
+    tasks_canceled: int = 0
     """The total number of Tasks canceled in the TaskQueue."""
 
-    tasks_completed: Optional[int] = UNSET
+    tasks_completed: int = 0
     """The total number of Tasks completed in the TaskQueue."""
 
-    tasks_deleted: Optional[int] = UNSET
+    tasks_deleted: int = 0
     """The total number of Tasks deleted in the TaskQueue."""
 
-    tasks_entered: Optional[int] = UNSET
+    tasks_entered: int = 0
     """The total number of Tasks entered into the TaskQueue."""
 
-    tasks_moved: Optional[int] = UNSET
+    tasks_moved: int = 0
     """The total number of Tasks that were moved from one queue to another."""
 
     workspace_sid: OptionalNullable[str] = UNSET

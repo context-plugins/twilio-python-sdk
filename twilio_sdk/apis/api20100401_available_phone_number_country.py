@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_available_phone_number_country import ApiV2010AccountAvailablePhoneNumberCountry
 from ..models.list_available_phone_number_country_response import ListAvailablePhoneNumberCountryResponse
@@ -31,16 +33,19 @@ class Api20100401AvailablePhoneNumberCountry:
                 available phone number Country resource.
             country_code: The `ISO-3166-1 <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2>`__ country code of the
                 country to fetch available phone number information about.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_available_phone_number_country(
-            account_sid, country_code, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_available_phone_number_country(
+                account_sid, country_code, request_options=request_options
+            ),
+        )
 
     def list_available_phone_number_country(
         self,
@@ -59,16 +64,19 @@ class Api20100401AvailablePhoneNumberCountry:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_available_phone_number_country(
-            account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_available_phone_number_country(
+                account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401AvailablePhoneNumberCountryWithRawResponse:
@@ -89,18 +97,19 @@ class AsyncApi20100401AvailablePhoneNumberCountry:
                 available phone number Country resource.
             country_code: The `ISO-3166-1 <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2>`__ country code of the
                 country to fetch available phone number information about.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_available_phone_number_country(
                 account_sid, country_code, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_available_phone_number_country(
         self,
@@ -119,18 +128,19 @@ class AsyncApi20100401AvailablePhoneNumberCountry:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_available_phone_number_country(
                 account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse:
@@ -148,7 +158,8 @@ class Api20100401AvailablePhoneNumberCountryWithRawResponse(SecuredRawResponse[R
                 available phone number Country resource.
             country_code: The `ISO-3166-1 <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2>`__ country code of the
                 country to fetch available phone number information about.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -181,7 +192,8 @@ class Api20100401AvailablePhoneNumberCountryWithRawResponse(SecuredRawResponse[R
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -214,7 +226,8 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
                 available phone number Country resource.
             country_code: The `ISO-3166-1 <https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2>`__ country code of the
                 country to fetch available phone number information about.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -225,7 +238,7 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
             ),
             path_params=[param[str]("AccountSid", account_sid), param[str]("CountryCode", country_code)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountAvailablePhoneNumberCountry],
+            decoder=async_json_decoder[ApiV2010AccountAvailablePhoneNumberCountry],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -247,7 +260,8 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -261,7 +275,7 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListAvailablePhoneNumberCountryResponse],
+            decoder=async_json_decoder[ListAvailablePhoneNumberCountryResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

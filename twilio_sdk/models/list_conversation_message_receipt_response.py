@@ -16,12 +16,5 @@ class ListConversationMessageReceiptResponse(SdkBaseModel):
 
 
 class ListConversationMessageReceiptResponseDict(TypedDict):
-    delivery_receipts: NotRequired[
-        list[
-            (
-                ConversationsV1ConversationConversationMessageConversationMessageReceipt
-                | ConversationsV1ConversationConversationMessageConversationMessageReceiptDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    delivery_receipts: NotRequired[list[ConversationsV1ConversationConversationMessageConversationMessageReceiptDict]]
+    meta: NotRequired[MetaDict]

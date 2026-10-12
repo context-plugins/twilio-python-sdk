@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_usage_usage_trigger import ApiV2010AccountUsageUsageTrigger
 from ..models.enums.callback_method1 import CallbackMethod1OrStr
@@ -62,24 +65,27 @@ class Api20100401Trigger:
             trigger_by: The field in the `UsageRecord <https://www.twilio.com/docs/usage/api/usage-record>`__ resource
                 that fires the trigger. Can be: ``count``, ``usage``, or ``price``, as described in the `UsageRecords
                 documentation <https://www.twilio.com/docs/usage/api/usage-record#usage-count-price>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_usage_trigger(
-            account_sid,
-            callback_url,
-            trigger_value,
-            usage_category,
-            callback_method=callback_method,
-            friendly_name=friendly_name,
-            recurring=recurring,
-            trigger_by=trigger_by,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_usage_trigger(
+                account_sid,
+                callback_url,
+                trigger_value,
+                usage_category,
+                callback_method=callback_method,
+                friendly_name=friendly_name,
+                recurring=recurring,
+                trigger_by=trigger_by,
+                request_options=request_options,
+            ),
+        )
 
     def delete_usage_trigger(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -90,14 +96,15 @@ class Api20100401Trigger:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resources to delete.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_usage_trigger(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_usage_trigger(account_sid, sid, request_options=request_options))
 
     def fetch_usage_trigger(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -108,14 +115,15 @@ class Api20100401Trigger:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_usage_trigger(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_usage_trigger(account_sid, sid, request_options=request_options))
 
     def list_usage_trigger(
         self,
@@ -145,23 +153,26 @@ class Api20100401Trigger:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_usage_trigger(
-            account_sid,
-            recurring=recurring,
-            trigger_by=trigger_by,
-            usage_category=usage_category,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_usage_trigger(
+                account_sid,
+                recurring=recurring,
+                trigger_by=trigger_by,
+                usage_category=usage_category,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_usage_trigger(
         self,
@@ -184,21 +195,24 @@ class Api20100401Trigger:
             callback_url: The URL we should call using ``callback_method`` when the trigger fires.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_usage_trigger(
-            account_sid,
-            sid,
-            callback_method=callback_method,
-            callback_url=callback_url,
-            friendly_name=friendly_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_usage_trigger(
+                account_sid,
+                sid,
+                callback_method=callback_method,
+                callback_url=callback_url,
+                friendly_name=friendly_name,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401TriggerWithRawResponse:
@@ -243,14 +257,15 @@ class AsyncApi20100401Trigger:
             trigger_by: The field in the `UsageRecord <https://www.twilio.com/docs/usage/api/usage-record>`__ resource
                 that fires the trigger. Can be: ``count``, ``usage``, or ``price``, as described in the `UsageRecords
                 documentation <https://www.twilio.com/docs/usage/api/usage-record#usage-count-price>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_usage_trigger(
                 account_sid,
                 callback_url,
@@ -261,8 +276,8 @@ class AsyncApi20100401Trigger:
                 recurring=recurring,
                 trigger_by=trigger_by,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_usage_trigger(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -273,16 +288,17 @@ class AsyncApi20100401Trigger:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resources to delete.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_usage_trigger(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_usage_trigger(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -293,16 +309,17 @@ class AsyncApi20100401Trigger:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_usage_trigger(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_usage_trigger(
         self,
@@ -332,14 +349,15 @@ class AsyncApi20100401Trigger:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_usage_trigger(
                 account_sid,
                 recurring=recurring,
@@ -349,8 +367,8 @@ class AsyncApi20100401Trigger:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_usage_trigger(
         self,
@@ -373,14 +391,15 @@ class AsyncApi20100401Trigger:
             callback_url: The URL we should call using ``callback_method`` when the trigger fires.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_usage_trigger(
                 account_sid,
                 sid,
@@ -388,8 +407,8 @@ class AsyncApi20100401Trigger:
                 callback_url=callback_url,
                 friendly_name=friendly_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401TriggerWithRawResponse:
@@ -431,7 +450,8 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             trigger_by: The field in the `UsageRecord <https://www.twilio.com/docs/usage/api/usage-record>`__ resource
                 that fires the trigger. Can be: ``count``, ``usage``, or ``price``, as described in the `UsageRecords
                 documentation <https://www.twilio.com/docs/usage/api/usage-record#usage-count-price>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -441,15 +461,13 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CallbackUrl", callback_url),
-                    param[str]("TriggerValue", trigger_value),
-                    param[str]("UsageCategory", usage_category),
-                    param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
-                    param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
-                ],
+                param[str]("CallbackUrl", callback_url),
+                param[str]("TriggerValue", trigger_value),
+                param[str]("UsageCategory", usage_category),
+                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[str | None]("FriendlyName", friendly_name),
+                param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
+                param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountUsageUsageTrigger],
@@ -466,7 +484,8 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resources to delete.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -490,7 +509,8 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -532,7 +552,8 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -575,7 +596,8 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             callback_url: The URL we should call using ``callback_method`` when the trigger fires.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -585,11 +607,9 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                ],
+                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[str | None]("CallbackUrl", callback_url),
+                param[str | None]("FriendlyName", friendly_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountUsageUsageTrigger],
@@ -633,7 +653,8 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             trigger_by: The field in the `UsageRecord <https://www.twilio.com/docs/usage/api/usage-record>`__ resource
                 that fires the trigger. Can be: ``count``, ``usage``, or ``price``, as described in the `UsageRecords
                 documentation <https://www.twilio.com/docs/usage/api/usage-record#usage-count-price>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -643,18 +664,16 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CallbackUrl", callback_url),
-                    param[str]("TriggerValue", trigger_value),
-                    param[str]("UsageCategory", usage_category),
-                    param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
-                    param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
-                ],
+                param[str]("CallbackUrl", callback_url),
+                param[str]("TriggerValue", trigger_value),
+                param[str]("UsageCategory", usage_category),
+                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[str | None]("FriendlyName", friendly_name),
+                param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
+                param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountUsageUsageTrigger],
+            decoder=async_json_decoder[ApiV2010AccountUsageUsageTrigger],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -668,7 +687,8 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resources to delete.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -678,7 +698,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -692,7 +712,8 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 UsageTrigger resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the UsageTrigger resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -701,7 +722,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Usage/Triggers/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountUsageUsageTrigger],
+            decoder=async_json_decoder[ApiV2010AccountUsageUsageTrigger],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -734,7 +755,8 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -751,7 +773,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListUsageTriggerResponse],
+            decoder=async_json_decoder[ListUsageTriggerResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -777,7 +799,8 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             callback_url: The URL we should call using ``callback_method`` when the trigger fires.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -787,14 +810,12 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                ],
+                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[str | None]("CallbackUrl", callback_url),
+                param[str | None]("FriendlyName", friendly_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountUsageUsageTrigger],
+            decoder=async_json_decoder[ApiV2010AccountUsageUsageTrigger],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

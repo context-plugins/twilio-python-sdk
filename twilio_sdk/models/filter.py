@@ -14,4 +14,4 @@ class Filter(SdkBaseModel):
 
 class FilterDict(TypedDict):
     op: NotRequired[OpOrStr]
-    expressions: list[Expression | ExpressionDict]
+    expressions: list[ExpressionDict]

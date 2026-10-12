@@ -27,7 +27,7 @@ class StudioV2FlowFlowRevision(SdkBaseModel):
     status: Optional[FlowEnumStatusOrStr] = UNSET
     """The status of the Flow. Can be: ``draft`` or ``published``."""
 
-    revision: Optional[int] = UNSET
+    revision: int = 0
     """The latest revision number of the Flow's definition."""
 
     commit_message: OptionalNullable[str] = UNSET
@@ -36,7 +36,7 @@ class StudioV2FlowFlowRevision(SdkBaseModel):
     valid: OptionalNullable[bool] = UNSET
     """Boolean if the flow definition is valid."""
 
-    errors: Optional[list[Any | None]] = UNSET
+    errors: OptionalNullable[list[Any]] = UNSET
     """List of error in the flow definition."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -61,7 +61,7 @@ class StudioV2FlowFlowRevisionDict(TypedDict):
     revision: NotRequired[int]
     commit_message: NotRequired[str | None]
     valid: NotRequired[bool | None]
-    errors: NotRequired[list[Any | None]]
+    errors: NotRequired[list[Any] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

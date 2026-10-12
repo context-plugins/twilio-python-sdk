@@ -2,25 +2,25 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceWorkerWorkerChannel(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Worker resource."""
 
-    assigned_tasks: Optional[int] = UNSET
+    assigned_tasks: int = 0
     """The total number of Tasks assigned to Worker for the TaskChannel type."""
 
     available: OptionalNullable[bool] = UNSET
     """Whether the Worker should receive Tasks of the TaskChannel type."""
 
-    available_capacity_percentage: Optional[int] = UNSET
+    available_capacity_percentage: int = 0
     """The current percentage of capacity the TaskChannel has available. Can be a number between ``0`` and ``100``. A
     value of ``0`` indicates that TaskChannel has no capacity available and a value of ``100`` means the Worker is
     available to receive any Tasks of this TaskChannel type."""
 
-    configured_capacity: Optional[int] = UNSET
+    configured_capacity: int = 0
     """The current configured capacity for the WorkerChannel. TaskRouter will not create any reservations after the
     assigned Tasks for the Worker reaches the value."""
 

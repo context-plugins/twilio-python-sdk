@@ -17,4 +17,4 @@ class CarouselCardDict(TypedDict):
     title: NotRequired[str]
     body: str
     media: str
-    actions: list[CarouselAction | CarouselActionDict]
+    actions: list[CarouselActionDict]

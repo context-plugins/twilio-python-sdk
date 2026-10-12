@@ -15,5 +15,5 @@ class SenderIdCountriesResponsePage(SdkBaseModel):
 
 
 class SenderIdCountriesResponsePageDict(TypedDict):
-    results: NotRequired[list[SenderIdCountry | SenderIdCountryDict]]
-    meta: NotRequired[PaginationMeta | PaginationMetaDict]
+    results: NotRequired[list[SenderIdCountryDict]]
+    meta: NotRequired[PaginationMetaDict]

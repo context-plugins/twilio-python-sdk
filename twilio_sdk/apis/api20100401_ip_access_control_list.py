@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_sip_sip_ip_access_control_list import ApiV2010AccountSipSipIpAccessControlList
 from ..models.list_sip_ip_access_control_list_response import ListSipIpAccessControlListResponse
@@ -35,16 +38,19 @@ class Api20100401IpAccessControlList:
                 this resource.
             friendly_name: A human readable descriptive text that describes the IpAccessControlList, up to 255
                 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_sip_ip_access_control_list(
-            account_sid, friendly_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sip_ip_access_control_list(
+                account_sid, friendly_name, request_options=request_options
+            ),
+        )
 
     def delete_sip_ip_access_control_list(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -55,16 +61,17 @@ class Api20100401IpAccessControlList:
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sip_ip_access_control_list(
-            account_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_sip_ip_access_control_list(account_sid, sid, request_options=request_options)
+        )
 
     def fetch_sip_ip_access_control_list(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -75,16 +82,17 @@ class Api20100401IpAccessControlList:
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sip_ip_access_control_list(
-            account_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_sip_ip_access_control_list(account_sid, sid, request_options=request_options)
+        )
 
     def list_sip_ip_access_control_list(
         self,
@@ -103,16 +111,19 @@ class Api20100401IpAccessControlList:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sip_ip_access_control_list(
-            account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sip_ip_access_control_list(
+                account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_sip_ip_access_control_list(
         self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
@@ -124,16 +135,19 @@ class Api20100401IpAccessControlList:
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to udpate.
             friendly_name: A human readable descriptive text, up to 255 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_sip_ip_access_control_list(
-            account_sid, sid, friendly_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_sip_ip_access_control_list(
+                account_sid, sid, friendly_name, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401IpAccessControlListWithRawResponse:
@@ -154,18 +168,19 @@ class AsyncApi20100401IpAccessControlList:
                 this resource.
             friendly_name: A human readable descriptive text that describes the IpAccessControlList, up to 255
                 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sip_ip_access_control_list(
                 account_sid, friendly_name, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_sip_ip_access_control_list(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -176,18 +191,19 @@ class AsyncApi20100401IpAccessControlList:
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sip_ip_access_control_list(
                 account_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_sip_ip_access_control_list(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -198,18 +214,19 @@ class AsyncApi20100401IpAccessControlList:
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_sip_ip_access_control_list(
                 account_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_sip_ip_access_control_list(
         self,
@@ -228,18 +245,19 @@ class AsyncApi20100401IpAccessControlList:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sip_ip_access_control_list(
                 account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_sip_ip_access_control_list(
         self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
@@ -251,18 +269,19 @@ class AsyncApi20100401IpAccessControlList:
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to udpate.
             friendly_name: A human readable descriptive text, up to 255 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_sip_ip_access_control_list(
                 account_sid, sid, friendly_name, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401IpAccessControlListWithRawResponse:
@@ -280,7 +299,8 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
                 this resource.
             friendly_name: A human readable descriptive text that describes the IpAccessControlList, up to 255
                 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -289,7 +309,7 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipIpAccessControlList],
             error_mapper=raw_error_response,
@@ -305,7 +325,8 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -329,7 +350,8 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -360,7 +382,8 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -389,7 +412,8 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to udpate.
             friendly_name: A human readable descriptive text, up to 255 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -398,7 +422,7 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipIpAccessControlList],
             error_mapper=raw_error_response,
@@ -417,7 +441,8 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
                 this resource.
             friendly_name: A human readable descriptive text that describes the IpAccessControlList, up to 255
                 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -426,9 +451,9 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipIpAccessControlList],
+            decoder=async_json_decoder[ApiV2010AccountSipSipIpAccessControlList],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -442,7 +467,8 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -452,7 +478,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -466,7 +492,8 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             account_sid: The unique id of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -475,7 +502,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipIpAccessControlList],
+            decoder=async_json_decoder[ApiV2010AccountSipSipIpAccessControlList],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -497,7 +524,8 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -511,7 +539,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSipIpAccessControlListResponse],
+            decoder=async_json_decoder[ListSipIpAccessControlListResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -526,7 +554,8 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
                 this resource.
             sid: A 34 character string that uniquely identifies the resource to udpate.
             friendly_name: A human readable descriptive text, up to 255 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -535,9 +564,9 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipIpAccessControlList],
+            decoder=async_json_decoder[ApiV2010AccountSipSipIpAccessControlList],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

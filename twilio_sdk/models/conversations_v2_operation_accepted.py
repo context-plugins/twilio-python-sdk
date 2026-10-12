@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class ConversationsV2OperationAccepted(SdkBaseModel):
@@ -12,7 +12,7 @@ class ConversationsV2OperationAccepted(SdkBaseModel):
     status_url: str = Field(alias="statusUrl")
     """URL to poll for operation status."""
 
-    related: Optional[dict[str, str | None]] = UNSET
+    related: OptionalNullable[dict[str, str]] = UNSET
     """Named resource identifiers associated with this operation. Keys depend on the operation type:
     - config-create, config-update, config-delete: configurationId
     - conversation-delete: conversationId"""
@@ -20,4 +20,4 @@ class ConversationsV2OperationAccepted(SdkBaseModel):
 
 class ConversationsV2OperationAcceptedDict(TypedDict):
     status_url: str
-    related: NotRequired[dict[str, str | None]]
+    related: NotRequired[dict[str, str] | None]

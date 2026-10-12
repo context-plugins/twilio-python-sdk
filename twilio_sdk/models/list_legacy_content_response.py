@@ -13,5 +13,5 @@ class ListLegacyContentResponse(SdkBaseModel):
 
 
 class ListLegacyContentResponseDict(TypedDict):
-    contents: NotRequired[list[ContentV1LegacyContent | ContentV1LegacyContentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    contents: NotRequired[list[ContentV1LegacyContentDict]]
+    meta: NotRequired[MetaDict]

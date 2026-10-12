@@ -13,5 +13,5 @@ class ListFlexFlowResponse(SdkBaseModel):
 
 
 class ListFlexFlowResponseDict(TypedDict):
-    flex_flows: NotRequired[list[FlexV1FlexFlow | FlexV1FlexFlowDict]]
-    meta: NotRequired[Meta | MetaDict]
+    flex_flows: NotRequired[list[FlexV1FlexFlowDict]]
+    meta: NotRequired[MetaDict]

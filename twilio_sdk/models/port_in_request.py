@@ -19,7 +19,7 @@ class PortInRequest(SdkBaseModel):
     """List of phone numbers to be ported. Maximum of 1,000 phone numbers per request."""
 
     losing_carrier_information: LosingCarrierInformation
-    notification_emails: Optional[list[str | None]] = UNSET
+    notification_emails: OptionalNullable[list[str]] = UNSET
     """Additional emails to send a copy of the signed LOA to."""
 
     target_port_in_date: OptionalNullable[Date] = UNSET
@@ -50,9 +50,9 @@ class PortInRequest(SdkBaseModel):
 class PortInRequestDict(TypedDict):
     account_sid: str
     documents: list[str]
-    phone_numbers: NotRequired[list[PhoneNumber1 | PhoneNumber1Dict]]
-    losing_carrier_information: LosingCarrierInformation | LosingCarrierInformationDict
-    notification_emails: NotRequired[list[str | None]]
+    phone_numbers: NotRequired[list[PhoneNumber1Dict]]
+    losing_carrier_information: LosingCarrierInformationDict
+    notification_emails: NotRequired[list[str] | None]
     target_port_in_date: NotRequired[Date | None]
     target_port_in_time_range_start: NotRequired[str | None]
     target_port_in_time_range_end: NotRequired[str | None]

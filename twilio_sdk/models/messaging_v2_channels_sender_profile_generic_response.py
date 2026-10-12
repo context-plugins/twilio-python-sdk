@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 from .email import Email, EmailDict
 from .enums.use_case import UseCaseOrStr
 from .phone_number import PhoneNumber, PhoneNumberDict
@@ -68,13 +68,13 @@ class MessagingV2ChannelsSenderProfileGenericResponse(SdkBaseModel):
     - ``Shopping and Retail``
     - ``Travel and Transportation``"""
 
-    websites: Optional[list[Website | None]] = UNSET
+    websites: OptionalNullable[list[Website]] = UNSET
     """The websites of the sender."""
 
-    emails: Optional[list[Email | None]] = UNSET
+    emails: OptionalNullable[list[Email]] = UNSET
     """The emails of the sender."""
 
-    phone_numbers: Optional[list[PhoneNumber | None]] = UNSET
+    phone_numbers: OptionalNullable[list[PhoneNumber]] = UNSET
     """The phone numbers of the sender."""
 
 
@@ -90,6 +90,6 @@ class MessagingV2ChannelsSenderProfileGenericResponseDict(TypedDict):
     accent_color: NotRequired[str | None]
     use_case: NotRequired[UseCaseOrStr | None]
     vertical: NotRequired[str | None]
-    websites: NotRequired[list[Website | WebsiteDict | None]]
-    emails: NotRequired[list[Email | EmailDict | None]]
-    phone_numbers: NotRequired[list[PhoneNumber | PhoneNumberDict | None]]
+    websites: NotRequired[list[WebsiteDict] | None]
+    emails: NotRequired[list[EmailDict] | None]
+    phone_numbers: NotRequired[list[PhoneNumberDict] | None]

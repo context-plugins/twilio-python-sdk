@@ -26,6 +26,6 @@ class LookupRequestWithCorIdDict(TypedDict):
     phone_number: str
     fields: NotRequired[list[FieldModelOrStr]]
     country_code: NotRequired[str]
-    identity_match: NotRequired[IdentityMatchParameters | IdentityMatchParametersDict]
-    reassigned_number: NotRequired[ReassignedNumberParameters | ReassignedNumberParametersDict]
-    sms_pumping_risk: NotRequired[RiskParameters | RiskParametersDict]
+    identity_match: NotRequired[IdentityMatchParametersDict]
+    reassigned_number: NotRequired[ReassignedNumberParametersDict]
+    sms_pumping_risk: NotRequired[RiskParametersDict]

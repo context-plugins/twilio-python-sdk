@@ -11,10 +11,13 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_recording import ApiV2010AccountRecording
 from ..models.list_recording_response import ListRecordingResponse
@@ -34,14 +37,15 @@ class Api20100401Recording:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Recording resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_recording(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_recording(account_sid, sid, request_options=request_options))
 
     def fetch_recording(
         self,
@@ -59,16 +63,19 @@ class Api20100401Recording:
             sid: The Twilio-provided string that uniquely identifies the Recording resource to fetch.
             include_soft_deleted: A boolean parameter indicating whether to retrieve soft deleted recordings or not.
                 Recordings metadata are kept after deletion for a retention period of 40 days.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_recording(
-            account_sid, sid, include_soft_deleted=include_soft_deleted, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_recording(
+                account_sid, sid, include_soft_deleted=include_soft_deleted, request_options=request_options
+            ),
+        )
 
     def list_recording(
         self,
@@ -112,26 +119,29 @@ class Api20100401Recording:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_recording(
-            account_sid,
-            date_created=date_created,
-            date_created_query=date_created_query,
-            date_created_query_query=date_created_query_query,
-            call_sid=call_sid,
-            conference_sid=conference_sid,
-            include_soft_deleted=include_soft_deleted,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_recording(
+                account_sid,
+                date_created=date_created,
+                date_created_query=date_created_query,
+                date_created_query_query=date_created_query_query,
+                call_sid=call_sid,
+                conference_sid=conference_sid,
+                include_soft_deleted=include_soft_deleted,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401RecordingWithRawResponse:
@@ -151,16 +161,15 @@ class AsyncApi20100401Recording:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Recording resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_recording(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_recording(account_sid, sid, request_options=request_options))
 
     async def fetch_recording(
         self,
@@ -178,18 +187,19 @@ class AsyncApi20100401Recording:
             sid: The Twilio-provided string that uniquely identifies the Recording resource to fetch.
             include_soft_deleted: A boolean parameter indicating whether to retrieve soft deleted recordings or not.
                 Recordings metadata are kept after deletion for a retention period of 40 days.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_recording(
                 account_sid, sid, include_soft_deleted=include_soft_deleted, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_recording(
         self,
@@ -233,14 +243,15 @@ class AsyncApi20100401Recording:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_recording(
                 account_sid,
                 date_created=date_created,
@@ -253,8 +264,8 @@ class AsyncApi20100401Recording:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401RecordingWithRawResponse:
@@ -271,7 +282,8 @@ class Api20100401RecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Recording resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -302,7 +314,8 @@ class Api20100401RecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             sid: The Twilio-provided string that uniquely identifies the Recording resource to fetch.
             include_soft_deleted: A boolean parameter indicating whether to retrieve soft deleted recordings or not.
                 Recordings metadata are kept after deletion for a retention period of 40 days.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -359,7 +372,8 @@ class Api20100401RecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -395,7 +409,8 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Recording resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Recording resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -405,7 +420,7 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -426,7 +441,8 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             sid: The Twilio-provided string that uniquely identifies the Recording resource to fetch.
             include_soft_deleted: A boolean parameter indicating whether to retrieve soft deleted recordings or not.
                 Recordings metadata are kept after deletion for a retention period of 40 days.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -436,7 +452,7 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             query_params=[param[bool | None]("IncludeSoftDeleted", include_soft_deleted)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountRecording],
+            decoder=async_json_decoder[ApiV2010AccountRecording],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -483,7 +499,8 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -503,7 +520,7 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRecordingResponse],
+            decoder=async_json_decoder[ListRecordingResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

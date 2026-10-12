@@ -13,5 +13,5 @@ class ListWorkflowResponse(SdkBaseModel):
 
 
 class ListWorkflowResponseDict(TypedDict):
-    workflows: NotRequired[list[TaskrouterV1WorkspaceWorkflow | TaskrouterV1WorkspaceWorkflowDict]]
-    meta: NotRequired[Meta | MetaDict]
+    workflows: NotRequired[list[TaskrouterV1WorkspaceWorkflowDict]]
+    meta: NotRequired[MetaDict]

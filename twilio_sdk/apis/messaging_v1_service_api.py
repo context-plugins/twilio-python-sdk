@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.service_enum_scan_message_content import ServiceEnumScanMessageContentOrStr
@@ -89,60 +92,65 @@ class MessagingV1ServiceApi:
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service(
-            friendly_name,
-            inbound_request_url=inbound_request_url,
-            inbound_method=inbound_method,
-            fallback_url=fallback_url,
-            fallback_method=fallback_method,
-            status_callback=status_callback,
-            sticky_sender=sticky_sender,
-            mms_converter=mms_converter,
-            smart_encoding=smart_encoding,
-            scan_message_content=scan_message_content,
-            fallback_to_long_code=fallback_to_long_code,
-            area_code_geomatch=area_code_geomatch,
-            validity_period=validity_period,
-            synchronous_validation=synchronous_validation,
-            usecase=usecase,
-            use_inbound_webhook_on_number=use_inbound_webhook_on_number,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service(
+                friendly_name,
+                inbound_request_url=inbound_request_url,
+                inbound_method=inbound_method,
+                fallback_url=fallback_url,
+                fallback_method=fallback_method,
+                status_callback=status_callback,
+                sticky_sender=sticky_sender,
+                mms_converter=mms_converter,
+                smart_encoding=smart_encoding,
+                scan_message_content=scan_message_content,
+                fallback_to_long_code=fallback_to_long_code,
+                area_code_geomatch=area_code_geomatch,
+                validity_period=validity_period,
+                synchronous_validation=synchronous_validation,
+                usecase=usecase,
+                use_inbound_webhook_on_number=use_inbound_webhook_on_number,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_service(sid, request_options=request_options))
 
     def fetch_service(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> MessagingV1Service:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_service(sid, request_options=request_options))
 
     def list_service(
         self,
@@ -158,16 +166,19 @@ class MessagingV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_service(
         self,
@@ -233,33 +244,36 @@ class MessagingV1ServiceApi:
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service(
-            sid,
-            friendly_name=friendly_name,
-            inbound_request_url=inbound_request_url,
-            inbound_method=inbound_method,
-            fallback_url=fallback_url,
-            fallback_method=fallback_method,
-            status_callback=status_callback,
-            sticky_sender=sticky_sender,
-            mms_converter=mms_converter,
-            smart_encoding=smart_encoding,
-            scan_message_content=scan_message_content,
-            fallback_to_long_code=fallback_to_long_code,
-            area_code_geomatch=area_code_geomatch,
-            validity_period=validity_period,
-            synchronous_validation=synchronous_validation,
-            usecase=usecase,
-            use_inbound_webhook_on_number=use_inbound_webhook_on_number,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service(
+                sid,
+                friendly_name=friendly_name,
+                inbound_request_url=inbound_request_url,
+                inbound_method=inbound_method,
+                fallback_url=fallback_url,
+                fallback_method=fallback_method,
+                status_callback=status_callback,
+                sticky_sender=sticky_sender,
+                mms_converter=mms_converter,
+                smart_encoding=smart_encoding,
+                scan_message_content=scan_message_content,
+                fallback_to_long_code=fallback_to_long_code,
+                area_code_geomatch=area_code_geomatch,
+                validity_period=validity_period,
+                synchronous_validation=synchronous_validation,
+                usecase=usecase,
+                use_inbound_webhook_on_number=use_inbound_webhook_on_number,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1ServiceApiWithRawResponse:
@@ -332,14 +346,15 @@ class AsyncMessagingV1ServiceApi:
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service(
                 friendly_name,
                 inbound_request_url=inbound_request_url,
@@ -358,22 +373,23 @@ class AsyncMessagingV1ServiceApi:
                 usecase=usecase,
                 use_inbound_webhook_on_number=use_inbound_webhook_on_number,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_service(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_service(sid, request_options=request_options))
 
     async def fetch_service(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -382,14 +398,15 @@ class AsyncMessagingV1ServiceApi:
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_service(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_service(sid, request_options=request_options))
 
     async def list_service(
         self,
@@ -405,18 +422,19 @@ class AsyncMessagingV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service(
         self,
@@ -482,14 +500,15 @@ class AsyncMessagingV1ServiceApi:
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service(
                 sid,
                 friendly_name=friendly_name,
@@ -509,8 +528,8 @@ class AsyncMessagingV1ServiceApi:
                 usecase=usecase,
                 use_inbound_webhook_on_number=use_inbound_webhook_on_number,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1ServiceApiWithRawResponse:
@@ -580,7 +599,8 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -589,24 +609,22 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             url_template=self._server.default1("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("InboundRequestUrl", inbound_request_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[bool | None]("StickySender", sticky_sender),
-                    param[bool | None]("MmsConverter", mms_converter),
-                    param[bool | None]("SmartEncoding", smart_encoding),
-                    param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
-                    param[bool | None]("FallbackToLongCode", fallback_to_long_code),
-                    param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("SynchronousValidation", synchronous_validation),
-                    param[str | None]("Usecase", usecase),
-                    param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("InboundRequestUrl", inbound_request_url),
+                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[bool | None]("StickySender", sticky_sender),
+                param[bool | None]("MmsConverter", mms_converter),
+                param[bool | None]("SmartEncoding", smart_encoding),
+                param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
+                param[bool | None]("FallbackToLongCode", fallback_to_long_code),
+                param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("SynchronousValidation", synchronous_validation),
+                param[str | None]("Usecase", usecase),
+                param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1Service],
@@ -621,7 +639,8 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -643,7 +662,8 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -671,7 +691,8 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -753,7 +774,8 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -763,24 +785,22 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("InboundRequestUrl", inbound_request_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[bool | None]("StickySender", sticky_sender),
-                    param[bool | None]("MmsConverter", mms_converter),
-                    param[bool | None]("SmartEncoding", smart_encoding),
-                    param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
-                    param[bool | None]("FallbackToLongCode", fallback_to_long_code),
-                    param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("SynchronousValidation", synchronous_validation),
-                    param[str | None]("Usecase", usecase),
-                    param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("InboundRequestUrl", inbound_request_url),
+                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[bool | None]("StickySender", sticky_sender),
+                param[bool | None]("MmsConverter", mms_converter),
+                param[bool | None]("SmartEncoding", smart_encoding),
+                param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
+                param[bool | None]("FallbackToLongCode", fallback_to_long_code),
+                param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("SynchronousValidation", synchronous_validation),
+                param[str | None]("Usecase", usecase),
+                param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1Service],
@@ -852,7 +872,8 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -861,27 +882,25 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default1("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("InboundRequestUrl", inbound_request_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[bool | None]("StickySender", sticky_sender),
-                    param[bool | None]("MmsConverter", mms_converter),
-                    param[bool | None]("SmartEncoding", smart_encoding),
-                    param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
-                    param[bool | None]("FallbackToLongCode", fallback_to_long_code),
-                    param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("SynchronousValidation", synchronous_validation),
-                    param[str | None]("Usecase", usecase),
-                    param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("InboundRequestUrl", inbound_request_url),
+                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[bool | None]("StickySender", sticky_sender),
+                param[bool | None]("MmsConverter", mms_converter),
+                param[bool | None]("SmartEncoding", smart_encoding),
+                param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
+                param[bool | None]("FallbackToLongCode", fallback_to_long_code),
+                param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("SynchronousValidation", synchronous_validation),
+                param[str | None]("Usecase", usecase),
+                param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1Service],
+            decoder=async_json_decoder[MessagingV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -893,7 +912,8 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -903,7 +923,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -915,7 +935,8 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -924,7 +945,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default1("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1Service],
+            decoder=async_json_decoder[MessagingV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -943,7 +964,8 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -956,7 +978,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse],
+            decoder=async_json_decoder[ListServiceResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1025,7 +1047,8 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 number will be used or ``inbound_request_url``/``fallback_url`` url will be called when a message is
                 received from the phone number. If this field is enabled then the webhook url defined on the phone
                 number will override the ``inbound_request_url``/``fallback_url`` defined for the Messaging Service.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1035,27 +1058,25 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("InboundRequestUrl", inbound_request_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[bool | None]("StickySender", sticky_sender),
-                    param[bool | None]("MmsConverter", mms_converter),
-                    param[bool | None]("SmartEncoding", smart_encoding),
-                    param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
-                    param[bool | None]("FallbackToLongCode", fallback_to_long_code),
-                    param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("SynchronousValidation", synchronous_validation),
-                    param[str | None]("Usecase", usecase),
-                    param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("InboundRequestUrl", inbound_request_url),
+                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[bool | None]("StickySender", sticky_sender),
+                param[bool | None]("MmsConverter", mms_converter),
+                param[bool | None]("SmartEncoding", smart_encoding),
+                param[ServiceEnumScanMessageContentOrStr | None]("ScanMessageContent", scan_message_content),
+                param[bool | None]("FallbackToLongCode", fallback_to_long_code),
+                param[bool | None]("AreaCodeGeomatch", area_code_geomatch),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("SynchronousValidation", synchronous_validation),
+                param[str | None]("Usecase", usecase),
+                param[bool | None]("UseInboundWebhookOnNumber", use_inbound_webhook_on_number),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1Service],
+            decoder=async_json_decoder[MessagingV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

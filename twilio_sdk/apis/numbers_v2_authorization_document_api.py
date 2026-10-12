@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.authorization_document_enum_status import AuthorizationDocumentEnumStatusOrStr
 from ..models.list_authorization_document_response import ListAuthorizationDocumentResponse
@@ -49,36 +52,40 @@ class NumbersV2AuthorizationDocumentApi:
                 for hosting phone number capabilities on Twilio's platform.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
             cc_emails: Email recipients who will be informed when an Authorization Document has been sent and signed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_authorization_document(
-            address_sid,
-            email,
-            contact_phone_number,
-            hosted_number_order_sids,
-            contact_title=contact_title,
-            cc_emails=cc_emails,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_authorization_document(
+                address_sid,
+                email,
+                contact_phone_number,
+                hosted_number_order_sids,
+                contact_title=contact_title,
+                cc_emails=cc_emails,
+                request_options=request_options,
+            ),
+        )
 
     def delete_authorization_document(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Cancel the AuthorizationDocument request.
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_authorization_document(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_authorization_document(sid, request_options=request_options))
 
     def fetch_authorization_document(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -87,14 +94,15 @@ class NumbersV2AuthorizationDocumentApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_authorization_document(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_authorization_document(sid, request_options=request_options))
 
     def list_authorization_document(
         self,
@@ -117,21 +125,24 @@ class NumbersV2AuthorizationDocumentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_authorization_document(
-            email=email,
-            status=status,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_authorization_document(
+                email=email,
+                status=status,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2AuthorizationDocumentApiWithRawResponse:
@@ -165,14 +176,15 @@ class AsyncNumbersV2AuthorizationDocumentApi:
                 for hosting phone number capabilities on Twilio's platform.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
             cc_emails: Email recipients who will be informed when an Authorization Document has been sent and signed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_authorization_document(
                 address_sid,
                 email,
@@ -181,8 +193,8 @@ class AsyncNumbersV2AuthorizationDocumentApi:
                 contact_title=contact_title,
                 cc_emails=cc_emails,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_authorization_document(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -191,16 +203,15 @@ class AsyncNumbersV2AuthorizationDocumentApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_authorization_document(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_authorization_document(sid, request_options=request_options))
 
     async def fetch_authorization_document(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -209,16 +220,15 @@ class AsyncNumbersV2AuthorizationDocumentApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_authorization_document(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_authorization_document(sid, request_options=request_options))
 
     async def list_authorization_document(
         self,
@@ -241,14 +251,15 @@ class AsyncNumbersV2AuthorizationDocumentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_authorization_document(
                 email=email,
                 status=status,
@@ -256,8 +267,8 @@ class AsyncNumbersV2AuthorizationDocumentApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2AuthorizationDocumentApiWithRawResponse:
@@ -288,7 +299,8 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
                 for hosting phone number capabilities on Twilio's platform.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
             cc_emails: Email recipients who will be informed when an Authorization Document has been sent and signed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -297,14 +309,12 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("AddressSid", address_sid),
-                    param[str]("Email", email),
-                    param[str]("ContactPhoneNumber", contact_phone_number),
-                    param[list[str]]("HostedNumberOrderSids", hosted_number_order_sids),
-                    param[str | None]("ContactTitle", contact_title),
-                    param[list[str] | None]("CcEmails", cc_emails),
-                ],
+                param[str]("AddressSid", address_sid),
+                param[str]("Email", email),
+                param[str]("ContactPhoneNumber", contact_phone_number),
+                param[list[str]]("HostedNumberOrderSids", hosted_number_order_sids),
+                param[str | None]("ContactTitle", contact_title),
+                param[list[str] | None]("CcEmails", cc_emails),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2AuthorizationDocument],
@@ -319,7 +329,8 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -341,7 +352,8 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -376,7 +388,8 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -423,7 +436,8 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
                 for hosting phone number capabilities on Twilio's platform.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
             cc_emails: Email recipients who will be informed when an Authorization Document has been sent and signed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -432,17 +446,15 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("AddressSid", address_sid),
-                    param[str]("Email", email),
-                    param[str]("ContactPhoneNumber", contact_phone_number),
-                    param[list[str]]("HostedNumberOrderSids", hosted_number_order_sids),
-                    param[str | None]("ContactTitle", contact_title),
-                    param[list[str] | None]("CcEmails", cc_emails),
-                ],
+                param[str]("AddressSid", address_sid),
+                param[str]("Email", email),
+                param[str]("ContactPhoneNumber", contact_phone_number),
+                param[list[str]]("HostedNumberOrderSids", hosted_number_order_sids),
+                param[str | None]("ContactTitle", contact_title),
+                param[list[str] | None]("CcEmails", cc_emails),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2AuthorizationDocument],
+            decoder=async_json_decoder[NumbersV2AuthorizationDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -454,7 +466,8 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -464,7 +477,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -476,7 +489,8 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
 
         Args:
             sid: A 34 character string that uniquely identifies this AuthorizationDocument.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -485,7 +499,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2AuthorizationDocument],
+            decoder=async_json_decoder[NumbersV2AuthorizationDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -511,7 +525,8 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -526,7 +541,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListAuthorizationDocumentResponse],
+            decoder=async_json_decoder[ListAuthorizationDocumentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

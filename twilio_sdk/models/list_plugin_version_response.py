@@ -13,5 +13,5 @@ class ListPluginVersionResponse(SdkBaseModel):
 
 
 class ListPluginVersionResponseDict(TypedDict):
-    plugin_versions: NotRequired[list[FlexV1PluginPluginVersion | FlexV1PluginPluginVersionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    plugin_versions: NotRequired[list[FlexV1PluginPluginVersionDict]]
+    meta: NotRequired[MetaDict]

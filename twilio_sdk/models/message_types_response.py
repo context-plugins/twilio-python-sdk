@@ -20,4 +20,4 @@ class MessageTypesResponse(SdkBaseModel):
 class MessageTypesResponseDict(TypedDict):
     account_sid: str
     opt_out_sid: str
-    message_types: list[MessageTypeConfig | MessageTypeConfigDict]
+    message_types: list[MessageTypeConfigDict]

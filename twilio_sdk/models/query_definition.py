@@ -27,5 +27,5 @@ class QueryDefinition(SdkBaseModel):
 class QueryDefinitionDict(TypedDict):
     measures: NotRequired[list[str]]
     dimensions: NotRequired[list[str]]
-    filters: NotRequired[list[Filter | FilterDict]]
-    order_by: NotRequired[list[OrderBy | OrderByDict]]
+    filters: NotRequired[list[FilterDict]]
+    order_by: NotRequired[list[OrderByDict]]

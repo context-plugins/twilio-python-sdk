@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.studio_v1_flow_engagement_step_step_context import StudioV1FlowEngagementStepStepContext
 from ..server.server import Server
@@ -29,16 +31,19 @@ class StudioV1StepContext:
             flow_sid: The SID of the Flow with the Step to fetch.
             engagement_sid: The SID of the Engagement with the Step to fetch.
             step_sid: The SID of the Step to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_step_context(
-            flow_sid, engagement_sid, step_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_step_context(
+                flow_sid, engagement_sid, step_sid, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> StudioV1StepContextWithRawResponse:
@@ -58,18 +63,19 @@ class AsyncStudioV1StepContext:
             flow_sid: The SID of the Flow with the Step to fetch.
             engagement_sid: The SID of the Engagement with the Step to fetch.
             step_sid: The SID of the Step to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_step_context(
                 flow_sid, engagement_sid, step_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncStudioV1StepContextWithRawResponse:
@@ -86,7 +92,8 @@ class StudioV1StepContextWithRawResponse(SecuredRawResponse[RawClient, Server, A
             flow_sid: The SID of the Flow with the Step to fetch.
             engagement_sid: The SID of the Engagement with the Step to fetch.
             step_sid: The SID of the Step to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -117,7 +124,8 @@ class AsyncStudioV1StepContextWithRawResponse(SecuredRawResponse[AsyncRawClient,
             flow_sid: The SID of the Flow with the Step to fetch.
             engagement_sid: The SID of the Engagement with the Step to fetch.
             step_sid: The SID of the Step to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -132,7 +140,7 @@ class AsyncStudioV1StepContextWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str]("StepSid", step_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowEngagementStepStepContext],
+            decoder=async_json_decoder[StudioV1FlowEngagementStepStepContext],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

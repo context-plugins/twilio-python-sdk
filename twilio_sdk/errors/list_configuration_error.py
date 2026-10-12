@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Final, TypeAlias
 
-from ..core import ErrorMapper, HttpResponse, RawError, decode_json
+from ..core import ErrorMapper, RawError, decode_json
 from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
 
 ListConfigurationErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
@@ -11,12 +11,12 @@ ListConfigurationErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408E
 
 @dataclass(frozen=True, slots=True)
 class _ListConfigurationError:
-    def map(self, response: HttpResponse) -> ListConfigurationErrorBody:
-        match response.status_code:
+    def map(self, status_code: int, content: bytes) -> ListConfigurationErrorBody:
+        match status_code:
             case 400 | 404 | 429 | 500 | 503:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](response)
+                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
             case _:
-                return RawError(response)
+                return RawError(status_code, content)
 
 
 list_configuration_error_mapper: Final[ErrorMapper[ListConfigurationErrorBody]] = _ListConfigurationError()

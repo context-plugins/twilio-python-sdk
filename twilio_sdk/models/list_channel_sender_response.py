@@ -13,5 +13,5 @@ class ListChannelSenderResponse(SdkBaseModel):
 
 
 class ListChannelSenderResponseDict(TypedDict):
-    senders: NotRequired[list[MessagingV1ServiceChannelSender | MessagingV1ServiceChannelSenderDict]]
-    meta: NotRequired[Meta | MetaDict]
+    senders: NotRequired[list[MessagingV1ServiceChannelSenderDict]]
+    meta: NotRequired[MetaDict]

@@ -13,5 +13,5 @@ class ListServiceResponse4(SdkBaseModel):
 
 
 class ListServiceResponse4Dict(TypedDict):
-    services: NotRequired[list[SyncV1Service | SyncV1ServiceDict]]
-    meta: NotRequired[Meta | MetaDict]
+    services: NotRequired[list[SyncV1ServiceDict]]
+    meta: NotRequired[MetaDict]

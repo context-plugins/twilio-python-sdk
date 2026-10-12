@@ -5,8 +5,8 @@ from typing import Literal
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
-from .enums.event import EventOrStr
+from ..core import SdkBaseModel
+from .enums.event import Event, EventOrStr
 
 
 class AppleTypingIndicatorRequest(SdkBaseModel):
@@ -21,13 +21,13 @@ class AppleTypingIndicatorRequest(SdkBaseModel):
     to: str
     """The Apple Messages for Business identifier of the recipient (customer)."""
 
-    event: Optional[EventOrStr] = UNSET
+    event: EventOrStr = Event.START
     """The type of typing event. "START" indicates the agent began typing, "END" indicates the agent stopped typing.
     Defaults to "START"."""
 
 
 class AppleTypingIndicatorRequestDict(TypedDict):
-    channel: NotRequired[Literal["APPLE"]]
+    channel: Literal["APPLE"]
     from_: str
     to: str
     event: NotRequired[EventOrStr]

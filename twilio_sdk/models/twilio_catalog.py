@@ -23,5 +23,5 @@ class TwilioCatalogDict(TypedDict):
     body: str
     subtitle: NotRequired[str]
     id: NotRequired[str]
-    items: NotRequired[list[CatalogItem | CatalogItemDict]]
+    items: NotRequired[list[CatalogItemDict]]
     dynamic_items: NotRequired[str]

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 from .ice_server import IceServer, IceServerDict
 
 
@@ -18,7 +18,7 @@ class ApiV2010AccountToken(SdkBaseModel):
     """The date and time in GMT that the resource was last updated specified in `RFC 2822
     <https://www.ietf.org/rfc/rfc2822.txt>`__ format."""
 
-    ice_servers: Optional[list[IceServer | None]] = UNSET
+    ice_servers: OptionalNullable[list[IceServer]] = UNSET
     """An array representing the ephemeral credentials and the STUN and TURN server URIs."""
 
     password: OptionalNullable[str] = UNSET
@@ -35,7 +35,7 @@ class ApiV2010AccountTokenDict(TypedDict):
     account_sid: NotRequired[str | None]
     date_created: NotRequired[str | None]
     date_updated: NotRequired[str | None]
-    ice_servers: NotRequired[list[IceServer | IceServerDict | None]]
+    ice_servers: NotRequired[list[IceServerDict] | None]
     password: NotRequired[str | None]
     ttl: NotRequired[str | None]
     username: NotRequired[str | None]

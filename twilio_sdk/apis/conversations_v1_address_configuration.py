@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_configuration_address import ConversationsV1ConfigurationAddress
 from ..models.enums.configuration_address_enum_auto_creation_type import ConfigurationAddressEnumAutoCreationTypeOrStr
@@ -65,28 +68,31 @@ class ConversationsV1AddressConfiguration:
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
             address_country: An ISO 3166-1 alpha-2n country code which the address belongs to. This is currently only
                 applicable to short code addresses.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_configuration_address(
-            type_,
-            address,
-            friendly_name=friendly_name,
-            auto_creation_enabled=auto_creation_enabled,
-            auto_creation_type=auto_creation_type,
-            auto_creation_conversation_service_sid=auto_creation_conversation_service_sid,
-            auto_creation_webhook_url=auto_creation_webhook_url,
-            auto_creation_webhook_method=auto_creation_webhook_method,
-            auto_creation_webhook_filters=auto_creation_webhook_filters,
-            auto_creation_studio_flow_sid=auto_creation_studio_flow_sid,
-            auto_creation_studio_retry_count=auto_creation_studio_retry_count,
-            address_country=address_country,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_configuration_address(
+                type_,
+                address,
+                friendly_name=friendly_name,
+                auto_creation_enabled=auto_creation_enabled,
+                auto_creation_type=auto_creation_type,
+                auto_creation_conversation_service_sid=auto_creation_conversation_service_sid,
+                auto_creation_webhook_url=auto_creation_webhook_url,
+                auto_creation_webhook_method=auto_creation_webhook_method,
+                auto_creation_webhook_filters=auto_creation_webhook_filters,
+                auto_creation_studio_flow_sid=auto_creation_studio_flow_sid,
+                auto_creation_studio_retry_count=auto_creation_studio_retry_count,
+                address_country=address_country,
+                request_options=request_options,
+            ),
+        )
 
     def delete_configuration_address(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove an existing address configuration
@@ -94,14 +100,15 @@ class ConversationsV1AddressConfiguration:
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_configuration_address(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_configuration_address(sid, request_options=request_options))
 
     def fetch_configuration_address(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -111,14 +118,15 @@ class ConversationsV1AddressConfiguration:
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_configuration_address(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_configuration_address(sid, request_options=request_options))
 
     def list_configuration_address(
         self,
@@ -136,16 +144,19 @@ class ConversationsV1AddressConfiguration:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_configuration_address(
-            type_=type_, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_configuration_address(
+                type_=type_, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_configuration_address(
         self,
@@ -180,26 +191,29 @@ class ConversationsV1AddressConfiguration:
                 ``onParticipantAdded``, ``onParticipantUpdated``, ``onParticipantRemoved``, ``onDeliveryUpdated``
             auto_creation_studio_flow_sid: For type ``studio``, the studio flow SID where the webhook should be sent to.
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_configuration_address(
-            sid,
-            friendly_name=friendly_name,
-            auto_creation_enabled=auto_creation_enabled,
-            auto_creation_type=auto_creation_type,
-            auto_creation_conversation_service_sid=auto_creation_conversation_service_sid,
-            auto_creation_webhook_url=auto_creation_webhook_url,
-            auto_creation_webhook_method=auto_creation_webhook_method,
-            auto_creation_webhook_filters=auto_creation_webhook_filters,
-            auto_creation_studio_flow_sid=auto_creation_studio_flow_sid,
-            auto_creation_studio_retry_count=auto_creation_studio_retry_count,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_configuration_address(
+                sid,
+                friendly_name=friendly_name,
+                auto_creation_enabled=auto_creation_enabled,
+                auto_creation_type=auto_creation_type,
+                auto_creation_conversation_service_sid=auto_creation_conversation_service_sid,
+                auto_creation_webhook_url=auto_creation_webhook_url,
+                auto_creation_webhook_method=auto_creation_webhook_method,
+                auto_creation_webhook_filters=auto_creation_webhook_filters,
+                auto_creation_studio_flow_sid=auto_creation_studio_flow_sid,
+                auto_creation_studio_retry_count=auto_creation_studio_retry_count,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1AddressConfigurationWithRawResponse:
@@ -247,14 +261,15 @@ class AsyncConversationsV1AddressConfiguration:
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
             address_country: An ISO 3166-1 alpha-2n country code which the address belongs to. This is currently only
                 applicable to short code addresses.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_configuration_address(
                 type_,
                 address,
@@ -269,8 +284,8 @@ class AsyncConversationsV1AddressConfiguration:
                 auto_creation_studio_retry_count=auto_creation_studio_retry_count,
                 address_country=address_country,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_configuration_address(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -280,16 +295,15 @@ class AsyncConversationsV1AddressConfiguration:
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_configuration_address(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_configuration_address(sid, request_options=request_options))
 
     async def fetch_configuration_address(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -299,16 +313,15 @@ class AsyncConversationsV1AddressConfiguration:
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_configuration_address(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_configuration_address(sid, request_options=request_options))
 
     async def list_configuration_address(
         self,
@@ -326,18 +339,19 @@ class AsyncConversationsV1AddressConfiguration:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_configuration_address(
                 type_=type_, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_configuration_address(
         self,
@@ -372,14 +386,15 @@ class AsyncConversationsV1AddressConfiguration:
                 ``onParticipantAdded``, ``onParticipantUpdated``, ``onParticipantRemoved``, ``onDeliveryUpdated``
             auto_creation_studio_flow_sid: For type ``studio``, the studio flow SID where the webhook should be sent to.
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_configuration_address(
                 sid,
                 friendly_name=friendly_name,
@@ -392,8 +407,8 @@ class AsyncConversationsV1AddressConfiguration:
                 auto_creation_studio_flow_sid=auto_creation_studio_flow_sid,
                 auto_creation_studio_retry_count=auto_creation_studio_retry_count,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1AddressConfigurationWithRawResponse:
@@ -438,7 +453,8 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
             address_country: An ISO 3166-1 alpha-2n country code which the address belongs to. This is currently only
                 applicable to short code addresses.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -447,24 +463,20 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             url_template=self._server.default7("/v1/Configuration/Addresses"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
-                    param[str]("Address", address),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
-                    param[ConfigurationAddressEnumAutoCreationTypeOrStr | None](
-                        "AutoCreation.Type", auto_creation_type
-                    ),
-                    param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
-                    param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
-                    param[ConfigurationAddressEnumMethodOrStr | None](
-                        "AutoCreation.WebhookMethod", auto_creation_webhook_method
-                    ),
-                    param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
-                    param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
-                    param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
-                    param[str | None]("AddressCountry", address_country),
-                ],
+                param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
+                param[str]("Address", address),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
+                param[ConfigurationAddressEnumAutoCreationTypeOrStr | None]("AutoCreation.Type", auto_creation_type),
+                param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
+                param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
+                param[ConfigurationAddressEnumMethodOrStr | None](
+                    "AutoCreation.WebhookMethod", auto_creation_webhook_method
+                ),
+                param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
+                param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
+                param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
+                param[str | None]("AddressCountry", address_country),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConfigurationAddress],
@@ -480,7 +492,8 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -503,7 +516,8 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -533,7 +547,8 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -585,7 +600,8 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
                 ``onParticipantAdded``, ``onParticipantUpdated``, ``onParticipantRemoved``, ``onDeliveryUpdated``
             auto_creation_studio_flow_sid: For type ``studio``, the studio flow SID where the webhook should be sent to.
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -595,21 +611,17 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
-                    param[ConfigurationAddressEnumAutoCreationTypeOrStr | None](
-                        "AutoCreation.Type", auto_creation_type
-                    ),
-                    param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
-                    param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
-                    param[ConfigurationAddressEnumMethodOrStr | None](
-                        "AutoCreation.WebhookMethod", auto_creation_webhook_method
-                    ),
-                    param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
-                    param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
-                    param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
+                param[ConfigurationAddressEnumAutoCreationTypeOrStr | None]("AutoCreation.Type", auto_creation_type),
+                param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
+                param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
+                param[ConfigurationAddressEnumMethodOrStr | None](
+                    "AutoCreation.WebhookMethod", auto_creation_webhook_method
+                ),
+                param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
+                param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
+                param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConfigurationAddress],
@@ -658,7 +670,8 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
             address_country: An ISO 3166-1 alpha-2n country code which the address belongs to. This is currently only
                 applicable to short code addresses.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -667,27 +680,23 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             url_template=self._server.default7("/v1/Configuration/Addresses"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
-                    param[str]("Address", address),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
-                    param[ConfigurationAddressEnumAutoCreationTypeOrStr | None](
-                        "AutoCreation.Type", auto_creation_type
-                    ),
-                    param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
-                    param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
-                    param[ConfigurationAddressEnumMethodOrStr | None](
-                        "AutoCreation.WebhookMethod", auto_creation_webhook_method
-                    ),
-                    param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
-                    param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
-                    param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
-                    param[str | None]("AddressCountry", address_country),
-                ],
+                param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
+                param[str]("Address", address),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
+                param[ConfigurationAddressEnumAutoCreationTypeOrStr | None]("AutoCreation.Type", auto_creation_type),
+                param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
+                param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
+                param[ConfigurationAddressEnumMethodOrStr | None](
+                    "AutoCreation.WebhookMethod", auto_creation_webhook_method
+                ),
+                param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
+                param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
+                param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
+                param[str | None]("AddressCountry", address_country),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConfigurationAddress],
+            decoder=async_json_decoder[ConversationsV1ConfigurationAddress],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -700,7 +709,8 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -710,7 +720,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -723,7 +733,8 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         Args:
             sid: The SID of the Address Configuration resource. This value can be either the ``sid`` or the ``address``
                 of the configuration
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -732,7 +743,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConfigurationAddress],
+            decoder=async_json_decoder[ConversationsV1ConfigurationAddress],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -753,7 +764,8 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -767,7 +779,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConfigurationAddressResponse],
+            decoder=async_json_decoder[ListConfigurationAddressResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -805,7 +817,8 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
                 ``onParticipantAdded``, ``onParticipantUpdated``, ``onParticipantRemoved``, ``onDeliveryUpdated``
             auto_creation_studio_flow_sid: For type ``studio``, the studio flow SID where the webhook should be sent to.
             auto_creation_studio_retry_count: For type ``studio``, number of times to retry the webhook request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -815,24 +828,20 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
-                    param[ConfigurationAddressEnumAutoCreationTypeOrStr | None](
-                        "AutoCreation.Type", auto_creation_type
-                    ),
-                    param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
-                    param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
-                    param[ConfigurationAddressEnumMethodOrStr | None](
-                        "AutoCreation.WebhookMethod", auto_creation_webhook_method
-                    ),
-                    param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
-                    param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
-                    param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("AutoCreation.Enabled", auto_creation_enabled),
+                param[ConfigurationAddressEnumAutoCreationTypeOrStr | None]("AutoCreation.Type", auto_creation_type),
+                param[str | None]("AutoCreation.ConversationServiceSid", auto_creation_conversation_service_sid),
+                param[str | None]("AutoCreation.WebhookUrl", auto_creation_webhook_url),
+                param[ConfigurationAddressEnumMethodOrStr | None](
+                    "AutoCreation.WebhookMethod", auto_creation_webhook_method
+                ),
+                param[list[str] | None]("AutoCreation.WebhookFilters", auto_creation_webhook_filters),
+                param[str | None]("AutoCreation.StudioFlowSid", auto_creation_studio_flow_sid),
+                param[int | None]("AutoCreation.StudioRetryCount", auto_creation_studio_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConfigurationAddress],
+            decoder=async_json_decoder[ConversationsV1ConfigurationAddress],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

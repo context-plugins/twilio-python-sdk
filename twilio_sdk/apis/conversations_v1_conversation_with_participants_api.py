@@ -11,10 +11,12 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_conversation_with_participants import ConversationsV1ConversationWithParticipants
 from ..models.conversations_v1_service_service_conversation_with_participants import (
@@ -77,29 +79,32 @@ class ConversationsV1ConversationWithParticipantsApi:
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_conversation_with_participants(
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            unique_name=unique_name,
-            date_created=date_created,
-            date_updated=date_updated,
-            messaging_service_sid=messaging_service_sid,
-            attributes=attributes,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            participant=participant,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_conversation_with_participants(
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                unique_name=unique_name,
+                date_created=date_created,
+                date_updated=date_updated,
+                messaging_service_sid=messaging_service_sid,
+                attributes=attributes,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                participant=participant,
+                request_options=request_options,
+            ),
+        )
 
     def create_service_conversation_with_participants(
         self,
@@ -150,30 +155,33 @@ class ConversationsV1ConversationWithParticipantsApi:
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_conversation_with_participants(
-            chat_service_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            unique_name=unique_name,
-            date_created=date_created,
-            date_updated=date_updated,
-            messaging_service_sid=messaging_service_sid,
-            attributes=attributes,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            participant=participant,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_conversation_with_participants(
+                chat_service_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                unique_name=unique_name,
+                date_created=date_created,
+                date_updated=date_updated,
+                messaging_service_sid=messaging_service_sid,
+                attributes=attributes,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                participant=participant,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1ConversationWithParticipantsApiWithRawResponse:
@@ -231,14 +239,15 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_conversation_with_participants(
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 friendly_name=friendly_name,
@@ -254,8 +263,8 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
                 bindings_email_name=bindings_email_name,
                 participant=participant,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_service_conversation_with_participants(
         self,
@@ -306,14 +315,15 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_conversation_with_participants(
                 chat_service_sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -330,8 +340,8 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
                 bindings_email_name=bindings_email_name,
                 participant=participant,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse:
@@ -384,7 +394,8 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -396,20 +407,18 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ConversationWithParticipantsEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                    param[list[str] | None]("Participant", participant),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ConversationWithParticipantsEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
+                param[list[str] | None]("Participant", participant),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConversationWithParticipants],
@@ -466,7 +475,8 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -479,20 +489,18 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ServiceConversationWithParticipantsEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                    param[list[str] | None]("Participant", participant),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ServiceConversationWithParticipantsEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
+                param[list[str] | None]("Participant", participant),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversationWithParticipants],
@@ -549,7 +557,8 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -561,23 +570,21 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ConversationWithParticipantsEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                    param[list[str] | None]("Participant", participant),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ConversationWithParticipantsEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
+                param[list[str] | None]("Participant", participant),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationWithParticipants],
+            decoder=async_json_decoder[ConversationsV1ConversationWithParticipants],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -631,7 +638,8 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
                 as parameters in `Participant Resource
                 <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__. The maximum number
                 of participants that can be added in a single request is 10.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -644,23 +652,21 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ServiceConversationWithParticipantsEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                    param[list[str] | None]("Participant", participant),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ServiceConversationWithParticipantsEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
+                param[list[str] | None]("Participant", participant),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationWithParticipants],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationWithParticipants],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

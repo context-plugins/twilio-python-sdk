@@ -19,4 +19,4 @@ class ErrorRelayData(SdkBaseModel):
 class ErrorRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    error: ErrorEvent | ErrorEventDict
+    error: ErrorEventDict

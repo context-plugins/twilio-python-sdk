@@ -13,5 +13,5 @@ class ListSyncStreamResponse(SdkBaseModel):
 
 
 class ListSyncStreamResponseDict(TypedDict):
-    streams: NotRequired[list[SyncV1ServiceSyncStream | SyncV1ServiceSyncStreamDict]]
-    meta: NotRequired[Meta | MetaDict]
+    streams: NotRequired[list[SyncV1ServiceSyncStreamDict]]
+    meta: NotRequired[MetaDict]

@@ -29,7 +29,7 @@ class TaskrouterV1WorkspaceTaskQueue(SdkBaseModel):
     friendly_name: OptionalNullable[str] = UNSET
     """The string that you assigned to describe the resource."""
 
-    max_reserved_workers: Optional[int] = UNSET
+    max_reserved_workers: int = 0
     """The maximum number of Workers to reserve for the assignment of a task in the queue. Can be an integer between 1
     and 50, inclusive and defaults to 1."""
 

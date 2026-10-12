@@ -13,5 +13,5 @@ class ListMetricResponse(SdkBaseModel):
 
 
 class ListMetricResponseDict(TypedDict):
-    metrics: NotRequired[list[InsightsV1CallMetric | InsightsV1CallMetricDict]]
-    meta: NotRequired[Meta | MetaDict]
+    metrics: NotRequired[list[InsightsV1CallMetricDict]]
+    meta: NotRequired[MetaDict]

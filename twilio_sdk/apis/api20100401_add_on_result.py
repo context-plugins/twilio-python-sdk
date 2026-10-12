@@ -10,10 +10,13 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_recording_recording_add_on_result import ApiV2010AccountRecordingRecordingAddOnResult
 from ..models.list_recording_add_on_result_response import ListRecordingAddOnResultResponse
@@ -34,16 +37,19 @@ class Api20100401AddOnResult:
                 Recording AddOnResult resources to delete.
             reference_sid: The SID of the recording to which the result to delete belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_recording_add_on_result(
-            account_sid, reference_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_recording_add_on_result(
+                account_sid, reference_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_recording_add_on_result(
         self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -55,16 +61,19 @@ class Api20100401AddOnResult:
                 Recording AddOnResult resource to fetch.
             reference_sid: The SID of the recording to which the result to fetch belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_recording_add_on_result(
-            account_sid, reference_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_recording_add_on_result(
+                account_sid, reference_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_recording_add_on_result(
         self,
@@ -85,21 +94,24 @@ class Api20100401AddOnResult:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_recording_add_on_result(
-            account_sid,
-            reference_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_recording_add_on_result(
+                account_sid,
+                reference_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401AddOnResultWithRawResponse:
@@ -120,18 +132,19 @@ class AsyncApi20100401AddOnResult:
                 Recording AddOnResult resources to delete.
             reference_sid: The SID of the recording to which the result to delete belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_recording_add_on_result(
                 account_sid, reference_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_recording_add_on_result(
         self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -143,18 +156,19 @@ class AsyncApi20100401AddOnResult:
                 Recording AddOnResult resource to fetch.
             reference_sid: The SID of the recording to which the result to fetch belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_recording_add_on_result(
                 account_sid, reference_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_recording_add_on_result(
         self,
@@ -175,14 +189,15 @@ class AsyncApi20100401AddOnResult:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_recording_add_on_result(
                 account_sid,
                 reference_sid,
@@ -190,8 +205,8 @@ class AsyncApi20100401AddOnResult:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401AddOnResultWithRawResponse:
@@ -209,7 +224,8 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
                 Recording AddOnResult resources to delete.
             reference_sid: The SID of the recording to which the result to delete belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -238,7 +254,8 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
                 Recording AddOnResult resource to fetch.
             reference_sid: The SID of the recording to which the result to fetch belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -275,7 +292,8 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -308,7 +326,8 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 Recording AddOnResult resources to delete.
             reference_sid: The SID of the recording to which the result to delete belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,7 +341,7 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -337,7 +356,8 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 Recording AddOnResult resource to fetch.
             reference_sid: The SID of the recording to which the result to fetch belongs.
             sid: The Twilio-provided string that uniquely identifies the Recording AddOnResult resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -350,7 +370,7 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str]("AccountSid", account_sid), param[str]("ReferenceSid", reference_sid), param[str]("Sid", sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountRecordingRecordingAddOnResult],
+            decoder=async_json_decoder[ApiV2010AccountRecordingRecordingAddOnResult],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -374,7 +394,8 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -390,7 +411,7 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRecordingAddOnResultResponse],
+            decoder=async_json_decoder[ListRecordingAddOnResultResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

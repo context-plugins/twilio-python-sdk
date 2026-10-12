@@ -13,5 +13,5 @@ class ListPluginReleaseResponse(SdkBaseModel):
 
 
 class ListPluginReleaseResponseDict(TypedDict):
-    releases: NotRequired[list[FlexV1PluginRelease | FlexV1PluginReleaseDict]]
-    meta: NotRequired[Meta | MetaDict]
+    releases: NotRequired[list[FlexV1PluginReleaseDict]]
+    meta: NotRequired[MetaDict]

@@ -30,11 +30,4 @@ class ListSipAuthCallsCredentialListMappingResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    contents: NotRequired[
-        list[
-            (
-                ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMapping
-                | ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMappingDict
-            )
-        ]
-    ]
+    contents: NotRequired[list[ApiV2010AccountSipSipDomainSipAuthSipAuthCallsSipAuthCallsCredentialListMappingDict]]

@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.room_transcriptions_enum_status import RoomTranscriptionsEnumStatusOrStr
 from ..models.list_room_transcriptions_response import ListRoomTranscriptionsResponse
@@ -34,16 +36,19 @@ class VideoV1Transcriptions:
         Args:
             room_sid: The SID of the room new transcriptions resource to be created.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_room_transcriptions(
-            room_sid, configuration=configuration, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_room_transcriptions(
+                room_sid, configuration=configuration, request_options=request_options
+            ),
+        )
 
     def fetch_room_transcriptions(
         self, room_sid: str, ttid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -53,16 +58,17 @@ class VideoV1Transcriptions:
         Args:
             room_sid: The SID of the room with the transcriptions resource to fetch.
             ttid: The Twilio type id of the transcriptions resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_room_transcriptions(
-            room_sid, ttid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_room_transcriptions(room_sid, ttid, request_options=request_options)
+        )
 
     def list_room_transcriptions(
         self,
@@ -80,16 +86,19 @@ class VideoV1Transcriptions:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_room_transcriptions(
-            room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_room_transcriptions(
+                room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_room_transcriptions(
         self,
@@ -107,16 +116,19 @@ class VideoV1Transcriptions:
             ttid: The Twilio type id of the transcriptions resource to update.
             status: The status of the transcriptions resource.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_room_transcriptions(
-            room_sid, ttid, status=status, configuration=configuration, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_room_transcriptions(
+                room_sid, ttid, status=status, configuration=configuration, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1TranscriptionsWithRawResponse:
@@ -135,18 +147,19 @@ class AsyncVideoV1Transcriptions:
         Args:
             room_sid: The SID of the room new transcriptions resource to be created.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_room_transcriptions(
                 room_sid, configuration=configuration, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_room_transcriptions(
         self, room_sid: str, ttid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -156,16 +169,17 @@ class AsyncVideoV1Transcriptions:
         Args:
             room_sid: The SID of the room with the transcriptions resource to fetch.
             ttid: The Twilio type id of the transcriptions resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_room_transcriptions(room_sid, ttid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_room_transcriptions(
         self,
@@ -183,18 +197,19 @@ class AsyncVideoV1Transcriptions:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_room_transcriptions(
                 room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_room_transcriptions(
         self,
@@ -212,18 +227,19 @@ class AsyncVideoV1Transcriptions:
             ttid: The Twilio type id of the transcriptions resource to update.
             status: The status of the transcriptions resource.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_room_transcriptions(
                 room_sid, ttid, status=status, configuration=configuration, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1TranscriptionsWithRawResponse:
@@ -239,7 +255,8 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
         Args:
             room_sid: The SID of the room new transcriptions resource to be created.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -248,7 +265,7 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Configuration", configuration)]),
+            body=form_body(param[Any | None]("Configuration", configuration)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
@@ -263,7 +280,8 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
         Args:
             room_sid: The SID of the room with the transcriptions resource to fetch.
             ttid: The Twilio type id of the transcriptions resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -293,7 +311,8 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -328,7 +347,8 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             ttid: The Twilio type id of the transcriptions resource to update.
             status: The status of the transcriptions resource.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -338,10 +358,8 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
-                    param[Any | None]("Configuration", configuration),
-                ],
+                param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
+                param[Any | None]("Configuration", configuration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomTranscriptions],
@@ -359,7 +377,8 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
         Args:
             room_sid: The SID of the room new transcriptions resource to be created.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -368,9 +387,9 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Configuration", configuration)]),
+            body=form_body(param[Any | None]("Configuration", configuration)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomTranscriptions],
+            decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -383,7 +402,8 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
         Args:
             room_sid: The SID of the room with the transcriptions resource to fetch.
             ttid: The Twilio type id of the transcriptions resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -392,7 +412,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomTranscriptions],
+            decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -413,7 +433,8 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -427,7 +448,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRoomTranscriptionsResponse],
+            decoder=async_json_decoder[ListRoomTranscriptionsResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -448,7 +469,8 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             ttid: The Twilio type id of the transcriptions resource to update.
             status: The status of the transcriptions resource.
             configuration: A collection of properties that describe transcription behaviour.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -458,13 +480,11 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
-                    param[Any | None]("Configuration", configuration),
-                ],
+                param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
+                param[Any | None]("Configuration", configuration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomTranscriptions],
+            decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

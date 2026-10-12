@@ -33,7 +33,7 @@ class VideoV1CompositionHook(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """The unique string that we created to identify the CompositionHook resource."""
 
-    audio_sources: Optional[list[str | None]] = UNSET
+    audio_sources: OptionalNullable[list[str]] = UNSET
     """The array of track names to include in the compositions created by the composition hook. A composition triggered
     by the composition hook includes all audio sources specified in ``audio_sources`` except those specified in
     ``audio_sources_excluded``. The track names in this property can include an asterisk as a wild card character, which
@@ -41,7 +41,7 @@ class VideoV1CompositionHook(SdkBaseModel):
     as ``studentTeam``. Please, be aware that either video_layout or audio_sources have to be provided to get a valid
     creation request"""
 
-    audio_sources_excluded: Optional[list[str | None]] = UNSET
+    audio_sources_excluded: OptionalNullable[list[str]] = UNSET
     """The array of track names to exclude from the compositions created by the composition hook. A composition
     triggered by the composition hook includes all audio sources specified in ``audio_sources`` except for those
     specified in ``audio_sources_excluded``. The track names in this property can include an asterisk as a wild card
@@ -88,8 +88,8 @@ class VideoV1CompositionHookDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     sid: NotRequired[str | None]
-    audio_sources: NotRequired[list[str | None]]
-    audio_sources_excluded: NotRequired[list[str | None]]
+    audio_sources: NotRequired[list[str] | None]
+    audio_sources_excluded: NotRequired[list[str] | None]
     video_layout: NotRequired[Any | None]
     resolution: NotRequired[str | None]
     trim: NotRequired[bool | None]

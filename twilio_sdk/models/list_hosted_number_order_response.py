@@ -13,5 +13,5 @@ class ListHostedNumberOrderResponse(SdkBaseModel):
 
 
 class ListHostedNumberOrderResponseDict(TypedDict):
-    items: NotRequired[list[NumbersV2HostedNumberOrder | NumbersV2HostedNumberOrderDict]]
-    meta: NotRequired[Meta | MetaDict]
+    items: NotRequired[list[NumbersV2HostedNumberOrderDict]]
+    meta: NotRequired[MetaDict]

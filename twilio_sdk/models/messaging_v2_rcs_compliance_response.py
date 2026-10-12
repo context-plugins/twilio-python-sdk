@@ -22,4 +22,4 @@ class MessagingV2RcsComplianceResponse(SdkBaseModel):
 
 class MessagingV2RcsComplianceResponseDict(TypedDict):
     registration_sid: str
-    countries: NotRequired[list[MessagingV2RcsComplianceCountryResponse | MessagingV2RcsComplianceCountryResponseDict]]
+    countries: NotRequired[list[MessagingV2RcsComplianceCountryResponseDict]]

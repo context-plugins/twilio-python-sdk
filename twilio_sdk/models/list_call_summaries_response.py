@@ -13,5 +13,5 @@ class ListCallSummariesResponse(SdkBaseModel):
 
 
 class ListCallSummariesResponseDict(TypedDict):
-    call_summaries: NotRequired[list[InsightsV1CallSummaries | InsightsV1CallSummariesDict]]
-    meta: NotRequired[Meta | MetaDict]
+    call_summaries: NotRequired[list[InsightsV1CallSummariesDict]]
+    meta: NotRequired[MetaDict]

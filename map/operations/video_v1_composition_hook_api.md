@@ -11,9 +11,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /v1/CompositionHooks`
 - **Auth**: `account_sid_auth_token`
 - **Server**: `default6`
-- **Signature**: `def create_composition_hook(friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format: CompositionHookEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def create_composition_hook(friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionHookEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `friendly_name`
-- **Params**: `friendly_name` — form field `FriendlyName` · `enabled` — form field `Enabled` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `resolution` — form field `Resolution` · `format` — form field `Format` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod` · `trim` — form field `Trim`
+- **Params**: `friendly_name` — form field `FriendlyName` · `enabled` — form field `Enabled` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `resolution` — form field `Resolution` · `format_` — form field `Format` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod` · `trim` — form field `Trim`
 - **Returns (parsed)**: `VideoV1CompositionHook`
 - **Returns (raw)**: `ApiResult[VideoV1CompositionHook, RawError]`
 - **Error**: `RawError` — **Case B**
@@ -72,9 +72,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /v1/CompositionHooks/{Sid}`
 - **Auth**: `account_sid_auth_token`
 - **Server**: `default6`
-- **Signature**: `def update_composition_hook(sid: str, friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, trim: bool | None = None, format: CompositionHookEnumFormatOrStr | None = None, resolution: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_composition_hook(sid: str, friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, trim: bool | None = None, format_: CompositionHookEnumFormatOrStr | None = None, resolution: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`, `friendly_name`
-- **Params**: `sid` — path `Sid` · `friendly_name` — form field `FriendlyName` · `enabled` — form field `Enabled` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `trim` — form field `Trim` · `format` — form field `Format` · `resolution` — form field `Resolution` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod`
+- **Params**: `sid` — path `Sid` · `friendly_name` — form field `FriendlyName` · `enabled` — form field `Enabled` · `video_layout` — form field `VideoLayout` · `audio_sources` — form field `AudioSources` · `audio_sources_excluded` — form field `AudioSourcesExcluded` · `trim` — form field `Trim` · `format_` — form field `Format` · `resolution` — form field `Resolution` · `status_callback` — form field `StatusCallback` · `status_callback_method` — form field `StatusCallbackMethod`
 - **Returns (parsed)**: `VideoV1CompositionHook`
 - **Returns (raw)**: `ApiResult[VideoV1CompositionHook, RawError]`
 - **Error**: `RawError` — **Case B**

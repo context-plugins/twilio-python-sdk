@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_configuration import FlexV1Configuration
 from ..server.server import Server
@@ -31,16 +33,17 @@ class FlexV1ConfigurationApi:
 
         Args:
             ui_version: The Pinned UI version of the Configuration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_configuration3(
-            ui_version=ui_version, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_configuration3(ui_version=ui_version, request_options=request_options)
+        )
 
     def update_configuration3(
         self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
@@ -49,14 +52,15 @@ class FlexV1ConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_configuration3(body=body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_configuration3(body=body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> FlexV1ConfigurationApiWithRawResponse:
@@ -74,16 +78,17 @@ class AsyncFlexV1ConfigurationApi:
 
         Args:
             ui_version: The Pinned UI version of the Configuration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_configuration3(ui_version=ui_version, request_options=request_options)
-        ).unwrap()
+        )
 
     async def update_configuration3(
         self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
@@ -92,16 +97,15 @@ class AsyncFlexV1ConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.update_configuration3(body=body, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.update_configuration3(body=body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncFlexV1ConfigurationApiWithRawResponse:
@@ -116,7 +120,8 @@ class FlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClient, Server
 
         Args:
             ui_version: The Pinned UI version of the Configuration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -137,7 +142,8 @@ class FlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClient, Server
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -161,7 +167,8 @@ class AsyncFlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[AsyncRawClie
 
         Args:
             ui_version: The Pinned UI version of the Configuration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -170,7 +177,7 @@ class AsyncFlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default13("/v1/Configuration"),
             query_params=[param[str | None]("UiVersion", ui_version)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Configuration],
+            decoder=async_json_decoder[FlexV1Configuration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -182,7 +189,8 @@ class AsyncFlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[AsyncRawClie
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -192,7 +200,7 @@ class AsyncFlexV1ConfigurationApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Any | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Configuration],
+            decoder=async_json_decoder[FlexV1Configuration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

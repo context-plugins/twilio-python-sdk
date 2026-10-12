@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.trusthub_v1_compliance_inquiry import TrusthubV1ComplianceInquiry
 from ..server.server import Server
@@ -40,19 +42,22 @@ class TrusthubV1ComplianceInquiries:
             theme_set_id: Theme id for styling the inquiry form.
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_compliance_inquiry(
-            notification_email=notification_email,
-            theme_set_id=theme_set_id,
-            primary_profile_sid=primary_profile_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_compliance_inquiry(
+                notification_email=notification_email,
+                theme_set_id=theme_set_id,
+                primary_profile_sid=primary_profile_sid,
+                request_options=request_options,
+            ),
+        )
 
     def update_compliance_inquiry(
         self,
@@ -70,16 +75,19 @@ class TrusthubV1ComplianceInquiries:
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_compliance_inquiry(
-            customer_id, primary_profile_sid, theme_set_id=theme_set_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_compliance_inquiry(
+                customer_id, primary_profile_sid, theme_set_id=theme_set_id, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1ComplianceInquiriesWithRawResponse:
@@ -107,21 +115,22 @@ class AsyncTrusthubV1ComplianceInquiries:
             theme_set_id: Theme id for styling the inquiry form.
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_compliance_inquiry(
                 notification_email=notification_email,
                 theme_set_id=theme_set_id,
                 primary_profile_sid=primary_profile_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_compliance_inquiry(
         self,
@@ -139,18 +148,19 @@ class AsyncTrusthubV1ComplianceInquiries:
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_compliance_inquiry(
                 customer_id, primary_profile_sid, theme_set_id=theme_set_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1ComplianceInquiriesWithRawResponse:
@@ -175,7 +185,8 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             theme_set_id: Theme id for styling the inquiry form.
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -184,11 +195,9 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             url_template=self._server.default9("/v1/ComplianceInquiries/Customers/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[str | None]("ThemeSetId", theme_set_id),
-                    param[str | None]("PrimaryProfileSid", primary_profile_sid),
-                ],
+                param[str | None]("NotificationEmail", notification_email),
+                param[str | None]("ThemeSetId", theme_set_id),
+                param[str | None]("PrimaryProfileSid", primary_profile_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1ComplianceInquiry],
@@ -212,7 +221,8 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -222,7 +232,7 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             path_params=[param[str]("CustomerId", customer_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str]("PrimaryProfileSid", primary_profile_sid), param[str | None]("ThemeSetId", theme_set_id)]
+                param[str]("PrimaryProfileSid", primary_profile_sid), param[str | None]("ThemeSetId", theme_set_id)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1ComplianceInquiry],
@@ -249,7 +259,8 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             theme_set_id: Theme id for styling the inquiry form.
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -258,14 +269,12 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             url_template=self._server.default9("/v1/ComplianceInquiries/Customers/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[str | None]("ThemeSetId", theme_set_id),
-                    param[str | None]("PrimaryProfileSid", primary_profile_sid),
-                ],
+                param[str | None]("NotificationEmail", notification_email),
+                param[str | None]("ThemeSetId", theme_set_id),
+                param[str | None]("PrimaryProfileSid", primary_profile_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1ComplianceInquiry],
+            decoder=async_json_decoder[TrusthubV1ComplianceInquiry],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -286,7 +295,8 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             primary_profile_sid: The unique SID identifier of the Primary Customer Profile that should be used as a
                 parent. Only necessary when creating a secondary Customer Profile.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -296,10 +306,10 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             path_params=[param[str]("CustomerId", customer_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str]("PrimaryProfileSid", primary_profile_sid), param[str | None]("ThemeSetId", theme_set_id)]
+                param[str]("PrimaryProfileSid", primary_profile_sid), param[str | None]("ThemeSetId", theme_set_id)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1ComplianceInquiry],
+            decoder=async_json_decoder[TrusthubV1ComplianceInquiry],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

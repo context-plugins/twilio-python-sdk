@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_task_channel_response import ListTaskChannelResponse
 from ..models.taskrouter_v1_workspace_task_channel import TaskrouterV1WorkspaceTaskChannel
@@ -44,20 +47,23 @@ class TaskrouterV1TaskChannel:
                 ``sms``.
             channel_optimized_routing: Whether the Task Channel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_task_channel(
-            workspace_sid,
-            friendly_name,
-            unique_name,
-            channel_optimized_routing=channel_optimized_routing,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_task_channel(
+                workspace_sid,
+                friendly_name,
+                unique_name,
+                channel_optimized_routing=channel_optimized_routing,
+                request_options=request_options,
+            ),
+        )
 
     def delete_task_channel(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -67,14 +73,15 @@ class TaskrouterV1TaskChannel:
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to delete.
             sid: The SID of the Task Channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_task_channel(workspace_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_task_channel(workspace_sid, sid, request_options=request_options))
 
     def fetch_task_channel(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -84,14 +91,15 @@ class TaskrouterV1TaskChannel:
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to fetch.
             sid: The SID of the Task Channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_task_channel(workspace_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_task_channel(workspace_sid, sid, request_options=request_options))
 
     def list_task_channel(
         self,
@@ -109,16 +117,19 @@ class TaskrouterV1TaskChannel:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_task_channel(
-            workspace_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_task_channel(
+                workspace_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_task_channel(
         self,
@@ -138,20 +149,23 @@ class TaskrouterV1TaskChannel:
                 characters long.
             channel_optimized_routing: Whether the TaskChannel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_task_channel(
-            workspace_sid,
-            sid,
-            friendly_name=friendly_name,
-            channel_optimized_routing=channel_optimized_routing,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_task_channel(
+                workspace_sid,
+                sid,
+                friendly_name=friendly_name,
+                channel_optimized_routing=channel_optimized_routing,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1TaskChannelWithRawResponse:
@@ -181,22 +195,23 @@ class AsyncTaskrouterV1TaskChannel:
                 ``sms``.
             channel_optimized_routing: Whether the Task Channel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_task_channel(
                 workspace_sid,
                 friendly_name,
                 unique_name,
                 channel_optimized_routing=channel_optimized_routing,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_task_channel(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -206,16 +221,17 @@ class AsyncTaskrouterV1TaskChannel:
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to delete.
             sid: The SID of the Task Channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_task_channel(workspace_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_task_channel(
         self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -225,16 +241,17 @@ class AsyncTaskrouterV1TaskChannel:
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to fetch.
             sid: The SID of the Task Channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_task_channel(workspace_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_task_channel(
         self,
@@ -252,18 +269,19 @@ class AsyncTaskrouterV1TaskChannel:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_task_channel(
                 workspace_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_task_channel(
         self,
@@ -283,22 +301,23 @@ class AsyncTaskrouterV1TaskChannel:
                 characters long.
             channel_optimized_routing: Whether the TaskChannel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_task_channel(
                 workspace_sid,
                 sid,
                 friendly_name=friendly_name,
                 channel_optimized_routing=channel_optimized_routing,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1TaskChannelWithRawResponse:
@@ -325,7 +344,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
                 ``sms``.
             channel_optimized_routing: Whether the Task Channel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -335,11 +355,9 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("UniqueName", unique_name),
-                    param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("UniqueName", unique_name),
+                param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTaskChannel],
@@ -355,7 +373,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to delete.
             sid: The SID of the Task Channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -378,7 +397,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to fetch.
             sid: The SID of the Task Channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -408,7 +428,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -445,7 +466,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
                 characters long.
             channel_optimized_routing: Whether the TaskChannel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -455,10 +477,8 @@ class TaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[RawClient, Serve
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTaskChannel],
@@ -487,7 +507,8 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
                 ``sms``.
             channel_optimized_routing: Whether the Task Channel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -497,14 +518,12 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("UniqueName", unique_name),
-                    param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("UniqueName", unique_name),
+                param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskChannel],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskChannel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -517,7 +536,8 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to delete.
             sid: The SID of the Task Channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -527,7 +547,7 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -540,7 +560,8 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             workspace_sid: The SID of the Workspace with the Task Channel to fetch.
             sid: The SID of the Task Channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -549,7 +570,7 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/TaskChannels/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskChannel],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskChannel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -570,7 +591,8 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -584,7 +606,7 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTaskChannelResponse],
+            decoder=async_json_decoder[ListTaskChannelResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -607,7 +629,8 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
                 characters long.
             channel_optimized_routing: Whether the TaskChannel should prioritize Workers that have been idle. If
                 ``true``, Workers that have been idle the longest are prioritized.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -617,13 +640,11 @@ class AsyncTaskrouterV1TaskChannelWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("ChannelOptimizedRouting", channel_optimized_routing),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskChannel],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskChannel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

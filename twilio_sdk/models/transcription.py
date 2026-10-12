@@ -26,4 +26,4 @@ class TranscriptionDict(TypedDict):
     channel: NotRequired[int]
     confidence: NotRequired[float]
     engine: NotRequired[str]
-    words: NotRequired[list[Word | WordDict]]
+    words: NotRequired[list[WordDict]]

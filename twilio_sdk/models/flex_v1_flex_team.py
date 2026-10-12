@@ -2,19 +2,19 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class FlexV1FlexTeam(SdkBaseModel):
     team_sid: OptionalNullable[str] = UNSET
     friendly_name: OptionalNullable[str] = UNSET
-    member_count: Optional[int] = UNSET
+    member_count: int = 0
     description: OptionalNullable[str] = UNSET
-    level: Optional[int] = UNSET
+    level: int = 0
     parent_team_sid: OptionalNullable[str] = UNSET
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
     date_updated: OptionalNullable[RFC3339DateTime] = UNSET
-    version: Optional[int] = UNSET
+    version: int = 0
     account_sid: OptionalNullable[str] = UNSET
     instance_sid: OptionalNullable[str] = UNSET
     url: OptionalNullable[str] = UNSET

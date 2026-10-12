@@ -16,4 +16,4 @@ class ConfigurationEvent(SdkBaseModel):
 
 class ConfigurationEventDict(TypedDict):
     configurations: NotRequired[dict[str, str]]
-    languages: NotRequired[dict[str, Languages | LanguagesDict]]
+    languages: NotRequired[dict[str, LanguagesDict]]

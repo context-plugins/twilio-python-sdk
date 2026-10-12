@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class ConversationsV1ConversationConversationMessage(SdkBaseModel):
@@ -18,7 +18,7 @@ class ConversationsV1ConversationConversationMessage(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """A 34 character string that uniquely identifies this resource."""
 
-    index: Optional[int] = UNSET
+    index: int = 0
     """The index of the message within the `Conversation
     <https://www.twilio.com/docs/conversations/api/conversation-resource>`__. Indices may skip numbers, but will always
     be in order of when the message was received."""
@@ -29,7 +29,7 @@ class ConversationsV1ConversationConversationMessage(SdkBaseModel):
     body: OptionalNullable[str] = UNSET
     """The content of the message, can be up to 1,600 characters long."""
 
-    media: Optional[list[Any | None]] = UNSET
+    media: OptionalNullable[list[Any]] = UNSET
     """An array of objects that describe the Message's media, if the message contains media. Each object contains these
     fields: ``content_type`` with the MIME type of the media, ``filename`` with the name of the media, ``sid`` with the
     SID of the Media resource, and ``size`` with the media object's file size in bytes. If the Message has no media,
@@ -68,7 +68,7 @@ class ConversationsV1ConversationConversationMessageDict(TypedDict):
     index: NotRequired[int]
     author: NotRequired[str | None]
     body: NotRequired[str | None]
-    media: NotRequired[list[Any | None]]
+    media: NotRequired[list[Any] | None]
     attributes: NotRequired[str | None]
     participant_sid: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]

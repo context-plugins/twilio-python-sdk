@@ -15,4 +15,4 @@ class Kyt(SdkBaseModel):
 
 
 class KytDict(TypedDict):
-    outbound_carrier_calling: NotRequired[OutboundCarrierCalling | OutboundCarrierCallingDict]
+    outbound_carrier_calling: NotRequired[OutboundCarrierCallingDict]

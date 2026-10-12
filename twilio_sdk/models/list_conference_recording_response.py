@@ -30,6 +30,4 @@ class ListConferenceRecordingResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    recordings: NotRequired[
-        list[ApiV2010AccountConferenceConferenceRecording | ApiV2010AccountConferenceConferenceRecordingDict]
-    ]
+    recordings: NotRequired[list[ApiV2010AccountConferenceConferenceRecordingDict]]

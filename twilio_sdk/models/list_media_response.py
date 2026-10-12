@@ -27,4 +27,4 @@ class ListMediaResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    media_list: NotRequired[list[ApiV2010AccountMessageMedia | ApiV2010AccountMessageMediaDict]]
+    media_list: NotRequired[list[ApiV2010AccountMessageMediaDict]]

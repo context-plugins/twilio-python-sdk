@@ -13,5 +13,5 @@ class ListActivityResponse(SdkBaseModel):
 
 
 class ListActivityResponseDict(TypedDict):
-    activities: NotRequired[list[TaskrouterV1WorkspaceActivity | TaskrouterV1WorkspaceActivityDict]]
-    meta: NotRequired[Meta | MetaDict]
+    activities: NotRequired[list[TaskrouterV1WorkspaceActivityDict]]
+    meta: NotRequired[MetaDict]

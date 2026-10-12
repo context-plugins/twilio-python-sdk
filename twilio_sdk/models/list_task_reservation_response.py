@@ -16,7 +16,5 @@ class ListTaskReservationResponse(SdkBaseModel):
 
 
 class ListTaskReservationResponseDict(TypedDict):
-    reservations: NotRequired[
-        list[TaskrouterV1WorkspaceTaskTaskReservation | TaskrouterV1WorkspaceTaskTaskReservationDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    reservations: NotRequired[list[TaskrouterV1WorkspaceTaskTaskReservationDict]]
+    meta: NotRequired[MetaDict]

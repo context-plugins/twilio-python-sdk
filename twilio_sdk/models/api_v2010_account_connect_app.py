@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 from .enums.connect_app_enum_permission import ConnectAppEnumPermissionOrStr
 from .enums.deauthorize_callback_method import DeauthorizeCallbackMethodOrStr
 
@@ -33,7 +33,7 @@ class ApiV2010AccountConnectApp(SdkBaseModel):
     homepage_url: OptionalNullable[str] = UNSET
     """The public URL where users can obtain more information about this Connect App."""
 
-    permissions: Optional[list[ConnectAppEnumPermissionOrStr | None]] = UNSET
+    permissions: OptionalNullable[list[ConnectAppEnumPermissionOrStr]] = UNSET
     """The set of permissions that your ConnectApp requests."""
 
     sid: OptionalNullable[str] = UNSET
@@ -52,6 +52,6 @@ class ApiV2010AccountConnectAppDict(TypedDict):
     description: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     homepage_url: NotRequired[str | None]
-    permissions: NotRequired[list[ConnectAppEnumPermissionOrStr | None]]
+    permissions: NotRequired[list[ConnectAppEnumPermissionOrStr] | None]
     sid: NotRequired[str | None]
     uri: NotRequired[str | None]

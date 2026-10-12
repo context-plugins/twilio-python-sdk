@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceWorkflow(SdkBaseModel):
@@ -40,7 +40,7 @@ class TaskrouterV1WorkspaceWorkflow(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """The unique string that we created to identify the Workflow resource."""
 
-    task_reservation_timeout: Optional[int] = UNSET
+    task_reservation_timeout: int = 0
     """How long TaskRouter will wait for a confirmation response from your application after it assigns a Task to a
     Worker. Can be up to ``86,400`` (24 hours) and the default is ``120``."""
 

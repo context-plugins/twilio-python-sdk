@@ -13,5 +13,5 @@ class ListRoomParticipantResponse(SdkBaseModel):
 
 
 class ListRoomParticipantResponseDict(TypedDict):
-    participants: NotRequired[list[VideoV1RoomRoomParticipant | VideoV1RoomRoomParticipantDict]]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[VideoV1RoomRoomParticipantDict]]
+    meta: NotRequired[MetaDict]

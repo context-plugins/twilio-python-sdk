@@ -56,13 +56,13 @@ class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
     """The date that this resource was updated, given as `GMT RFC 2822 <http://www.ietf.org/rfc/rfc2822.txt>`__
     format."""
 
-    verification_attempts: Optional[int] = Field(default=UNSET, alias="verificationAttempts")
+    verification_attempts: int = Field(default=0, alias="verificationAttempts")
     """The number of attempts made to verify ownership of the phone number that is being hosted."""
 
     email: OptionalNullable[str] = UNSET
     """Email of the owner of this phone number that is being hosted."""
 
-    cc_emails: Optional[list[str | None]] = Field(default=UNSET, alias="ccEmails")
+    cc_emails: OptionalNullable[list[str]] = Field(default=UNSET, alias="ccEmails")
     """A list of emails that LOA document for this HostedNumberOrder will be carbon copied to."""
 
     url: OptionalNullable[str] = UNSET
@@ -78,13 +78,13 @@ class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
     extension: OptionalNullable[str] = UNSET
     """A numerical extension to be used when making the ownership verification call."""
 
-    call_delay: Optional[int] = Field(default=UNSET, alias="callDelay")
+    call_delay: int = Field(default=0, alias="callDelay")
     """A value between 0-30 specifying the number of seconds to delay initiating the ownership verification call."""
 
     verification_code: OptionalNullable[str] = Field(default=UNSET, alias="verificationCode")
     """A verification code provided in the response for a user to enter when they pick up the phone call."""
 
-    verification_call_sids: Optional[list[str | None]] = Field(default=UNSET, alias="verificationCallSids")
+    verification_call_sids: OptionalNullable[list[str]] = Field(default=UNSET, alias="verificationCallSids")
     """A list of 34 character strings that are unique identifiers for the calls placed as part of ownership
     verification."""
 
@@ -96,7 +96,7 @@ class NumbersV3HostedNumbersHostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[Capabilities2 | Capabilities2Dict | None]
+    capabilities: NotRequired[Capabilities2Dict | None]
     friendly_name: NotRequired[str | None]
     unique_name: NotRequired[str | None]
     status: NotRequired[DependentOrderEnumStatusOrStr]
@@ -105,11 +105,11 @@ class NumbersV3HostedNumbersHostedNumberOrderDict(TypedDict):
     date_updated: NotRequired[RFC3339DateTime | None]
     verification_attempts: NotRequired[int]
     email: NotRequired[str | None]
-    cc_emails: NotRequired[list[str | None]]
+    cc_emails: NotRequired[list[str] | None]
     url: NotRequired[str | None]
     verification_type: NotRequired[DependentOrderEnumVerificationTypeOrStr]
     verification_document_sid: NotRequired[str | None]
     extension: NotRequired[str | None]
     call_delay: NotRequired[int]
     verification_code: NotRequired[str | None]
-    verification_call_sids: NotRequired[list[str | None]]
+    verification_call_sids: NotRequired[list[str] | None]

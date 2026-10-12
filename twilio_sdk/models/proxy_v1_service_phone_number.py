@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .capabilities import Capabilities, CapabilitiesDict
 
 
@@ -45,7 +45,7 @@ class ProxyV1ServicePhoneNumber(SdkBaseModel):
     """Whether the phone number should be reserved and not be assigned to a participant using proxy pool logic. See
     `Reserved Phone Numbers <https://www.twilio.com/docs/proxy/reserved-phone-numbers>`__ for more information."""
 
-    in_use: Optional[int] = UNSET
+    in_use: int = 0
     """The number of open session assigned to the number. See the `How many Phone Numbers do I need?
     <https://www.twilio.com/docs/proxy/phone-numbers-needed>`__ guide for more information."""
 
@@ -59,7 +59,7 @@ class ProxyV1ServicePhoneNumberDict(TypedDict):
     phone_number: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     iso_country: NotRequired[str | None]
-    capabilities: NotRequired[Capabilities | CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesDict | None]
     url: NotRequired[str | None]
     is_reserved: NotRequired[bool | None]
     in_use: NotRequired[int]

@@ -13,5 +13,5 @@ class ListCustomerProfileResponse(SdkBaseModel):
 
 
 class ListCustomerProfileResponseDict(TypedDict):
-    results: NotRequired[list[TrusthubV1CustomerProfile | TrusthubV1CustomerProfileDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1CustomerProfileDict]]
+    meta: NotRequired[MetaDict]

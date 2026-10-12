@@ -13,5 +13,5 @@ class ListDocumentResponse(SdkBaseModel):
 
 
 class ListDocumentResponseDict(TypedDict):
-    documents: NotRequired[list[SyncV1ServiceDocument | SyncV1ServiceDocumentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    documents: NotRequired[list[SyncV1ServiceDocumentDict]]
+    meta: NotRequired[MetaDict]

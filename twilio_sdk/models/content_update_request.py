@@ -26,4 +26,4 @@ class ContentUpdateRequestDict(TypedDict):
     friendly_name: NotRequired[str]
     variables: NotRequired[dict[str, str]]
     language: NotRequired[str]
-    types: Types | TypesDict
+    types: TypesDict

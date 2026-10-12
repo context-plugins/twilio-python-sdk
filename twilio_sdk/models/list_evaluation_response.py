@@ -16,7 +16,5 @@ class ListEvaluationResponse(SdkBaseModel):
 
 
 class ListEvaluationResponseDict(TypedDict):
-    results: NotRequired[
-        list[NumbersV2RegulatoryComplianceBundleEvaluation | NumbersV2RegulatoryComplianceBundleEvaluationDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[NumbersV2RegulatoryComplianceBundleEvaluationDict]]
+    meta: NotRequired[MetaDict]

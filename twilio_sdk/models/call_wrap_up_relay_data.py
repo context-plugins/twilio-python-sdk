@@ -19,4 +19,4 @@ class CallWrapUpRelayData(SdkBaseModel):
 class CallWrapUpRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    call_wrap_up: CallWrapUpEvent | CallWrapUpEventDict
+    call_wrap_up: CallWrapUpEventDict

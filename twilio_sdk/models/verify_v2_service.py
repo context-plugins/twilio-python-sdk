@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class VerifyV2Service(SdkBaseModel):
@@ -19,7 +19,7 @@ class VerifyV2Service(SdkBaseModel):
     include letters, numbers, spaces, dashes, underscores. Phone numbers, special characters or links are NOT allowed.
     It cannot contain more than 4 (consecutive or non-consecutive) digits. **This value should not contain PII.**"""
 
-    code_length: Optional[int] = UNSET
+    code_length: int = 0
     """The length of the verification code to generate."""
 
     lookup_enabled: OptionalNullable[bool] = UNSET

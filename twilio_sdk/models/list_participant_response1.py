@@ -13,5 +13,5 @@ class ListParticipantResponse1(SdkBaseModel):
 
 
 class ListParticipantResponse1Dict(TypedDict):
-    participants: NotRequired[list[ProxyV1ServiceSessionParticipant | ProxyV1ServiceSessionParticipantDict]]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[ProxyV1ServiceSessionParticipantDict]]
+    meta: NotRequired[MetaDict]

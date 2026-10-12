@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_conversation_action_error import (
     CreateConversationActionErrorBody,
@@ -49,7 +51,8 @@ class ConversationsV2ActionApi:
         Args:
             conversation_id: Value sent with the request.
             body: The action to perform.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Action accepted. Returns the Action in PENDING status.
@@ -57,9 +60,9 @@ class ConversationsV2ActionApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.create_conversation_action(
-            conversation_id, body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_conversation_action(conversation_id, body, request_options=request_options)
+        )
 
     def fetch_conversation_action(
         self, conversation_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
@@ -69,7 +72,8 @@ class ConversationsV2ActionApi:
         Args:
             conversation_id: Value sent with the request.
             action_id: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Action status.
@@ -77,9 +81,11 @@ class ConversationsV2ActionApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.fetch_conversation_action(
-            conversation_id, action_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_conversation_action(
+                conversation_id, action_id, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV2ActionApiWithRawResponse:
@@ -106,7 +112,8 @@ class AsyncConversationsV2ActionApi:
         Args:
             conversation_id: Value sent with the request.
             body: The action to perform.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Action accepted. Returns the Action in PENDING status.
@@ -114,11 +121,11 @@ class AsyncConversationsV2ActionApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_conversation_action(
                 conversation_id, body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_conversation_action(
         self, conversation_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
@@ -128,7 +135,8 @@ class AsyncConversationsV2ActionApi:
         Args:
             conversation_id: Value sent with the request.
             action_id: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Action status.
@@ -136,11 +144,11 @@ class AsyncConversationsV2ActionApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_conversation_action(
                 conversation_id, action_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV2ActionApiWithRawResponse:
@@ -164,7 +172,8 @@ class ConversationsV2ActionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
         Args:
             conversation_id: Value sent with the request.
             body: The action to perform.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -188,7 +197,8 @@ class ConversationsV2ActionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
         Args:
             conversation_id: Value sent with the request.
             action_id: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -220,7 +230,8 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         Args:
             conversation_id: Value sent with the request.
             body: The action to perform.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -231,7 +242,7 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ConversationsV2SendMessageActionRequest | ConversationsV2SendMessageActionRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Action],
+            decoder=async_json_decoder[ConversationsV2Action],
             error_mapper=create_conversation_action_error_mapper,
             request_options=request_options,
         )
@@ -244,7 +255,8 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         Args:
             conversation_id: Value sent with the request.
             action_id: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -253,7 +265,7 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default7("/v2/Conversations/{ConversationId}/Actions/{ActionId}"),
             path_params=[param[str]("ConversationId", conversation_id), param[str]("ActionId", action_id)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Action],
+            decoder=async_json_decoder[ConversationsV2Action],
             error_mapper=fetch_conversation_action_error_mapper,
             request_options=request_options,
         )

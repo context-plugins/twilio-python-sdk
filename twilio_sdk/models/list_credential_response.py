@@ -13,5 +13,5 @@ class ListCredentialResponse(SdkBaseModel):
 
 
 class ListCredentialResponseDict(TypedDict):
-    credentials: NotRequired[list[ConversationsV1Credential | ConversationsV1CredentialDict]]
-    meta: NotRequired[Meta | MetaDict]
+    credentials: NotRequired[list[ConversationsV1CredentialDict]]
+    meta: NotRequired[MetaDict]

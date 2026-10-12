@@ -13,5 +13,5 @@ class ListWebhookResponse(SdkBaseModel):
 
 
 class ListWebhookResponseDict(TypedDict):
-    webhooks: NotRequired[list[VerifyV2ServiceWebhook | VerifyV2ServiceWebhookDict]]
-    meta: NotRequired[Meta | MetaDict]
+    webhooks: NotRequired[list[VerifyV2ServiceWebhookDict]]
+    meta: NotRequired[MetaDict]

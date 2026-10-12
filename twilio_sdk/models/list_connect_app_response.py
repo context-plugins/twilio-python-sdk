@@ -27,4 +27,4 @@ class ListConnectAppResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    connect_apps: NotRequired[list[ApiV2010AccountConnectApp | ApiV2010AccountConnectAppDict]]
+    connect_apps: NotRequired[list[ApiV2010AccountConnectAppDict]]

@@ -17,7 +17,7 @@ class NumbersV1PortingPortIn(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """Account Sid or subaccount where the phone number(s) will be Ported"""
 
-    notification_emails: Optional[list[str | None]] = UNSET
+    notification_emails: OptionalNullable[list[str]] = UNSET
     """Additional emails to send a copy of the signed LOA to."""
 
     target_port_in_date: OptionalNullable[Date] = UNSET
@@ -46,7 +46,7 @@ class NumbersV1PortingPortIn(SdkBaseModel):
     """If the order is cancelled this field will provide further context on the cause of the cancellation."""
 
     losing_carrier_information: Optional[LosingCarrierInformation] = UNSET
-    phone_numbers: Optional[list[PhoneNumberResult | None]] = UNSET
+    phone_numbers: OptionalNullable[list[PhoneNumberResult]] = UNSET
     bundle_sid: OptionalNullable[str] = UNSET
     """The bundle sid is an optional identifier to reference a group of regulatory documents for a port request."""
 
@@ -57,7 +57,7 @@ class NumbersV1PortingPortIn(SdkBaseModel):
     auto_cancel_approval_numbers: OptionalNullable[str] = UNSET
     """Japan specific field, indicates the number of phone numbers to automatically approve for cancellation."""
 
-    documents: Optional[list[str | None]] = UNSET
+    documents: OptionalNullable[list[str]] = UNSET
     """List of document SIDs for all phone numbers included in the port in request. At least one document SID referring
     to a document of the type Utility Bill is required."""
 
@@ -72,18 +72,18 @@ class NumbersV1PortingPortInDict(TypedDict):
     port_in_request_sid: NotRequired[str | None]
     url: NotRequired[str | None]
     account_sid: NotRequired[str | None]
-    notification_emails: NotRequired[list[str | None]]
+    notification_emails: NotRequired[list[str] | None]
     target_port_in_date: NotRequired[Date | None]
     target_port_in_time_range_start: NotRequired[str | None]
     target_port_in_time_range_end: NotRequired[str | None]
     port_in_request_status: NotRequired[str | None]
     order_cancellation_reason: NotRequired[str | None]
-    losing_carrier_information: NotRequired[LosingCarrierInformation | LosingCarrierInformationDict]
-    phone_numbers: NotRequired[list[PhoneNumberResult | PhoneNumberResultDict | None]]
+    losing_carrier_information: NotRequired[LosingCarrierInformationDict]
+    phone_numbers: NotRequired[list[PhoneNumberResultDict] | None]
     bundle_sid: NotRequired[str | None]
     portability_advance_carrier: NotRequired[str | None]
     auto_cancel_approval_numbers: NotRequired[str | None]
-    documents: NotRequired[list[str | None]]
+    documents: NotRequired[list[str] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     support_ticket_id: NotRequired[int]
     signature_request_url: NotRequired[str | None]

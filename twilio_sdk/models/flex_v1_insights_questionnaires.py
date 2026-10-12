@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class FlexV1InsightsQuestionnaires(SdkBaseModel):
@@ -24,7 +24,7 @@ class FlexV1InsightsQuestionnaires(SdkBaseModel):
     active: OptionalNullable[bool] = UNSET
     """The flag to enable or disable questionnaire"""
 
-    questions: Optional[list[Any | None]] = UNSET
+    questions: OptionalNullable[list[Any]] = UNSET
     """The list of questions with category for a questionnaire"""
 
     url: OptionalNullable[str] = UNSET
@@ -36,5 +36,5 @@ class FlexV1InsightsQuestionnairesDict(TypedDict):
     name: NotRequired[str | None]
     description: NotRequired[str | None]
     active: NotRequired[bool | None]
-    questions: NotRequired[list[Any | None]]
+    questions: NotRequired[list[Any] | None]
     url: NotRequired[str | None]

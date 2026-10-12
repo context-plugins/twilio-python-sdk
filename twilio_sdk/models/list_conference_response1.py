@@ -13,5 +13,5 @@ class ListConferenceResponse1(SdkBaseModel):
 
 
 class ListConferenceResponse1Dict(TypedDict):
-    conferences: NotRequired[list[InsightsV1Conference | InsightsV1ConferenceDict]]
-    meta: NotRequired[Meta | MetaDict]
+    conferences: NotRequired[list[InsightsV1ConferenceDict]]
+    meta: NotRequired[MetaDict]

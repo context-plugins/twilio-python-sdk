@@ -19,4 +19,4 @@ class LanguageChangedRelayData(SdkBaseModel):
 class LanguageChangedRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    language_changed: LanguageChangedEvent | LanguageChangedEventDict
+    language_changed: LanguageChangedEventDict

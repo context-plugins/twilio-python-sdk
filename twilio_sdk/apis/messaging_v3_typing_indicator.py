@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_v3_typing_indicator_error import (
     CreateV3TypingIndicatorErrorBody,
@@ -38,7 +40,8 @@ class MessagingV3TypingIndicator:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Typing indicator was successfully sent to the recipient.
@@ -48,7 +51,7 @@ class MessagingV3TypingIndicator:
                 Authentication credentials are missing or invalid. The account is not authorized to send typing
                 indicators for this channel. ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> MessagingV3TypingIndicatorWithRawResponse:
@@ -71,7 +74,8 @@ class AsyncMessagingV3TypingIndicator:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Typing indicator was successfully sent to the recipient.
@@ -81,9 +85,7 @@ class AsyncMessagingV3TypingIndicator:
                 Authentication credentials are missing or invalid. The account is not authorized to send typing
                 indicators for this channel. ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return (
-            await self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncMessagingV3TypingIndicatorWithRawResponse:
@@ -103,7 +105,8 @@ class MessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -132,7 +135,8 @@ class AsyncMessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -142,7 +146,7 @@ class AsyncMessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TypingIndicatorRequest | TypingIndicatorRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2IndicatorsTypingJsonResponse],
+            decoder=async_json_decoder[V2IndicatorsTypingJsonResponse],
             error_mapper=create_v3_typing_indicator_error_mapper,
             request_options=request_options,
         )

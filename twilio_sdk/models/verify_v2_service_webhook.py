@@ -21,7 +21,7 @@ class VerifyV2ServiceWebhook(SdkBaseModel):
     friendly_name: OptionalNullable[str] = UNSET
     """The string that you assigned to describe the webhook. **This value should not contain PII.**"""
 
-    event_types: Optional[list[str | None]] = UNSET
+    event_types: OptionalNullable[list[str]] = UNSET
     """The array of events that this Webhook is subscribed to. Possible event types: ``*, factor.deleted,
     factor.created, factor.verified, challenge.approved, challenge.denied``"""
 
@@ -55,7 +55,7 @@ class VerifyV2ServiceWebhookDict(TypedDict):
     service_sid: NotRequired[str | None]
     account_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
-    event_types: NotRequired[list[str | None]]
+    event_types: NotRequired[list[str] | None]
     status: NotRequired[WebhookEnumStatusOrStr]
     version: NotRequired[WebhookEnumVersionOrStr]
     webhook_url: NotRequired[str | None]

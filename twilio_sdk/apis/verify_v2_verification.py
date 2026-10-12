@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..errors.create_verification_error import CreateVerificationErrorBody, create_verification_error_mapper
 from ..models.enums.message_enum_risk_check import MessageEnumRiskCheckOrStr
@@ -103,35 +105,38 @@ class VerifyV2Verification:
                 The tags will also be included as part of the verification and message status event type payloads. The
                 object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This
                 value should not contain PII.**
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: Too Many Requests ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.create_verification(
-            service_sid,
-            to,
-            channel,
-            custom_friendly_name=custom_friendly_name,
-            custom_message=custom_message,
-            send_digits=send_digits,
-            locale=locale,
-            custom_code=custom_code,
-            amount=amount,
-            payee=payee,
-            rate_limits=rate_limits,
-            channel_configuration=channel_configuration,
-            app_hash=app_hash,
-            template_sid=template_sid,
-            template_custom_substitutions=template_custom_substitutions,
-            device_ip=device_ip,
-            enable_sna_client_token=enable_sna_client_token,
-            risk_check=risk_check,
-            tags=tags,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_verification(
+                service_sid,
+                to,
+                channel,
+                custom_friendly_name=custom_friendly_name,
+                custom_message=custom_message,
+                send_digits=send_digits,
+                locale=locale,
+                custom_code=custom_code,
+                amount=amount,
+                payee=payee,
+                rate_limits=rate_limits,
+                channel_configuration=channel_configuration,
+                app_hash=app_hash,
+                template_sid=template_sid,
+                template_custom_substitutions=template_custom_substitutions,
+                device_ip=device_ip,
+                enable_sna_client_token=enable_sna_client_token,
+                risk_check=risk_check,
+                tags=tags,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_verification(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -142,14 +147,15 @@ class VerifyV2Verification:
             service_sid: The SID of the verification `Service <https://www.twilio.com/docs/verify/api/service>`__ to
                 fetch the resource from.
             sid: The Twilio-provided string that uniquely identifies the Verification resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_verification(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_verification(service_sid, sid, request_options=request_options))
 
     def update_verification(
         self,
@@ -167,16 +173,17 @@ class VerifyV2Verification:
             sid: The Twilio-provided string that uniquely identifies the Verification resource to update.
             status: The status of the verification. Can be: ``pending``, ``approved``, ``canceled``,
                 ``max_attempts_reached``, ``deleted``, ``failed`` or ``expired``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_verification(
-            service_sid, sid, status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_verification(service_sid, sid, status, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2VerificationWithRawResponse:
@@ -263,14 +270,15 @@ class AsyncVerifyV2Verification:
                 The tags will also be included as part of the verification and message status event type payloads. The
                 object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This
                 value should not contain PII.**
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: Too Many Requests ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_verification(
                 service_sid,
                 to,
@@ -292,8 +300,8 @@ class AsyncVerifyV2Verification:
                 risk_check=risk_check,
                 tags=tags,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_verification(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -304,16 +312,17 @@ class AsyncVerifyV2Verification:
             service_sid: The SID of the verification `Service <https://www.twilio.com/docs/verify/api/service>`__ to
                 fetch the resource from.
             sid: The Twilio-provided string that uniquely identifies the Verification resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_verification(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def update_verification(
         self,
@@ -331,16 +340,17 @@ class AsyncVerifyV2Verification:
             sid: The Twilio-provided string that uniquely identifies the Verification resource to update.
             status: The status of the verification. Can be: ``pending``, ``approved``, ``canceled``,
                 ``max_attempts_reached``, ``deleted``, ``failed`` or ``expired``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_verification(service_sid, sid, status, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2VerificationWithRawResponse:
@@ -424,7 +434,8 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 The tags will also be included as part of the verification and message status event type payloads. The
                 object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This
                 value should not contain PII.**
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -434,26 +445,24 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str]("Channel", channel),
-                    param[str | None]("CustomFriendlyName", custom_friendly_name),
-                    param[str | None]("CustomMessage", custom_message),
-                    param[str | None]("SendDigits", send_digits),
-                    param[str | None]("Locale", locale),
-                    param[str | None]("CustomCode", custom_code),
-                    param[str | None]("Amount", amount),
-                    param[str | None]("Payee", payee),
-                    param[Any | None]("RateLimits", rate_limits),
-                    param[Any | None]("ChannelConfiguration", channel_configuration),
-                    param[str | None]("AppHash", app_hash),
-                    param[str | None]("TemplateSid", template_sid),
-                    param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
-                    param[str | None]("DeviceIp", device_ip),
-                    param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
-                    param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
-                    param[str | None]("Tags", tags),
-                ],
+                param[str]("To", to),
+                param[str]("Channel", channel),
+                param[str | None]("CustomFriendlyName", custom_friendly_name),
+                param[str | None]("CustomMessage", custom_message),
+                param[str | None]("SendDigits", send_digits),
+                param[str | None]("Locale", locale),
+                param[str | None]("CustomCode", custom_code),
+                param[str | None]("Amount", amount),
+                param[str | None]("Payee", payee),
+                param[Any | None]("RateLimits", rate_limits),
+                param[Any | None]("ChannelConfiguration", channel_configuration),
+                param[str | None]("AppHash", app_hash),
+                param[str | None]("TemplateSid", template_sid),
+                param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
+                param[str | None]("DeviceIp", device_ip),
+                param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
+                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[str | None]("Tags", tags),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceVerification],
@@ -470,7 +479,8 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             service_sid: The SID of the verification `Service <https://www.twilio.com/docs/verify/api/service>`__ to
                 fetch the resource from.
             sid: The Twilio-provided string that uniquely identifies the Verification resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -500,7 +510,8 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             sid: The Twilio-provided string that uniquely identifies the Verification resource to update.
             status: The status of the verification. Can be: ``pending``, ``approved``, ``canceled``,
                 ``max_attempts_reached``, ``deleted``, ``failed`` or ``expired``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -509,7 +520,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[VerificationEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[VerificationEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceVerification],
             error_mapper=raw_error_response,
@@ -594,7 +605,8 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
                 The tags will also be included as part of the verification and message status event type payloads. The
                 object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This
                 value should not contain PII.**
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -604,29 +616,27 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str]("Channel", channel),
-                    param[str | None]("CustomFriendlyName", custom_friendly_name),
-                    param[str | None]("CustomMessage", custom_message),
-                    param[str | None]("SendDigits", send_digits),
-                    param[str | None]("Locale", locale),
-                    param[str | None]("CustomCode", custom_code),
-                    param[str | None]("Amount", amount),
-                    param[str | None]("Payee", payee),
-                    param[Any | None]("RateLimits", rate_limits),
-                    param[Any | None]("ChannelConfiguration", channel_configuration),
-                    param[str | None]("AppHash", app_hash),
-                    param[str | None]("TemplateSid", template_sid),
-                    param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
-                    param[str | None]("DeviceIp", device_ip),
-                    param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
-                    param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
-                    param[str | None]("Tags", tags),
-                ],
+                param[str]("To", to),
+                param[str]("Channel", channel),
+                param[str | None]("CustomFriendlyName", custom_friendly_name),
+                param[str | None]("CustomMessage", custom_message),
+                param[str | None]("SendDigits", send_digits),
+                param[str | None]("Locale", locale),
+                param[str | None]("CustomCode", custom_code),
+                param[str | None]("Amount", amount),
+                param[str | None]("Payee", payee),
+                param[Any | None]("RateLimits", rate_limits),
+                param[Any | None]("ChannelConfiguration", channel_configuration),
+                param[str | None]("AppHash", app_hash),
+                param[str | None]("TemplateSid", template_sid),
+                param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
+                param[str | None]("DeviceIp", device_ip),
+                param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
+                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[str | None]("Tags", tags),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceVerification],
+            decoder=async_json_decoder[VerifyV2ServiceVerification],
             error_mapper=create_verification_error_mapper,
             request_options=request_options,
         )
@@ -640,7 +650,8 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             service_sid: The SID of the verification `Service <https://www.twilio.com/docs/verify/api/service>`__ to
                 fetch the resource from.
             sid: The Twilio-provided string that uniquely identifies the Verification resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -649,7 +660,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceVerification],
+            decoder=async_json_decoder[VerifyV2ServiceVerification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -670,7 +681,8 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             sid: The Twilio-provided string that uniquely identifies the Verification resource to update.
             status: The status of the verification. Can be: ``pending``, ``approved``, ``canceled``,
                 ``max_attempts_reached``, ``deleted``, ``failed`` or ``expired``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -679,9 +691,9 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[VerificationEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[VerificationEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceVerification],
+            decoder=async_json_decoder[VerifyV2ServiceVerification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

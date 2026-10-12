@@ -33,10 +33,5 @@ class ListAvailablePhoneNumberMachineToMachineResponseDict(TypedDict):
     start: NotRequired[int]
     uri: NotRequired[str]
     available_phone_numbers: NotRequired[
-        list[
-            (
-                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachine
-                | ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachineDict
-            )
-        ]
+        list[ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberMachineToMachineDict]
     ]

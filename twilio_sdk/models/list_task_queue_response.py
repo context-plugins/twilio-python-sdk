@@ -13,5 +13,5 @@ class ListTaskQueueResponse(SdkBaseModel):
 
 
 class ListTaskQueueResponseDict(TypedDict):
-    task_queues: NotRequired[list[TaskrouterV1WorkspaceTaskQueue | TaskrouterV1WorkspaceTaskQueueDict]]
-    meta: NotRequired[Meta | MetaDict]
+    task_queues: NotRequired[list[TaskrouterV1WorkspaceTaskQueueDict]]
+    meta: NotRequired[MetaDict]

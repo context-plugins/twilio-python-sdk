@@ -24,6 +24,4 @@ class V2ConversationsRequest2(SdkBaseModel):
 class V2ConversationsRequest2Dict(TypedDict):
     name: NotRequired[str]
     status: NotRequired[Status7OrStr]
-    configuration: NotRequired[
-        ConversationsV2PatchConversationConfiguration | ConversationsV2PatchConversationConfigurationDict
-    ]
+    configuration: NotRequired[ConversationsV2PatchConversationConfigurationDict]

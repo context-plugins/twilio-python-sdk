@@ -11,11 +11,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_supporting_document_response1 import ListSupportingDocumentResponse1
 from ..models.trusthub_v1_supporting_document import TrusthubV1SupportingDocument
@@ -41,30 +44,34 @@ class TrusthubV1SupportingDocumentApi:
             type_: The type of the Supporting Document.
             attributes: The set of parameters that are the attributes of the Supporting Documents resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_supporting_document2(
-            friendly_name, type_, attributes=attributes, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_supporting_document2(
+                friendly_name, type_, attributes=attributes, request_options=request_options
+            ),
+        )
 
     def delete_supporting_document2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Supporting Document.
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_supporting_document2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_supporting_document2(sid, request_options=request_options))
 
     def fetch_supporting_document2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -73,14 +80,15 @@ class TrusthubV1SupportingDocumentApi:
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_supporting_document2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_supporting_document2(sid, request_options=request_options))
 
     def list_supporting_document2(
         self,
@@ -96,16 +104,19 @@ class TrusthubV1SupportingDocumentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_supporting_document2(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_supporting_document2(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_supporting_document2(
         self,
@@ -122,16 +133,19 @@ class TrusthubV1SupportingDocumentApi:
             friendly_name: The string that you assigned to describe the resource.
             attributes: The set of parameters that are the attributes of the Supporting Document resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_supporting_document2(
-            sid, friendly_name=friendly_name, attributes=attributes, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_supporting_document2(
+                sid, friendly_name=friendly_name, attributes=attributes, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1SupportingDocumentApiWithRawResponse:
@@ -157,18 +171,19 @@ class AsyncTrusthubV1SupportingDocumentApi:
             type_: The type of the Supporting Document.
             attributes: The set of parameters that are the attributes of the Supporting Documents resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_supporting_document2(
                 friendly_name, type_, attributes=attributes, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_supporting_document2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -177,16 +192,15 @@ class AsyncTrusthubV1SupportingDocumentApi:
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_supporting_document2(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_supporting_document2(sid, request_options=request_options))
 
     async def fetch_supporting_document2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -195,14 +209,15 @@ class AsyncTrusthubV1SupportingDocumentApi:
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_supporting_document2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_supporting_document2(sid, request_options=request_options))
 
     async def list_supporting_document2(
         self,
@@ -218,18 +233,19 @@ class AsyncTrusthubV1SupportingDocumentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_supporting_document2(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_supporting_document2(
         self,
@@ -246,18 +262,19 @@ class AsyncTrusthubV1SupportingDocumentApi:
             friendly_name: The string that you assigned to describe the resource.
             attributes: The set of parameters that are the attributes of the Supporting Document resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_supporting_document2(
                 sid, friendly_name=friendly_name, attributes=attributes, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1SupportingDocumentApiWithRawResponse:
@@ -280,7 +297,8 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             type_: The type of the Supporting Document.
             attributes: The set of parameters that are the attributes of the Supporting Documents resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -289,11 +307,9 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             url_template=self._server.default9("/v1/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Type", type_),
-                    param[Any | None]("Attributes", attributes),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Type", type_),
+                param[Any | None]("Attributes", attributes),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1SupportingDocument],
@@ -308,7 +324,8 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -330,7 +347,8 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -358,7 +376,8 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -391,7 +410,8 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             friendly_name: The string that you assigned to describe the resource.
             attributes: The set of parameters that are the attributes of the Supporting Document resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -401,7 +421,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("FriendlyName", friendly_name), param[Any | None]("Attributes", attributes)]
+                param[str | None]("FriendlyName", friendly_name), param[Any | None]("Attributes", attributes)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1SupportingDocument],
@@ -426,7 +446,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             type_: The type of the Supporting Document.
             attributes: The set of parameters that are the attributes of the Supporting Documents resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -435,14 +456,12 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             url_template=self._server.default9("/v1/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Type", type_),
-                    param[Any | None]("Attributes", attributes),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Type", type_),
+                param[Any | None]("Attributes", attributes),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1SupportingDocument],
+            decoder=async_json_decoder[TrusthubV1SupportingDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -454,7 +473,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -464,7 +484,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -476,7 +496,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
 
         Args:
             sid: The unique string created by Twilio to identify the Supporting Document resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -485,7 +506,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1SupportingDocument],
+            decoder=async_json_decoder[TrusthubV1SupportingDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -504,7 +525,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -517,7 +539,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSupportingDocumentResponse1],
+            decoder=async_json_decoder[ListSupportingDocumentResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -537,7 +559,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             friendly_name: The string that you assigned to describe the resource.
             attributes: The set of parameters that are the attributes of the Supporting Document resource which are
                 derived Supporting Document Types.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -547,10 +570,10 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("FriendlyName", friendly_name), param[Any | None]("Attributes", attributes)]
+                param[str | None]("FriendlyName", friendly_name), param[Any | None]("Attributes", attributes)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1SupportingDocument],
+            decoder=async_json_decoder[TrusthubV1SupportingDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

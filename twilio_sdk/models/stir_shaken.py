@@ -22,6 +22,6 @@ class StirShaken(SdkBaseModel):
 
 
 class StirShakenDict(TypedDict):
-    call_count: NotRequired[CallCount | CallCountDict]
-    percentage: NotRequired[Percentage | PercentageDict]
-    answer_rate: NotRequired[AnswerRate | AnswerRateDict]
+    call_count: NotRequired[CallCountDict]
+    percentage: NotRequired[PercentageDict]
+    answer_rate: NotRequired[AnswerRateDict]

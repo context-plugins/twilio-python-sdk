@@ -9,9 +9,11 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.taskrouter_v1_workspace_task_queue_task_queue_statistics import (
     TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics,
@@ -50,23 +52,26 @@ class TaskrouterV1TaskQueueStatistics:
             split_by_wait_time: A comma separated list of values that describes the thresholds, in seconds, to calculate
                 statistics on. For each threshold specified, the number of Tasks canceled and reservations accepted
                 above and below the specified thresholds in seconds are computed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_task_queue_statistics(
-            workspace_sid,
-            task_queue_sid,
-            end_date=end_date,
-            minutes=minutes,
-            start_date=start_date,
-            task_channel=task_channel,
-            split_by_wait_time=split_by_wait_time,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_task_queue_statistics(
+                workspace_sid,
+                task_queue_sid,
+                end_date=end_date,
+                minutes=minutes,
+                start_date=start_date,
+                task_channel=task_channel,
+                split_by_wait_time=split_by_wait_time,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1TaskQueueStatisticsWithRawResponse:
@@ -104,14 +109,15 @@ class AsyncTaskrouterV1TaskQueueStatistics:
             split_by_wait_time: A comma separated list of values that describes the thresholds, in seconds, to calculate
                 statistics on. For each threshold specified, the number of Tasks canceled and reservations accepted
                 above and below the specified thresholds in seconds are computed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_task_queue_statistics(
                 workspace_sid,
                 task_queue_sid,
@@ -121,8 +127,8 @@ class AsyncTaskrouterV1TaskQueueStatistics:
                 task_channel=task_channel,
                 split_by_wait_time=split_by_wait_time,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1TaskQueueStatisticsWithRawResponse:
@@ -157,7 +163,8 @@ class TaskrouterV1TaskQueueStatisticsWithRawResponse(SecuredRawResponse[RawClien
             split_by_wait_time: A comma separated list of values that describes the thresholds, in seconds, to calculate
                 statistics on. For each threshold specified, the number of Tasks canceled and reservations accepted
                 above and below the specified thresholds in seconds are computed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -207,7 +214,8 @@ class AsyncTaskrouterV1TaskQueueStatisticsWithRawResponse(SecuredRawResponse[Asy
             split_by_wait_time: A comma separated list of values that describes the thresholds, in seconds, to calculate
                 statistics on. For each threshold specified, the number of Tasks canceled and reservations accepted
                 above and below the specified thresholds in seconds are computed.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -223,7 +231,7 @@ class AsyncTaskrouterV1TaskQueueStatisticsWithRawResponse(SecuredRawResponse[Asy
                 param[str | None]("SplitByWaitTime", split_by_wait_time),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueStatistics],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

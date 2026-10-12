@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_short_code import ApiV2010AccountShortCode
 from ..models.enums.sms_fallback_method14 import SmsFallbackMethod14OrStr
@@ -35,14 +37,15 @@ class Api20100401ShortCode:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 ShortCode resource(s) to fetch.
             sid: The Twilio-provided string that uniquely identifies the ShortCode resource to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_short_code(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_short_code(account_sid, sid, request_options=request_options))
 
     def list_short_code(
         self,
@@ -66,22 +69,25 @@ class Api20100401ShortCode:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_short_code(
-            account_sid,
-            friendly_name=friendly_name,
-            short_code=short_code,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_short_code(
+                account_sid,
+                friendly_name=friendly_name,
+                short_code=short_code,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_short_code(
         self,
@@ -111,24 +117,27 @@ class Api20100401ShortCode:
                 from ``sms_url``.
             sms_fallback_method: The HTTP method that we should use to call the ``sms_fallback_url``. Can be: ``GET`` or
                 ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_short_code(
-            account_sid,
-            sid,
-            friendly_name=friendly_name,
-            api_version=api_version,
-            sms_url=sms_url,
-            sms_method=sms_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_fallback_method=sms_fallback_method,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_short_code(
+                account_sid,
+                sid,
+                friendly_name=friendly_name,
+                api_version=api_version,
+                sms_url=sms_url,
+                sms_method=sms_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_fallback_method=sms_fallback_method,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401ShortCodeWithRawResponse:
@@ -148,16 +157,15 @@ class AsyncApi20100401ShortCode:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 ShortCode resource(s) to fetch.
             sid: The Twilio-provided string that uniquely identifies the ShortCode resource to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_short_code(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_short_code(account_sid, sid, request_options=request_options))
 
     async def list_short_code(
         self,
@@ -181,14 +189,15 @@ class AsyncApi20100401ShortCode:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_short_code(
                 account_sid,
                 friendly_name=friendly_name,
@@ -197,8 +206,8 @@ class AsyncApi20100401ShortCode:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_short_code(
         self,
@@ -228,14 +237,15 @@ class AsyncApi20100401ShortCode:
                 from ``sms_url``.
             sms_fallback_method: The HTTP method that we should use to call the ``sms_fallback_url``. Can be: ``GET`` or
                 ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_short_code(
                 account_sid,
                 sid,
@@ -246,8 +256,8 @@ class AsyncApi20100401ShortCode:
                 sms_fallback_url=sms_fallback_url,
                 sms_fallback_method=sms_fallback_method,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401ShortCodeWithRawResponse:
@@ -264,7 +274,8 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 ShortCode resource(s) to fetch.
             sid: The Twilio-provided string that uniquely identifies the ShortCode resource to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -300,7 +311,8 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -349,7 +361,8 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 from ``sms_url``.
             sms_fallback_method: The HTTP method that we should use to call the ``sms_fallback_url``. Can be: ``GET`` or
                 ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -359,14 +372,12 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountShortCode],
@@ -385,7 +396,8 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 ShortCode resource(s) to fetch.
             sid: The Twilio-provided string that uniquely identifies the ShortCode resource to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -394,7 +406,7 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SMS/ShortCodes/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountShortCode],
+            decoder=async_json_decoder[ApiV2010AccountShortCode],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -421,7 +433,8 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -437,7 +450,7 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListShortCodeResponse],
+            decoder=async_json_decoder[ListShortCodeResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -470,7 +483,8 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
                 from ``sms_url``.
             sms_fallback_method: The HTTP method that we should use to call the ``sms_fallback_url``. Can be: ``GET`` or
                 ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -480,17 +494,15 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountShortCode],
+            decoder=async_json_decoder[ApiV2010AccountShortCode],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

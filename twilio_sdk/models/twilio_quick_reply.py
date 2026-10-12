@@ -15,4 +15,4 @@ class TwilioQuickReply(SdkBaseModel):
 
 class TwilioQuickReplyDict(TypedDict):
     body: str
-    actions: list[QuickReplyAction | QuickReplyActionDict]
+    actions: list[QuickReplyActionDict]

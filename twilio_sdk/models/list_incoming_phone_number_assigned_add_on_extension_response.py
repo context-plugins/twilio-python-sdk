@@ -30,6 +30,4 @@ class ListIncomingPhoneNumberAssignedAddOnExtensionResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    extensions: NotRequired[
-        list[IncomingPhoneNumberAssignedAddOnExtension | IncomingPhoneNumberAssignedAddOnExtensionDict]
-    ]
+    extensions: NotRequired[list[IncomingPhoneNumberAssignedAddOnExtensionDict]]

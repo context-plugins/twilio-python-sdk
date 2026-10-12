@@ -19,4 +19,4 @@ class TtsLatencyRelayData(SdkBaseModel):
 class TtsLatencyRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    tts_latency: LatencyEvent | LatencyEventDict
+    tts_latency: LatencyEventDict

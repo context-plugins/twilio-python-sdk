@@ -13,5 +13,5 @@ class ListWorkspaceResponse(SdkBaseModel):
 
 
 class ListWorkspaceResponseDict(TypedDict):
-    workspaces: NotRequired[list[TaskrouterV1Workspace | TaskrouterV1WorkspaceDict]]
-    meta: NotRequired[Meta | MetaDict]
+    workspaces: NotRequired[list[TaskrouterV1WorkspaceDict]]
+    meta: NotRequired[MetaDict]

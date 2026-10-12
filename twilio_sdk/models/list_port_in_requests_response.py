@@ -13,5 +13,5 @@ class ListPortInRequestsResponse(SdkBaseModel):
 
 
 class ListPortInRequestsResponseDict(TypedDict):
-    port_in_requests: NotRequired[list[NumbersV1PortInRequestList | NumbersV1PortInRequestListDict]]
-    meta: NotRequired[NumbersV1PortInRequestListMeta | NumbersV1PortInRequestListMetaDict]
+    port_in_requests: NotRequired[list[NumbersV1PortInRequestListDict]]
+    meta: NotRequired[NumbersV1PortInRequestListMetaDict]

@@ -28,7 +28,7 @@ class NumbersV2RegulatoryComplianceSupportingDocument(SdkBaseModel):
     failure_reason: OptionalNullable[str] = UNSET
     """The failure reason of the Supporting Document Resource."""
 
-    errors: Optional[list[Any | None]] = UNSET
+    errors: OptionalNullable[list[Any]] = UNSET
     """A list of errors that occurred during the registering RC Bundle"""
 
     type_: OptionalNullable[str] = Field(default=UNSET, alias="type")
@@ -57,7 +57,7 @@ class NumbersV2RegulatoryComplianceSupportingDocumentDict(TypedDict):
     mime_type: NotRequired[str | None]
     status: NotRequired[SupportingDocumentEnumStatusOrStr]
     failure_reason: NotRequired[str | None]
-    errors: NotRequired[list[Any | None]]
+    errors: NotRequired[list[Any] | None]
     type_: NotRequired[str | None]
     attributes: NotRequired[Any | None]
     date_created: NotRequired[RFC3339DateTime | None]

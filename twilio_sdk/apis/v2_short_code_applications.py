@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.create_short_code_application_request import (
     CreateShortCodeApplicationRequest,
@@ -39,14 +41,15 @@ class V2ShortCodeApplications:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for creating a Short Code Application.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_short_code_application(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_short_code_application(body, request_options=request_options))
 
     def fetch_short_code_application(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -55,14 +58,15 @@ class V2ShortCodeApplications:
 
         Args:
             sid: The unique string that identifies the Short Code Application resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for a single Short Code Application instance.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_short_code_application(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_short_code_application(sid, request_options=request_options))
 
     def list_short_code_applications(
         self,
@@ -86,23 +90,26 @@ class V2ShortCodeApplications:
             sid: The application SID to filter by.
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The current page.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for listing Short Code Applications.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_short_code_applications(
-            account_sid=account_sid,
-            iso_country=iso_country,
-            status=status,
-            friendly_name=friendly_name,
-            sid=sid,
-            page_size=page_size,
-            page=page,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_short_code_applications(
+                account_sid=account_sid,
+                iso_country=iso_country,
+                status=status,
+                friendly_name=friendly_name,
+                sid=sid,
+                page_size=page_size,
+                page=page,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> V2ShortCodeApplicationsWithRawResponse:
@@ -123,16 +130,17 @@ class AsyncV2ShortCodeApplications:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for creating a Short Code Application.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_short_code_application(body, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_short_code_application(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -141,16 +149,15 @@ class AsyncV2ShortCodeApplications:
 
         Args:
             sid: The unique string that identifies the Short Code Application resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for a single Short Code Application instance.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_short_code_application(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_short_code_application(sid, request_options=request_options))
 
     async def list_short_code_applications(
         self,
@@ -174,14 +181,15 @@ class AsyncV2ShortCodeApplications:
             sid: The application SID to filter by.
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The current page.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Response schema for listing Short Code Applications.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_short_code_applications(
                 account_sid=account_sid,
                 iso_country=iso_country,
@@ -191,8 +199,8 @@ class AsyncV2ShortCodeApplications:
                 page_size=page_size,
                 page=page,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncV2ShortCodeApplicationsWithRawResponse:
@@ -210,7 +218,8 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -232,7 +241,8 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             sid: The unique string that identifies the Short Code Application resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -268,7 +278,8 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
             sid: The application SID to filter by.
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The current page.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -302,7 +313,8 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -312,7 +324,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[CreateShortCodeApplicationResponse],
+            decoder=async_json_decoder[CreateShortCodeApplicationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -324,7 +336,8 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             sid: The unique string that identifies the Short Code Application resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -333,7 +346,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default5("/v2/ShortCodes/Applications/{sid}"),
             path_params=[param[str]("sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ShortCodeApplication],
+            decoder=async_json_decoder[ShortCodeApplication],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -360,7 +373,8 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             sid: The application SID to filter by.
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The current page.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -377,7 +391,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[int | None]("Page", page),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ShortCodeApplicationResponsePage],
+            decoder=async_json_decoder[ShortCodeApplicationResponsePage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

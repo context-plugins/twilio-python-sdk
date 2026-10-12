@@ -13,5 +13,5 @@ class ListSupportingDocumentResponse1(SdkBaseModel):
 
 
 class ListSupportingDocumentResponse1Dict(TypedDict):
-    results: NotRequired[list[TrusthubV1SupportingDocument | TrusthubV1SupportingDocumentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1SupportingDocumentDict]]
+    meta: NotRequired[MetaDict]

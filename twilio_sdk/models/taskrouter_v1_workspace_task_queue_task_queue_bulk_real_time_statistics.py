@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics(SdkBaseModel):
@@ -14,7 +14,7 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics(SdkBaseModel
     workspace_sid: OptionalNullable[str] = UNSET
     """The SID of the Workspace that contains the TaskQueue."""
 
-    task_queue_data: Optional[list[Any | None]] = UNSET
+    task_queue_data: OptionalNullable[list[Any]] = UNSET
     """The real-time statistics for each requested TaskQueue SID. ``task_queue_data`` returns the following attributes:
 
     ``task_queue_sid``: The SID of the TaskQueue from which these statistics were calculated.
@@ -36,7 +36,7 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics(SdkBaseModel
 
     ``activity_statistics``: The number of current Workers grouped by Activity."""
 
-    task_queue_response_count: Optional[int] = UNSET
+    task_queue_response_count: int = 0
     """The number of TaskQueue statistics received in task_queue_data."""
 
     url: OptionalNullable[str] = UNSET
@@ -46,6 +46,6 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics(SdkBaseModel
 class TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatisticsDict(TypedDict):
     account_sid: NotRequired[str | None]
     workspace_sid: NotRequired[str | None]
-    task_queue_data: NotRequired[list[Any | None]]
+    task_queue_data: NotRequired[list[Any] | None]
     task_queue_response_count: NotRequired[int]
     url: NotRequired[str | None]

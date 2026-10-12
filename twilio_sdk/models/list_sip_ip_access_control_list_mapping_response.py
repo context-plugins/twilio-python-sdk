@@ -30,11 +30,4 @@ class ListSipIpAccessControlListMappingResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    ip_access_control_list_mappings: NotRequired[
-        list[
-            (
-                ApiV2010AccountSipSipDomainSipIpAccessControlListMapping
-                | ApiV2010AccountSipSipDomainSipIpAccessControlListMappingDict
-            )
-        ]
-    ]
+    ip_access_control_list_mappings: NotRequired[list[ApiV2010AccountSipSipDomainSipIpAccessControlListMappingDict]]

@@ -54,7 +54,7 @@ class NumbersV1CreateEmbeddedRegistrationResponseDict(TypedDict):
     status_notification_email: NotRequired[EmailStr | None]
     status_callback_url: NotRequired[str | None]
     comments: NotRequired[str | None]
-    embedded_session: NumbersV1EmbeddedSession | NumbersV1EmbeddedSessionDict
+    embedded_session: NumbersV1EmbeddedSessionDict
     data: Any
     date_created: RFC3339DateTime
     date_updated: RFC3339DateTime

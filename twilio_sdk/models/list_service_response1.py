@@ -13,5 +13,5 @@ class ListServiceResponse1(SdkBaseModel):
 
 
 class ListServiceResponse1Dict(TypedDict):
-    services: NotRequired[list[VerifyV2Service | VerifyV2ServiceDict]]
-    meta: NotRequired[Meta | MetaDict]
+    services: NotRequired[list[VerifyV2ServiceDict]]
+    meta: NotRequired[MetaDict]

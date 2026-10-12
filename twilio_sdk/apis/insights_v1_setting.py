@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.insights_v1_account_settings import InsightsV1AccountSettings
 from ..server.server import Server
@@ -30,16 +32,19 @@ class InsightsV1Setting:
 
         Args:
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_account_settings(
-            subaccount_sid=subaccount_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_account_settings(
+                subaccount_sid=subaccount_sid, request_options=request_options
+            ),
+        )
 
     def update_account_settings(
         self,
@@ -55,19 +60,22 @@ class InsightsV1Setting:
             advanced_features: A boolean flag to enable Advanced Features for Voice Insights.
             voice_trace: A boolean flag to enable Voice Trace.
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_account_settings(
-            advanced_features=advanced_features,
-            voice_trace=voice_trace,
-            subaccount_sid=subaccount_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_account_settings(
+                advanced_features=advanced_features,
+                voice_trace=voice_trace,
+                subaccount_sid=subaccount_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1SettingWithRawResponse:
@@ -85,18 +93,19 @@ class AsyncInsightsV1Setting:
 
         Args:
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_account_settings(
                 subaccount_sid=subaccount_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_account_settings(
         self,
@@ -112,21 +121,22 @@ class AsyncInsightsV1Setting:
             advanced_features: A boolean flag to enable Advanced Features for Voice Insights.
             voice_trace: A boolean flag to enable Voice Trace.
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_account_settings(
                 advanced_features=advanced_features,
                 voice_trace=voice_trace,
                 subaccount_sid=subaccount_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1SettingWithRawResponse:
@@ -141,7 +151,8 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -169,7 +180,8 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             advanced_features: A boolean flag to enable Advanced Features for Voice Insights.
             voice_trace: A boolean flag to enable Voice Trace.
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -178,11 +190,9 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default14("/v1/Voice/Settings"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("AdvancedFeatures", advanced_features),
-                    param[bool | None]("VoiceTrace", voice_trace),
-                    param[str | None]("SubaccountSid", subaccount_sid),
-                ],
+                param[bool | None]("AdvancedFeatures", advanced_features),
+                param[bool | None]("VoiceTrace", voice_trace),
+                param[str | None]("SubaccountSid", subaccount_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1AccountSettings],
@@ -199,7 +209,8 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -208,7 +219,7 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default14("/v1/Voice/Settings"),
             query_params=[param[str | None]("SubaccountSid", subaccount_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1AccountSettings],
+            decoder=async_json_decoder[InsightsV1AccountSettings],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -227,7 +238,8 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             advanced_features: A boolean flag to enable Advanced Features for Voice Insights.
             voice_trace: A boolean flag to enable Voice Trace.
             subaccount_sid: The unique SID identifier of the Subaccount.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -236,14 +248,12 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default14("/v1/Voice/Settings"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("AdvancedFeatures", advanced_features),
-                    param[bool | None]("VoiceTrace", voice_trace),
-                    param[str | None]("SubaccountSid", subaccount_sid),
-                ],
+                param[bool | None]("AdvancedFeatures", advanced_features),
+                param[bool | None]("VoiceTrace", voice_trace),
+                param[str | None]("SubaccountSid", subaccount_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1AccountSettings],
+            decoder=async_json_decoder[InsightsV1AccountSettings],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

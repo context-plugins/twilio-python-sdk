@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_signing_request_configuration_response import ListSigningRequestConfigurationResponse
 from ..models.numbers_v1_signing_request_configuration import NumbersV1SigningRequestConfiguration
@@ -32,16 +34,17 @@ class NumbersV1SigningRequestConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_signing_request_configuration(
-            body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_signing_request_configuration(body=body, request_options=request_options)
+        )
 
     def list_signing_request_configuration(
         self,
@@ -62,21 +65,24 @@ class NumbersV1SigningRequestConfigurationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_signing_request_configuration(
-            country=country,
-            product=product,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_signing_request_configuration(
+                country=country,
+                product=product,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1SigningRequestConfigurationApiWithRawResponse:
@@ -94,18 +100,19 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_signing_request_configuration(
                 body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_signing_request_configuration(
         self,
@@ -126,14 +133,15 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_signing_request_configuration(
                 country=country,
                 product=product,
@@ -141,8 +149,8 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse:
@@ -157,7 +165,8 @@ class NumbersV1SigningRequestConfigurationApiWithRawResponse(SecuredRawResponse[
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -191,7 +200,8 @@ class NumbersV1SigningRequestConfigurationApiWithRawResponse(SecuredRawResponse[
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -222,7 +232,8 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -232,7 +243,7 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Any | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1SigningRequestConfiguration],
+            decoder=async_json_decoder[NumbersV1SigningRequestConfiguration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -256,7 +267,8 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -271,7 +283,7 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSigningRequestConfigurationResponse],
+            decoder=async_json_decoder[ListSigningRequestConfigurationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

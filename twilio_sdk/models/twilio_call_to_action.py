@@ -16,4 +16,4 @@ class TwilioCallToAction(SdkBaseModel):
 
 class TwilioCallToActionDict(TypedDict):
     body: str
-    actions: list[CallToActionAction | CallToActionActionDict]
+    actions: list[CallToActionActionDict]

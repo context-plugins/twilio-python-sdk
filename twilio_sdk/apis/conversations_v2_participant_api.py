@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_participant_in_conversation_error import (
     CreateParticipantInConversationErrorBody,
@@ -55,7 +57,8 @@ class ConversationsV2ParticipantApi:
         Args:
             conversation_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -63,9 +66,11 @@ class ConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.create_participant_in_conversation(
-            conversation_sid, body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_participant_in_conversation(
+                conversation_sid, body=body, request_options=request_options
+            ),
+        )
 
     def fetch_participant2(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -75,7 +80,8 @@ class ConversationsV2ParticipantApi:
         Args:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -83,9 +89,9 @@ class ConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.fetch_participant2(
-            conversation_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_participant2(conversation_sid, sid, request_options=request_options)
+        )
 
     def list_participant_by_conversation(
         self,
@@ -101,7 +107,8 @@ class ConversationsV2ParticipantApi:
             conversation_sid: Value sent with the request.
             page_size: Maximum number of items to return
             page_token: Page token for pagination
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -109,9 +116,11 @@ class ConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.list_participant_by_conversation(
-            conversation_sid, page_size=page_size, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_participant_by_conversation(
+                conversation_sid, page_size=page_size, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_participant_in_conversation(
         self,
@@ -127,7 +136,8 @@ class ConversationsV2ParticipantApi:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -135,9 +145,11 @@ class ConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.update_participant_in_conversation(
-            conversation_sid, sid, body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_participant_in_conversation(
+                conversation_sid, sid, body=body, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV2ParticipantApiWithRawResponse:
@@ -160,7 +172,8 @@ class AsyncConversationsV2ParticipantApi:
         Args:
             conversation_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -168,11 +181,11 @@ class AsyncConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_participant_in_conversation(
                 conversation_sid, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_participant2(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -182,7 +195,8 @@ class AsyncConversationsV2ParticipantApi:
         Args:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -190,9 +204,9 @@ class AsyncConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_participant2(conversation_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_participant_by_conversation(
         self,
@@ -208,7 +222,8 @@ class AsyncConversationsV2ParticipantApi:
             conversation_sid: Value sent with the request.
             page_size: Maximum number of items to return
             page_token: Page token for pagination
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -216,11 +231,11 @@ class AsyncConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_participant_by_conversation(
                 conversation_sid, page_size=page_size, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_participant_in_conversation(
         self,
@@ -236,7 +251,8 @@ class AsyncConversationsV2ParticipantApi:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -244,11 +260,11 @@ class AsyncConversationsV2ParticipantApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_participant_in_conversation(
                 conversation_sid, sid, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV2ParticipantApiWithRawResponse:
@@ -268,7 +284,8 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
         Args:
             conversation_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -292,7 +309,8 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
         Args:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -320,7 +338,8 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             conversation_sid: Value sent with the request.
             page_size: Maximum number of items to return
             page_token: Page token for pagination
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -349,7 +368,8 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -379,7 +399,8 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         Args:
             conversation_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -390,7 +411,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsParticipantsRequest | V2ConversationsParticipantsRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Participant],
+            decoder=async_json_decoder[ConversationsV2Participant],
             error_mapper=create_participant_in_conversation_error_mapper,
             request_options=request_options,
         )
@@ -403,7 +424,8 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         Args:
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -412,7 +434,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Participant],
+            decoder=async_json_decoder[ConversationsV2Participant],
             error_mapper=fetch_participant2_error_mapper,
             request_options=request_options,
         )
@@ -431,7 +453,8 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             conversation_sid: Value sent with the request.
             page_size: Maximum number of items to return
             page_token: Page token for pagination
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -441,7 +464,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             path_params=[param[str]("ConversationSid", conversation_sid)],
             query_params=[param[int | None]("pageSize", page_size), param[str | None]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2ConversationsParticipantsResponse],
+            decoder=async_json_decoder[V2ConversationsParticipantsResponse],
             error_mapper=list_participant_by_conversation_error_mapper,
             request_options=request_options,
         )
@@ -460,7 +483,8 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             conversation_sid: Value sent with the request.
             sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -471,7 +495,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Participant],
+            decoder=async_json_decoder[ConversationsV2Participant],
             error_mapper=update_participant_in_conversation_error_mapper,
             request_options=request_options,
         )

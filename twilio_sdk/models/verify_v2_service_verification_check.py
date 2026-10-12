@@ -48,7 +48,7 @@ class VerifyV2ServiceVerificationCheck(SdkBaseModel):
     """The `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`__ date and time in GMT when the Verification Check
     resource was last updated."""
 
-    sna_attempts_error_codes: Optional[list[Any | None]] = UNSET
+    sna_attempts_error_codes: OptionalNullable[list[Any]] = UNSET
     """List of error codes as a result of attempting a verification using the ``sna`` channel. The error codes are
     chronologically ordered, from the first attempt to the latest attempt. This will be an empty list if no errors
     occured or ``null`` if the last channel used wasn't ``sna``."""
@@ -66,4 +66,4 @@ class VerifyV2ServiceVerificationCheckDict(TypedDict):
     payee: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
-    sna_attempts_error_codes: NotRequired[list[Any | None]]
+    sna_attempts_error_codes: NotRequired[list[Any] | None]

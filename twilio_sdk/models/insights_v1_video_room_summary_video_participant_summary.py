@@ -34,7 +34,7 @@ class InsightsV1VideoRoomSummaryVideoParticipantSummary(SdkBaseModel):
     """Unique identifier for the room."""
 
     status: Optional[VideoParticipantSummaryEnumRoomStatusOrStr] = UNSET
-    codecs: Optional[list[VideoParticipantSummaryEnumCodecOrStr | None]] = UNSET
+    codecs: OptionalNullable[list[VideoParticipantSummaryEnumCodecOrStr]] = UNSET
     """Codecs detected from the participant. Can be ``VP8``, ``H264``, or ``VP9``."""
 
     end_reason: OptionalNullable[str] = UNSET
@@ -71,7 +71,7 @@ class InsightsV1VideoRoomSummaryVideoParticipantSummaryDict(TypedDict):
     account_sid: NotRequired[str | None]
     room_sid: NotRequired[str | None]
     status: NotRequired[VideoParticipantSummaryEnumRoomStatusOrStr]
-    codecs: NotRequired[list[VideoParticipantSummaryEnumCodecOrStr | None]]
+    codecs: NotRequired[list[VideoParticipantSummaryEnumCodecOrStr] | None]
     end_reason: NotRequired[str | None]
     error_code: NotRequired[int | None]
     error_code_url: NotRequired[str | None]

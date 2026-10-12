@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_sender_id_registration_error import (
     CreateSenderIdRegistrationErrorBody,
@@ -40,7 +42,8 @@ class NumbersV1SenderIdRegistration:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -48,7 +51,7 @@ class NumbersV1SenderIdRegistration:
         Raises:
             ApiError: Bad Request Internal Server Error ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return self._with_raw_response.create_sender_id_registration(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_sender_id_registration(body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> NumbersV1SenderIdRegistrationWithRawResponse:
@@ -70,7 +73,8 @@ class AsyncNumbersV1SenderIdRegistration:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -78,9 +82,9 @@ class AsyncNumbersV1SenderIdRegistration:
         Raises:
             ApiError: Bad Request Internal Server Error ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sender_id_registration(body, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1SenderIdRegistrationWithRawResponse:
@@ -99,7 +103,8 @@ class NumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[RawClient,
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -129,7 +134,8 @@ class AsyncNumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[Async
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -141,7 +147,7 @@ class AsyncNumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[Async
                 body
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1CreateEmbeddedRegistrationResponse],
+            decoder=async_json_decoder[NumbersV1CreateEmbeddedRegistrationResponse],
             error_mapper=create_sender_id_registration_error_mapper,
             request_options=request_options,
         )

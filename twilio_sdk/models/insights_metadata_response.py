@@ -18,4 +18,4 @@ class InsightsMetadataResponse(SdkBaseModel):
 
 class InsightsMetadataResponseDict(TypedDict):
     domain: NotRequired[str]
-    cubes: NotRequired[list[Cube | CubeDict]]
+    cubes: NotRequired[list[CubeDict]]

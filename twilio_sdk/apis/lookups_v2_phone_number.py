@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.lookup_response import LookupResponse
 from ..server.server import Server
@@ -78,32 +80,35 @@ class LookupsV2PhoneNumber:
                 query parameter is only used (optionally) for pre_fill package requests.
             partner_sub_id: The optional partnerSubId parameter to provide context for your sub-accounts, tenantIDs,
                 sender IDs or other segmentation, enhancing the accuracy of the risk analysis.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_phone_number3(
-            phone_number,
-            fields=fields,
-            country_code=country_code,
-            first_name=first_name,
-            last_name=last_name,
-            address_line1=address_line1,
-            address_line2=address_line2,
-            city=city,
-            state=state,
-            postal_code=postal_code,
-            address_country_code=address_country_code,
-            national_id=national_id,
-            date_of_birth=date_of_birth,
-            last_verified_date=last_verified_date,
-            verification_sid=verification_sid,
-            partner_sub_id=partner_sub_id,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_phone_number3(
+                phone_number,
+                fields=fields,
+                country_code=country_code,
+                first_name=first_name,
+                last_name=last_name,
+                address_line1=address_line1,
+                address_line2=address_line2,
+                city=city,
+                state=state,
+                postal_code=postal_code,
+                address_country_code=address_country_code,
+                national_id=national_id,
+                date_of_birth=date_of_birth,
+                last_verified_date=last_verified_date,
+                verification_sid=verification_sid,
+                partner_sub_id=partner_sub_id,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> LookupsV2PhoneNumberWithRawResponse:
@@ -172,14 +177,15 @@ class AsyncLookupsV2PhoneNumber:
                 query parameter is only used (optionally) for pre_fill package requests.
             partner_sub_id: The optional partnerSubId parameter to provide context for your sub-accounts, tenantIDs,
                 sender IDs or other segmentation, enhancing the accuracy of the risk analysis.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_phone_number3(
                 phone_number,
                 fields=fields,
@@ -198,8 +204,8 @@ class AsyncLookupsV2PhoneNumber:
                 verification_sid=verification_sid,
                 partner_sub_id=partner_sub_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncLookupsV2PhoneNumberWithRawResponse:
@@ -265,7 +271,8 @@ class LookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 query parameter is only used (optionally) for pre_fill package requests.
             partner_sub_id: The optional partnerSubId parameter to provide context for your sub-accounts, tenantIDs,
                 sender IDs or other segmentation, enhancing the accuracy of the risk analysis.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -356,7 +363,8 @@ class AsyncLookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient
                 query parameter is only used (optionally) for pre_fill package requests.
             partner_sub_id: The optional partnerSubId parameter to provide context for your sub-accounts, tenantIDs,
                 sender IDs or other segmentation, enhancing the accuracy of the risk analysis.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -382,7 +390,7 @@ class AsyncLookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("PartnerSubId", partner_sub_id),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[LookupResponse],
+            decoder=async_json_decoder[LookupResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

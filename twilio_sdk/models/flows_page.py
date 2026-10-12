@@ -19,4 +19,4 @@ class FlowsPageDict(TypedDict):
     next_page_id: NotRequired[str]
     title: str
     subtitle: NotRequired[str]
-    layout: list[FlowsPageComponent | FlowsPageComponentDict]
+    layout: list[FlowsPageComponentDict]

@@ -11,4 +11,4 @@ class LookupResponse1(SdkBaseModel):
 
 
 class LookupResponse1Dict(TypedDict):
-    phone_numbers: NotRequired[list[LookupBatchResponse | LookupBatchResponseDict]]
+    phone_numbers: NotRequired[list[LookupBatchResponseDict]]

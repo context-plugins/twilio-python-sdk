@@ -13,5 +13,5 @@ class ListInsightsSegmentsResponse(SdkBaseModel):
 
 
 class ListInsightsSegmentsResponseDict(TypedDict):
-    segments: NotRequired[list[FlexV1InsightsSegments | FlexV1InsightsSegmentsDict]]
-    meta: NotRequired[Meta | MetaDict]
+    segments: NotRequired[list[FlexV1InsightsSegmentsDict]]
+    meta: NotRequired[MetaDict]

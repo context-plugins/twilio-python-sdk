@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_incoming_phone_number_incoming_phone_number_local import (
     ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal,
@@ -120,40 +122,43 @@ class Api20100401IncomingPhoneNumberLocal:
             voice_receive_mode: Value sent with the request.
             bundle_sid: The SID of the Bundle resource that you associate with the phone number. Some regions require a
                 Bundle to meet local Regulations.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_incoming_phone_number_local(
-            account_sid,
-            phone_number,
-            api_version=api_version,
-            friendly_name=friendly_name,
-            sms_application_sid=sms_application_sid,
-            sms_fallback_method=sms_fallback_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_method=sms_method,
-            sms_url=sms_url,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            voice_application_sid=voice_application_sid,
-            voice_caller_id_lookup=voice_caller_id_lookup,
-            voice_fallback_method=voice_fallback_method,
-            voice_fallback_url=voice_fallback_url,
-            voice_method=voice_method,
-            voice_url=voice_url,
-            identity_sid=identity_sid,
-            address_sid=address_sid,
-            emergency_status=emergency_status,
-            emergency_address_sid=emergency_address_sid,
-            trunk_sid=trunk_sid,
-            voice_receive_mode=voice_receive_mode,
-            bundle_sid=bundle_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_incoming_phone_number_local(
+                account_sid,
+                phone_number,
+                api_version=api_version,
+                friendly_name=friendly_name,
+                sms_application_sid=sms_application_sid,
+                sms_fallback_method=sms_fallback_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_method=sms_method,
+                sms_url=sms_url,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                voice_application_sid=voice_application_sid,
+                voice_caller_id_lookup=voice_caller_id_lookup,
+                voice_fallback_method=voice_fallback_method,
+                voice_fallback_url=voice_fallback_url,
+                voice_method=voice_method,
+                voice_url=voice_url,
+                identity_sid=identity_sid,
+                address_sid=address_sid,
+                emergency_status=emergency_status,
+                emergency_address_sid=emergency_address_sid,
+                trunk_sid=trunk_sid,
+                voice_receive_mode=voice_receive_mode,
+                bundle_sid=bundle_sid,
+                request_options=request_options,
+            ),
+        )
 
     def list_incoming_phone_number_local(
         self,
@@ -183,24 +188,27 @@ class Api20100401IncomingPhoneNumberLocal:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_incoming_phone_number_local(
-            account_sid,
-            beta=beta,
-            friendly_name=friendly_name,
-            phone_number=phone_number,
-            origin=origin,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_incoming_phone_number_local(
+                account_sid,
+                beta=beta,
+                friendly_name=friendly_name,
+                phone_number=phone_number,
+                origin=origin,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401IncomingPhoneNumberLocalWithRawResponse:
@@ -294,14 +302,15 @@ class AsyncApi20100401IncomingPhoneNumberLocal:
             voice_receive_mode: Value sent with the request.
             bundle_sid: The SID of the Bundle resource that you associate with the phone number. Some regions require a
                 Bundle to meet local Regulations.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_incoming_phone_number_local(
                 account_sid,
                 phone_number,
@@ -328,8 +337,8 @@ class AsyncApi20100401IncomingPhoneNumberLocal:
                 voice_receive_mode=voice_receive_mode,
                 bundle_sid=bundle_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_incoming_phone_number_local(
         self,
@@ -359,14 +368,15 @@ class AsyncApi20100401IncomingPhoneNumberLocal:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_incoming_phone_number_local(
                 account_sid,
                 beta=beta,
@@ -377,8 +387,8 @@ class AsyncApi20100401IncomingPhoneNumberLocal:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401IncomingPhoneNumberLocalWithRawResponse:
@@ -469,7 +479,8 @@ class Api20100401IncomingPhoneNumberLocalWithRawResponse(SecuredRawResponse[RawC
             voice_receive_mode: Value sent with the request.
             bundle_sid: The SID of the Bundle resource that you associate with the phone number. Some regions require a
                 Bundle to meet local Regulations.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -479,33 +490,29 @@ class Api20100401IncomingPhoneNumberLocalWithRawResponse(SecuredRawResponse[RawC
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("SmsApplicationSid", sms_application_sid),
-                    param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("VoiceApplicationSid", voice_application_sid),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[str | None]("IdentitySid", identity_sid),
-                    param[str | None]("AddressSid", address_sid),
-                    param[IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
-                    param[str | None]("EmergencyAddressSid", emergency_address_sid),
-                    param[str | None]("TrunkSid", trunk_sid),
-                    param[IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None](
-                        "VoiceReceiveMode", voice_receive_mode
-                    ),
-                    param[str | None]("BundleSid", bundle_sid),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("SmsApplicationSid", sms_application_sid),
+                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsUrl", sms_url),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("VoiceApplicationSid", voice_application_sid),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceUrl", voice_url),
+                param[str | None]("IdentitySid", identity_sid),
+                param[str | None]("AddressSid", address_sid),
+                param[IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
+                param[str | None]("EmergencyAddressSid", emergency_address_sid),
+                param[str | None]("TrunkSid", trunk_sid),
+                param[IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None]("VoiceReceiveMode", voice_receive_mode),
+                param[str | None]("BundleSid", bundle_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal],
@@ -541,7 +548,8 @@ class Api20100401IncomingPhoneNumberLocalWithRawResponse(SecuredRawResponse[RawC
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -651,7 +659,8 @@ class AsyncApi20100401IncomingPhoneNumberLocalWithRawResponse(
             voice_receive_mode: Value sent with the request.
             bundle_sid: The SID of the Bundle resource that you associate with the phone number. Some regions require a
                 Bundle to meet local Regulations.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -661,36 +670,32 @@ class AsyncApi20100401IncomingPhoneNumberLocalWithRawResponse(
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("SmsApplicationSid", sms_application_sid),
-                    param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("VoiceApplicationSid", voice_application_sid),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[str | None]("IdentitySid", identity_sid),
-                    param[str | None]("AddressSid", address_sid),
-                    param[IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
-                    param[str | None]("EmergencyAddressSid", emergency_address_sid),
-                    param[str | None]("TrunkSid", trunk_sid),
-                    param[IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None](
-                        "VoiceReceiveMode", voice_receive_mode
-                    ),
-                    param[str | None]("BundleSid", bundle_sid),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("SmsApplicationSid", sms_application_sid),
+                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsUrl", sms_url),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("VoiceApplicationSid", voice_application_sid),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceUrl", voice_url),
+                param[str | None]("IdentitySid", identity_sid),
+                param[str | None]("AddressSid", address_sid),
+                param[IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
+                param[str | None]("EmergencyAddressSid", emergency_address_sid),
+                param[str | None]("TrunkSid", trunk_sid),
+                param[IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None]("VoiceReceiveMode", voice_receive_mode),
+                param[str | None]("BundleSid", bundle_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal],
+            decoder=async_json_decoder[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -723,7 +728,8 @@ class AsyncApi20100401IncomingPhoneNumberLocalWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -741,7 +747,7 @@ class AsyncApi20100401IncomingPhoneNumberLocalWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListIncomingPhoneNumberLocalResponse],
+            decoder=async_json_decoder[ListIncomingPhoneNumberLocalResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

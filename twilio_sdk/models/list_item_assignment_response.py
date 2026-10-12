@@ -16,7 +16,5 @@ class ListItemAssignmentResponse(SdkBaseModel):
 
 
 class ListItemAssignmentResponseDict(TypedDict):
-    results: NotRequired[
-        list[NumbersV2RegulatoryComplianceBundleItemAssignment | NumbersV2RegulatoryComplianceBundleItemAssignmentDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[NumbersV2RegulatoryComplianceBundleItemAssignmentDict]]
+    meta: NotRequired[MetaDict]

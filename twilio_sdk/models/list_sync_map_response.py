@@ -13,5 +13,5 @@ class ListSyncMapResponse(SdkBaseModel):
 
 
 class ListSyncMapResponseDict(TypedDict):
-    maps: NotRequired[list[SyncV1ServiceSyncMap | SyncV1ServiceSyncMapDict]]
-    meta: NotRequired[Meta | MetaDict]
+    maps: NotRequired[list[SyncV1ServiceSyncMapDict]]
+    meta: NotRequired[MetaDict]

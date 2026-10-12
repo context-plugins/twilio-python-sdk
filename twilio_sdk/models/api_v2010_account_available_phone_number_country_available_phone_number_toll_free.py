@@ -69,4 +69,4 @@ class ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberTollFreeDict
     iso_country: NotRequired[str | None]
     address_requirements: NotRequired[str | None]
     beta: NotRequired[bool | None]
-    capabilities: NotRequired[Capabilities | CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesDict | None]

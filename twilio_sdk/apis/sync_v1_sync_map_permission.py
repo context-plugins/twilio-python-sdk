@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_sync_map_permission_response import ListSyncMapPermissionResponse
 from ..models.sync_v1_service_sync_map_sync_map_permission import SyncV1ServiceSyncMapSyncMapPermission
@@ -37,16 +40,19 @@ class SyncV1SyncMapPermission:
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sync_map_permission(
-            service_sid, map_sid, identity, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_sync_map_permission(
+                service_sid, map_sid, identity, request_options=request_options
+            ),
+        )
 
     def fetch_sync_map_permission(
         self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
@@ -60,16 +66,19 @@ class SyncV1SyncMapPermission:
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sync_map_permission(
-            service_sid, map_sid, identity, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_sync_map_permission(
+                service_sid, map_sid, identity, request_options=request_options
+            ),
+        )
 
     def list_sync_map_permission(
         self,
@@ -91,16 +100,24 @@ class SyncV1SyncMapPermission:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sync_map_permission(
-            service_sid, map_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sync_map_permission(
+                service_sid,
+                map_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_sync_map_permission(
         self,
@@ -126,16 +143,19 @@ class SyncV1SyncMapPermission:
             write: Whether the identity can create, update, and delete Items in the Sync Map. Default value is
                 ``false``.
             manage: Whether the identity can delete the Sync Map. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_sync_map_permission(
-            service_sid, map_sid, identity, read, write, manage, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_sync_map_permission(
+                service_sid, map_sid, identity, read, write, manage, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1SyncMapPermissionWithRawResponse:
@@ -158,18 +178,19 @@ class AsyncSyncV1SyncMapPermission:
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sync_map_permission(
                 service_sid, map_sid, identity, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_sync_map_permission(
         self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
@@ -183,18 +204,19 @@ class AsyncSyncV1SyncMapPermission:
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_sync_map_permission(
                 service_sid, map_sid, identity, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_sync_map_permission(
         self,
@@ -216,14 +238,15 @@ class AsyncSyncV1SyncMapPermission:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sync_map_permission(
                 service_sid,
                 map_sid,
@@ -231,8 +254,8 @@ class AsyncSyncV1SyncMapPermission:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_sync_map_permission(
         self,
@@ -258,18 +281,19 @@ class AsyncSyncV1SyncMapPermission:
             write: Whether the identity can create, update, and delete Items in the Sync Map. Default value is
                 ``false``.
             manage: Whether the identity can delete the Sync Map. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_sync_map_permission(
                 service_sid, map_sid, identity, read, write, manage, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1SyncMapPermissionWithRawResponse:
@@ -289,7 +313,8 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -318,7 +343,8 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -354,7 +380,8 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -397,7 +424,8 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             write: Whether the identity can create, update, and delete Items in the Sync Map. Default value is
                 ``false``.
             manage: Whether the identity can delete the Sync Map. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -408,7 +436,7 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
                 param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)]),
+            body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
             error_mapper=raw_error_response,
@@ -429,7 +457,8 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -441,7 +470,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -458,7 +487,8 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
                 resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Sync Map Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -469,7 +499,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
+            decoder=async_json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -494,7 +524,8 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -508,7 +539,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSyncMapPermissionResponse],
+            decoder=async_json_decoder[ListSyncMapPermissionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -537,7 +568,8 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             write: Whether the identity can create, update, and delete Items in the Sync Map. Default value is
                 ``false``.
             manage: Whether the identity can delete the Sync Map. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -548,9 +580,9 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)]),
+            body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
+            decoder=async_json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

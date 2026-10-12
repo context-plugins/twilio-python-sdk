@@ -35,7 +35,7 @@ class ConversationsV2SendMessagePayload(SdkBaseModel):
 
 
 class ConversationsV2SendMessagePayloadDict(TypedDict):
-    from_: ConversationsV2SendMessageParticipant | ConversationsV2SendMessageParticipantDict
-    to: list[ConversationsV2SendMessageParticipant | ConversationsV2SendMessageParticipantDict]
-    content: ConversationsV2SendMessageContent | ConversationsV2SendMessageContentDict
+    from_: ConversationsV2SendMessageParticipantDict
+    to: list[ConversationsV2SendMessageParticipantDict]
+    content: ConversationsV2SendMessageContentDict
     channel_settings: NotRequired[Any]

@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.video_v1_room_room_participant_room_participant_subscribe_rule import (
     VideoV1RoomRoomParticipantRoomParticipantSubscribeRule,
@@ -34,16 +36,19 @@ class VideoV1SubscribeRules:
         Args:
             room_sid: The SID of the Room resource where the subscribe rules to fetch apply.
             participant_sid: The SID of the Participant resource with the subscribe rules to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_room_participant_subscribe_rule(
-            room_sid, participant_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_room_participant_subscribe_rule(
+                room_sid, participant_sid, request_options=request_options
+            ),
+        )
 
     def update_room_participant_subscribe_rule(
         self,
@@ -61,16 +66,19 @@ class VideoV1SubscribeRules:
             rules: A JSON-encoded array of subscribe rules. See the `Specifying Subscribe Rules
                 <https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr>`__ section for further
                 information.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_room_participant_subscribe_rule(
-            room_sid, participant_sid, rules=rules, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_room_participant_subscribe_rule(
+                room_sid, participant_sid, rules=rules, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1SubscribeRulesWithRawResponse:
@@ -89,18 +97,19 @@ class AsyncVideoV1SubscribeRules:
         Args:
             room_sid: The SID of the Room resource where the subscribe rules to fetch apply.
             participant_sid: The SID of the Participant resource with the subscribe rules to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_room_participant_subscribe_rule(
                 room_sid, participant_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_room_participant_subscribe_rule(
         self,
@@ -118,18 +127,19 @@ class AsyncVideoV1SubscribeRules:
             rules: A JSON-encoded array of subscribe rules. See the `Specifying Subscribe Rules
                 <https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr>`__ section for further
                 information.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_room_participant_subscribe_rule(
                 room_sid, participant_sid, rules=rules, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1SubscribeRulesWithRawResponse:
@@ -145,7 +155,8 @@ class VideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
         Args:
             room_sid: The SID of the Room resource where the subscribe rules to fetch apply.
             participant_sid: The SID of the Participant resource with the subscribe rules to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -175,7 +186,8 @@ class VideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
             rules: A JSON-encoded array of subscribe rules. See the `Specifying Subscribe Rules
                 <https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr>`__ section for further
                 information.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -184,7 +196,7 @@ class VideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribeRules"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Rules", rules)]),
+            body=form_body(param[Any | None]("Rules", rules)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribeRule],
             error_mapper=raw_error_response,
@@ -201,7 +213,8 @@ class AsyncVideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
         Args:
             room_sid: The SID of the Room resource where the subscribe rules to fetch apply.
             participant_sid: The SID of the Participant resource with the subscribe rules to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -210,7 +223,7 @@ class AsyncVideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribeRules"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribeRule],
+            decoder=async_json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribeRule],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -231,7 +244,8 @@ class AsyncVideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
             rules: A JSON-encoded array of subscribe rules. See the `Specifying Subscribe Rules
                 <https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr>`__ section for further
                 information.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -240,9 +254,9 @@ class AsyncVideoV1SubscribeRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribeRules"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Rules", rules)]),
+            body=form_body(param[Any | None]("Rules", rules)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribeRule],
+            decoder=async_json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribeRule],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

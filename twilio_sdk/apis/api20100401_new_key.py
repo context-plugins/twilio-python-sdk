@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_new_key import ApiV2010AccountNewKey
 from ..server.server import Server
@@ -33,16 +35,19 @@ class Api20100401NewKey:
                 responsible for the new Key resource.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_new_key(
-            account_sid, friendly_name=friendly_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_new_key(
+                account_sid, friendly_name=friendly_name, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401NewKeyWithRawResponse:
@@ -63,18 +68,19 @@ class AsyncApi20100401NewKey:
                 responsible for the new Key resource.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_new_key(
                 account_sid, friendly_name=friendly_name, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401NewKeyWithRawResponse:
@@ -92,7 +98,8 @@ class Api20100401NewKeyWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 responsible for the new Key resource.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -101,7 +108,7 @@ class Api20100401NewKeyWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Keys.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountNewKey],
             error_mapper=raw_error_response,
@@ -120,7 +127,8 @@ class AsyncApi20100401NewKeyWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 responsible for the new Key resource.
             friendly_name: A descriptive string that you create to describe the resource. It can be up to 64 characters
                 long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -129,9 +137,9 @@ class AsyncApi20100401NewKeyWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Keys.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountNewKey],
+            decoder=async_json_decoder[ApiV2010AccountNewKey],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.verify_v2_service_verification_check import VerifyV2ServiceVerificationCheck
 from ..server.server import Server
@@ -50,23 +52,26 @@ class VerifyV2VerificationCheck:
             payee: The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled.
             sna_client_token: A sna client token received in sna url invocation response needs to be passed in
                 Verification Check request and should match to get successful response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_verification_check(
-            service_sid,
-            code=code,
-            to=to,
-            verification_sid=verification_sid,
-            amount=amount,
-            payee=payee,
-            sna_client_token=sna_client_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_verification_check(
+                service_sid,
+                code=code,
+                to=to,
+                verification_sid=verification_sid,
+                amount=amount,
+                payee=payee,
+                sna_client_token=sna_client_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2VerificationCheckWithRawResponse:
@@ -104,14 +109,15 @@ class AsyncVerifyV2VerificationCheck:
             payee: The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled.
             sna_client_token: A sna client token received in sna url invocation response needs to be passed in
                 Verification Check request and should match to get successful response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_verification_check(
                 service_sid,
                 code=code,
@@ -121,8 +127,8 @@ class AsyncVerifyV2VerificationCheck:
                 payee=payee,
                 sna_client_token=sna_client_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2VerificationCheckWithRawResponse:
@@ -157,7 +163,8 @@ class VerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[RawClient, Ser
             payee: The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled.
             sna_client_token: A sna client token received in sna url invocation response needs to be passed in
                 Verification Check request and should match to get successful response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -167,14 +174,12 @@ class VerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[RawClient, Ser
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Code", code),
-                    param[str | None]("To", to),
-                    param[str | None]("VerificationSid", verification_sid),
-                    param[str | None]("Amount", amount),
-                    param[str | None]("Payee", payee),
-                    param[str | None]("SnaClientToken", sna_client_token),
-                ],
+                param[str | None]("Code", code),
+                param[str | None]("To", to),
+                param[str | None]("VerificationSid", verification_sid),
+                param[str | None]("Amount", amount),
+                param[str | None]("Payee", payee),
+                param[str | None]("SnaClientToken", sna_client_token),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceVerificationCheck],
@@ -211,7 +216,8 @@ class AsyncVerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[AsyncRawC
             payee: The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled.
             sna_client_token: A sna client token received in sna url invocation response needs to be passed in
                 Verification Check request and should match to get successful response.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -221,17 +227,15 @@ class AsyncVerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Code", code),
-                    param[str | None]("To", to),
-                    param[str | None]("VerificationSid", verification_sid),
-                    param[str | None]("Amount", amount),
-                    param[str | None]("Payee", payee),
-                    param[str | None]("SnaClientToken", sna_client_token),
-                ],
+                param[str | None]("Code", code),
+                param[str | None]("To", to),
+                param[str | None]("VerificationSid", verification_sid),
+                param[str | None]("Amount", amount),
+                param[str | None]("Payee", payee),
+                param[str | None]("SnaClientToken", sna_client_token),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceVerificationCheck],
+            decoder=async_json_decoder[VerifyV2ServiceVerificationCheck],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

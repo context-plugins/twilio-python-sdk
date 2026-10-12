@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class MessagingV1ServiceDestinationAlphaSender(SdkBaseModel):
@@ -28,7 +28,7 @@ class MessagingV1ServiceDestinationAlphaSender(SdkBaseModel):
     alpha_sender: OptionalNullable[str] = UNSET
     """The Alphanumeric Sender ID string."""
 
-    capabilities: Optional[list[str | None]] = UNSET
+    capabilities: OptionalNullable[list[str]] = UNSET
     """An array of values that describe whether the number can receive calls or messages. Can be: ``SMS``."""
 
     url: OptionalNullable[str] = UNSET
@@ -46,6 +46,6 @@ class MessagingV1ServiceDestinationAlphaSenderDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     alpha_sender: NotRequired[str | None]
-    capabilities: NotRequired[list[str | None]]
+    capabilities: NotRequired[list[str] | None]
     url: NotRequired[str | None]
     iso_country_code: NotRequired[str | None]

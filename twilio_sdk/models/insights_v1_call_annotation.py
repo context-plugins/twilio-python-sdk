@@ -16,7 +16,7 @@ class InsightsV1CallAnnotation(SdkBaseModel):
 
     answered_by: Optional[AnnotationEnumAnsweredByOrStr] = UNSET
     connectivity_issue: Optional[AnnotationEnumConnectivityIssueOrStr] = UNSET
-    quality_issues: Optional[list[str | None]] = UNSET
+    quality_issues: OptionalNullable[list[str]] = UNSET
     """Specifies if the call had any subjective quality issues. Possible values are one or more of ``no_quality_issue``,
     ``low_volume``, ``choppy_robotic``, ``echo``, ``dtmf``, ``latency``, ``owa``, or ``static_noise``."""
 
@@ -46,7 +46,7 @@ class InsightsV1CallAnnotationDict(TypedDict):
     account_sid: NotRequired[str | None]
     answered_by: NotRequired[AnnotationEnumAnsweredByOrStr]
     connectivity_issue: NotRequired[AnnotationEnumConnectivityIssueOrStr]
-    quality_issues: NotRequired[list[str | None]]
+    quality_issues: NotRequired[list[str] | None]
     spam: NotRequired[bool | None]
     call_score: NotRequired[int | None]
     comment: NotRequired[str | None]

@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics(SdkBaseModel):
@@ -19,25 +19,25 @@ class TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics(SdkBaseModel):
     """The end of the interval during which these statistics were calculated, in `ISO 8601
     <https://en.wikipedia.org/wiki/ISO_8601>`__ format."""
 
-    activity_durations: Optional[list[Any | None]] = UNSET
+    activity_durations: OptionalNullable[list[Any]] = UNSET
     """The minimum, average, maximum, and total time (in seconds) that Workers spent in each Activity."""
 
-    reservations_created: Optional[int] = UNSET
+    reservations_created: int = 0
     """The total number of Reservations that were created."""
 
-    reservations_accepted: Optional[int] = UNSET
+    reservations_accepted: int = 0
     """The total number of Reservations that were accepted."""
 
-    reservations_rejected: Optional[int] = UNSET
+    reservations_rejected: int = 0
     """The total number of Reservations that were rejected."""
 
-    reservations_timed_out: Optional[int] = UNSET
+    reservations_timed_out: int = 0
     """The total number of Reservations that were timed out."""
 
-    reservations_canceled: Optional[int] = UNSET
+    reservations_canceled: int = 0
     """The total number of Reservations that were canceled."""
 
-    reservations_rescinded: Optional[int] = UNSET
+    reservations_rescinded: int = 0
     """The total number of Reservations that were rescinded."""
 
     workspace_sid: OptionalNullable[str] = UNSET
@@ -51,7 +51,7 @@ class TaskrouterV1WorkspaceWorkerWorkersCumulativeStatisticsDict(TypedDict):
     account_sid: NotRequired[str | None]
     start_time: NotRequired[RFC3339DateTime | None]
     end_time: NotRequired[RFC3339DateTime | None]
-    activity_durations: NotRequired[list[Any | None]]
+    activity_durations: NotRequired[list[Any] | None]
     reservations_created: NotRequired[int]
     reservations_accepted: NotRequired[int]
     reservations_rejected: NotRequired[int]

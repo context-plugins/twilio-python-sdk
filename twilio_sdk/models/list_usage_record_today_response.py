@@ -30,6 +30,4 @@ class ListUsageRecordTodayResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    usage_records: NotRequired[
-        list[ApiV2010AccountUsageUsageRecordUsageRecordToday | ApiV2010AccountUsageUsageRecordUsageRecordTodayDict]
-    ]
+    usage_records: NotRequired[list[ApiV2010AccountUsageUsageRecordUsageRecordTodayDict]]

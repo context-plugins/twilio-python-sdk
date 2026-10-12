@@ -27,4 +27,4 @@ class ListKeyResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    keys: NotRequired[list[ApiV2010AccountKey | ApiV2010AccountKeyDict]]
+    keys: NotRequired[list[ApiV2010AccountKeyDict]]

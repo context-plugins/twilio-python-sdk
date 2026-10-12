@@ -37,4 +37,4 @@ class SenderIdCountryDict(TypedDict):
     date_updated: RFC3339DateTime
     default: bool
     status: StatusOrStr
-    status_override_info: NotRequired[StatusOverrideInfo | StatusOverrideInfoDict]
+    status_override_info: NotRequired[StatusOverrideInfoDict]

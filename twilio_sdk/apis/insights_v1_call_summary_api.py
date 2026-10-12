@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.summary_enum_processing_state import SummaryEnumProcessingStateOrStr
 from ..models.insights_v1_call_summary import InsightsV1CallSummary
@@ -33,16 +35,19 @@ class InsightsV1CallSummaryApi:
         Args:
             call_sid: The unique SID identifier of the Call.
             processing_state: The Processing State of this Call Summary. One of ``complete``, ``partial`` or ``all``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_summary(
-            call_sid, processing_state=processing_state, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_summary(
+                call_sid, processing_state=processing_state, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1CallSummaryApiWithRawResponse:
@@ -65,18 +70,19 @@ class AsyncInsightsV1CallSummaryApi:
         Args:
             call_sid: The unique SID identifier of the Call.
             processing_state: The Processing State of this Call Summary. One of ``complete``, ``partial`` or ``all``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_summary(
                 call_sid, processing_state=processing_state, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1CallSummaryApiWithRawResponse:
@@ -96,7 +102,8 @@ class InsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[RawClient, Serv
         Args:
             call_sid: The unique SID identifier of the Call.
             processing_state: The Processing State of this Call Summary. One of ``complete``, ``partial`` or ``all``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -125,7 +132,8 @@ class AsyncInsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         Args:
             call_sid: The unique SID identifier of the Call.
             processing_state: The Processing State of this Call Summary. One of ``complete``, ``partial`` or ``all``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -135,7 +143,7 @@ class AsyncInsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[param[SummaryEnumProcessingStateOrStr | None]("ProcessingState", processing_state)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1CallSummary],
+            decoder=async_json_decoder[InsightsV1CallSummary],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class VerifyV2ServiceRateLimitBucket(SdkBaseModel):
@@ -18,10 +18,10 @@ class VerifyV2ServiceRateLimitBucket(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Rate Limit resource."""
 
-    max: Optional[int] = UNSET
+    max: int = 0
     """Maximum number of requests permitted in during the interval."""
 
-    interval: Optional[int] = UNSET
+    interval: int = 0
     """Number of seconds that the rate limit will be enforced over."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET

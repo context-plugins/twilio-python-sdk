@@ -21,6 +21,6 @@ class ContentTranscription(SdkBaseModel):
 
 
 class ContentTranscriptionDict(TypedDict):
-    type_: NotRequired[Literal["TRANSCRIPTION"]]
+    type_: Literal["TRANSCRIPTION"]
     text: str
-    transcription: NotRequired[Transcription | TranscriptionDict]
+    transcription: NotRequired[TranscriptionDict]

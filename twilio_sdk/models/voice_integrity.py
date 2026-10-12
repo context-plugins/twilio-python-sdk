@@ -22,4 +22,4 @@ class VoiceIntegrity(SdkBaseModel):
 class VoiceIntegrityDict(TypedDict):
     enabled_calls: NotRequired[int]
     enabled_percentage: NotRequired[float]
-    calls_per_bundle: NotRequired[list[VoiceIntegrityCallsPerBundle | VoiceIntegrityCallsPerBundleDict]]
+    calls_per_bundle: NotRequired[list[VoiceIntegrityCallsPerBundleDict]]

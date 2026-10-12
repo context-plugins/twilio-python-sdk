@@ -41,7 +41,7 @@ class ConversationsV1ServiceServiceBinding(SdkBaseModel):
     """The push technology to use for the Binding. Can be: ``apn``, ``gcm``, ``fcm``, or ``twilsock``. See `push
     notification configuration <https://www.twilio.com/docs/chat/push-notification-configuration>`__ for more info."""
 
-    message_types: Optional[list[str | None]] = UNSET
+    message_types: OptionalNullable[list[str]] = UNSET
     """The `Conversation message types <https://www.twilio.com/docs/chat/push-notification-configuration#push-types>`__
     the binding is subscribed to."""
 
@@ -59,5 +59,5 @@ class ConversationsV1ServiceServiceBindingDict(TypedDict):
     endpoint: NotRequired[str | None]
     identity: NotRequired[str | None]
     binding_type: NotRequired[ServiceBindingEnumBindingTypeOrStr]
-    message_types: NotRequired[list[str | None]]
+    message_types: NotRequired[list[str] | None]
     url: NotRequired[str | None]

@@ -16,5 +16,5 @@ class ListSyncListItemResponse(SdkBaseModel):
 
 
 class ListSyncListItemResponseDict(TypedDict):
-    items: NotRequired[list[SyncV1ServiceSyncListSyncListItem | SyncV1ServiceSyncListSyncListItemDict]]
-    meta: NotRequired[Meta | MetaDict]
+    items: NotRequired[list[SyncV1ServiceSyncListSyncListItemDict]]
+    meta: NotRequired[MetaDict]

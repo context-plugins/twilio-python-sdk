@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.annotation_enum_answered_by import AnnotationEnumAnsweredByOrStr
 from ..models.enums.annotation_enum_connectivity_issue import AnnotationEnumConnectivityIssueOrStr
@@ -32,14 +34,15 @@ class InsightsV1Annotation:
 
         Args:
             call_sid: The unique SID identifier of the Call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_annotation(call_sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_annotation(call_sid, request_options=request_options))
 
     def update_annotation(
         self,
@@ -74,24 +77,27 @@ class InsightsV1Annotation:
             incident: Associate this call with an incident or support ticket. The ``incident`` parameter is of type
                 string with a maximum character limit of 100. Twilio does not treat this field as PII, so no PII should
                 be included in ``incident``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_annotation(
-            call_sid,
-            answered_by=answered_by,
-            connectivity_issue=connectivity_issue,
-            quality_issues=quality_issues,
-            spam=spam,
-            call_score=call_score,
-            comment=comment,
-            incident=incident,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_annotation(
+                call_sid,
+                answered_by=answered_by,
+                connectivity_issue=connectivity_issue,
+                quality_issues=quality_issues,
+                spam=spam,
+                call_score=call_score,
+                comment=comment,
+                incident=incident,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1AnnotationWithRawResponse:
@@ -109,14 +115,15 @@ class AsyncInsightsV1Annotation:
 
         Args:
             call_sid: The unique SID identifier of the Call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_annotation(call_sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_annotation(call_sid, request_options=request_options))
 
     async def update_annotation(
         self,
@@ -151,14 +158,15 @@ class AsyncInsightsV1Annotation:
             incident: Associate this call with an incident or support ticket. The ``incident`` parameter is of type
                 string with a maximum character limit of 100. Twilio does not treat this field as PII, so no PII should
                 be included in ``incident``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_annotation(
                 call_sid,
                 answered_by=answered_by,
@@ -169,8 +177,8 @@ class AsyncInsightsV1Annotation:
                 comment=comment,
                 incident=incident,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1AnnotationWithRawResponse:
@@ -185,7 +193,8 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
         Args:
             call_sid: The unique SID identifier of the Call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -232,7 +241,8 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             incident: Associate this call with an incident or support ticket. The ``incident`` parameter is of type
                 string with a maximum character limit of 100. Twilio does not treat this field as PII, so no PII should
                 be included in ``incident``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -242,15 +252,13 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             path_params=[param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[AnnotationEnumAnsweredByOrStr | None]("AnsweredBy", answered_by),
-                    param[AnnotationEnumConnectivityIssueOrStr | None]("ConnectivityIssue", connectivity_issue),
-                    param[str | None]("QualityIssues", quality_issues),
-                    param[bool | None]("Spam", spam),
-                    param[int | None]("CallScore", call_score),
-                    param[str | None]("Comment", comment),
-                    param[str | None]("Incident", incident),
-                ],
+                param[AnnotationEnumAnsweredByOrStr | None]("AnsweredBy", answered_by),
+                param[AnnotationEnumConnectivityIssueOrStr | None]("ConnectivityIssue", connectivity_issue),
+                param[str | None]("QualityIssues", quality_issues),
+                param[bool | None]("Spam", spam),
+                param[int | None]("CallScore", call_score),
+                param[str | None]("Comment", comment),
+                param[str | None]("Incident", incident),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1CallAnnotation],
@@ -267,7 +275,8 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
 
         Args:
             call_sid: The unique SID identifier of the Call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -276,7 +285,7 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default14("/v1/Voice/{CallSid}/Annotation"),
             path_params=[param[str]("CallSid", call_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1CallAnnotation],
+            decoder=async_json_decoder[InsightsV1CallAnnotation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -314,7 +323,8 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
             incident: Associate this call with an incident or support ticket. The ``incident`` parameter is of type
                 string with a maximum character limit of 100. Twilio does not treat this field as PII, so no PII should
                 be included in ``incident``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,18 +334,16 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[AnnotationEnumAnsweredByOrStr | None]("AnsweredBy", answered_by),
-                    param[AnnotationEnumConnectivityIssueOrStr | None]("ConnectivityIssue", connectivity_issue),
-                    param[str | None]("QualityIssues", quality_issues),
-                    param[bool | None]("Spam", spam),
-                    param[int | None]("CallScore", call_score),
-                    param[str | None]("Comment", comment),
-                    param[str | None]("Incident", incident),
-                ],
+                param[AnnotationEnumAnsweredByOrStr | None]("AnsweredBy", answered_by),
+                param[AnnotationEnumConnectivityIssueOrStr | None]("ConnectivityIssue", connectivity_issue),
+                param[str | None]("QualityIssues", quality_issues),
+                param[bool | None]("Spam", spam),
+                param[int | None]("CallScore", call_score),
+                param[str | None]("Comment", comment),
+                param[str | None]("Incident", incident),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1CallAnnotation],
+            decoder=async_json_decoder[InsightsV1CallAnnotation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

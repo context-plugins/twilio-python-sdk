@@ -13,5 +13,5 @@ class ListPhoneNumberResponse1(SdkBaseModel):
 
 
 class ListPhoneNumberResponse1Dict(TypedDict):
-    phone_numbers: NotRequired[list[ProxyV1ServicePhoneNumber | ProxyV1ServicePhoneNumberDict]]
-    meta: NotRequired[Meta | MetaDict]
+    phone_numbers: NotRequired[list[ProxyV1ServicePhoneNumberDict]]
+    meta: NotRequired[MetaDict]

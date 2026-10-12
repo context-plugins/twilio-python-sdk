@@ -11,11 +11,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.challenge_enum_list_orders import ChallengeEnumListOrdersOrStr
 from ..models.enums.sync_list_item_enum_query_from_bound_type import SyncListItemEnumQueryFromBoundTypeOrStr
@@ -53,22 +56,25 @@ class SyncV1SyncListItem:
                 List Item expires (time-to-live) and is deleted.
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_sync_list_item(
-            service_sid,
-            list_sid,
-            data,
-            ttl=ttl,
-            item_ttl=item_ttl,
-            collection_ttl=collection_ttl,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sync_list_item(
+                service_sid,
+                list_sid,
+                data,
+                ttl=ttl,
+                item_ttl=item_ttl,
+                collection_ttl=collection_ttl,
+                request_options=request_options,
+            ),
+        )
 
     def delete_sync_list_item(
         self,
@@ -90,16 +96,19 @@ class SyncV1SyncListItem:
             if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item]
                 matches the provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match
                 header <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sync_list_item(
-            service_sid, list_sid, index, if_match=if_match, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_sync_list_item(
+                service_sid, list_sid, index, if_match=if_match, request_options=request_options
+            ),
+        )
 
     def fetch_sync_list_item(
         self, service_sid: str, list_sid: str, index: int, *, request_options: RequestOptionsOrDict | None = None
@@ -112,16 +121,17 @@ class SyncV1SyncListItem:
             list_sid: The SID of the Sync List with the Sync List Item resource to fetch. Can be the Sync List
                 resource's ``sid`` or its ``unique_name``.
             index: The index of the Sync List Item resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sync_list_item(
-            service_sid, list_sid, index, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_sync_list_item(service_sid, list_sid, index, request_options=request_options)
+        )
 
     def list_sync_list_item(
         self,
@@ -152,24 +162,27 @@ class SyncV1SyncListItem:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sync_list_item(
-            service_sid,
-            list_sid,
-            order=order,
-            from_=from_,
-            bounds=bounds,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sync_list_item(
+                service_sid,
+                list_sid,
+                order=order,
+                from_=from_,
+                bounds=bounds,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_sync_list_item(
         self,
@@ -203,24 +216,27 @@ class SyncV1SyncListItem:
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted. This parameter can only
                 be used when the List Item's ``data`` or ``ttl`` is updated in the same request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_sync_list_item(
-            service_sid,
-            list_sid,
-            index,
-            if_match=if_match,
-            data=data,
-            ttl=ttl,
-            item_ttl=item_ttl,
-            collection_ttl=collection_ttl,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_sync_list_item(
+                service_sid,
+                list_sid,
+                index,
+                if_match=if_match,
+                data=data,
+                ttl=ttl,
+                item_ttl=item_ttl,
+                collection_ttl=collection_ttl,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1SyncListItemWithRawResponse:
@@ -256,14 +272,15 @@ class AsyncSyncV1SyncListItem:
                 List Item expires (time-to-live) and is deleted.
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sync_list_item(
                 service_sid,
                 list_sid,
@@ -272,8 +289,8 @@ class AsyncSyncV1SyncListItem:
                 item_ttl=item_ttl,
                 collection_ttl=collection_ttl,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_sync_list_item(
         self,
@@ -295,18 +312,19 @@ class AsyncSyncV1SyncListItem:
             if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item]
                 matches the provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match
                 header <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sync_list_item(
                 service_sid, list_sid, index, if_match=if_match, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_sync_list_item(
         self, service_sid: str, list_sid: str, index: int, *, request_options: RequestOptionsOrDict | None = None
@@ -319,18 +337,19 @@ class AsyncSyncV1SyncListItem:
             list_sid: The SID of the Sync List with the Sync List Item resource to fetch. Can be the Sync List
                 resource's ``sid`` or its ``unique_name``.
             index: The index of the Sync List Item resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_sync_list_item(
                 service_sid, list_sid, index, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_sync_list_item(
         self,
@@ -361,14 +380,15 @@ class AsyncSyncV1SyncListItem:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sync_list_item(
                 service_sid,
                 list_sid,
@@ -379,8 +399,8 @@ class AsyncSyncV1SyncListItem:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_sync_list_item(
         self,
@@ -414,14 +434,15 @@ class AsyncSyncV1SyncListItem:
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted. This parameter can only
                 be used when the List Item's ``data`` or ``ttl`` is updated in the same request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_sync_list_item(
                 service_sid,
                 list_sid,
@@ -432,8 +453,8 @@ class AsyncSyncV1SyncListItem:
                 item_ttl=item_ttl,
                 collection_ttl=collection_ttl,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1SyncListItemWithRawResponse:
@@ -466,7 +487,8 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 List Item expires (time-to-live) and is deleted.
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -476,12 +498,10 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                    param[int | None]("ItemTtl", item_ttl),
-                    param[int | None]("CollectionTtl", collection_ttl),
-                ],
+                param[Any]("Data", data),
+                param[int | None]("Ttl", ttl),
+                param[int | None]("ItemTtl", item_ttl),
+                param[int | None]("CollectionTtl", collection_ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
@@ -509,7 +529,8 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item]
                 matches the provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match
                 header <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -537,7 +558,8 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             list_sid: The SID of the Sync List with the Sync List Item resource to fetch. Can be the Sync List
                 resource's ``sid`` or its ``unique_name``.
             index: The index of the Sync List Item resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -582,7 +604,8 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -636,7 +659,8 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted. This parameter can only
                 be used when the List Item's ``data`` or ``ttl`` is updated in the same request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -648,12 +672,10 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any | None]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                    param[int | None]("ItemTtl", item_ttl),
-                    param[int | None]("CollectionTtl", collection_ttl),
-                ],
+                param[Any | None]("Data", data),
+                param[int | None]("Ttl", ttl),
+                param[int | None]("ItemTtl", item_ttl),
+                param[int | None]("CollectionTtl", collection_ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
@@ -688,7 +710,8 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 List Item expires (time-to-live) and is deleted.
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -698,15 +721,13 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                    param[int | None]("ItemTtl", item_ttl),
-                    param[int | None]("CollectionTtl", collection_ttl),
-                ],
+                param[Any]("Data", data),
+                param[int | None]("Ttl", ttl),
+                param[int | None]("ItemTtl", item_ttl),
+                param[int | None]("CollectionTtl", collection_ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
+            decoder=async_json_decoder[SyncV1ServiceSyncListSyncListItem],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -731,7 +752,8 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             if_match: If provided, applies this mutation if (and only if) the “revision” field of this [map item]
                 matches the provided value. This matches the semantics of (and is implemented with) the HTTP `If-Match
                 header <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -743,7 +765,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -759,7 +781,8 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             list_sid: The SID of the Sync List with the Sync List Item resource to fetch. Can be the Sync List
                 resource's ``sid`` or its ``unique_name``.
             index: The index of the Sync List Item resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -770,7 +793,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
+            decoder=async_json_decoder[SyncV1ServiceSyncListSyncListItem],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -804,7 +827,8 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -821,7 +845,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSyncListItemResponse],
+            decoder=async_json_decoder[ListSyncListItemResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -858,7 +882,8 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             collection_ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__,
                 before the List Item's parent Sync List expires (time-to-live) and is deleted. This parameter can only
                 be used when the List Item's ``data`` or ``ttl`` is updated in the same request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -870,15 +895,13 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any | None]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                    param[int | None]("ItemTtl", item_ttl),
-                    param[int | None]("CollectionTtl", collection_ttl),
-                ],
+                param[Any | None]("Data", data),
+                param[int | None]("Ttl", ttl),
+                param[int | None]("ItemTtl", item_ttl),
+                param[int | None]("CollectionTtl", collection_ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
+            decoder=async_json_decoder[SyncV1ServiceSyncListSyncListItem],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -343,20 +343,22 @@ from .core import (
     PYTHON_RUNTIME,
     ApiResult,
     AsyncHttpClient,
-    AsyncHttpxClient,
+    AsyncHttpx2Client,
     AsyncRawClient,
     BasicAuthCredentials,
     BasicAuthCredentialsOrDict,
     BasicAuthScheme,
     RawError,
     RequestOptionsOrDict,
+    RetryOptionsOrDict,
     SecuredRawResponse,
-    empty_response,
+    async_empty_response,
+    async_json_decoder,
     json_body,
-    json_decoder,
     no_auth,
     param,
     raw_error_response,
+    unwrap,
 )
 from .errors.create_lookup_phone_number_overrides_error import (
     CreateLookupPhoneNumberOverridesErrorBody,
@@ -405,14 +407,16 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         *,
         server_config: ServerConfigOrDict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
+        retry_options: int | RetryOptionsOrDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
         account_sid_auth_token: BasicAuthCredentialsOrDict | None = None,
     ) -> None:
-        super().__init__(server_config=server_config, timeout=timeout)
+        super().__init__(server_config=server_config, timeout=timeout, retry_options=retry_options)
         self._raw_client = AsyncRawClient(
             http_client=(
-                custom_async_http_client if custom_async_http_client is not None else AsyncHttpxClient(timeout=timeout)
+                custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
+            retry_options=self._retry_options,
             global_headers=[
                 param[str]("User-Agent", "TwilioSdkClient/1.0.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -1733,14 +1737,15 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self.with_raw_response.create_bulk_lookup(body=body, request_options=request_options)).unwrap()
+        return unwrap(await self.with_raw_response.create_bulk_lookup(body=body, request_options=request_options))
 
     async def create_lookup_phone_number_overrides(
         self,
@@ -1756,18 +1761,19 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             field: Value sent with the request.
             phone_number: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.create_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_lookup_phone_number_overrides(
         self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
@@ -1777,18 +1783,19 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             field: Value sent with the request.
             phone_number: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             No Content
 
         Raises:
             ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.delete_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_lookup_rate_limit(
         self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
@@ -1798,16 +1805,17 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             field: bucket name
             bucket: bucket name
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             No Content
 
         Raises:
             ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.delete_lookup_rate_limit(field, bucket, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_lookup_account_rate_limits(
         self, *, fields: list[str] | None = None, request_options: RequestOptionsOrDict | None = None
@@ -1816,18 +1824,19 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
 
         Args:
             fields: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.fetch_lookup_account_rate_limits(
                 fields=fields, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_lookup_phone_number_overrides(
         self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
@@ -1837,7 +1846,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             field: Value sent with the request.
             phone_number: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -1845,11 +1855,11 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Raises:
             ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.fetch_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_lookup_rate_limit(
         self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
@@ -1859,7 +1869,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             field: bucket name
             bucket: bucket name
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -1867,9 +1878,9 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Raises:
             ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.fetch_lookup_rate_limit(field, bucket, request_options=request_options)
-        ).unwrap()
+        )
 
     async def update_challenge_passkeys(
         self,
@@ -1883,16 +1894,17 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Approved
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.update_challenge_passkeys(service_sid, body, request_options=request_options)
-        ).unwrap()
+        )
 
     async def update_lookup_phone_number_overrides(
         self,
@@ -1908,7 +1920,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             field: Value sent with the request.
             phone_number: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -1916,11 +1929,11 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Raises:
             ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
                 RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.update_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_lookup_rate_limit(
         self,
@@ -1936,18 +1949,19 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             field: field name
             bucket: bucket name
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.update_lookup_rate_limit(
                 field, bucket, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_passkeys_factor(
         self,
@@ -1961,16 +1975,17 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self.with_raw_response.update_passkeys_factor(service_sid, body, request_options=request_options)
-        ).unwrap()
+        )
 
     async def aclose(self) -> None:
         await self._raw_client.http_client.aclose()
@@ -1998,7 +2013,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2008,7 +2024,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[LookupRequest | LookupRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[LookupResponse1],
+            decoder=async_json_decoder[LookupResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2027,7 +2043,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             field: Value sent with the request.
             phone_number: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2038,7 +2055,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[OverridesResponse],
+            decoder=async_json_decoder[OverridesResponse],
             error_mapper=create_lookup_phone_number_overrides_error_mapper,
             request_options=request_options,
         )
@@ -2051,7 +2068,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             field: Value sent with the request.
             phone_number: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2061,7 +2079,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=delete_lookup_phone_number_overrides_error_mapper,
             request_options=request_options,
         )
@@ -2074,7 +2092,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             field: bucket name
             bucket: bucket name
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2084,7 +2103,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=delete_lookup_rate_limit_error_mapper,
             request_options=request_options,
         )
@@ -2096,7 +2115,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
 
         Args:
             fields: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2105,7 +2125,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default4("/v2/RateLimits"),
             query_params=[param[list[str] | None]("Fields", fields)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[RateLimitListResponse],
+            decoder=async_json_decoder[RateLimitListResponse],
             error_mapper=fetch_lookup_account_rate_limits_error_mapper,
             request_options=request_options,
         )
@@ -2118,7 +2138,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             field: Value sent with the request.
             phone_number: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2127,7 +2148,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[OverridesResponse],
+            decoder=async_json_decoder[OverridesResponse],
             error_mapper=fetch_lookup_phone_number_overrides_error_mapper,
             request_options=request_options,
         )
@@ -2140,7 +2161,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             field: bucket name
             bucket: bucket name
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2149,7 +2171,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[RateLimitResponse],
+            decoder=async_json_decoder[RateLimitResponse],
             error_mapper=fetch_lookup_rate_limit_error_mapper,
             request_options=request_options,
         )
@@ -2166,7 +2188,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2177,7 +2200,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApprovePasskeysChallengeRequest | ApprovePasskeysChallengeRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2ServicesPasskeysApproveChallengeResponse],
+            decoder=async_json_decoder[V2ServicesPasskeysApproveChallengeResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2196,7 +2219,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             field: Value sent with the request.
             phone_number: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2207,7 +2231,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[OverridesResponse],
+            decoder=async_json_decoder[OverridesResponse],
             error_mapper=update_lookup_phone_number_overrides_error_mapper,
             request_options=request_options,
         )
@@ -2226,7 +2250,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             field: field name
             bucket: bucket name
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2237,7 +2262,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[RateLimitRequest | RateLimitRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[RateLimitResponse],
+            decoder=async_json_decoder[RateLimitResponse],
             error_mapper=update_lookup_rate_limit_error_mapper,
             request_options=request_options,
         )
@@ -2254,7 +2279,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2265,7 +2291,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[VerifyPasskeysFactorRequest | VerifyPasskeysFactorRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2ServicesPasskeysVerifyFactorResponse],
+            decoder=async_json_decoder[V2ServicesPasskeysVerifyFactorResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

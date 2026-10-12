@@ -16,7 +16,5 @@ class ListEndUserTypeResponse(SdkBaseModel):
 
 
 class ListEndUserTypeResponseDict(TypedDict):
-    end_user_types: NotRequired[
-        list[NumbersV2RegulatoryComplianceEndUserType | NumbersV2RegulatoryComplianceEndUserTypeDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    end_user_types: NotRequired[list[NumbersV2RegulatoryComplianceEndUserTypeDict]]
+    meta: NotRequired[MetaDict]

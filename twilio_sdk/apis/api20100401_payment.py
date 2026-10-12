@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_call_payments import ApiV2010AccountCallPayments
 from ..models.enums.confirmation import ConfirmationOrStr
@@ -41,7 +43,7 @@ class Api20100401Payment:
         charge_amount: float | None = None,
         currency: str | None = None,
         description: str | None = None,
-        input: str | None = None,
+        input_: str | None = None,
         min_postal_code_length: int | None = None,
         parameter: Any | None = None,
         payment_connector: str | None = None,
@@ -79,7 +81,7 @@ class Api20100401Payment:
             description: The description can be used to provide more details regarding the transaction. This information
                 is submitted along with the payment details to the Payment Connector which are then posted on the
                 transactions.
-            input: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
+            input_: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
                 during a pay session are redacted from the logs.
             min_postal_code_length: A positive integer that is used to validate the length of the ``PostalCode``
                 inputted by the user. User must enter this many digits.
@@ -109,36 +111,39 @@ class Api20100401Payment:
             confirmation: Whether to prompt the caller to confirm their payment information before submitting to the
                 payment gateway. If ``true``, the caller will hear the last 4 digits of their card or account number and
                 must press 1 to confirm or 2 to cancel. Default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_payments(
-            account_sid,
-            call_sid,
-            idempotency_key,
-            status_callback,
-            bank_account_type=bank_account_type,
-            charge_amount=charge_amount,
-            currency=currency,
-            description=description,
-            input=input,
-            min_postal_code_length=min_postal_code_length,
-            parameter=parameter,
-            payment_connector=payment_connector,
-            payment_method=payment_method,
-            postal_code=postal_code,
-            security_code=security_code,
-            timeout=timeout,
-            token_type=token_type,
-            valid_card_types=valid_card_types,
-            require_matching_inputs=require_matching_inputs,
-            confirmation=confirmation,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_payments(
+                account_sid,
+                call_sid,
+                idempotency_key,
+                status_callback,
+                bank_account_type=bank_account_type,
+                charge_amount=charge_amount,
+                currency=currency,
+                description=description,
+                input_=input_,
+                min_postal_code_length=min_postal_code_length,
+                parameter=parameter,
+                payment_connector=payment_connector,
+                payment_method=payment_method,
+                postal_code=postal_code,
+                security_code=security_code,
+                timeout=timeout,
+                token_type=token_type,
+                valid_card_types=valid_card_types,
+                require_matching_inputs=require_matching_inputs,
+                confirmation=confirmation,
+                request_options=request_options,
+            ),
+        )
 
     def update_payments(
         self,
@@ -174,23 +179,26 @@ class Api20100401Payment:
             status: Indicates whether the current payment session should be cancelled or completed. When ``cancel`` the
                 payment session is cancelled. When ``complete``, Twilio sends the payment information to the selected
                 Pay Connector for processing.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_payments(
-            account_sid,
-            call_sid,
-            sid,
-            idempotency_key,
-            status_callback,
-            capture=capture,
-            status=status,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_payments(
+                account_sid,
+                call_sid,
+                sid,
+                idempotency_key,
+                status_callback,
+                capture=capture,
+                status=status,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401PaymentWithRawResponse:
@@ -212,7 +220,7 @@ class AsyncApi20100401Payment:
         charge_amount: float | None = None,
         currency: str | None = None,
         description: str | None = None,
-        input: str | None = None,
+        input_: str | None = None,
         min_postal_code_length: int | None = None,
         parameter: Any | None = None,
         payment_connector: str | None = None,
@@ -250,7 +258,7 @@ class AsyncApi20100401Payment:
             description: The description can be used to provide more details regarding the transaction. This information
                 is submitted along with the payment details to the Payment Connector which are then posted on the
                 transactions.
-            input: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
+            input_: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
                 during a pay session are redacted from the logs.
             min_postal_code_length: A positive integer that is used to validate the length of the ``PostalCode``
                 inputted by the user. User must enter this many digits.
@@ -280,14 +288,15 @@ class AsyncApi20100401Payment:
             confirmation: Whether to prompt the caller to confirm their payment information before submitting to the
                 payment gateway. If ``true``, the caller will hear the last 4 digits of their card or account number and
                 must press 1 to confirm or 2 to cancel. Default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_payments(
                 account_sid,
                 call_sid,
@@ -297,7 +306,7 @@ class AsyncApi20100401Payment:
                 charge_amount=charge_amount,
                 currency=currency,
                 description=description,
-                input=input,
+                input_=input_,
                 min_postal_code_length=min_postal_code_length,
                 parameter=parameter,
                 payment_connector=payment_connector,
@@ -310,8 +319,8 @@ class AsyncApi20100401Payment:
                 require_matching_inputs=require_matching_inputs,
                 confirmation=confirmation,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_payments(
         self,
@@ -347,14 +356,15 @@ class AsyncApi20100401Payment:
             status: Indicates whether the current payment session should be cancelled or completed. When ``cancel`` the
                 payment session is cancelled. When ``complete``, Twilio sends the payment information to the selected
                 Pay Connector for processing.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_payments(
                 account_sid,
                 call_sid,
@@ -364,8 +374,8 @@ class AsyncApi20100401Payment:
                 capture=capture,
                 status=status,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401PaymentWithRawResponse:
@@ -384,7 +394,7 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         charge_amount: float | None = None,
         currency: str | None = None,
         description: str | None = None,
-        input: str | None = None,
+        input_: str | None = None,
         min_postal_code_length: int | None = None,
         parameter: Any | None = None,
         payment_connector: str | None = None,
@@ -422,7 +432,7 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             description: The description can be used to provide more details regarding the transaction. This information
                 is submitted along with the payment details to the Payment Connector which are then posted on the
                 transactions.
-            input: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
+            input_: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
                 during a pay session are redacted from the logs.
             min_postal_code_length: A positive integer that is used to validate the length of the ``PostalCode``
                 inputted by the user. User must enter this many digits.
@@ -452,7 +462,8 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             confirmation: Whether to prompt the caller to confirm their payment information before submitting to the
                 payment gateway. If ``true``, the caller will hear the last 4 digits of their card or account number and
                 must press 1 to confirm or 2 to cancel. Default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -462,26 +473,24 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("IdempotencyKey", idempotency_key),
-                    param[str]("StatusCallback", status_callback),
-                    param[PaymentsEnumBankAccountTypeOrStr | None]("BankAccountType", bank_account_type),
-                    param[float | None]("ChargeAmount", charge_amount),
-                    param[str | None]("Currency", currency),
-                    param[str | None]("Description", description),
-                    param[str | None]("Input", input),
-                    param[int | None]("MinPostalCodeLength", min_postal_code_length),
-                    param[Any | None]("Parameter", parameter),
-                    param[str | None]("PaymentConnector", payment_connector),
-                    param[PaymentsEnumPaymentMethodOrStr | None]("PaymentMethod", payment_method),
-                    param[bool | None]("PostalCode", postal_code),
-                    param[bool | None]("SecurityCode", security_code),
-                    param[int | None]("Timeout", timeout),
-                    param[PaymentsEnumTokenTypeOrStr | None]("TokenType", token_type),
-                    param[str | None]("ValidCardTypes", valid_card_types),
-                    param[str | None]("RequireMatchingInputs", require_matching_inputs),
-                    param[ConfirmationOrStr | None]("Confirmation", confirmation),
-                ],
+                param[str]("IdempotencyKey", idempotency_key),
+                param[str]("StatusCallback", status_callback),
+                param[PaymentsEnumBankAccountTypeOrStr | None]("BankAccountType", bank_account_type),
+                param[float | None]("ChargeAmount", charge_amount),
+                param[str | None]("Currency", currency),
+                param[str | None]("Description", description),
+                param[str | None]("Input", input_),
+                param[int | None]("MinPostalCodeLength", min_postal_code_length),
+                param[Any | None]("Parameter", parameter),
+                param[str | None]("PaymentConnector", payment_connector),
+                param[PaymentsEnumPaymentMethodOrStr | None]("PaymentMethod", payment_method),
+                param[bool | None]("PostalCode", postal_code),
+                param[bool | None]("SecurityCode", security_code),
+                param[int | None]("Timeout", timeout),
+                param[PaymentsEnumTokenTypeOrStr | None]("TokenType", token_type),
+                param[str | None]("ValidCardTypes", valid_card_types),
+                param[str | None]("RequireMatchingInputs", require_matching_inputs),
+                param[ConfirmationOrStr | None]("Confirmation", confirmation),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallPayments],
@@ -523,7 +532,8 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             status: Indicates whether the current payment session should be cancelled or completed. When ``cancel`` the
                 payment session is cancelled. When ``complete``, Twilio sends the payment information to the selected
                 Pay Connector for processing.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -535,12 +545,10 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("IdempotencyKey", idempotency_key),
-                    param[str]("StatusCallback", status_callback),
-                    param[PaymentsEnumCaptureOrStr | None]("Capture", capture),
-                    param[PaymentsEnumStatusOrStr | None]("Status", status),
-                ],
+                param[str]("IdempotencyKey", idempotency_key),
+                param[str]("StatusCallback", status_callback),
+                param[PaymentsEnumCaptureOrStr | None]("Capture", capture),
+                param[PaymentsEnumStatusOrStr | None]("Status", status),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallPayments],
@@ -561,7 +569,7 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         charge_amount: float | None = None,
         currency: str | None = None,
         description: str | None = None,
-        input: str | None = None,
+        input_: str | None = None,
         min_postal_code_length: int | None = None,
         parameter: Any | None = None,
         payment_connector: str | None = None,
@@ -599,7 +607,7 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             description: The description can be used to provide more details regarding the transaction. This information
                 is submitted along with the payment details to the Payment Connector which are then posted on the
                 transactions.
-            input: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
+            input_: A list of inputs that should be accepted. Currently only ``dtmf`` is supported. All digits captured
                 during a pay session are redacted from the logs.
             min_postal_code_length: A positive integer that is used to validate the length of the ``PostalCode``
                 inputted by the user. User must enter this many digits.
@@ -629,7 +637,8 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             confirmation: Whether to prompt the caller to confirm their payment information before submitting to the
                 payment gateway. If ``true``, the caller will hear the last 4 digits of their card or account number and
                 must press 1 to confirm or 2 to cancel. Default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -639,29 +648,27 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("IdempotencyKey", idempotency_key),
-                    param[str]("StatusCallback", status_callback),
-                    param[PaymentsEnumBankAccountTypeOrStr | None]("BankAccountType", bank_account_type),
-                    param[float | None]("ChargeAmount", charge_amount),
-                    param[str | None]("Currency", currency),
-                    param[str | None]("Description", description),
-                    param[str | None]("Input", input),
-                    param[int | None]("MinPostalCodeLength", min_postal_code_length),
-                    param[Any | None]("Parameter", parameter),
-                    param[str | None]("PaymentConnector", payment_connector),
-                    param[PaymentsEnumPaymentMethodOrStr | None]("PaymentMethod", payment_method),
-                    param[bool | None]("PostalCode", postal_code),
-                    param[bool | None]("SecurityCode", security_code),
-                    param[int | None]("Timeout", timeout),
-                    param[PaymentsEnumTokenTypeOrStr | None]("TokenType", token_type),
-                    param[str | None]("ValidCardTypes", valid_card_types),
-                    param[str | None]("RequireMatchingInputs", require_matching_inputs),
-                    param[ConfirmationOrStr | None]("Confirmation", confirmation),
-                ],
+                param[str]("IdempotencyKey", idempotency_key),
+                param[str]("StatusCallback", status_callback),
+                param[PaymentsEnumBankAccountTypeOrStr | None]("BankAccountType", bank_account_type),
+                param[float | None]("ChargeAmount", charge_amount),
+                param[str | None]("Currency", currency),
+                param[str | None]("Description", description),
+                param[str | None]("Input", input_),
+                param[int | None]("MinPostalCodeLength", min_postal_code_length),
+                param[Any | None]("Parameter", parameter),
+                param[str | None]("PaymentConnector", payment_connector),
+                param[PaymentsEnumPaymentMethodOrStr | None]("PaymentMethod", payment_method),
+                param[bool | None]("PostalCode", postal_code),
+                param[bool | None]("SecurityCode", security_code),
+                param[int | None]("Timeout", timeout),
+                param[PaymentsEnumTokenTypeOrStr | None]("TokenType", token_type),
+                param[str | None]("ValidCardTypes", valid_card_types),
+                param[str | None]("RequireMatchingInputs", require_matching_inputs),
+                param[ConfirmationOrStr | None]("Confirmation", confirmation),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCallPayments],
+            decoder=async_json_decoder[ApiV2010AccountCallPayments],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -700,7 +707,8 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             status: Indicates whether the current payment session should be cancelled or completed. When ``cancel`` the
                 payment session is cancelled. When ``complete``, Twilio sends the payment information to the selected
                 Pay Connector for processing.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -712,15 +720,13 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("IdempotencyKey", idempotency_key),
-                    param[str]("StatusCallback", status_callback),
-                    param[PaymentsEnumCaptureOrStr | None]("Capture", capture),
-                    param[PaymentsEnumStatusOrStr | None]("Status", status),
-                ],
+                param[str]("IdempotencyKey", idempotency_key),
+                param[str]("StatusCallback", status_callback),
+                param[PaymentsEnumCaptureOrStr | None]("Capture", capture),
+                param[PaymentsEnumStatusOrStr | None]("Status", status),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCallPayments],
+            decoder=async_json_decoder[ApiV2010AccountCallPayments],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

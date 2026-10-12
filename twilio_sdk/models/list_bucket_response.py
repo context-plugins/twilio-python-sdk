@@ -13,5 +13,5 @@ class ListBucketResponse(SdkBaseModel):
 
 
 class ListBucketResponseDict(TypedDict):
-    buckets: NotRequired[list[VerifyV2ServiceRateLimitBucket | VerifyV2ServiceRateLimitBucketDict]]
-    meta: NotRequired[Meta | MetaDict]
+    buckets: NotRequired[list[VerifyV2ServiceRateLimitBucketDict]]
+    meta: NotRequired[MetaDict]

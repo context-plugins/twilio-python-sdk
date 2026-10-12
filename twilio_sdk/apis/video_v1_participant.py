@@ -11,10 +11,12 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.room_participant_enum_status import RoomParticipantEnumStatusOrStr
 from ..models.list_room_participant_response import ListRoomParticipantResponse
@@ -34,14 +36,15 @@ class VideoV1Participant:
         Args:
             room_sid: The SID of the room with the Participant resource to fetch.
             sid: The SID of the RoomParticipant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_room_participant(room_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_room_participant(room_sid, sid, request_options=request_options))
 
     def list_room_participant(
         self,
@@ -72,24 +75,27 @@ class VideoV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_room_participant(
-            room_sid,
-            status=status,
-            identity=identity,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_room_participant(
+                room_sid,
+                status=status,
+                identity=identity,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_room_participant(
         self,
@@ -105,16 +111,19 @@ class VideoV1Participant:
             room_sid: The SID of the room with the participant to update.
             sid: The SID of the RoomParticipant resource to update.
             status: The status of the Participant. Can be: ``connected`` or ``disconnected``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_room_participant(
-            room_sid, sid, status=status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_room_participant(
+                room_sid, sid, status=status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1ParticipantWithRawResponse:
@@ -133,16 +142,17 @@ class AsyncVideoV1Participant:
         Args:
             room_sid: The SID of the room with the Participant resource to fetch.
             sid: The SID of the RoomParticipant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_room_participant(room_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_room_participant(
         self,
@@ -173,14 +183,15 @@ class AsyncVideoV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_room_participant(
                 room_sid,
                 status=status,
@@ -191,8 +202,8 @@ class AsyncVideoV1Participant:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_room_participant(
         self,
@@ -208,18 +219,19 @@ class AsyncVideoV1Participant:
             room_sid: The SID of the room with the participant to update.
             sid: The SID of the RoomParticipant resource to update.
             status: The status of the Participant. Can be: ``connected`` or ``disconnected``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_room_participant(
                 room_sid, sid, status=status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1ParticipantWithRawResponse:
@@ -235,7 +247,8 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         Args:
             room_sid: The SID of the room with the Participant resource to fetch.
             sid: The SID of the RoomParticipant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -278,7 +291,8 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -315,7 +329,8 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             room_sid: The SID of the room with the participant to update.
             sid: The SID of the RoomParticipant resource to update.
             status: The status of the Participant. Can be: ``connected`` or ``disconnected``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,7 +339,7 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RoomParticipantEnumStatusOrStr | None]("Status", status)]),
+            body=form_body(param[RoomParticipantEnumStatusOrStr | None]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomParticipant],
             error_mapper=raw_error_response,
@@ -341,7 +356,8 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         Args:
             room_sid: The SID of the room with the Participant resource to fetch.
             sid: The SID of the RoomParticipant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -350,7 +366,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomParticipant],
+            decoder=async_json_decoder[VideoV1RoomRoomParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -384,7 +400,8 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -402,7 +419,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRoomParticipantResponse],
+            decoder=async_json_decoder[ListRoomParticipantResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -421,7 +438,8 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             room_sid: The SID of the room with the participant to update.
             sid: The SID of the RoomParticipant resource to update.
             status: The status of the Participant. Can be: ``connected`` or ``disconnected``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -430,9 +448,9 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RoomParticipantEnumStatusOrStr | None]("Status", status)]),
+            body=form_body(param[RoomParticipantEnumStatusOrStr | None]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1RoomRoomParticipant],
+            decoder=async_json_decoder[VideoV1RoomRoomParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

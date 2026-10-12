@@ -20,5 +20,5 @@ class ConversationsV2ChannelSetting(SdkBaseModel):
 
 
 class ConversationsV2ChannelSettingDict(TypedDict):
-    status_timeouts: NotRequired[ConversationsV2StatusTimeouts | ConversationsV2StatusTimeoutsDict]
-    capture_rules: NotRequired[list[ConversationsV2CaptureRule | ConversationsV2CaptureRuleDict]]
+    status_timeouts: NotRequired[ConversationsV2StatusTimeoutsDict]
+    capture_rules: NotRequired[list[ConversationsV2CaptureRuleDict]]

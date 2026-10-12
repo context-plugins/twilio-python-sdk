@@ -30,6 +30,4 @@ class ListDependentPhoneNumberResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    dependent_phone_numbers: NotRequired[
-        list[ApiV2010AccountAddressDependentPhoneNumber | ApiV2010AccountAddressDependentPhoneNumberDict]
-    ]
+    dependent_phone_numbers: NotRequired[list[ApiV2010AccountAddressDependentPhoneNumberDict]]

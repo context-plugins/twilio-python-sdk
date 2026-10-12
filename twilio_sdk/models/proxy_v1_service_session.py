@@ -42,7 +42,7 @@ class ProxyV1ServiceSession(SdkBaseModel):
     closed_reason: OptionalNullable[str] = UNSET
     """The reason the Session ended."""
 
-    ttl: Optional[int] = UNSET
+    ttl: int = 0
     """The time, in seconds, when the session will expire. The time is measured from the last Session create or the
     Session's last Interaction."""
 

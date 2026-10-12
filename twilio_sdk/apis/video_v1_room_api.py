@@ -12,10 +12,12 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.recording_transcription_enum_status import RecordingTranscriptionEnumStatusOrStr
@@ -92,47 +94,51 @@ class VideoV1RoomApi:
             unused_room_timeout: Configures how long (in minutes) a room will remain active if no one joins. Valid
                 values range from 1 to 60 minutes (no fractions).
             large_room: When set to true, indicated that this is the large room.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_room(
-            enable_turn=enable_turn,
-            type_=type_,
-            unique_name=unique_name,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            max_participants=max_participants,
-            record_participants_on_connect=record_participants_on_connect,
-            transcribe_participants_on_connect=transcribe_participants_on_connect,
-            video_codecs=video_codecs,
-            media_region=media_region,
-            recording_rules=recording_rules,
-            transcriptions_configuration=transcriptions_configuration,
-            audio_only=audio_only,
-            max_participant_duration=max_participant_duration,
-            empty_room_timeout=empty_room_timeout,
-            unused_room_timeout=unused_room_timeout,
-            large_room=large_room,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_room(
+                enable_turn=enable_turn,
+                type_=type_,
+                unique_name=unique_name,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                max_participants=max_participants,
+                record_participants_on_connect=record_participants_on_connect,
+                transcribe_participants_on_connect=transcribe_participants_on_connect,
+                video_codecs=video_codecs,
+                media_region=media_region,
+                recording_rules=recording_rules,
+                transcriptions_configuration=transcriptions_configuration,
+                audio_only=audio_only,
+                max_participant_duration=max_participant_duration,
+                empty_room_timeout=empty_room_timeout,
+                unused_room_timeout=unused_room_timeout,
+                large_room=large_room,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_room(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VideoV1Room:
         """Video rooms with one or more participants
 
         Args:
             sid: The SID of the Room resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_room(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_room(sid, request_options=request_options))
 
     def list_room(
         self,
@@ -156,23 +162,26 @@ class VideoV1RoomApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_room(
-            status=status,
-            unique_name=unique_name,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_room(
+                status=status,
+                unique_name=unique_name,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_room(
         self,
@@ -186,14 +195,15 @@ class VideoV1RoomApi:
         Args:
             sid: The SID of the Room resource to update.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_room(sid, status, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_room(sid, status, request_options=request_options))
 
     @property
     def with_raw_response(self) -> VideoV1RoomApiWithRawResponse:
@@ -266,14 +276,15 @@ class AsyncVideoV1RoomApi:
             unused_room_timeout: Configures how long (in minutes) a room will remain active if no one joins. Valid
                 values range from 1 to 60 minutes (no fractions).
             large_room: When set to true, indicated that this is the large room.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_room(
                 enable_turn=enable_turn,
                 type_=type_,
@@ -293,22 +304,23 @@ class AsyncVideoV1RoomApi:
                 unused_room_timeout=unused_room_timeout,
                 large_room=large_room,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_room(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VideoV1Room:
         """Video rooms with one or more participants
 
         Args:
             sid: The SID of the Room resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_room(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_room(sid, request_options=request_options))
 
     async def list_room(
         self,
@@ -332,14 +344,15 @@ class AsyncVideoV1RoomApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_room(
                 status=status,
                 unique_name=unique_name,
@@ -349,8 +362,8 @@ class AsyncVideoV1RoomApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_room(
         self,
@@ -364,14 +377,15 @@ class AsyncVideoV1RoomApi:
         Args:
             sid: The SID of the Room resource to update.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.update_room(sid, status, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.update_room(sid, status, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncVideoV1RoomApiWithRawResponse:
@@ -441,7 +455,8 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             unused_room_timeout: Configures how long (in minutes) a room will remain active if no one joins. Valid
                 values range from 1 to 60 minutes (no fractions).
             large_room: When set to true, indicated that this is the large room.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -450,25 +465,23 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default6("/v1/Rooms"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("EnableTurn", enable_turn),
-                    param[RoomEnumRoomTypeOrStr | None]("Type", type_),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
-                    param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
-                    param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
-                    param[str | None]("MediaRegion", media_region),
-                    param[Any | None]("RecordingRules", recording_rules),
-                    param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
-                    param[bool | None]("AudioOnly", audio_only),
-                    param[int | None]("MaxParticipantDuration", max_participant_duration),
-                    param[int | None]("EmptyRoomTimeout", empty_room_timeout),
-                    param[int | None]("UnusedRoomTimeout", unused_room_timeout),
-                    param[bool | None]("LargeRoom", large_room),
-                ],
+                param[bool | None]("EnableTurn", enable_turn),
+                param[RoomEnumRoomTypeOrStr | None]("Type", type_),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[int | None]("MaxParticipants", max_participants),
+                param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
+                param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
+                param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
+                param[str | None]("MediaRegion", media_region),
+                param[Any | None]("RecordingRules", recording_rules),
+                param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
+                param[bool | None]("AudioOnly", audio_only),
+                param[int | None]("MaxParticipantDuration", max_participant_duration),
+                param[int | None]("EmptyRoomTimeout", empty_room_timeout),
+                param[int | None]("UnusedRoomTimeout", unused_room_timeout),
+                param[bool | None]("LargeRoom", large_room),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Room],
@@ -483,7 +496,8 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
         Args:
             sid: The SID of the Room resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -519,7 +533,8 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -553,7 +568,8 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         Args:
             sid: The SID of the Room resource to update.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -562,7 +578,7 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default6("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RecordingTranscriptionEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[RecordingTranscriptionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Room],
             error_mapper=raw_error_response,
@@ -633,7 +649,8 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             unused_room_timeout: Configures how long (in minutes) a room will remain active if no one joins. Valid
                 values range from 1 to 60 minutes (no fractions).
             large_room: When set to true, indicated that this is the large room.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -642,28 +659,26 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default6("/v1/Rooms"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("EnableTurn", enable_turn),
-                    param[RoomEnumRoomTypeOrStr | None]("Type", type_),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
-                    param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
-                    param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
-                    param[str | None]("MediaRegion", media_region),
-                    param[Any | None]("RecordingRules", recording_rules),
-                    param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
-                    param[bool | None]("AudioOnly", audio_only),
-                    param[int | None]("MaxParticipantDuration", max_participant_duration),
-                    param[int | None]("EmptyRoomTimeout", empty_room_timeout),
-                    param[int | None]("UnusedRoomTimeout", unused_room_timeout),
-                    param[bool | None]("LargeRoom", large_room),
-                ],
+                param[bool | None]("EnableTurn", enable_turn),
+                param[RoomEnumRoomTypeOrStr | None]("Type", type_),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[int | None]("MaxParticipants", max_participants),
+                param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
+                param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
+                param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
+                param[str | None]("MediaRegion", media_region),
+                param[Any | None]("RecordingRules", recording_rules),
+                param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
+                param[bool | None]("AudioOnly", audio_only),
+                param[int | None]("MaxParticipantDuration", max_participant_duration),
+                param[int | None]("EmptyRoomTimeout", empty_room_timeout),
+                param[int | None]("UnusedRoomTimeout", unused_room_timeout),
+                param[bool | None]("LargeRoom", large_room),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Room],
+            decoder=async_json_decoder[VideoV1Room],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -675,7 +690,8 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
 
         Args:
             sid: The SID of the Room resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -684,7 +700,7 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default6("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Room],
+            decoder=async_json_decoder[VideoV1Room],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -711,7 +727,8 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -728,7 +745,7 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRoomResponse],
+            decoder=async_json_decoder[ListRoomResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -745,7 +762,8 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         Args:
             sid: The SID of the Room resource to update.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -754,9 +772,9 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default6("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RecordingTranscriptionEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[RecordingTranscriptionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Room],
+            decoder=async_json_decoder[VideoV1Room],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

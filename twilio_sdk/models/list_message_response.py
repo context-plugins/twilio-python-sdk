@@ -27,4 +27,4 @@ class ListMessageResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    messages: NotRequired[list[ApiV2010AccountMessage | ApiV2010AccountMessageDict]]
+    messages: NotRequired[list[ApiV2010AccountMessageDict]]

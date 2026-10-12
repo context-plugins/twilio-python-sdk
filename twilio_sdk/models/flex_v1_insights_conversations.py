@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class FlexV1InsightsConversations(SdkBaseModel):
@@ -14,10 +14,10 @@ class FlexV1InsightsConversations(SdkBaseModel):
     conversation_id: OptionalNullable[str] = UNSET
     """The unique id of the conversation"""
 
-    segment_count: Optional[int] = UNSET
+    segment_count: int = 0
     """The count of segments for a conversation"""
 
-    segments: Optional[list[Any | None]] = UNSET
+    segments: OptionalNullable[list[Any]] = UNSET
     """The Segments of a conversation"""
 
 
@@ -25,4 +25,4 @@ class FlexV1InsightsConversationsDict(TypedDict):
     account_id: NotRequired[str | None]
     conversation_id: NotRequired[str | None]
     segment_count: NotRequired[int]
-    segments: NotRequired[list[Any | None]]
+    segments: NotRequired[list[Any] | None]

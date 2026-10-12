@@ -16,5 +16,5 @@ class ListBundleResponse(SdkBaseModel):
 
 
 class ListBundleResponseDict(TypedDict):
-    results: NotRequired[list[NumbersV2RegulatoryComplianceBundle | NumbersV2RegulatoryComplianceBundleDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[NumbersV2RegulatoryComplianceBundleDict]]
+    meta: NotRequired[MetaDict]

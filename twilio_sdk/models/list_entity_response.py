@@ -13,5 +13,5 @@ class ListEntityResponse(SdkBaseModel):
 
 
 class ListEntityResponseDict(TypedDict):
-    entities: NotRequired[list[VerifyV2ServiceEntity | VerifyV2ServiceEntityDict]]
-    meta: NotRequired[Meta | MetaDict]
+    entities: NotRequired[list[VerifyV2ServiceEntityDict]]
+    meta: NotRequired[MetaDict]

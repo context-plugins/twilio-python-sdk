@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class FlexV2FlexUser(SdkBaseModel):
@@ -36,7 +36,7 @@ class FlexV2FlexUser(SdkBaseModel):
     locale: OptionalNullable[str] = UNSET
     """The locale preference of the user."""
 
-    roles: Optional[list[str | None]] = UNSET
+    roles: OptionalNullable[list[str]] = UNSET
     """The roles of the user."""
 
     created_date: OptionalNullable[RFC3339DateTime] = UNSET
@@ -45,7 +45,7 @@ class FlexV2FlexUser(SdkBaseModel):
     updated_date: OptionalNullable[RFC3339DateTime] = UNSET
     """The date that this user was updated, given in ISO 8601 format."""
 
-    version: Optional[int] = UNSET
+    version: int = 0
     """The current version of the user."""
 
     url: OptionalNullable[str] = UNSET
@@ -62,7 +62,7 @@ class FlexV2FlexUserDict(TypedDict):
     username: NotRequired[str | None]
     email: NotRequired[str | None]
     locale: NotRequired[str | None]
-    roles: NotRequired[list[str | None]]
+    roles: NotRequired[list[str] | None]
     created_date: NotRequired[RFC3339DateTime | None]
     updated_date: NotRequired[RFC3339DateTime | None]
     version: NotRequired[int]

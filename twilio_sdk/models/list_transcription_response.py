@@ -27,4 +27,4 @@ class ListTranscriptionResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    transcriptions: NotRequired[list[ApiV2010AccountTranscription | ApiV2010AccountTranscriptionDict]]
+    transcriptions: NotRequired[list[ApiV2010AccountTranscriptionDict]]

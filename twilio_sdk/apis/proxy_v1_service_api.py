@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.service_enum_geo_match_level import ServiceEnumGeoMatchLevelOrStr
 from ..models.enums.service_enum_number_selection_behavior import ServiceEnumNumberSelectionBehaviorOrStr
@@ -70,52 +73,57 @@ class ProxyV1ServiceApi:
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service4(
-            unique_name,
-            default_ttl=default_ttl,
-            callback_url=callback_url,
-            geo_match_level=geo_match_level,
-            number_selection_behavior=number_selection_behavior,
-            intercept_callback_url=intercept_callback_url,
-            out_of_session_callback_url=out_of_session_callback_url,
-            chat_instance_sid=chat_instance_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service4(
+                unique_name,
+                default_ttl=default_ttl,
+                callback_url=callback_url,
+                geo_match_level=geo_match_level,
+                number_selection_behavior=number_selection_behavior,
+                intercept_callback_url=intercept_callback_url,
+                out_of_session_callback_url=out_of_session_callback_url,
+                chat_instance_sid=chat_instance_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Service.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service4(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_service4(sid, request_options=request_options))
 
     def fetch_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ProxyV1Service:
         """Fetch a specific Service.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service4(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_service4(sid, request_options=request_options))
 
     def list_service4(
         self,
@@ -131,16 +139,19 @@ class ProxyV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service4(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service4(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_service3(
         self,
@@ -187,25 +198,28 @@ class ProxyV1ServiceApi:
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service3(
-            sid,
-            unique_name=unique_name,
-            default_ttl=default_ttl,
-            callback_url=callback_url,
-            geo_match_level=geo_match_level,
-            number_selection_behavior=number_selection_behavior,
-            intercept_callback_url=intercept_callback_url,
-            out_of_session_callback_url=out_of_session_callback_url,
-            chat_instance_sid=chat_instance_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service3(
+                sid,
+                unique_name=unique_name,
+                default_ttl=default_ttl,
+                callback_url=callback_url,
+                geo_match_level=geo_match_level,
+                number_selection_behavior=number_selection_behavior,
+                intercept_callback_url=intercept_callback_url,
+                out_of_session_callback_url=out_of_session_callback_url,
+                chat_instance_sid=chat_instance_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ProxyV1ServiceApiWithRawResponse:
@@ -259,14 +273,15 @@ class AsyncProxyV1ServiceApi:
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service4(
                 unique_name,
                 default_ttl=default_ttl,
@@ -277,36 +292,38 @@ class AsyncProxyV1ServiceApi:
                 out_of_session_callback_url=out_of_session_callback_url,
                 chat_instance_sid=chat_instance_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Service.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_service4(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_service4(sid, request_options=request_options))
 
     async def fetch_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ProxyV1Service:
         """Fetch a specific Service.
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_service4(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_service4(sid, request_options=request_options))
 
     async def list_service4(
         self,
@@ -322,18 +339,19 @@ class AsyncProxyV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service4(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service3(
         self,
@@ -380,14 +398,15 @@ class AsyncProxyV1ServiceApi:
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service3(
                 sid,
                 unique_name=unique_name,
@@ -399,8 +418,8 @@ class AsyncProxyV1ServiceApi:
                 out_of_session_callback_url=out_of_session_callback_url,
                 chat_instance_sid=chat_instance_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncProxyV1ServiceApiWithRawResponse:
@@ -451,7 +470,8 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -460,18 +480,16 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default10("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("UniqueName", unique_name),
-                    param[int | None]("DefaultTtl", default_ttl),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
-                    param[ServiceEnumNumberSelectionBehaviorOrStr | None](
-                        "NumberSelectionBehavior", number_selection_behavior
-                    ),
-                    param[str | None]("InterceptCallbackUrl", intercept_callback_url),
-                    param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
-                    param[str | None]("ChatInstanceSid", chat_instance_sid),
-                ],
+                param[str]("UniqueName", unique_name),
+                param[int | None]("DefaultTtl", default_ttl),
+                param[str | None]("CallbackUrl", callback_url),
+                param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
+                param[ServiceEnumNumberSelectionBehaviorOrStr | None](
+                    "NumberSelectionBehavior", number_selection_behavior
+                ),
+                param[str | None]("InterceptCallbackUrl", intercept_callback_url),
+                param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
+                param[str | None]("ChatInstanceSid", chat_instance_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1Service],
@@ -486,7 +504,8 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -508,7 +527,8 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -536,7 +556,8 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -599,7 +620,8 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -609,18 +631,16 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("UniqueName", unique_name),
-                    param[int | None]("DefaultTtl", default_ttl),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
-                    param[ServiceEnumNumberSelectionBehaviorOrStr | None](
-                        "NumberSelectionBehavior", number_selection_behavior
-                    ),
-                    param[str | None]("InterceptCallbackUrl", intercept_callback_url),
-                    param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
-                    param[str | None]("ChatInstanceSid", chat_instance_sid),
-                ],
+                param[str | None]("UniqueName", unique_name),
+                param[int | None]("DefaultTtl", default_ttl),
+                param[str | None]("CallbackUrl", callback_url),
+                param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
+                param[ServiceEnumNumberSelectionBehaviorOrStr | None](
+                    "NumberSelectionBehavior", number_selection_behavior
+                ),
+                param[str | None]("InterceptCallbackUrl", intercept_callback_url),
+                param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
+                param[str | None]("ChatInstanceSid", chat_instance_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1Service],
@@ -673,7 +693,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -682,21 +703,19 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default10("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("UniqueName", unique_name),
-                    param[int | None]("DefaultTtl", default_ttl),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
-                    param[ServiceEnumNumberSelectionBehaviorOrStr | None](
-                        "NumberSelectionBehavior", number_selection_behavior
-                    ),
-                    param[str | None]("InterceptCallbackUrl", intercept_callback_url),
-                    param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
-                    param[str | None]("ChatInstanceSid", chat_instance_sid),
-                ],
+                param[str]("UniqueName", unique_name),
+                param[int | None]("DefaultTtl", default_ttl),
+                param[str | None]("CallbackUrl", callback_url),
+                param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
+                param[ServiceEnumNumberSelectionBehaviorOrStr | None](
+                    "NumberSelectionBehavior", number_selection_behavior
+                ),
+                param[str | None]("InterceptCallbackUrl", intercept_callback_url),
+                param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
+                param[str | None]("ChatInstanceSid", chat_instance_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ProxyV1Service],
+            decoder=async_json_decoder[ProxyV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -708,7 +727,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -718,7 +738,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -730,7 +750,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -739,7 +760,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default10("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ProxyV1Service],
+            decoder=async_json_decoder[ProxyV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -758,7 +779,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -771,7 +793,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse3],
+            decoder=async_json_decoder[ListServiceResponse3],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -821,7 +843,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 <https://www.twilio.com/docs/proxy/out-session-callback-response-guide>`__ for more information.
             chat_instance_sid: The SID of the Chat Service Instance managed by Proxy Service. The Chat Service enables
                 Proxy to forward SMS and channel messages to this chat instance. This is a one-to-one relationship.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -831,21 +854,19 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("UniqueName", unique_name),
-                    param[int | None]("DefaultTtl", default_ttl),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
-                    param[ServiceEnumNumberSelectionBehaviorOrStr | None](
-                        "NumberSelectionBehavior", number_selection_behavior
-                    ),
-                    param[str | None]("InterceptCallbackUrl", intercept_callback_url),
-                    param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
-                    param[str | None]("ChatInstanceSid", chat_instance_sid),
-                ],
+                param[str | None]("UniqueName", unique_name),
+                param[int | None]("DefaultTtl", default_ttl),
+                param[str | None]("CallbackUrl", callback_url),
+                param[ServiceEnumGeoMatchLevelOrStr | None]("GeoMatchLevel", geo_match_level),
+                param[ServiceEnumNumberSelectionBehaviorOrStr | None](
+                    "NumberSelectionBehavior", number_selection_behavior
+                ),
+                param[str | None]("InterceptCallbackUrl", intercept_callback_url),
+                param[str | None]("OutOfSessionCallbackUrl", out_of_session_callback_url),
+                param[str | None]("ChatInstanceSid", chat_instance_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ProxyV1Service],
+            decoder=async_json_decoder[ProxyV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

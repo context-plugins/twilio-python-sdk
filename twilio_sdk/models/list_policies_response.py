@@ -13,5 +13,5 @@ class ListPoliciesResponse(SdkBaseModel):
 
 
 class ListPoliciesResponseDict(TypedDict):
-    results: NotRequired[list[TrusthubV1Policies | TrusthubV1PoliciesDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1PoliciesDict]]
+    meta: NotRequired[MetaDict]

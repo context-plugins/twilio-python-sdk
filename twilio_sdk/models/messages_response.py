@@ -20,4 +20,4 @@ class MessagesResponse(SdkBaseModel):
 class MessagesResponseDict(TypedDict):
     account_sid: str
     opt_out_sid: str
-    config: list[MessageProperties | MessagePropertiesDict]
+    config: list[MessagePropertiesDict]

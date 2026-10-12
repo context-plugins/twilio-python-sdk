@@ -26,7 +26,7 @@ class ConversationsV1ServiceServiceRole(SdkBaseModel):
     <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ roles or ``service`` for `Conversation
     Service <https://www.twilio.com/docs/conversations/api/service-resource>`__ roles."""
 
-    permissions: Optional[list[str | None]] = UNSET
+    permissions: OptionalNullable[list[str]] = UNSET
     """An array of the permissions the role has been granted."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -47,7 +47,7 @@ class ConversationsV1ServiceServiceRoleDict(TypedDict):
     chat_service_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     type_: NotRequired[ServiceRoleEnumRoleTypeOrStr]
-    permissions: NotRequired[list[str | None]]
+    permissions: NotRequired[list[str] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

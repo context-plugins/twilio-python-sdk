@@ -16,5 +16,5 @@ class ListOutboundPhoneNumbersReports(SdkBaseModel):
 
 
 class ListOutboundPhoneNumbersReportsDict(TypedDict):
-    reports: NotRequired[list[InsightsV2OutboundPhoneNumberReport | InsightsV2OutboundPhoneNumberReportDict]]
-    meta: NotRequired[Meta | MetaDict]
+    reports: NotRequired[list[InsightsV2OutboundPhoneNumberReportDict]]
+    meta: NotRequired[MetaDict]

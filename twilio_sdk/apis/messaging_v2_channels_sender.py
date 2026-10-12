@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_channels_sender_response import ListChannelsSenderResponse
 from ..models.messaging_v2_channels_sender_requests_create import (
@@ -43,28 +46,30 @@ class MessagingV2ChannelsSender:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_channels_sender(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_channels_sender(body, request_options=request_options))
 
     def delete_channels_sender(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """(WhatsApp only) Delete a Sender.
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_channels_sender(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_channels_sender(sid, request_options=request_options))
 
     def fetch_channels_sender(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -73,14 +78,15 @@ class MessagingV2ChannelsSender:
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_channels_sender(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_channels_sender(sid, request_options=request_options))
 
     def list_channels_sender(
         self,
@@ -98,16 +104,19 @@ class MessagingV2ChannelsSender:
             page_size: The number of items to return per page. For WhatsApp, the default is ``20``.
             page: The page index. Use only for client state.
             page_token: The page token provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_channels_sender(
-            channel, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_channels_sender(
+                channel, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_channels_sender(
         self,
@@ -123,14 +132,15 @@ class MessagingV2ChannelsSender:
         Args:
             sid: The SID of the sender.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_channels_sender(sid, body=body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_channels_sender(sid, body=body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> MessagingV2ChannelsSenderWithRawResponse:
@@ -151,28 +161,30 @@ class AsyncMessagingV2ChannelsSender:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_channels_sender(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_channels_sender(body, request_options=request_options))
 
     async def delete_channels_sender(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """(WhatsApp only) Delete a Sender.
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_channels_sender(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_channels_sender(sid, request_options=request_options))
 
     async def fetch_channels_sender(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -181,14 +193,15 @@ class AsyncMessagingV2ChannelsSender:
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_channels_sender(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_channels_sender(sid, request_options=request_options))
 
     async def list_channels_sender(
         self,
@@ -206,18 +219,19 @@ class AsyncMessagingV2ChannelsSender:
             page_size: The number of items to return per page. For WhatsApp, the default is ``20``.
             page: The page index. Use only for client state.
             page_token: The page token provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_channels_sender(
                 channel, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_channels_sender(
         self,
@@ -233,16 +247,17 @@ class AsyncMessagingV2ChannelsSender:
         Args:
             sid: The SID of the sender.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_channels_sender(sid, body=body, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV2ChannelsSenderWithRawResponse:
@@ -260,7 +275,8 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -282,7 +298,8 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -304,7 +321,8 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -334,7 +352,8 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             page_size: The number of items to return per page. For WhatsApp, the default is ``20``.
             page: The page index. Use only for client state.
             page_token: The page token provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -367,7 +386,8 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
         Args:
             sid: The SID of the sender.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -397,7 +417,8 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -407,7 +428,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[MessagingV2ChannelsSenderRequestsCreate | MessagingV2ChannelsSenderRequestsCreateDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV2ChannelsSenderResponse],
+            decoder=async_json_decoder[MessagingV2ChannelsSenderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -419,7 +440,8 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -429,7 +451,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -441,7 +463,8 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: The SID of the sender.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -450,7 +473,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV2ChannelsSenderResponse],
+            decoder=async_json_decoder[MessagingV2ChannelsSenderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -471,7 +494,8 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             page_size: The number of items to return per page. For WhatsApp, the default is ``20``.
             page: The page index. Use only for client state.
             page_token: The page token provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -485,7 +509,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListChannelsSenderResponse],
+            decoder=async_json_decoder[ListChannelsSenderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -504,7 +528,8 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         Args:
             sid: The SID of the sender.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -517,7 +542,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
                 MessagingV2ChannelsSenderRequestsUpdate | MessagingV2ChannelsSenderRequestsUpdateDict | None
             ](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV2ChannelsSenderResponse],
+            decoder=async_json_decoder[MessagingV2ChannelsSenderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

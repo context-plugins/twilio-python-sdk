@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_interaction import FlexV1Interaction
 from ..server.server import Server
@@ -40,34 +42,38 @@ class FlexV1InteractionApi:
             routing: The Interaction's routing logic.
             interaction_context_sid: The Interaction context sid is used for adding a context lookup sid
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_interaction(
-            channel,
-            routing=routing,
-            interaction_context_sid=interaction_context_sid,
-            webhook_ttid=webhook_ttid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_interaction(
+                channel,
+                routing=routing,
+                interaction_context_sid=interaction_context_sid,
+                webhook_ttid=webhook_ttid,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_interaction2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1Interaction:
         """Send a ``GET`` request.
 
         Args:
             sid: The SID of the Interaction resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_interaction2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_interaction2(sid, request_options=request_options))
 
     def update_interaction(
         self, sid: str, *, webhook_ttid: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -77,16 +83,17 @@ class FlexV1InteractionApi:
         Args:
             sid: The SID of the Interaction resource to fetch.
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_interaction(
-            sid, webhook_ttid=webhook_ttid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_interaction(sid, webhook_ttid=webhook_ttid, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> FlexV1InteractionApiWithRawResponse:
@@ -113,22 +120,23 @@ class AsyncFlexV1InteractionApi:
             routing: The Interaction's routing logic.
             interaction_context_sid: The Interaction context sid is used for adding a context lookup sid
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_interaction(
                 channel,
                 routing=routing,
                 interaction_context_sid=interaction_context_sid,
                 webhook_ttid=webhook_ttid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_interaction2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -137,14 +145,15 @@ class AsyncFlexV1InteractionApi:
 
         Args:
             sid: The SID of the Interaction resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_interaction2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_interaction2(sid, request_options=request_options))
 
     async def update_interaction(
         self, sid: str, *, webhook_ttid: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -154,18 +163,19 @@ class AsyncFlexV1InteractionApi:
         Args:
             sid: The SID of the Interaction resource to fetch.
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_interaction(
                 sid, webhook_ttid=webhook_ttid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1InteractionApiWithRawResponse:
@@ -189,7 +199,8 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             routing: The Interaction's routing logic.
             interaction_context_sid: The Interaction context sid is used for adding a context lookup sid
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -198,12 +209,10 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             url_template=self._server.default13("/v1/Interactions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any]("Channel", channel),
-                    param[Any | None]("Routing", routing),
-                    param[str | None]("InteractionContextSid", interaction_context_sid),
-                    param[str | None]("WebhookTtid", webhook_ttid),
-                ],
+                param[Any]("Channel", channel),
+                param[Any | None]("Routing", routing),
+                param[str | None]("InteractionContextSid", interaction_context_sid),
+                param[str | None]("WebhookTtid", webhook_ttid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Interaction],
@@ -218,7 +227,8 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
         Args:
             sid: The SID of the Interaction resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -240,7 +250,8 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         Args:
             sid: The SID of the Interaction resource to fetch.
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -249,7 +260,7 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             url_template=self._server.default13("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("WebhookTtid", webhook_ttid)]),
+            body=form_body(param[str | None]("WebhookTtid", webhook_ttid)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Interaction],
             error_mapper=raw_error_response,
@@ -274,7 +285,8 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             routing: The Interaction's routing logic.
             interaction_context_sid: The Interaction context sid is used for adding a context lookup sid
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -283,15 +295,13 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default13("/v1/Interactions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[Any]("Channel", channel),
-                    param[Any | None]("Routing", routing),
-                    param[str | None]("InteractionContextSid", interaction_context_sid),
-                    param[str | None]("WebhookTtid", webhook_ttid),
-                ],
+                param[Any]("Channel", channel),
+                param[Any | None]("Routing", routing),
+                param[str | None]("InteractionContextSid", interaction_context_sid),
+                param[str | None]("WebhookTtid", webhook_ttid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Interaction],
+            decoder=async_json_decoder[FlexV1Interaction],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -303,7 +313,8 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
 
         Args:
             sid: The SID of the Interaction resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -312,7 +323,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default13("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Interaction],
+            decoder=async_json_decoder[FlexV1Interaction],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -325,7 +336,8 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         Args:
             sid: The SID of the Interaction resource to fetch.
             webhook_ttid: The unique identifier for Interaction level webhook
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -334,9 +346,9 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default13("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("WebhookTtid", webhook_ttid)]),
+            body=form_body(param[str | None]("WebhookTtid", webhook_ttid)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Interaction],
+            decoder=async_json_decoder[FlexV1Interaction],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

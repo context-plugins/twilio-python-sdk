@@ -10,9 +10,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_plugin_version_archive import FlexV1PluginVersionArchive
 from ..server.server import Server
@@ -36,16 +38,19 @@ class FlexV1PluginVersionArchiveApi:
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to archive.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_plugin_version_archive(
-            plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_plugin_version_archive(
+                plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1PluginVersionArchiveApiWithRawResponse:
@@ -70,18 +75,19 @@ class AsyncFlexV1PluginVersionArchiveApi:
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to archive.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_plugin_version_archive(
                 plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1PluginVersionArchiveApiWithRawResponse:
@@ -103,7 +109,8 @@ class FlexV1PluginVersionArchiveApiWithRawResponse(SecuredRawResponse[RawClient,
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to archive.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -134,7 +141,8 @@ class AsyncFlexV1PluginVersionArchiveApiWithRawResponse(SecuredRawResponse[Async
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to archive.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -144,7 +152,7 @@ class AsyncFlexV1PluginVersionArchiveApiWithRawResponse(SecuredRawResponse[Async
             path_params=[param[str]("PluginSid", plugin_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1PluginVersionArchive],
+            decoder=async_json_decoder[FlexV1PluginVersionArchive],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

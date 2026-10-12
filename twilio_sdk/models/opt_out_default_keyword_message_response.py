@@ -12,4 +12,4 @@ class OptOutDefaultKeywordMessageResponse(SdkBaseModel):
 
 
 class OptOutDefaultKeywordMessageResponseDict(TypedDict):
-    default_keywords: NotRequired[list[DefaultKeyword | DefaultKeywordDict]]
+    default_keywords: NotRequired[list[DefaultKeywordDict]]

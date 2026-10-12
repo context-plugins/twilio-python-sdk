@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.sync_v1_service_sync_stream_stream_message import SyncV1ServiceSyncStreamStreamMessage
 from ..server.server import Server
@@ -35,16 +37,19 @@ class SyncV1StreamMessage:
             stream_sid: The SID of the Sync Stream to create the new Stream Message resource for.
             data: A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body.
                 Can be up to 4 KiB in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_stream_message(
-            service_sid, stream_sid, data, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_stream_message(
+                service_sid, stream_sid, data, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1StreamMessageWithRawResponse:
@@ -66,18 +71,19 @@ class AsyncSyncV1StreamMessage:
             stream_sid: The SID of the Sync Stream to create the new Stream Message resource for.
             data: A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body.
                 Can be up to 4 KiB in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_stream_message(
                 service_sid, stream_sid, data, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1StreamMessageWithRawResponse:
@@ -96,7 +102,8 @@ class SyncV1StreamMessageWithRawResponse(SecuredRawResponse[RawClient, Server, A
             stream_sid: The SID of the Sync Stream to create the new Stream Message resource for.
             data: A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body.
                 Can be up to 4 KiB in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -105,7 +112,7 @@ class SyncV1StreamMessageWithRawResponse(SecuredRawResponse[RawClient, Server, A
             url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("StreamSid", stream_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any]("Data", data)]),
+            body=form_body(param[Any]("Data", data)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncStreamStreamMessage],
             error_mapper=raw_error_response,
@@ -125,7 +132,8 @@ class AsyncSyncV1StreamMessageWithRawResponse(SecuredRawResponse[AsyncRawClient,
             stream_sid: The SID of the Sync Stream to create the new Stream Message resource for.
             data: A JSON string that represents an arbitrary, schema-less object that makes up the Stream Message body.
                 Can be up to 4 KiB in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -134,9 +142,9 @@ class AsyncSyncV1StreamMessageWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("StreamSid", stream_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any]("Data", data)]),
+            body=form_body(param[Any]("Data", data)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceSyncStreamStreamMessage],
+            decoder=async_json_decoder[SyncV1ServiceSyncStreamStreamMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

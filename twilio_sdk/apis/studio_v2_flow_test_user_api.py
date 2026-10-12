@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.studio_v2_flow_test_user import StudioV2FlowTestUser
 from ..server.server import Server
@@ -28,14 +30,15 @@ class StudioV2FlowTestUserApi:
 
         Args:
             sid: Unique identifier of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_test_user(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_test_user(sid, request_options=request_options))
 
     def update_test_user(
         self, sid: str, test_users: list[str], *, request_options: RequestOptionsOrDict | None = None
@@ -45,14 +48,15 @@ class StudioV2FlowTestUserApi:
         Args:
             sid: Unique identifier of the flow.
             test_users: List of test user identities that can test draft versions of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_test_user(sid, test_users, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_test_user(sid, test_users, request_options=request_options))
 
     @property
     def with_raw_response(self) -> StudioV2FlowTestUserApiWithRawResponse:
@@ -70,14 +74,15 @@ class AsyncStudioV2FlowTestUserApi:
 
         Args:
             sid: Unique identifier of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_test_user(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_test_user(sid, request_options=request_options))
 
     async def update_test_user(
         self, sid: str, test_users: list[str], *, request_options: RequestOptionsOrDict | None = None
@@ -87,16 +92,15 @@ class AsyncStudioV2FlowTestUserApi:
         Args:
             sid: Unique identifier of the flow.
             test_users: List of test user identities that can test draft versions of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.update_test_user(sid, test_users, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.update_test_user(sid, test_users, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncStudioV2FlowTestUserApiWithRawResponse:
@@ -111,7 +115,8 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             sid: Unique identifier of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -133,7 +138,8 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             sid: Unique identifier of the flow.
             test_users: List of test user identities that can test draft versions of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -142,7 +148,7 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("TestUsers", test_users)]),
+            body=form_body(param[list[str]]("TestUsers", test_users)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowTestUser],
             error_mapper=raw_error_response,
@@ -158,7 +164,8 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             sid: Unique identifier of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -167,7 +174,7 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV2FlowTestUser],
+            decoder=async_json_decoder[StudioV2FlowTestUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -180,7 +187,8 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             sid: Unique identifier of the flow.
             test_users: List of test user identities that can test draft versions of the flow.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -189,9 +197,9 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("TestUsers", test_users)]),
+            body=form_body(param[list[str]]("TestUsers", test_users)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV2FlowTestUser],
+            decoder=async_json_decoder[StudioV2FlowTestUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

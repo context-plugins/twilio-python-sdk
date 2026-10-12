@@ -30,11 +30,4 @@ class ListAvailablePhoneNumberVoipResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    available_phone_numbers: NotRequired[
-        list[
-            (
-                ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberVoip
-                | ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberVoipDict
-            )
-        ]
-    ]
+    available_phone_numbers: NotRequired[list[ApiV2010AccountAvailablePhoneNumberCountryAvailablePhoneNumberVoipDict]]

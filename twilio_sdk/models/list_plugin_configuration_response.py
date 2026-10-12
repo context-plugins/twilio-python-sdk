@@ -13,5 +13,5 @@ class ListPluginConfigurationResponse(SdkBaseModel):
 
 
 class ListPluginConfigurationResponseDict(TypedDict):
-    configurations: NotRequired[list[FlexV1PluginConfiguration | FlexV1PluginConfigurationDict]]
-    meta: NotRequired[Meta | MetaDict]
+    configurations: NotRequired[list[FlexV1PluginConfigurationDict]]
+    meta: NotRequired[MetaDict]

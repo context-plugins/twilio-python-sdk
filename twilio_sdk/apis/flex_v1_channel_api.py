@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_channel import FlexV1Channel
 from ..models.list_channel_response import ListChannelResponse
@@ -54,54 +57,59 @@ class FlexV1ChannelApi:
                 integration types ``studio`` & ``external``
             task_attributes: The Task attributes to be added for the TaskRouter Task.
             long_lived: Whether to create the channel as long-lived.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_channel(
-            flex_flow_sid,
-            identity,
-            chat_user_friendly_name,
-            chat_friendly_name,
-            target=target,
-            chat_unique_name=chat_unique_name,
-            pre_engagement_data=pre_engagement_data,
-            task_sid=task_sid,
-            task_attributes=task_attributes,
-            long_lived=long_lived,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_channel(
+                flex_flow_sid,
+                identity,
+                chat_user_friendly_name,
+                chat_friendly_name,
+                target=target,
+                chat_unique_name=chat_unique_name,
+                pre_engagement_data=pre_engagement_data,
+                task_sid=task_sid,
+                task_attributes=task_attributes,
+                long_lived=long_lived,
+                request_options=request_options,
+            ),
+        )
 
     def delete_channel(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Flex chat channels
 
         Args:
             sid: The SID of the Flex chat channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_channel(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_channel(sid, request_options=request_options))
 
     def fetch_channel(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1Channel:
         """Flex chat channels
 
         Args:
             sid: The SID of the Flex chat channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_channel(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_channel(sid, request_options=request_options))
 
     def list_channel(
         self,
@@ -117,16 +125,19 @@ class FlexV1ChannelApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_channel(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_channel(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1ChannelApiWithRawResponse:
@@ -166,14 +177,15 @@ class AsyncFlexV1ChannelApi:
                 integration types ``studio`` & ``external``
             task_attributes: The Task attributes to be added for the TaskRouter Task.
             long_lived: Whether to create the channel as long-lived.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_channel(
                 flex_flow_sid,
                 identity,
@@ -186,36 +198,38 @@ class AsyncFlexV1ChannelApi:
                 task_attributes=task_attributes,
                 long_lived=long_lived,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_channel(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Flex chat channels
 
         Args:
             sid: The SID of the Flex chat channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_channel(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_channel(sid, request_options=request_options))
 
     async def fetch_channel(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1Channel:
         """Flex chat channels
 
         Args:
             sid: The SID of the Flex chat channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_channel(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_channel(sid, request_options=request_options))
 
     async def list_channel(
         self,
@@ -231,18 +245,19 @@ class AsyncFlexV1ChannelApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_channel(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1ChannelApiWithRawResponse:
@@ -279,7 +294,8 @@ class FlexV1ChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 integration types ``studio`` & ``external``
             task_attributes: The Task attributes to be added for the TaskRouter Task.
             long_lived: Whether to create the channel as long-lived.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -288,18 +304,16 @@ class FlexV1ChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default13("/v1/Channels"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FlexFlowSid", flex_flow_sid),
-                    param[str]("Identity", identity),
-                    param[str]("ChatUserFriendlyName", chat_user_friendly_name),
-                    param[str]("ChatFriendlyName", chat_friendly_name),
-                    param[str | None]("Target", target),
-                    param[str | None]("ChatUniqueName", chat_unique_name),
-                    param[str | None]("PreEngagementData", pre_engagement_data),
-                    param[str | None]("TaskSid", task_sid),
-                    param[str | None]("TaskAttributes", task_attributes),
-                    param[bool | None]("LongLived", long_lived),
-                ],
+                param[str]("FlexFlowSid", flex_flow_sid),
+                param[str]("Identity", identity),
+                param[str]("ChatUserFriendlyName", chat_user_friendly_name),
+                param[str]("ChatFriendlyName", chat_friendly_name),
+                param[str | None]("Target", target),
+                param[str | None]("ChatUniqueName", chat_unique_name),
+                param[str | None]("PreEngagementData", pre_engagement_data),
+                param[str | None]("TaskSid", task_sid),
+                param[str | None]("TaskAttributes", task_attributes),
+                param[bool | None]("LongLived", long_lived),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Channel],
@@ -314,7 +328,8 @@ class FlexV1ChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
         Args:
             sid: The SID of the Flex chat channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -336,7 +351,8 @@ class FlexV1ChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
         Args:
             sid: The SID of the Flex chat channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -364,7 +380,8 @@ class FlexV1ChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -413,7 +430,8 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 integration types ``studio`` & ``external``
             task_attributes: The Task attributes to be added for the TaskRouter Task.
             long_lived: Whether to create the channel as long-lived.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -422,21 +440,19 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default13("/v1/Channels"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FlexFlowSid", flex_flow_sid),
-                    param[str]("Identity", identity),
-                    param[str]("ChatUserFriendlyName", chat_user_friendly_name),
-                    param[str]("ChatFriendlyName", chat_friendly_name),
-                    param[str | None]("Target", target),
-                    param[str | None]("ChatUniqueName", chat_unique_name),
-                    param[str | None]("PreEngagementData", pre_engagement_data),
-                    param[str | None]("TaskSid", task_sid),
-                    param[str | None]("TaskAttributes", task_attributes),
-                    param[bool | None]("LongLived", long_lived),
-                ],
+                param[str]("FlexFlowSid", flex_flow_sid),
+                param[str]("Identity", identity),
+                param[str]("ChatUserFriendlyName", chat_user_friendly_name),
+                param[str]("ChatFriendlyName", chat_friendly_name),
+                param[str | None]("Target", target),
+                param[str | None]("ChatUniqueName", chat_unique_name),
+                param[str | None]("PreEngagementData", pre_engagement_data),
+                param[str | None]("TaskSid", task_sid),
+                param[str | None]("TaskAttributes", task_attributes),
+                param[bool | None]("LongLived", long_lived),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Channel],
+            decoder=async_json_decoder[FlexV1Channel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -448,7 +464,8 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
 
         Args:
             sid: The SID of the Flex chat channel resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -458,7 +475,7 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -470,7 +487,8 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
 
         Args:
             sid: The SID of the Flex chat channel resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -479,7 +497,7 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default13("/v1/Channels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Channel],
+            decoder=async_json_decoder[FlexV1Channel],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -498,7 +516,8 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -511,7 +530,7 @@ class AsyncFlexV1ChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListChannelResponse],
+            decoder=async_json_decoder[ListChannelResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -27,4 +27,4 @@ class ListConferenceResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    conferences: NotRequired[list[ApiV2010AccountConference | ApiV2010AccountConferenceDict]]
+    conferences: NotRequired[list[ApiV2010AccountConferenceDict]]

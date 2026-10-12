@@ -16,12 +16,5 @@ class ListCustomerProfileChannelEndpointAssignmentResponse(SdkBaseModel):
 
 
 class ListCustomerProfileChannelEndpointAssignmentResponseDict(TypedDict):
-    results: NotRequired[
-        list[
-            (
-                TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignment
-                | TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1CustomerProfileCustomerProfileChannelEndpointAssignmentDict]]
+    meta: NotRequired[MetaDict]

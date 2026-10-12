@@ -13,5 +13,5 @@ class ListEngagementResponse(SdkBaseModel):
 
 
 class ListEngagementResponseDict(TypedDict):
-    engagements: NotRequired[list[StudioV1FlowEngagement | StudioV1FlowEngagementDict]]
-    meta: NotRequired[Meta | MetaDict]
+    engagements: NotRequired[list[StudioV1FlowEngagementDict]]
+    meta: NotRequired[MetaDict]

@@ -30,6 +30,4 @@ class ListSipCredentialResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    credentials: NotRequired[
-        list[ApiV2010AccountSipSipCredentialListSipCredential | ApiV2010AccountSipSipCredentialListSipCredentialDict]
-    ]
+    credentials: NotRequired[list[ApiV2010AccountSipSipCredentialListSipCredentialDict]]

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import SdkBaseModel
 
 
 class CallSummaryCrelayRateStats(SdkBaseModel):
-    min: Optional[float] = UNSET
-    max: Optional[float] = UNSET
-    avg: Optional[float] = UNSET
+    min: float = 0.0
+    max: float = 0.0
+    avg: float = 0.0
 
 
 class CallSummaryCrelayRateStatsDict(TypedDict):

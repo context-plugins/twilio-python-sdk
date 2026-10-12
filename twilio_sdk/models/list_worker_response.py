@@ -13,5 +13,5 @@ class ListWorkerResponse(SdkBaseModel):
 
 
 class ListWorkerResponseDict(TypedDict):
-    workers: NotRequired[list[TaskrouterV1WorkspaceWorker | TaskrouterV1WorkspaceWorkerDict]]
-    meta: NotRequired[Meta | MetaDict]
+    workers: NotRequired[list[TaskrouterV1WorkspaceWorkerDict]]
+    meta: NotRequired[MetaDict]

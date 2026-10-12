@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_service_response4 import ListServiceResponse4
 from ..models.sync_v1_service import SyncV1Service
@@ -57,51 +60,56 @@ class SyncV1ServiceApi:
                 from the same identity by any endpoint during this interval prevents the call to ``webhook_url``.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service5(
-            friendly_name=friendly_name,
-            webhook_url=webhook_url,
-            reachability_webhooks_enabled=reachability_webhooks_enabled,
-            acl_enabled=acl_enabled,
-            reachability_debouncing_enabled=reachability_debouncing_enabled,
-            reachability_debouncing_window=reachability_debouncing_window,
-            webhooks_from_rest_enabled=webhooks_from_rest_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service5(
+                friendly_name=friendly_name,
+                webhook_url=webhook_url,
+                reachability_webhooks_enabled=reachability_webhooks_enabled,
+                acl_enabled=acl_enabled,
+                reachability_debouncing_enabled=reachability_debouncing_enabled,
+                reachability_debouncing_window=reachability_debouncing_window,
+                webhooks_from_rest_enabled=webhooks_from_rest_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Containers for sync objects
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service5(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_service5(sid, request_options=request_options))
 
     def fetch_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> SyncV1Service:
         """Containers for sync objects
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service5(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_service5(sid, request_options=request_options))
 
     def list_service5(
         self,
@@ -117,16 +125,19 @@ class SyncV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service5(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service5(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_service4(
         self,
@@ -162,24 +173,27 @@ class SyncV1ServiceApi:
                 same identity by any endpoint during this interval prevents the webhook from being called.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service4(
-            sid,
-            webhook_url=webhook_url,
-            friendly_name=friendly_name,
-            reachability_webhooks_enabled=reachability_webhooks_enabled,
-            acl_enabled=acl_enabled,
-            reachability_debouncing_enabled=reachability_debouncing_enabled,
-            reachability_debouncing_window=reachability_debouncing_window,
-            webhooks_from_rest_enabled=webhooks_from_rest_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service4(
+                sid,
+                webhook_url=webhook_url,
+                friendly_name=friendly_name,
+                reachability_webhooks_enabled=reachability_webhooks_enabled,
+                acl_enabled=acl_enabled,
+                reachability_debouncing_enabled=reachability_debouncing_enabled,
+                reachability_debouncing_window=reachability_debouncing_window,
+                webhooks_from_rest_enabled=webhooks_from_rest_enabled,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1ServiceApiWithRawResponse:
@@ -222,14 +236,15 @@ class AsyncSyncV1ServiceApi:
                 from the same identity by any endpoint during this interval prevents the call to ``webhook_url``.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service5(
                 friendly_name=friendly_name,
                 webhook_url=webhook_url,
@@ -239,36 +254,38 @@ class AsyncSyncV1ServiceApi:
                 reachability_debouncing_window=reachability_debouncing_window,
                 webhooks_from_rest_enabled=webhooks_from_rest_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Containers for sync objects
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_service5(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_service5(sid, request_options=request_options))
 
     async def fetch_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> SyncV1Service:
         """Containers for sync objects
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_service5(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_service5(sid, request_options=request_options))
 
     async def list_service5(
         self,
@@ -284,18 +301,19 @@ class AsyncSyncV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service5(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service4(
         self,
@@ -331,14 +349,15 @@ class AsyncSyncV1ServiceApi:
                 same identity by any endpoint during this interval prevents the webhook from being called.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service4(
                 sid,
                 webhook_url=webhook_url,
@@ -349,8 +368,8 @@ class AsyncSyncV1ServiceApi:
                 reachability_debouncing_window=reachability_debouncing_window,
                 webhooks_from_rest_enabled=webhooks_from_rest_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1ServiceApiWithRawResponse:
@@ -390,7 +409,8 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 from the same identity by any endpoint during this interval prevents the call to ``webhook_url``.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -399,15 +419,13 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default12("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
-                    param[bool | None]("AclEnabled", acl_enabled),
-                    param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
-                    param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
-                    param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("WebhookUrl", webhook_url),
+                param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
+                param[bool | None]("AclEnabled", acl_enabled),
+                param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
+                param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
+                param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1Service],
@@ -422,7 +440,8 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -444,7 +463,8 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -472,7 +492,8 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -524,7 +545,8 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 same identity by any endpoint during this interval prevents the webhook from being called.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -534,15 +556,13 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
-                    param[bool | None]("AclEnabled", acl_enabled),
-                    param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
-                    param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
-                    param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
-                ],
+                param[str | None]("WebhookUrl", webhook_url),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
+                param[bool | None]("AclEnabled", acl_enabled),
+                param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
+                param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
+                param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1Service],
@@ -584,7 +604,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 from the same identity by any endpoint during this interval prevents the call to ``webhook_url``.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -593,18 +614,16 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default12("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
-                    param[bool | None]("AclEnabled", acl_enabled),
-                    param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
-                    param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
-                    param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("WebhookUrl", webhook_url),
+                param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
+                param[bool | None]("AclEnabled", acl_enabled),
+                param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
+                param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
+                param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1Service],
+            decoder=async_json_decoder[SyncV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -616,7 +635,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
 
         Args:
             sid: The SID of the Service resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -626,7 +646,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -638,7 +658,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
 
         Args:
             sid: The SID of the Service resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -647,7 +668,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default12("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1Service],
+            decoder=async_json_decoder[SyncV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -666,7 +687,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -679,7 +701,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse4],
+            decoder=async_json_decoder[ListServiceResponse4],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -718,7 +740,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 same identity by any endpoint during this interval prevents the webhook from being called.
             webhooks_from_rest_enabled: Whether the Service instance should call ``webhook_url`` when the REST API is
                 used to update Sync objects. The default is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -728,18 +751,16 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("WebhookUrl", webhook_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
-                    param[bool | None]("AclEnabled", acl_enabled),
-                    param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
-                    param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
-                    param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
-                ],
+                param[str | None]("WebhookUrl", webhook_url),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("ReachabilityWebhooksEnabled", reachability_webhooks_enabled),
+                param[bool | None]("AclEnabled", acl_enabled),
+                param[bool | None]("ReachabilityDebouncingEnabled", reachability_debouncing_enabled),
+                param[int | None]("ReachabilityDebouncingWindow", reachability_debouncing_window),
+                param[bool | None]("WebhooksFromRestEnabled", webhooks_from_rest_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1Service],
+            decoder=async_json_decoder[SyncV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

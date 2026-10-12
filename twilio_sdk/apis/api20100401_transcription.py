@@ -10,10 +10,13 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_transcription import ApiV2010AccountTranscription
 from ..models.list_transcription_response import ListTranscriptionResponse
@@ -33,14 +36,15 @@ class Api20100401Transcription:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_transcription(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_transcription(account_sid, sid, request_options=request_options))
 
     def fetch_transcription(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -51,14 +55,15 @@ class Api20100401Transcription:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_transcription(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_transcription(account_sid, sid, request_options=request_options))
 
     def list_transcription(
         self,
@@ -77,16 +82,19 @@ class Api20100401Transcription:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_transcription(
-            account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_transcription(
+                account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401TranscriptionWithRawResponse:
@@ -106,16 +114,17 @@ class AsyncApi20100401Transcription:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_transcription(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_transcription(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -126,16 +135,17 @@ class AsyncApi20100401Transcription:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_transcription(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_transcription(
         self,
@@ -154,18 +164,19 @@ class AsyncApi20100401Transcription:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_transcription(
                 account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401TranscriptionWithRawResponse:
@@ -182,7 +193,8 @@ class Api20100401TranscriptionWithRawResponse(SecuredRawResponse[RawClient, Serv
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -206,7 +218,8 @@ class Api20100401TranscriptionWithRawResponse(SecuredRawResponse[RawClient, Serv
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -237,7 +250,8 @@ class Api20100401TranscriptionWithRawResponse(SecuredRawResponse[RawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -267,7 +281,8 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -277,7 +292,7 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -291,7 +306,8 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Transcription resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Transcription resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -300,7 +316,7 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Transcriptions/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountTranscription],
+            decoder=async_json_decoder[ApiV2010AccountTranscription],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -322,7 +338,8 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -336,7 +353,7 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTranscriptionResponse],
+            decoder=async_json_decoder[ListTranscriptionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

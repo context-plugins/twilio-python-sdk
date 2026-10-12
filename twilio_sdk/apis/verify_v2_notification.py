@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.verify_v2_service_entity_challenge_notification import VerifyV2ServiceEntityChallengeNotification
 from ..server.server import Server
@@ -43,16 +45,19 @@ class VerifyV2Notification:
             ttl: How long, in seconds, the notification is valid. Can be an integer between 0 and 300. Default is 300.
                 Delivery is attempted until the TTL elapses, even if the device is offline. 0 means that the
                 notification delivery is attempted immediately, only once, and is not stored for future delivery.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_notification(
-            service_sid, identity, challenge_sid, ttl=ttl, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_notification(
+                service_sid, identity, challenge_sid, ttl=ttl, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2NotificationWithRawResponse:
@@ -83,18 +88,19 @@ class AsyncVerifyV2Notification:
             ttl: How long, in seconds, the notification is valid. Can be an integer between 0 and 300. Default is 300.
                 Delivery is attempted until the TTL elapses, even if the device is offline. 0 means that the
                 notification delivery is attempted immediately, only once, and is not stored for future delivery.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_notification(
                 service_sid, identity, challenge_sid, ttl=ttl, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2NotificationWithRawResponse:
@@ -122,7 +128,8 @@ class VerifyV2NotificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ttl: How long, in seconds, the notification is valid. Can be an integer between 0 and 300. Default is 300.
                 Delivery is attempted until the TTL elapses, even if the device is offline. 0 means that the
                 notification delivery is attempted immediately, only once, and is not stored for future delivery.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -137,7 +144,7 @@ class VerifyV2NotificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 param[str]("ChallengeSid", challenge_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Ttl", ttl)]),
+            body=form_body(param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceEntityChallengeNotification],
             error_mapper=raw_error_response,
@@ -166,7 +173,8 @@ class AsyncVerifyV2NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             ttl: How long, in seconds, the notification is valid. Can be an integer between 0 and 300. Default is 300.
                 Delivery is attempted until the TTL elapses, even if the device is offline. 0 means that the
                 notification delivery is attempted immediately, only once, and is not stored for future delivery.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -181,9 +189,9 @@ class AsyncVerifyV2NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str]("ChallengeSid", challenge_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Ttl", ttl)]),
+            body=form_body(param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceEntityChallengeNotification],
+            decoder=async_json_decoder[VerifyV2ServiceEntityChallengeNotification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

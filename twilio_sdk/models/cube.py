@@ -24,5 +24,5 @@ class Cube(SdkBaseModel):
 class CubeDict(TypedDict):
     name: str
     description: NotRequired[str]
-    measures: list[Measure | MeasureDict]
-    dimensions: list[Dimension | DimensionDict]
+    measures: list[MeasureDict]
+    dimensions: list[DimensionDict]

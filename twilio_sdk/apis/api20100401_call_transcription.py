@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_call_realtime_transcription import ApiV2010AccountCallRealtimeTranscription
 from ..models.enums.realtime_transcription_enum_track import RealtimeTranscriptionEnumTrackOrStr
@@ -85,36 +87,39 @@ class Api20100401CallTranscription:
             transcription_configuration_id: The ID of the RealTimeTranscription Configuration for configuring all the
                 non-default behaviors in one go.
             enable_provider_data: Whether the callback includes raw provider data.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_realtime_transcription(
-            account_sid,
-            call_sid,
-            name=name,
-            track=track,
-            status_callback_url=status_callback_url,
-            status_callback_method=status_callback_method,
-            inbound_track_label=inbound_track_label,
-            outbound_track_label=outbound_track_label,
-            partial_results=partial_results,
-            language_code=language_code,
-            transcription_engine=transcription_engine,
-            profanity_filter=profanity_filter,
-            speech_model=speech_model,
-            hints=hints,
-            enable_automatic_punctuation=enable_automatic_punctuation,
-            intelligence_service=intelligence_service,
-            conversation_configuration=conversation_configuration,
-            conversation_id=conversation_id,
-            transcription_configuration_id=transcription_configuration_id,
-            enable_provider_data=enable_provider_data,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_realtime_transcription(
+                account_sid,
+                call_sid,
+                name=name,
+                track=track,
+                status_callback_url=status_callback_url,
+                status_callback_method=status_callback_method,
+                inbound_track_label=inbound_track_label,
+                outbound_track_label=outbound_track_label,
+                partial_results=partial_results,
+                language_code=language_code,
+                transcription_engine=transcription_engine,
+                profanity_filter=profanity_filter,
+                speech_model=speech_model,
+                hints=hints,
+                enable_automatic_punctuation=enable_automatic_punctuation,
+                intelligence_service=intelligence_service,
+                conversation_configuration=conversation_configuration,
+                conversation_id=conversation_id,
+                transcription_configuration_id=transcription_configuration_id,
+                enable_provider_data=enable_provider_data,
+                request_options=request_options,
+            ),
+        )
 
     def update_realtime_transcription(
         self,
@@ -135,16 +140,19 @@ class Api20100401CallTranscription:
                 resource is associated with.
             sid: The SID of the Transcription resource, or the ``name`` used when creating the resource
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_realtime_transcription(
-            account_sid, call_sid, sid, status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_realtime_transcription(
+                account_sid, call_sid, sid, status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401CallTranscriptionWithRawResponse:
@@ -214,14 +222,15 @@ class AsyncApi20100401CallTranscription:
             transcription_configuration_id: The ID of the RealTimeTranscription Configuration for configuring all the
                 non-default behaviors in one go.
             enable_provider_data: Whether the callback includes raw provider data.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_realtime_transcription(
                 account_sid,
                 call_sid,
@@ -244,8 +253,8 @@ class AsyncApi20100401CallTranscription:
                 transcription_configuration_id=transcription_configuration_id,
                 enable_provider_data=enable_provider_data,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_realtime_transcription(
         self,
@@ -266,18 +275,19 @@ class AsyncApi20100401CallTranscription:
                 resource is associated with.
             sid: The SID of the Transcription resource, or the ``name`` used when creating the resource
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_realtime_transcription(
                 account_sid, call_sid, sid, status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401CallTranscriptionWithRawResponse:
@@ -344,7 +354,8 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
             transcription_configuration_id: The ID of the RealTimeTranscription Configuration for configuring all the
                 non-default behaviors in one go.
             enable_provider_data: Whether the callback includes raw provider data.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -354,26 +365,24 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Name", name),
-                    param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("InboundTrackLabel", inbound_track_label),
-                    param[str | None]("OutboundTrackLabel", outbound_track_label),
-                    param[bool | None]("PartialResults", partial_results),
-                    param[str | None]("LanguageCode", language_code),
-                    param[str | None]("TranscriptionEngine", transcription_engine),
-                    param[bool | None]("ProfanityFilter", profanity_filter),
-                    param[str | None]("SpeechModel", speech_model),
-                    param[str | None]("Hints", hints),
-                    param[bool | None]("EnableAutomaticPunctuation", enable_automatic_punctuation),
-                    param[str | None]("IntelligenceService", intelligence_service),
-                    param[str | None]("ConversationConfiguration", conversation_configuration),
-                    param[str | None]("ConversationId", conversation_id),
-                    param[str | None]("TranscriptionConfigurationId", transcription_configuration_id),
-                    param[bool | None]("EnableProviderData", enable_provider_data),
-                ],
+                param[str | None]("Name", name),
+                param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("InboundTrackLabel", inbound_track_label),
+                param[str | None]("OutboundTrackLabel", outbound_track_label),
+                param[bool | None]("PartialResults", partial_results),
+                param[str | None]("LanguageCode", language_code),
+                param[str | None]("TranscriptionEngine", transcription_engine),
+                param[bool | None]("ProfanityFilter", profanity_filter),
+                param[str | None]("SpeechModel", speech_model),
+                param[str | None]("Hints", hints),
+                param[bool | None]("EnableAutomaticPunctuation", enable_automatic_punctuation),
+                param[str | None]("IntelligenceService", intelligence_service),
+                param[str | None]("ConversationConfiguration", conversation_configuration),
+                param[str | None]("ConversationId", conversation_id),
+                param[str | None]("TranscriptionConfigurationId", transcription_configuration_id),
+                param[bool | None]("EnableProviderData", enable_provider_data),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallRealtimeTranscription],
@@ -400,7 +409,8 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
                 resource is associated with.
             sid: The SID of the Transcription resource, or the ``name`` used when creating the resource
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -413,7 +423,7 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
                 param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)]),
+            body=form_body(param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallRealtimeTranscription],
             error_mapper=raw_error_response,
@@ -481,7 +491,8 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
             transcription_configuration_id: The ID of the RealTimeTranscription Configuration for configuring all the
                 non-default behaviors in one go.
             enable_provider_data: Whether the callback includes raw provider data.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -491,29 +502,27 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Name", name),
-                    param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("InboundTrackLabel", inbound_track_label),
-                    param[str | None]("OutboundTrackLabel", outbound_track_label),
-                    param[bool | None]("PartialResults", partial_results),
-                    param[str | None]("LanguageCode", language_code),
-                    param[str | None]("TranscriptionEngine", transcription_engine),
-                    param[bool | None]("ProfanityFilter", profanity_filter),
-                    param[str | None]("SpeechModel", speech_model),
-                    param[str | None]("Hints", hints),
-                    param[bool | None]("EnableAutomaticPunctuation", enable_automatic_punctuation),
-                    param[str | None]("IntelligenceService", intelligence_service),
-                    param[str | None]("ConversationConfiguration", conversation_configuration),
-                    param[str | None]("ConversationId", conversation_id),
-                    param[str | None]("TranscriptionConfigurationId", transcription_configuration_id),
-                    param[bool | None]("EnableProviderData", enable_provider_data),
-                ],
+                param[str | None]("Name", name),
+                param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("InboundTrackLabel", inbound_track_label),
+                param[str | None]("OutboundTrackLabel", outbound_track_label),
+                param[bool | None]("PartialResults", partial_results),
+                param[str | None]("LanguageCode", language_code),
+                param[str | None]("TranscriptionEngine", transcription_engine),
+                param[bool | None]("ProfanityFilter", profanity_filter),
+                param[str | None]("SpeechModel", speech_model),
+                param[str | None]("Hints", hints),
+                param[bool | None]("EnableAutomaticPunctuation", enable_automatic_punctuation),
+                param[str | None]("IntelligenceService", intelligence_service),
+                param[str | None]("ConversationConfiguration", conversation_configuration),
+                param[str | None]("ConversationId", conversation_id),
+                param[str | None]("TranscriptionConfigurationId", transcription_configuration_id),
+                param[bool | None]("EnableProviderData", enable_provider_data),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCallRealtimeTranscription],
+            decoder=async_json_decoder[ApiV2010AccountCallRealtimeTranscription],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -537,7 +546,8 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
                 resource is associated with.
             sid: The SID of the Transcription resource, or the ``name`` used when creating the resource
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -550,9 +560,9 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
                 param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)]),
+            body=form_body(param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCallRealtimeTranscription],
+            decoder=async_json_decoder[ApiV2010AccountCallRealtimeTranscription],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

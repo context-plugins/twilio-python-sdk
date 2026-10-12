@@ -16,12 +16,5 @@ class ListRoomParticipantSubscribedTrackResponse(SdkBaseModel):
 
 
 class ListRoomParticipantSubscribedTrackResponseDict(TypedDict):
-    subscribed_tracks: NotRequired[
-        list[
-            (
-                VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack
-                | VideoV1RoomRoomParticipantRoomParticipantSubscribedTrackDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    subscribed_tracks: NotRequired[list[VideoV1RoomRoomParticipantRoomParticipantSubscribedTrackDict]]
+    meta: NotRequired[MetaDict]

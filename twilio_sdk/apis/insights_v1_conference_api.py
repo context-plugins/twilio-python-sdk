@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.insights_v1_conference import InsightsV1Conference
 from ..models.list_conference_response1 import ListConferenceResponse1
@@ -28,14 +30,15 @@ class InsightsV1ConferenceApi:
 
         Args:
             conference_sid: The unique SID identifier of the Conference.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_conference2(conference_sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_conference2(conference_sid, request_options=request_options))
 
     def list_conference2(
         self,
@@ -71,29 +74,32 @@ class InsightsV1ConferenceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_conference2(
-            conference_sid=conference_sid,
-            friendly_name=friendly_name,
-            status=status,
-            created_after=created_after,
-            created_before=created_before,
-            mixer_region=mixer_region,
-            tags=tags,
-            subaccount=subaccount,
-            detected_issues=detected_issues,
-            end_reason=end_reason,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_conference2(
+                conference_sid=conference_sid,
+                friendly_name=friendly_name,
+                status=status,
+                created_after=created_after,
+                created_before=created_before,
+                mixer_region=mixer_region,
+                tags=tags,
+                subaccount=subaccount,
+                detected_issues=detected_issues,
+                end_reason=end_reason,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1ConferenceApiWithRawResponse:
@@ -111,16 +117,15 @@ class AsyncInsightsV1ConferenceApi:
 
         Args:
             conference_sid: The unique SID identifier of the Conference.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_conference2(conference_sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_conference2(conference_sid, request_options=request_options))
 
     async def list_conference2(
         self,
@@ -156,14 +161,15 @@ class AsyncInsightsV1ConferenceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_conference2(
                 conference_sid=conference_sid,
                 friendly_name=friendly_name,
@@ -179,8 +185,8 @@ class AsyncInsightsV1ConferenceApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1ConferenceApiWithRawResponse:
@@ -195,7 +201,8 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             conference_sid: The unique SID identifier of the Conference.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -243,7 +250,8 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -280,7 +288,8 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             conference_sid: The unique SID identifier of the Conference.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -289,7 +298,7 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default14("/v1/Conferences/{ConferenceSid}"),
             path_params=[param[str]("ConferenceSid", conference_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1Conference],
+            decoder=async_json_decoder[InsightsV1Conference],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -328,7 +337,8 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -351,7 +361,7 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConferenceResponse1],
+            decoder=async_json_decoder[ListConferenceResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

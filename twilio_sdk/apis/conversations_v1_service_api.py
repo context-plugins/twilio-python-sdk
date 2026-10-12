@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_service import ConversationsV1Service
 from ..models.list_service_response2 import ListServiceResponse2
@@ -32,28 +35,30 @@ class ConversationsV1ServiceApi:
 
         Args:
             friendly_name: The human-readable name of this service, limited to 256 characters. Optional.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service3(friendly_name, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_service3(friendly_name, request_options=request_options))
 
     def delete_service3(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a conversation service with all its nested resources from your account
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service3(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_service3(sid, request_options=request_options))
 
     def fetch_service3(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -62,14 +67,15 @@ class ConversationsV1ServiceApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service3(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_service3(sid, request_options=request_options))
 
     def list_service3(
         self,
@@ -85,16 +91,19 @@ class ConversationsV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service3(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service3(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1ServiceApiWithRawResponse:
@@ -112,28 +121,30 @@ class AsyncConversationsV1ServiceApi:
 
         Args:
             friendly_name: The human-readable name of this service, limited to 256 characters. Optional.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_service3(friendly_name, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_service3(friendly_name, request_options=request_options))
 
     async def delete_service3(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a conversation service with all its nested resources from your account
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_service3(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_service3(sid, request_options=request_options))
 
     async def fetch_service3(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -142,14 +153,15 @@ class AsyncConversationsV1ServiceApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_service3(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_service3(sid, request_options=request_options))
 
     async def list_service3(
         self,
@@ -165,18 +177,19 @@ class AsyncConversationsV1ServiceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service3(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1ServiceApiWithRawResponse:
@@ -191,7 +204,8 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             friendly_name: The human-readable name of this service, limited to 256 characters. Optional.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -199,7 +213,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             http_method="POST",
             url_template=self._server.default7("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Service],
             error_mapper=raw_error_response,
@@ -213,7 +227,8 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -235,7 +250,8 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -263,7 +279,8 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -290,7 +307,8 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             friendly_name: The human-readable name of this service, limited to 256 characters. Optional.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -298,9 +316,9 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             http_method="POST",
             url_template=self._server.default7("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("FriendlyName", friendly_name)]),
+            body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Service],
+            decoder=async_json_decoder[ConversationsV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -312,7 +330,8 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,7 +341,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -334,7 +353,8 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -343,7 +363,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default7("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Service],
+            decoder=async_json_decoder[ConversationsV1Service],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -362,7 +382,8 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -375,7 +396,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse2],
+            decoder=async_json_decoder[ListServiceResponse2],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

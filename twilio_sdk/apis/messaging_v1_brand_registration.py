@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_brand_registrations_response import ListBrandRegistrationsResponse
 from ..models.messaging_v1_brand_registrations import MessagingV1BrandRegistrations
@@ -45,21 +47,24 @@ class MessagingV1BrandRegistration:
                 mock brand. Defaults to false if no value is provided.
             skip_automatic_sec_vet: A flag to disable automatic secondary vetting for brands which it would otherwise be
                 done.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_brand_registrations(
-            customer_profile_bundle_sid,
-            a2_p_profile_bundle_sid,
-            brand_type=brand_type,
-            mock=mock,
-            skip_automatic_sec_vet=skip_automatic_sec_vet,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_brand_registrations(
+                customer_profile_bundle_sid,
+                a2_p_profile_bundle_sid,
+                brand_type=brand_type,
+                mock=mock,
+                skip_automatic_sec_vet=skip_automatic_sec_vet,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_brand_registrations(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -68,14 +73,15 @@ class MessagingV1BrandRegistration:
 
         Args:
             sid: The SID of the Brand Registration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_brand_registrations(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_brand_registrations(sid, request_options=request_options))
 
     def list_brand_registrations(
         self,
@@ -91,16 +97,19 @@ class MessagingV1BrandRegistration:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_brand_registrations(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_brand_registrations(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_brand_registrations(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -109,14 +118,15 @@ class MessagingV1BrandRegistration:
 
         Args:
             sid: The SID of the Brand Registration resource to update.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_brand_registrations(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_brand_registrations(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> MessagingV1BrandRegistrationWithRawResponse:
@@ -148,14 +158,15 @@ class AsyncMessagingV1BrandRegistration:
                 mock brand. Defaults to false if no value is provided.
             skip_automatic_sec_vet: A flag to disable automatic secondary vetting for brands which it would otherwise be
                 done.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_brand_registrations(
                 customer_profile_bundle_sid,
                 a2_p_profile_bundle_sid,
@@ -163,8 +174,8 @@ class AsyncMessagingV1BrandRegistration:
                 mock=mock,
                 skip_automatic_sec_vet=skip_automatic_sec_vet,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_brand_registrations(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -173,14 +184,15 @@ class AsyncMessagingV1BrandRegistration:
 
         Args:
             sid: The SID of the Brand Registration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_brand_registrations(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_brand_registrations(sid, request_options=request_options))
 
     async def list_brand_registrations(
         self,
@@ -196,18 +208,19 @@ class AsyncMessagingV1BrandRegistration:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_brand_registrations(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_brand_registrations(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -216,14 +229,15 @@ class AsyncMessagingV1BrandRegistration:
 
         Args:
             sid: The SID of the Brand Registration resource to update.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.update_brand_registrations(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.update_brand_registrations(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1BrandRegistrationWithRawResponse:
@@ -252,7 +266,8 @@ class MessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[RawClient, 
                 mock brand. Defaults to false if no value is provided.
             skip_automatic_sec_vet: A flag to disable automatic secondary vetting for brands which it would otherwise be
                 done.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -261,13 +276,11 @@ class MessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[RawClient, 
             url_template=self._server.default1("/v1/a2p/BrandRegistrations"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CustomerProfileBundleSid", customer_profile_bundle_sid),
-                    param[str]("A2PProfileBundleSid", a2_p_profile_bundle_sid),
-                    param[str | None]("BrandType", brand_type),
-                    param[bool | None]("Mock", mock),
-                    param[bool | None]("SkipAutomaticSecVet", skip_automatic_sec_vet),
-                ],
+                param[str]("CustomerProfileBundleSid", customer_profile_bundle_sid),
+                param[str]("A2PProfileBundleSid", a2_p_profile_bundle_sid),
+                param[str | None]("BrandType", brand_type),
+                param[bool | None]("Mock", mock),
+                param[bool | None]("SkipAutomaticSecVet", skip_automatic_sec_vet),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1BrandRegistrations],
@@ -282,7 +295,8 @@ class MessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[RawClient, 
 
         Args:
             sid: The SID of the Brand Registration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -310,7 +324,8 @@ class MessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[RawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -335,7 +350,8 @@ class MessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[RawClient, 
 
         Args:
             sid: The SID of the Brand Registration resource to update.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -373,7 +389,8 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
                 mock brand. Defaults to false if no value is provided.
             skip_automatic_sec_vet: A flag to disable automatic secondary vetting for brands which it would otherwise be
                 done.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -382,16 +399,14 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
             url_template=self._server.default1("/v1/a2p/BrandRegistrations"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CustomerProfileBundleSid", customer_profile_bundle_sid),
-                    param[str]("A2PProfileBundleSid", a2_p_profile_bundle_sid),
-                    param[str | None]("BrandType", brand_type),
-                    param[bool | None]("Mock", mock),
-                    param[bool | None]("SkipAutomaticSecVet", skip_automatic_sec_vet),
-                ],
+                param[str]("CustomerProfileBundleSid", customer_profile_bundle_sid),
+                param[str]("A2PProfileBundleSid", a2_p_profile_bundle_sid),
+                param[str | None]("BrandType", brand_type),
+                param[bool | None]("Mock", mock),
+                param[bool | None]("SkipAutomaticSecVet", skip_automatic_sec_vet),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1BrandRegistrations],
+            decoder=async_json_decoder[MessagingV1BrandRegistrations],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -403,7 +418,8 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
 
         Args:
             sid: The SID of the Brand Registration resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -412,7 +428,7 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
             url_template=self._server.default1("/v1/a2p/BrandRegistrations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1BrandRegistrations],
+            decoder=async_json_decoder[MessagingV1BrandRegistrations],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -431,7 +447,8 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -444,7 +461,7 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListBrandRegistrationsResponse],
+            decoder=async_json_decoder[ListBrandRegistrationsResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -456,7 +473,8 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
 
         Args:
             sid: The SID of the Brand Registration resource to update.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -466,7 +484,7 @@ class AsyncMessagingV1BrandRegistrationWithRawResponse(SecuredRawResponse[AsyncR
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1BrandRegistrations],
+            decoder=async_json_decoder[MessagingV1BrandRegistrations],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

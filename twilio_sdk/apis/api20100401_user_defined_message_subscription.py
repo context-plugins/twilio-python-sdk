@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_call_user_defined_message_subscription import (
     ApiV2010AccountCallUserDefinedMessageSubscription,
@@ -51,21 +54,24 @@ class Api20100401UserDefinedMessageSubscription:
                 call and can be a randomly generated.
             method: The HTTP method Twilio will use when requesting the above ``Url``. Either ``GET`` or ``POST``.
                 Default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_user_defined_message_subscription(
-            account_sid,
-            call_sid,
-            callback,
-            idempotency_key=idempotency_key,
-            method=method,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_user_defined_message_subscription(
+                account_sid,
+                call_sid,
+                callback,
+                idempotency_key=idempotency_key,
+                method=method,
+                request_options=request_options,
+            ),
+        )
 
     def delete_user_defined_message_subscription(
         self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -79,16 +85,19 @@ class Api20100401UserDefinedMessageSubscription:
                 Message Subscription is associated with. This refers to the Call SID that is producing the User Defined
                 Messages.
             sid: The SID that uniquely identifies this User Defined Message Subscription.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_user_defined_message_subscription(
-            account_sid, call_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_user_defined_message_subscription(
+                account_sid, call_sid, sid, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401UserDefinedMessageSubscriptionWithRawResponse:
@@ -123,14 +132,15 @@ class AsyncApi20100401UserDefinedMessageSubscription:
                 call and can be a randomly generated.
             method: The HTTP method Twilio will use when requesting the above ``Url``. Either ``GET`` or ``POST``.
                 Default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_user_defined_message_subscription(
                 account_sid,
                 call_sid,
@@ -138,8 +148,8 @@ class AsyncApi20100401UserDefinedMessageSubscription:
                 idempotency_key=idempotency_key,
                 method=method,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_user_defined_message_subscription(
         self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -153,18 +163,19 @@ class AsyncApi20100401UserDefinedMessageSubscription:
                 Message Subscription is associated with. This refers to the Call SID that is producing the User Defined
                 Messages.
             sid: The SID that uniquely identifies this User Defined Message Subscription.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_user_defined_message_subscription(
                 account_sid, call_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse:
@@ -196,7 +207,8 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
                 call and can be a randomly generated.
             method: The HTTP method Twilio will use when requesting the above ``Url``. Either ``GET`` or ``POST``.
                 Default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -208,11 +220,9 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Callback", callback),
-                    param[str | None]("IdempotencyKey", idempotency_key),
-                    param[Method3OrStr | None]("Method", method),
-                ],
+                param[str]("Callback", callback),
+                param[str | None]("IdempotencyKey", idempotency_key),
+                param[Method3OrStr | None]("Method", method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallUserDefinedMessageSubscription],
@@ -232,7 +242,8 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
                 Message Subscription is associated with. This refers to the Call SID that is producing the User Defined
                 Messages.
             sid: The SID that uniquely identifies this User Defined Message Subscription.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -279,7 +290,8 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
                 call and can be a randomly generated.
             method: The HTTP method Twilio will use when requesting the above ``Url``. Either ``GET`` or ``POST``.
                 Default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -291,14 +303,12 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
             path_params=[param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Callback", callback),
-                    param[str | None]("IdempotencyKey", idempotency_key),
-                    param[Method3OrStr | None]("Method", method),
-                ],
+                param[str]("Callback", callback),
+                param[str | None]("IdempotencyKey", idempotency_key),
+                param[Method3OrStr | None]("Method", method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCallUserDefinedMessageSubscription],
+            decoder=async_json_decoder[ApiV2010AccountCallUserDefinedMessageSubscription],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -315,7 +325,8 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
                 Message Subscription is associated with. This refers to the Call SID that is producing the User Defined
                 Messages.
             sid: The SID that uniquely identifies this User Defined Message Subscription.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -329,7 +340,7 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )

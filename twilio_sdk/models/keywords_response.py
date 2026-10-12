@@ -20,4 +20,4 @@ class KeywordsResponse(SdkBaseModel):
 class KeywordsResponseDict(TypedDict):
     account_sid: str
     opt_out_sid: str
-    config: list[KeywordConfiguration | KeywordConfigurationDict]
+    config: list[KeywordConfigurationDict]

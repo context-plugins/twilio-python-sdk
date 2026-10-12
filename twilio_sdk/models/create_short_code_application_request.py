@@ -23,5 +23,5 @@ class CreateShortCodeApplicationRequest(SdkBaseModel):
 class CreateShortCodeApplicationRequestDict(TypedDict):
     friendly_name: str
     iso_country: str
-    business_information: BusinessInformation | BusinessInformationDict
-    setup: Setup | SetupDict
+    business_information: BusinessInformationDict
+    setup: SetupDict

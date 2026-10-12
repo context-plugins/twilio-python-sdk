@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.bundle_enum_end_user_type import BundleEnumEndUserTypeOrStr
 from ..models.enums.bundle_enum_sort_by import BundleEnumSortByOrStr
@@ -56,38 +59,42 @@ class NumbersV2Bundle:
             number_type: The type of phone number of the Bundle's ownership request. Can be ``local``, ``mobile``,
                 ``national``, or ``toll-free``.
             is_test: Indicates that Bundle is a Test Bundle and will be Auto-Rejected
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_bundle(
-            friendly_name,
-            email,
-            status_callback=status_callback,
-            regulation_sid=regulation_sid,
-            iso_country=iso_country,
-            end_user_type=end_user_type,
-            number_type=number_type,
-            is_test=is_test,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_bundle(
+                friendly_name,
+                email,
+                status_callback=status_callback,
+                regulation_sid=regulation_sid,
+                iso_country=iso_country,
+                end_user_type=end_user_type,
+                number_type=number_type,
+                is_test=is_test,
+                request_options=request_options,
+            ),
+        )
 
     def delete_bundle(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Bundle.
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_bundle(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_bundle(sid, request_options=request_options))
 
     def fetch_bundle(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -96,14 +103,15 @@ class NumbersV2Bundle:
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_bundle(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_bundle(sid, request_options=request_options))
 
     def list_bundle(
         self,
@@ -158,32 +166,35 @@ class NumbersV2Bundle:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_bundle(
-            status=status,
-            bundle_sids=bundle_sids,
-            friendly_name=friendly_name,
-            regulation_sid=regulation_sid,
-            iso_country=iso_country,
-            number_type=number_type,
-            end_user_type=end_user_type,
-            has_valid_until_date=has_valid_until_date,
-            sort_by=sort_by,
-            sort_direction=sort_direction,
-            valid_until_date=valid_until_date,
-            valid_until_date_query=valid_until_date_query,
-            valid_until_date_query_query=valid_until_date_query_query,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_bundle(
+                status=status,
+                bundle_sids=bundle_sids,
+                friendly_name=friendly_name,
+                regulation_sid=regulation_sid,
+                iso_country=iso_country,
+                number_type=number_type,
+                end_user_type=end_user_type,
+                has_valid_until_date=has_valid_until_date,
+                sort_by=sort_by,
+                sort_direction=sort_direction,
+                valid_until_date=valid_until_date,
+                valid_until_date_query=valid_until_date_query,
+                valid_until_date_query_query=valid_until_date_query_query,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_bundle(
         self,
@@ -203,21 +214,24 @@ class NumbersV2Bundle:
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Bundle resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_bundle(
-            sid,
-            status=status,
-            status_callback=status_callback,
-            friendly_name=friendly_name,
-            email=email,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_bundle(
+                sid,
+                status=status,
+                status_callback=status_callback,
+                friendly_name=friendly_name,
+                email=email,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2BundleWithRawResponse:
@@ -254,14 +268,15 @@ class AsyncNumbersV2Bundle:
             number_type: The type of phone number of the Bundle's ownership request. Can be ``local``, ``mobile``,
                 ``national``, or ``toll-free``.
             is_test: Indicates that Bundle is a Test Bundle and will be Auto-Rejected
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_bundle(
                 friendly_name,
                 email,
@@ -272,22 +287,23 @@ class AsyncNumbersV2Bundle:
                 number_type=number_type,
                 is_test=is_test,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_bundle(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Bundle.
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_bundle(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_bundle(sid, request_options=request_options))
 
     async def fetch_bundle(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -296,14 +312,15 @@ class AsyncNumbersV2Bundle:
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_bundle(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_bundle(sid, request_options=request_options))
 
     async def list_bundle(
         self,
@@ -358,14 +375,15 @@ class AsyncNumbersV2Bundle:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_bundle(
                 status=status,
                 bundle_sids=bundle_sids,
@@ -384,8 +402,8 @@ class AsyncNumbersV2Bundle:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_bundle(
         self,
@@ -405,14 +423,15 @@ class AsyncNumbersV2Bundle:
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Bundle resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_bundle(
                 sid,
                 status=status,
@@ -420,8 +439,8 @@ class AsyncNumbersV2Bundle:
                 friendly_name=friendly_name,
                 email=email,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2BundleWithRawResponse:
@@ -455,7 +474,8 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             number_type: The type of phone number of the Bundle's ownership request. Can be ``local``, ``mobile``,
                 ``national``, or ``toll-free``.
             is_test: Indicates that Bundle is a Test Bundle and will be Auto-Rejected
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -464,16 +484,14 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Email", email),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("RegulationSid", regulation_sid),
-                    param[str | None]("IsoCountry", iso_country),
-                    param[BundleEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
-                    param[str | None]("NumberType", number_type),
-                    param[bool | None]("IsTest", is_test),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Email", email),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("RegulationSid", regulation_sid),
+                param[str | None]("IsoCountry", iso_country),
+                param[BundleEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
+                param[str | None]("NumberType", number_type),
+                param[bool | None]("IsTest", is_test),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
@@ -488,7 +506,8 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -510,7 +529,8 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -577,7 +597,8 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -626,7 +647,8 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Bundle resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -636,12 +658,10 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[BundleEnumStatusOrStr | None]("Status", status),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Email", email),
-                ],
+                param[BundleEnumStatusOrStr | None]("Status", status),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Email", email),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
@@ -677,7 +697,8 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             number_type: The type of phone number of the Bundle's ownership request. Can be ``local``, ``mobile``,
                 ``national``, or ``toll-free``.
             is_test: Indicates that Bundle is a Test Bundle and will be Auto-Rejected
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -686,19 +707,17 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Email", email),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("RegulationSid", regulation_sid),
-                    param[str | None]("IsoCountry", iso_country),
-                    param[BundleEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
-                    param[str | None]("NumberType", number_type),
-                    param[bool | None]("IsTest", is_test),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Email", email),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("RegulationSid", regulation_sid),
+                param[str | None]("IsoCountry", iso_country),
+                param[BundleEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
+                param[str | None]("NumberType", number_type),
+                param[bool | None]("IsTest", is_test),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundle],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -710,7 +729,8 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -720,7 +740,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -732,7 +752,8 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
 
         Args:
             sid: The unique string that we created to identify the Bundle resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -741,7 +762,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundle],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -799,7 +820,8 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -825,7 +847,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListBundleResponse],
+            decoder=async_json_decoder[ListBundleResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -848,7 +870,8 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Bundle resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -858,15 +881,13 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[BundleEnumStatusOrStr | None]("Status", status),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Email", email),
-                ],
+                param[BundleEnumStatusOrStr | None]("Status", status),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Email", email),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundle],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

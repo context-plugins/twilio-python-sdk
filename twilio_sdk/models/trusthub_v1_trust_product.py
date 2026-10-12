@@ -49,7 +49,7 @@ class TrusthubV1TrustProduct(SdkBaseModel):
     links: OptionalNullable[Any] = UNSET
     """The URLs of the Assigned Items of the Trust Product resource."""
 
-    errors: Optional[list[Any | None]] = UNSET
+    errors: OptionalNullable[list[Any]] = UNSET
     """The error codes associated with the rejection of the Trust Product."""
 
 
@@ -66,4 +66,4 @@ class TrusthubV1TrustProductDict(TypedDict):
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
     links: NotRequired[Any | None]
-    errors: NotRequired[list[Any | None]]
+    errors: NotRequired[list[Any] | None]

@@ -27,4 +27,4 @@ class ListSipDomainResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    domains: NotRequired[list[ApiV2010AccountSipSipDomain | ApiV2010AccountSipSipDomainDict]]
+    domains: NotRequired[list[ApiV2010AccountSipSipDomainDict]]

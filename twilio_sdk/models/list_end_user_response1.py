@@ -13,5 +13,5 @@ class ListEndUserResponse1(SdkBaseModel):
 
 
 class ListEndUserResponse1Dict(TypedDict):
-    results: NotRequired[list[TrusthubV1EndUser | TrusthubV1EndUserDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1EndUserDict]]
+    meta: NotRequired[MetaDict]

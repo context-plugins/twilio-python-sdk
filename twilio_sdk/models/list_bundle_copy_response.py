@@ -16,7 +16,5 @@ class ListBundleCopyResponse(SdkBaseModel):
 
 
 class ListBundleCopyResponseDict(TypedDict):
-    results: NotRequired[
-        list[NumbersV2RegulatoryComplianceBundleBundleCopy | NumbersV2RegulatoryComplianceBundleBundleCopyDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[NumbersV2RegulatoryComplianceBundleBundleCopyDict]]
+    meta: NotRequired[MetaDict]

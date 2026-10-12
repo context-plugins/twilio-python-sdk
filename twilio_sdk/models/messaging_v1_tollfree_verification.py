@@ -79,7 +79,7 @@ class MessagingV1TollfreeVerification(SdkBaseModel):
     notification_email: OptionalNullable[str] = UNSET
     """The email address to receive the notification about the verification result. ."""
 
-    use_case_categories: Optional[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None]] = UNSET
+    use_case_categories: OptionalNullable[list[TollfreeVerificationEnumUseCaseCategoryOrStr]] = UNSET
     """The category of the use case for the Tollfree Number. List as many as are applicable."""
 
     use_case_summary: OptionalNullable[str] = UNSET
@@ -88,7 +88,7 @@ class MessagingV1TollfreeVerification(SdkBaseModel):
     production_message_sample: OptionalNullable[str] = UNSET
     """An example of message content, i.e. a sample message."""
 
-    opt_in_image_urls: Optional[list[str | None]] = UNSET
+    opt_in_image_urls: OptionalNullable[list[str]] = UNSET
     """Link to an image that shows the opt-in workflow. Multiple images allowed and must be a publicly hosted URL."""
 
     opt_in_type: Optional[TollfreeVerificationEnumOptInTypeOrStr] = UNSET
@@ -162,10 +162,10 @@ class MessagingV1TollfreeVerification(SdkBaseModel):
     age_gated_content: OptionalNullable[bool] = UNSET
     """Indicates if the content is age gated."""
 
-    opt_in_keywords: Optional[list[str | None]] = UNSET
+    opt_in_keywords: OptionalNullable[list[str]] = UNSET
     """List of keywords that users can send to opt in or out of messages."""
 
-    rejection_reasons: Optional[list[Any | None]] = UNSET
+    rejection_reasons: OptionalNullable[list[Any]] = UNSET
     """A list of rejection reasons and codes describing why a Tollfree Verification has been rejected."""
 
     resource_links: OptionalNullable[Any] = UNSET
@@ -202,10 +202,10 @@ class MessagingV1TollfreeVerificationDict(TypedDict):
     business_contact_email: NotRequired[str | None]
     business_contact_phone: NotRequired[str | None]
     notification_email: NotRequired[str | None]
-    use_case_categories: NotRequired[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None]]
+    use_case_categories: NotRequired[list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None]
     use_case_summary: NotRequired[str | None]
     production_message_sample: NotRequired[str | None]
-    opt_in_image_urls: NotRequired[list[str | None]]
+    opt_in_image_urls: NotRequired[list[str] | None]
     opt_in_type: NotRequired[TollfreeVerificationEnumOptInTypeOrStr]
     message_volume: NotRequired[str | None]
     additional_information: NotRequired[str | None]
@@ -228,8 +228,8 @@ class MessagingV1TollfreeVerificationDict(TypedDict):
     privacy_policy_url: NotRequired[str | None]
     terms_and_conditions_url: NotRequired[str | None]
     age_gated_content: NotRequired[bool | None]
-    opt_in_keywords: NotRequired[list[str | None]]
-    rejection_reasons: NotRequired[list[Any | None]]
+    opt_in_keywords: NotRequired[list[str] | None]
+    rejection_reasons: NotRequired[list[Any] | None]
     resource_links: NotRequired[Any | None]
     external_reference_id: NotRequired[str | None]
     vetting_id: NotRequired[str | None]

@@ -16,4 +16,4 @@ class NumbersV1PortingBulkUpdateStatusRequest(SdkBaseModel):
 
 class NumbersV1PortingBulkUpdateStatusRequestDict(TypedDict):
     new_status: NewStatusOrStr
-    port_in_phone_number_requests: list[PortInPhoneNumberRequest | PortInPhoneNumberRequestDict]
+    port_in_phone_number_requests: list[PortInPhoneNumberRequestDict]

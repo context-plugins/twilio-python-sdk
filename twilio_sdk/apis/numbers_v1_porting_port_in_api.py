@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_port_in_requests_response import ListPortInRequestsResponse
 from ..models.numbers_v1_porting_port_in import NumbersV1PortingPortIn
@@ -33,14 +36,15 @@ class NumbersV1PortingPortInApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_porting_port_in(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_porting_port_in(body, request_options=request_options))
 
     def delete_porting_port_in(
         self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -49,16 +53,17 @@ class NumbersV1PortingPortInApi:
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_porting_port_in(
-            port_in_request_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_porting_port_in(port_in_request_sid, request_options=request_options)
+        )
 
     def fetch_porting_port_in(
         self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -67,16 +72,17 @@ class NumbersV1PortingPortInApi:
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_porting_port_in(
-            port_in_request_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_porting_port_in(port_in_request_sid, request_options=request_options)
+        )
 
     def list_port_in_requests(
         self,
@@ -98,22 +104,25 @@ class NumbersV1PortingPortInApi:
             port_in_request_status: Filter by Port In request status
             created_before: Find all created before a certain date
             created_after: Find all created after a certain date
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_port_in_requests(
-            token=token,
-            size=size,
-            port_in_request_sid=port_in_request_sid,
-            port_in_request_status=port_in_request_status,
-            created_before=created_before,
-            created_after=created_after,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_port_in_requests(
+                token=token,
+                size=size,
+                port_in_request_sid=port_in_request_sid,
+                port_in_request_status=port_in_request_status,
+                created_before=created_before,
+                created_after=created_after,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1PortingPortInApiWithRawResponse:
@@ -131,14 +140,15 @@ class AsyncNumbersV1PortingPortInApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_porting_port_in(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_porting_port_in(body, request_options=request_options))
 
     async def delete_porting_port_in(
         self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -147,16 +157,17 @@ class AsyncNumbersV1PortingPortInApi:
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_porting_port_in(port_in_request_sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_porting_port_in(
         self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -165,16 +176,17 @@ class AsyncNumbersV1PortingPortInApi:
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_porting_port_in(port_in_request_sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_port_in_requests(
         self,
@@ -196,14 +208,15 @@ class AsyncNumbersV1PortingPortInApi:
             port_in_request_status: Filter by Port In request status
             created_before: Find all created before a certain date
             created_after: Find all created after a certain date
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_port_in_requests(
                 token=token,
                 size=size,
@@ -212,8 +225,8 @@ class AsyncNumbersV1PortingPortInApi:
                 created_before=created_before,
                 created_after=created_after,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1PortingPortInApiWithRawResponse:
@@ -228,7 +241,8 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -250,7 +264,8 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -272,7 +287,8 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -306,7 +322,8 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             port_in_request_status: Filter by Port In request status
             created_before: Find all created before a certain date
             created_after: Find all created after a certain date
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -336,7 +353,8 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -346,7 +364,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PortInRequest | PortInRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1PortingPortIn],
+            decoder=async_json_decoder[NumbersV1PortingPortIn],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -358,7 +376,8 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -368,7 +387,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -380,7 +399,8 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             port_in_request_sid: The SID of the Port In request. This is a unique identifier of the port in request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -389,7 +409,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1PortingPortIn],
+            decoder=async_json_decoder[NumbersV1PortingPortIn],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -414,7 +434,8 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             port_in_request_status: Filter by Port In request status
             created_before: Find all created before a certain date
             created_after: Find all created after a certain date
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -430,7 +451,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 param[str | None]("CreatedAfter", created_after),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListPortInRequestsResponse],
+            decoder=async_json_decoder[ListPortInRequestsResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

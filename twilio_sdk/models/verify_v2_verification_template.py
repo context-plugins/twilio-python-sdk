@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class VerifyV2VerificationTemplate(SdkBaseModel):
@@ -17,7 +17,7 @@ class VerifyV2VerificationTemplate(SdkBaseModel):
     friendly_name: OptionalNullable[str] = UNSET
     """A descriptive string that you create to describe a Template. It can be up to 32 characters long."""
 
-    channels: Optional[list[str | None]] = UNSET
+    channels: OptionalNullable[list[str]] = UNSET
     """A list of channels that support the Template. Can include: sms, voice."""
 
     translations: OptionalNullable[Any] = UNSET
@@ -30,5 +30,5 @@ class VerifyV2VerificationTemplateDict(TypedDict):
     sid: NotRequired[str | None]
     account_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
-    channels: NotRequired[list[str | None]]
+    channels: NotRequired[list[str] | None]
     translations: NotRequired[Any | None]

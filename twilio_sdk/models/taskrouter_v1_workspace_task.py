@@ -12,7 +12,7 @@ class TaskrouterV1WorkspaceTask(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Task resource."""
 
-    age: Optional[int] = UNSET
+    age: int = 0
     """The number of seconds since the Task was created."""
 
     assignment_status: Optional[TaskEnumStatusOrStr] = UNSET
@@ -38,7 +38,7 @@ class TaskrouterV1WorkspaceTask(SdkBaseModel):
     """The date and time in GMT when the Task entered the TaskQueue, specified in `ISO 8601
     <https://en.wikipedia.org/wiki/ISO_8601>`__ format."""
 
-    priority: Optional[int] = UNSET
+    priority: int = 0
     """The current priority score of the Task as assigned to a Worker by the workflow. Tasks with higher priority values
     will be assigned before Tasks with lower values."""
 
@@ -60,7 +60,7 @@ class TaskrouterV1WorkspaceTask(SdkBaseModel):
     task_channel_unique_name: OptionalNullable[str] = UNSET
     """The unique name of the TaskChannel."""
 
-    timeout: Optional[int] = UNSET
+    timeout: int = 0
     """The amount of time in seconds that the Task can live before being assigned."""
 
     workflow_sid: OptionalNullable[str] = UNSET

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_bundle_copy_response import ListBundleCopyResponse
 from ..models.numbers_v2_regulatory_compliance_bundle_bundle_copy import NumbersV2RegulatoryComplianceBundleBundleCopy
@@ -33,16 +35,19 @@ class NumbersV2BundleCopy:
         Args:
             bundle_sid: The unique string that identifies the Bundle to be copied.
             friendly_name: The string that you assigned to describe the copied bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_bundle_copy(
-            bundle_sid, friendly_name=friendly_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_bundle_copy(
+                bundle_sid, friendly_name=friendly_name, request_options=request_options
+            ),
+        )
 
     def list_bundle_copy(
         self,
@@ -60,16 +65,19 @@ class NumbersV2BundleCopy:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_bundle_copy(
-            bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_bundle_copy(
+                bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2BundleCopyWithRawResponse:
@@ -89,18 +97,19 @@ class AsyncNumbersV2BundleCopy:
         Args:
             bundle_sid: The unique string that identifies the Bundle to be copied.
             friendly_name: The string that you assigned to describe the copied bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_bundle_copy(
                 bundle_sid, friendly_name=friendly_name, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_bundle_copy(
         self,
@@ -118,18 +127,19 @@ class AsyncNumbersV2BundleCopy:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_bundle_copy(
                 bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2BundleCopyWithRawResponse:
@@ -146,7 +156,8 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             bundle_sid: The unique string that identifies the Bundle to be copied.
             friendly_name: The string that you assigned to describe the copied bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -155,7 +166,7 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundleBundleCopy],
             error_mapper=raw_error_response,
@@ -178,7 +189,8 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -208,7 +220,8 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             bundle_sid: The unique string that identifies the Bundle to be copied.
             friendly_name: The string that you assigned to describe the copied bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -217,9 +230,9 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundleBundleCopy],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundleBundleCopy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -240,7 +253,8 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -254,7 +268,7 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListBundleCopyResponse],
+            decoder=async_json_decoder[ListBundleCopyResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_customer_profile_entity_assignment_response import ListCustomerProfileEntityAssignmentResponse
 from ..models.trusthub_v1_customer_profile_customer_profile_entity_assignment import (
@@ -35,16 +38,19 @@ class TrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_customer_profile_entity_assignment(
-            customer_profile_sid, object_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_customer_profile_entity_assignment(
+                customer_profile_sid, object_sid, request_options=request_options
+            ),
+        )
 
     def delete_customer_profile_entity_assignment(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -54,16 +60,19 @@ class TrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_customer_profile_entity_assignment(
-            customer_profile_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_customer_profile_entity_assignment(
+                customer_profile_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_customer_profile_entity_assignment(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -73,16 +82,19 @@ class TrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_customer_profile_entity_assignment(
-            customer_profile_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_customer_profile_entity_assignment(
+                customer_profile_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_customer_profile_entity_assignment(
         self,
@@ -103,21 +115,24 @@ class TrusthubV1CustomerProfilesEntityAssignments:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_customer_profile_entity_assignment(
-            customer_profile_sid,
-            object_type=object_type,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_customer_profile_entity_assignment(
+                customer_profile_sid,
+                object_type=object_type,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse:
@@ -136,18 +151,19 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_customer_profile_entity_assignment(
                 customer_profile_sid, object_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_customer_profile_entity_assignment(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -157,18 +173,19 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_customer_profile_entity_assignment(
                 customer_profile_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_customer_profile_entity_assignment(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -178,18 +195,19 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_customer_profile_entity_assignment(
                 customer_profile_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_customer_profile_entity_assignment(
         self,
@@ -210,14 +228,15 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_customer_profile_entity_assignment(
                 customer_profile_sid,
                 object_type=object_type,
@@ -225,8 +244,8 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse:
@@ -242,7 +261,8 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -251,7 +271,7 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("ObjectSid", object_sid)]),
+            body=form_body(param[str]("ObjectSid", object_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
             error_mapper=raw_error_response,
@@ -266,7 +286,8 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -289,7 +310,8 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,7 +344,8 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -354,7 +377,8 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -363,9 +387,9 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("ObjectSid", object_sid)]),
+            body=form_body(param[str]("ObjectSid", object_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
+            decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -378,7 +402,8 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -388,7 +413,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -401,7 +426,8 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -410,7 +436,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
+            decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -434,7 +460,8 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -449,7 +476,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCustomerProfileEntityAssignmentResponse],
+            decoder=async_json_decoder[ListCustomerProfileEntityAssignmentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -16,5 +16,5 @@ class ListRegulationResponse(SdkBaseModel):
 
 
 class ListRegulationResponseDict(TypedDict):
-    results: NotRequired[list[NumbersV2RegulatoryComplianceRegulation | NumbersV2RegulatoryComplianceRegulationDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[NumbersV2RegulatoryComplianceRegulationDict]]
+    meta: NotRequired[MetaDict]

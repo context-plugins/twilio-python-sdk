@@ -11,9 +11,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets`
 - **Auth**: `account_sid_auth_token`
 - **Server**: `default3`
-- **Signature**: `def create_bucket(service_sid: str, rate_limit_sid: str, max: int, interval: int, *, request_options: RequestOptionsOrDict | None = None)`
-  - required, positional: `service_sid`, `rate_limit_sid`, `max`, `interval`
-- **Params**: `service_sid` — path `ServiceSid` · `rate_limit_sid` — path `RateLimitSid` · `max` — form field `Max` · `interval` — form field `Interval`
+- **Signature**: `def create_bucket(service_sid: str, rate_limit_sid: str, max_: int, interval: int, *, request_options: RequestOptionsOrDict | None = None)`
+  - required, positional: `service_sid`, `rate_limit_sid`, `max_`, `interval`
+- **Params**: `service_sid` — path `ServiceSid` · `rate_limit_sid` — path `RateLimitSid` · `max_` — form field `Max` · `interval` — form field `Interval`
 - **Returns (parsed)**: `VerifyV2ServiceRateLimitBucket`
 - **Returns (raw)**: `ApiResult[VerifyV2ServiceRateLimitBucket, RawError]`
 - **Error**: `RawError` — **Case B**
@@ -71,9 +71,9 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}`
 - **Auth**: `account_sid_auth_token`
 - **Server**: `default3`
-- **Signature**: `def update_bucket(service_sid: str, rate_limit_sid: str, sid: str, *, max: int | None = None, interval: int | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_bucket(service_sid: str, rate_limit_sid: str, sid: str, *, max_: int | None = None, interval: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `service_sid`, `rate_limit_sid`, `sid`
-- **Params**: `service_sid` — path `ServiceSid` · `rate_limit_sid` — path `RateLimitSid` · `sid` — path `Sid` · `max` — form field `Max` · `interval` — form field `Interval`
+- **Params**: `service_sid` — path `ServiceSid` · `rate_limit_sid` — path `RateLimitSid` · `sid` — path `Sid` · `max_` — form field `Max` · `interval` — form field `Interval`
 - **Returns (parsed)**: `VerifyV2ServiceRateLimitBucket`
 - **Returns (raw)**: `ApiResult[VerifyV2ServiceRateLimitBucket, RawError]`
 - **Error**: `RawError` — **Case B**

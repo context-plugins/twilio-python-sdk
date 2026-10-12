@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.channel import ChannelOrStr
 from ..models.v2_indicators_typing_json_response import V2IndicatorsTypingJsonResponse
@@ -34,16 +36,17 @@ class MessagingV2TypingIndicator:
             channel: Shared channel identifier
             message_id: Message SID that identifies the conversation thread for the typing indicator. Must be a valid
                 Twilio Message SID (SM*) or Media SID (MM*) from an existing WhatsApp conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Typing indicator was successfully sent to the recipient.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_typing_indicator(
-            channel, message_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_typing_indicator(channel, message_id, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> MessagingV2TypingIndicatorWithRawResponse:
@@ -64,16 +67,17 @@ class AsyncMessagingV2TypingIndicator:
             channel: Shared channel identifier
             message_id: Message SID that identifies the conversation thread for the typing indicator. Must be a valid
                 Twilio Message SID (SM*) or Media SID (MM*) from an existing WhatsApp conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Typing indicator was successfully sent to the recipient.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_typing_indicator(channel, message_id, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV2TypingIndicatorWithRawResponse:
@@ -91,7 +95,8 @@ class MessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
             channel: Shared channel identifier
             message_id: Message SID that identifies the conversation thread for the typing indicator. Must be a valid
                 Twilio Message SID (SM*) or Media SID (MM*) from an existing WhatsApp conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -99,7 +104,7 @@ class MessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
             http_method="POST",
             url_template=self._server.default1("/v2/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)]),
+            body=form_body(param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[V2IndicatorsTypingJsonResponse],
             error_mapper=raw_error_response,
@@ -118,7 +123,8 @@ class AsyncMessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
             channel: Shared channel identifier
             message_id: Message SID that identifies the conversation thread for the typing indicator. Must be a valid
                 Twilio Message SID (SM*) or Media SID (MM*) from an existing WhatsApp conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -126,9 +132,9 @@ class AsyncMessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
             http_method="POST",
             url_template=self._server.default1("/v2/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)]),
+            body=form_body(param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2IndicatorsTypingJsonResponse],
+            decoder=async_json_decoder[V2IndicatorsTypingJsonResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

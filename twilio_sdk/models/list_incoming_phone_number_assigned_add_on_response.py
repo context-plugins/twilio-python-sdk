@@ -30,11 +30,4 @@ class ListIncomingPhoneNumberAssignedAddOnResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    assigned_add_ons: NotRequired[
-        list[
-            (
-                ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn
-                | ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnDict
-            )
-        ]
-    ]
+    assigned_add_ons: NotRequired[list[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnDict]]

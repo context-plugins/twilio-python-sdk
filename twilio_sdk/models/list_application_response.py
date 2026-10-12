@@ -27,4 +27,4 @@ class ListApplicationResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    applications: NotRequired[list[ApiV2010AccountApplication | ApiV2010AccountApplicationDict]]
+    applications: NotRequired[list[ApiV2010AccountApplicationDict]]

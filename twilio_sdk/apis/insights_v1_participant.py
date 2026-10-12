@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.insights_v1_video_room_summary_video_participant_summary import (
     InsightsV1VideoRoomSummaryVideoParticipantSummary,
@@ -31,16 +33,19 @@ class InsightsV1Participant:
         Args:
             room_sid: The SID of the Room resource.
             participant_sid: The SID of the Participant resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_video_participant_summary(
-            room_sid, participant_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_video_participant_summary(
+                room_sid, participant_sid, request_options=request_options
+            ),
+        )
 
     def list_video_participant_summary(
         self,
@@ -58,16 +63,19 @@ class InsightsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_video_participant_summary(
-            room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_video_participant_summary(
+                room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> InsightsV1ParticipantWithRawResponse:
@@ -86,18 +94,19 @@ class AsyncInsightsV1Participant:
         Args:
             room_sid: The SID of the Room resource.
             participant_sid: The SID of the Participant resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_video_participant_summary(
                 room_sid, participant_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_video_participant_summary(
         self,
@@ -115,18 +124,19 @@ class AsyncInsightsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_video_participant_summary(
                 room_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1ParticipantWithRawResponse:
@@ -142,7 +152,8 @@ class InsightsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server,
         Args:
             room_sid: The SID of the Room resource.
             participant_sid: The SID of the Participant resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -172,7 +183,8 @@ class InsightsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -201,7 +213,8 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
         Args:
             room_sid: The SID of the Room resource.
             participant_sid: The SID of the Participant resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -210,7 +223,7 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1VideoRoomSummaryVideoParticipantSummary],
+            decoder=async_json_decoder[InsightsV1VideoRoomSummaryVideoParticipantSummary],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -231,7 +244,8 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -245,7 +259,7 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListVideoParticipantSummaryResponse],
+            decoder=async_json_decoder[ListVideoParticipantSummaryResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

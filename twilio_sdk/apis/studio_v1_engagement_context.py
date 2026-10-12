@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.studio_v1_flow_engagement_engagement_context import StudioV1FlowEngagementEngagementContext
 from ..server.server import Server
@@ -28,16 +30,17 @@ class StudioV1EngagementContext:
         Args:
             flow_sid: The SID of the Flow.
             engagement_sid: The SID of the Engagement.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_engagement_context(
-            flow_sid, engagement_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_engagement_context(flow_sid, engagement_sid, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> StudioV1EngagementContextWithRawResponse:
@@ -56,18 +59,19 @@ class AsyncStudioV1EngagementContext:
         Args:
             flow_sid: The SID of the Flow.
             engagement_sid: The SID of the Engagement.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_engagement_context(
                 flow_sid, engagement_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncStudioV1EngagementContextWithRawResponse:
@@ -83,7 +87,8 @@ class StudioV1EngagementContextWithRawResponse(SecuredRawResponse[RawClient, Ser
         Args:
             flow_sid: The SID of the Flow.
             engagement_sid: The SID of the Engagement.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -107,7 +112,8 @@ class AsyncStudioV1EngagementContextWithRawResponse(SecuredRawResponse[AsyncRawC
         Args:
             flow_sid: The SID of the Flow.
             engagement_sid: The SID of the Engagement.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -116,7 +122,7 @@ class AsyncStudioV1EngagementContextWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("EngagementSid", engagement_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowEngagementEngagementContext],
+            decoder=async_json_decoder[StudioV1FlowEngagementEngagementContext],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

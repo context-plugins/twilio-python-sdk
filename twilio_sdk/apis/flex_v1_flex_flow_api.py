@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.flex_flow_enum_channel_type import FlexFlowEnumChannelTypeOrStr
 from ..models.enums.flex_flow_enum_integration_type import FlexFlowEnumIntegrationTypeOrStr
@@ -86,61 +89,66 @@ class FlexV1FlexFlowApi:
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_flex_flow(
-            friendly_name,
-            chat_service_sid,
-            channel_type,
-            contact_identity=contact_identity,
-            enabled=enabled,
-            integration_type=integration_type,
-            integration_flow_sid=integration_flow_sid,
-            integration_url=integration_url,
-            integration_workspace_sid=integration_workspace_sid,
-            integration_workflow_sid=integration_workflow_sid,
-            integration_channel=integration_channel,
-            integration_timeout=integration_timeout,
-            integration_priority=integration_priority,
-            integration_creation_on_message=integration_creation_on_message,
-            long_lived=long_lived,
-            janitor_enabled=janitor_enabled,
-            integration_retry_count=integration_retry_count,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_flex_flow(
+                friendly_name,
+                chat_service_sid,
+                channel_type,
+                contact_identity=contact_identity,
+                enabled=enabled,
+                integration_type=integration_type,
+                integration_flow_sid=integration_flow_sid,
+                integration_url=integration_url,
+                integration_workspace_sid=integration_workspace_sid,
+                integration_workflow_sid=integration_workflow_sid,
+                integration_channel=integration_channel,
+                integration_timeout=integration_timeout,
+                integration_priority=integration_priority,
+                integration_creation_on_message=integration_creation_on_message,
+                long_lived=long_lived,
+                janitor_enabled=janitor_enabled,
+                integration_retry_count=integration_retry_count,
+                request_options=request_options,
+            ),
+        )
 
     def delete_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Flex Flow
 
         Args:
             sid: The SID of the Flex Flow resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_flex_flow(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_flex_flow(sid, request_options=request_options))
 
     def fetch_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1FlexFlow:
         """Flex Flow
 
         Args:
             sid: The SID of the Flex Flow resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_flex_flow(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_flex_flow(sid, request_options=request_options))
 
     def list_flex_flow(
         self,
@@ -158,20 +166,23 @@ class FlexV1FlexFlowApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_flex_flow(
-            friendly_name=friendly_name,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_flex_flow(
+                friendly_name=friendly_name,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_flex_flow(
         self,
@@ -234,34 +245,37 @@ class FlexV1FlexFlowApi:
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_flex_flow(
-            sid,
-            friendly_name=friendly_name,
-            chat_service_sid=chat_service_sid,
-            channel_type=channel_type,
-            contact_identity=contact_identity,
-            enabled=enabled,
-            integration_type=integration_type,
-            integration_flow_sid=integration_flow_sid,
-            integration_url=integration_url,
-            integration_workspace_sid=integration_workspace_sid,
-            integration_workflow_sid=integration_workflow_sid,
-            integration_channel=integration_channel,
-            integration_timeout=integration_timeout,
-            integration_priority=integration_priority,
-            integration_creation_on_message=integration_creation_on_message,
-            long_lived=long_lived,
-            janitor_enabled=janitor_enabled,
-            integration_retry_count=integration_retry_count,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_flex_flow(
+                sid,
+                friendly_name=friendly_name,
+                chat_service_sid=chat_service_sid,
+                channel_type=channel_type,
+                contact_identity=contact_identity,
+                enabled=enabled,
+                integration_type=integration_type,
+                integration_flow_sid=integration_flow_sid,
+                integration_url=integration_url,
+                integration_workspace_sid=integration_workspace_sid,
+                integration_workflow_sid=integration_workflow_sid,
+                integration_channel=integration_channel,
+                integration_timeout=integration_timeout,
+                integration_priority=integration_priority,
+                integration_creation_on_message=integration_creation_on_message,
+                long_lived=long_lived,
+                janitor_enabled=janitor_enabled,
+                integration_retry_count=integration_retry_count,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1FlexFlowApiWithRawResponse:
@@ -331,14 +345,15 @@ class AsyncFlexV1FlexFlowApi:
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_flex_flow(
                 friendly_name,
                 chat_service_sid,
@@ -358,36 +373,38 @@ class AsyncFlexV1FlexFlowApi:
                 janitor_enabled=janitor_enabled,
                 integration_retry_count=integration_retry_count,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Flex Flow
 
         Args:
             sid: The SID of the Flex Flow resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_flex_flow(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_flex_flow(sid, request_options=request_options))
 
     async def fetch_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1FlexFlow:
         """Flex Flow
 
         Args:
             sid: The SID of the Flex Flow resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_flex_flow(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_flex_flow(sid, request_options=request_options))
 
     async def list_flex_flow(
         self,
@@ -405,22 +422,23 @@ class AsyncFlexV1FlexFlowApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_flex_flow(
                 friendly_name=friendly_name,
                 page_size=page_size,
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_flex_flow(
         self,
@@ -483,14 +501,15 @@ class AsyncFlexV1FlexFlowApi:
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_flex_flow(
                 sid,
                 friendly_name=friendly_name,
@@ -511,8 +530,8 @@ class AsyncFlexV1FlexFlowApi:
                 janitor_enabled=janitor_enabled,
                 integration_retry_count=integration_retry_count,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1FlexFlowApiWithRawResponse:
@@ -579,7 +598,8 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -588,25 +608,23 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default13("/v1/FlexFlows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("ChatServiceSid", chat_service_sid),
-                    param[FlexFlowEnumChannelTypeOrStr]("ChannelType", channel_type),
-                    param[str | None]("ContactIdentity", contact_identity),
-                    param[bool | None]("Enabled", enabled),
-                    param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
-                    param[str | None]("Integration.FlowSid", integration_flow_sid),
-                    param[str | None]("Integration.Url", integration_url),
-                    param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
-                    param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
-                    param[str | None]("Integration.Channel", integration_channel),
-                    param[int | None]("Integration.Timeout", integration_timeout),
-                    param[int | None]("Integration.Priority", integration_priority),
-                    param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
-                    param[bool | None]("LongLived", long_lived),
-                    param[bool | None]("JanitorEnabled", janitor_enabled),
-                    param[int | None]("Integration.RetryCount", integration_retry_count),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("ChatServiceSid", chat_service_sid),
+                param[FlexFlowEnumChannelTypeOrStr]("ChannelType", channel_type),
+                param[str | None]("ContactIdentity", contact_identity),
+                param[bool | None]("Enabled", enabled),
+                param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
+                param[str | None]("Integration.FlowSid", integration_flow_sid),
+                param[str | None]("Integration.Url", integration_url),
+                param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
+                param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
+                param[str | None]("Integration.Channel", integration_channel),
+                param[int | None]("Integration.Timeout", integration_timeout),
+                param[int | None]("Integration.Priority", integration_priority),
+                param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
+                param[bool | None]("LongLived", long_lived),
+                param[bool | None]("JanitorEnabled", janitor_enabled),
+                param[int | None]("Integration.RetryCount", integration_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1FlexFlow],
@@ -621,7 +639,8 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             sid: The SID of the Flex Flow resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -643,7 +662,8 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             sid: The SID of the Flex Flow resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -673,7 +693,8 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -753,7 +774,8 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -763,25 +785,23 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ChatServiceSid", chat_service_sid),
-                    param[FlexFlowEnumChannelTypeOrStr | None]("ChannelType", channel_type),
-                    param[str | None]("ContactIdentity", contact_identity),
-                    param[bool | None]("Enabled", enabled),
-                    param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
-                    param[str | None]("Integration.FlowSid", integration_flow_sid),
-                    param[str | None]("Integration.Url", integration_url),
-                    param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
-                    param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
-                    param[str | None]("Integration.Channel", integration_channel),
-                    param[int | None]("Integration.Timeout", integration_timeout),
-                    param[int | None]("Integration.Priority", integration_priority),
-                    param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
-                    param[bool | None]("LongLived", long_lived),
-                    param[bool | None]("JanitorEnabled", janitor_enabled),
-                    param[int | None]("Integration.RetryCount", integration_retry_count),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ChatServiceSid", chat_service_sid),
+                param[FlexFlowEnumChannelTypeOrStr | None]("ChannelType", channel_type),
+                param[str | None]("ContactIdentity", contact_identity),
+                param[bool | None]("Enabled", enabled),
+                param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
+                param[str | None]("Integration.FlowSid", integration_flow_sid),
+                param[str | None]("Integration.Url", integration_url),
+                param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
+                param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
+                param[str | None]("Integration.Channel", integration_channel),
+                param[int | None]("Integration.Timeout", integration_timeout),
+                param[int | None]("Integration.Priority", integration_priority),
+                param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
+                param[bool | None]("LongLived", long_lived),
+                param[bool | None]("JanitorEnabled", janitor_enabled),
+                param[int | None]("Integration.RetryCount", integration_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1FlexFlow],
@@ -850,7 +870,8 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -859,28 +880,26 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default13("/v1/FlexFlows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("ChatServiceSid", chat_service_sid),
-                    param[FlexFlowEnumChannelTypeOrStr]("ChannelType", channel_type),
-                    param[str | None]("ContactIdentity", contact_identity),
-                    param[bool | None]("Enabled", enabled),
-                    param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
-                    param[str | None]("Integration.FlowSid", integration_flow_sid),
-                    param[str | None]("Integration.Url", integration_url),
-                    param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
-                    param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
-                    param[str | None]("Integration.Channel", integration_channel),
-                    param[int | None]("Integration.Timeout", integration_timeout),
-                    param[int | None]("Integration.Priority", integration_priority),
-                    param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
-                    param[bool | None]("LongLived", long_lived),
-                    param[bool | None]("JanitorEnabled", janitor_enabled),
-                    param[int | None]("Integration.RetryCount", integration_retry_count),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("ChatServiceSid", chat_service_sid),
+                param[FlexFlowEnumChannelTypeOrStr]("ChannelType", channel_type),
+                param[str | None]("ContactIdentity", contact_identity),
+                param[bool | None]("Enabled", enabled),
+                param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
+                param[str | None]("Integration.FlowSid", integration_flow_sid),
+                param[str | None]("Integration.Url", integration_url),
+                param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
+                param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
+                param[str | None]("Integration.Channel", integration_channel),
+                param[int | None]("Integration.Timeout", integration_timeout),
+                param[int | None]("Integration.Priority", integration_priority),
+                param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
+                param[bool | None]("LongLived", long_lived),
+                param[bool | None]("JanitorEnabled", janitor_enabled),
+                param[int | None]("Integration.RetryCount", integration_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1FlexFlow],
+            decoder=async_json_decoder[FlexV1FlexFlow],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -892,7 +911,8 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             sid: The SID of the Flex Flow resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -902,7 +922,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -914,7 +934,8 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             sid: The SID of the Flex Flow resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -923,7 +944,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1FlexFlow],
+            decoder=async_json_decoder[FlexV1FlexFlow],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -944,7 +965,8 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -958,7 +980,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListFlexFlowResponse],
+            decoder=async_json_decoder[ListFlexFlowResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1024,7 +1046,8 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             integration_retry_count: The number of times to retry the Studio Flow or webhook in case of failure. Takes
                 integer values from 0 to 3 with the default being 3. Optional when ``integrationType`` is ``studio`` or
                 ``external``, not applicable otherwise.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1034,28 +1057,26 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ChatServiceSid", chat_service_sid),
-                    param[FlexFlowEnumChannelTypeOrStr | None]("ChannelType", channel_type),
-                    param[str | None]("ContactIdentity", contact_identity),
-                    param[bool | None]("Enabled", enabled),
-                    param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
-                    param[str | None]("Integration.FlowSid", integration_flow_sid),
-                    param[str | None]("Integration.Url", integration_url),
-                    param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
-                    param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
-                    param[str | None]("Integration.Channel", integration_channel),
-                    param[int | None]("Integration.Timeout", integration_timeout),
-                    param[int | None]("Integration.Priority", integration_priority),
-                    param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
-                    param[bool | None]("LongLived", long_lived),
-                    param[bool | None]("JanitorEnabled", janitor_enabled),
-                    param[int | None]("Integration.RetryCount", integration_retry_count),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ChatServiceSid", chat_service_sid),
+                param[FlexFlowEnumChannelTypeOrStr | None]("ChannelType", channel_type),
+                param[str | None]("ContactIdentity", contact_identity),
+                param[bool | None]("Enabled", enabled),
+                param[FlexFlowEnumIntegrationTypeOrStr | None]("IntegrationType", integration_type),
+                param[str | None]("Integration.FlowSid", integration_flow_sid),
+                param[str | None]("Integration.Url", integration_url),
+                param[str | None]("Integration.WorkspaceSid", integration_workspace_sid),
+                param[str | None]("Integration.WorkflowSid", integration_workflow_sid),
+                param[str | None]("Integration.Channel", integration_channel),
+                param[int | None]("Integration.Timeout", integration_timeout),
+                param[int | None]("Integration.Priority", integration_priority),
+                param[bool | None]("Integration.CreationOnMessage", integration_creation_on_message),
+                param[bool | None]("LongLived", long_lived),
+                param[bool | None]("JanitorEnabled", janitor_enabled),
+                param[int | None]("Integration.RetryCount", integration_retry_count),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1FlexFlow],
+            decoder=async_json_decoder[FlexV1FlexFlow],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

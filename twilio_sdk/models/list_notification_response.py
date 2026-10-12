@@ -27,4 +27,4 @@ class ListNotificationResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    notifications: NotRequired[list[ApiV2010AccountNotification | ApiV2010AccountNotificationDict]]
+    notifications: NotRequired[list[ApiV2010AccountNotificationDict]]

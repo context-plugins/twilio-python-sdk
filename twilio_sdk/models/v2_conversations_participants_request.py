@@ -19,4 +19,4 @@ class V2ConversationsParticipantsRequestDict(TypedDict):
     name: NotRequired[str]
     type_: NotRequired[Type3OrStr]
     profile_id: NotRequired[str]
-    addresses: list[Address11 | Address11Dict]
+    addresses: list[Address11Dict]

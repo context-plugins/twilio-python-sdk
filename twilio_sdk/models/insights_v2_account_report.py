@@ -28,6 +28,6 @@ class InsightsV2AccountReportDict(TypedDict):
     account_sid: NotRequired[str]
     report_id: NotRequired[str]
     status: NotRequired[ReportStatusOrStr]
-    request_meta: NotRequired[ReportMetadata | ReportMetadataDict]
-    report: NotRequired[AccountReport | AccountReportDict]
+    request_meta: NotRequired[ReportMetadataDict]
+    report: NotRequired[AccountReportDict]
     url: NotRequired[str | None]

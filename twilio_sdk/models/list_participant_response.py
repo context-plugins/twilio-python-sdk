@@ -30,4 +30,4 @@ class ListParticipantResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    participants: NotRequired[list[ApiV2010AccountConferenceParticipant | ApiV2010AccountConferenceParticipantDict]]
+    participants: NotRequired[list[ApiV2010AccountConferenceParticipantDict]]

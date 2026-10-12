@@ -16,5 +16,5 @@ class ListBrandVettingResponse(SdkBaseModel):
 
 
 class ListBrandVettingResponseDict(TypedDict):
-    data: NotRequired[list[MessagingV1BrandRegistrationsBrandVetting | MessagingV1BrandRegistrationsBrandVettingDict]]
-    meta: NotRequired[Meta | MetaDict]
+    data: NotRequired[list[MessagingV1BrandRegistrationsBrandVettingDict]]
+    meta: NotRequired[MetaDict]

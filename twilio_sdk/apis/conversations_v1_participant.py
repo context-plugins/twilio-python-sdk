@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_conversation_conversation_participant import (
     ConversationsV1ConversationConversationParticipant,
@@ -72,26 +75,29 @@ class ConversationsV1Participant:
                 Communication mask for the Conversation participant with Identity.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_conversation_participant(
-            conversation_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            identity=identity,
-            messaging_binding_address=messaging_binding_address,
-            messaging_binding_proxy_address=messaging_binding_proxy_address,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            messaging_binding_projected_address=messaging_binding_projected_address,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_conversation_participant(
+                conversation_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                identity=identity,
+                messaging_binding_address=messaging_binding_address,
+                messaging_binding_proxy_address=messaging_binding_proxy_address,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                messaging_binding_projected_address=messaging_binding_projected_address,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     def create_service_conversation_participant(
         self,
@@ -137,27 +143,30 @@ class ConversationsV1Participant:
             messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_conversation_participant(
-            chat_service_sid,
-            conversation_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            identity=identity,
-            messaging_binding_address=messaging_binding_address,
-            messaging_binding_proxy_address=messaging_binding_proxy_address,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            messaging_binding_projected_address=messaging_binding_projected_address,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_conversation_participant(
+                chat_service_sid,
+                conversation_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                identity=identity,
+                messaging_binding_address=messaging_binding_address,
+                messaging_binding_proxy_address=messaging_binding_proxy_address,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                messaging_binding_projected_address=messaging_binding_projected_address,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_conversation_participant(
         self,
@@ -174,16 +183,22 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_conversation_participant(
-            conversation_sid, sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_conversation_participant(
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service_conversation_participant(
         self,
@@ -204,20 +219,23 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service_conversation_participant(
-            chat_service_sid,
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_service_conversation_participant(
+                chat_service_sid,
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_conversation_participant(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -229,16 +247,19 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_conversation_participant(
-            conversation_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_conversation_participant(
+                conversation_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_service_conversation_participant(
         self,
@@ -258,16 +279,19 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service_conversation_participant(
-            chat_service_sid, conversation_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_service_conversation_participant(
+                chat_service_sid, conversation_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_conversation_participant(
         self,
@@ -286,16 +310,19 @@ class ConversationsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_conversation_participant(
-            conversation_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_conversation_participant(
+                conversation_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def list_service_conversation_participant(
         self,
@@ -318,21 +345,24 @@ class ConversationsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_conversation_participant(
-            chat_service_sid,
-            conversation_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_conversation_participant(
+                chat_service_sid,
+                conversation_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_conversation_participant(
         self,
@@ -376,28 +406,31 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_conversation_participant(
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            role_sid=role_sid,
-            messaging_binding_proxy_address=messaging_binding_proxy_address,
-            messaging_binding_projected_address=messaging_binding_projected_address,
-            identity=identity,
-            last_read_message_index=last_read_message_index,
-            last_read_timestamp=last_read_timestamp,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_conversation_participant(
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                role_sid=role_sid,
+                messaging_binding_proxy_address=messaging_binding_proxy_address,
+                messaging_binding_projected_address=messaging_binding_projected_address,
+                identity=identity,
+                last_read_message_index=last_read_message_index,
+                last_read_timestamp=last_read_timestamp,
+                request_options=request_options,
+            ),
+        )
 
     def update_service_conversation_participant(
         self,
@@ -446,29 +479,32 @@ class ConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service_conversation_participant(
-            chat_service_sid,
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            date_created=date_created,
-            date_updated=date_updated,
-            identity=identity,
-            attributes=attributes,
-            role_sid=role_sid,
-            messaging_binding_proxy_address=messaging_binding_proxy_address,
-            messaging_binding_projected_address=messaging_binding_projected_address,
-            last_read_message_index=last_read_message_index,
-            last_read_timestamp=last_read_timestamp,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service_conversation_participant(
+                chat_service_sid,
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                date_created=date_created,
+                date_updated=date_updated,
+                identity=identity,
+                attributes=attributes,
+                role_sid=role_sid,
+                messaging_binding_proxy_address=messaging_binding_proxy_address,
+                messaging_binding_projected_address=messaging_binding_projected_address,
+                last_read_message_index=last_read_message_index,
+                last_read_timestamp=last_read_timestamp,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1ParticipantWithRawResponse:
@@ -518,14 +554,15 @@ class AsyncConversationsV1Participant:
                 Communication mask for the Conversation participant with Identity.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_conversation_participant(
                 conversation_sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -538,8 +575,8 @@ class AsyncConversationsV1Participant:
                 messaging_binding_projected_address=messaging_binding_projected_address,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_service_conversation_participant(
         self,
@@ -585,14 +622,15 @@ class AsyncConversationsV1Participant:
             messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_conversation_participant(
                 chat_service_sid,
                 conversation_sid,
@@ -606,8 +644,8 @@ class AsyncConversationsV1Participant:
                 messaging_binding_projected_address=messaging_binding_projected_address,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_conversation_participant(
         self,
@@ -624,21 +662,22 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_conversation_participant(
                 conversation_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service_conversation_participant(
         self,
@@ -659,22 +698,23 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_service_conversation_participant(
                 chat_service_sid,
                 conversation_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_conversation_participant(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -686,18 +726,19 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_conversation_participant(
                 conversation_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_service_conversation_participant(
         self,
@@ -717,18 +758,19 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_service_conversation_participant(
                 chat_service_sid, conversation_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_conversation_participant(
         self,
@@ -747,18 +789,19 @@ class AsyncConversationsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_conversation_participant(
                 conversation_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_service_conversation_participant(
         self,
@@ -781,14 +824,15 @@ class AsyncConversationsV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_conversation_participant(
                 chat_service_sid,
                 conversation_sid,
@@ -796,8 +840,8 @@ class AsyncConversationsV1Participant:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_conversation_participant(
         self,
@@ -841,14 +885,15 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_conversation_participant(
                 conversation_sid,
                 sid,
@@ -863,8 +908,8 @@ class AsyncConversationsV1Participant:
                 last_read_message_index=last_read_message_index,
                 last_read_timestamp=last_read_timestamp,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service_conversation_participant(
         self,
@@ -913,14 +958,15 @@ class AsyncConversationsV1Participant:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service_conversation_participant(
                 chat_service_sid,
                 conversation_sid,
@@ -936,8 +982,8 @@ class AsyncConversationsV1Participant:
                 last_read_message_index=last_read_message_index,
                 last_read_timestamp=last_read_timestamp,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1ParticipantWithRawResponse:
@@ -984,7 +1030,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 Communication mask for the Conversation participant with Identity.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -997,16 +1044,14 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Identity", identity),
-                    param[str | None]("MessagingBinding.Address", messaging_binding_address),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("Identity", identity),
+                param[str | None]("MessagingBinding.Address", messaging_binding_address),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConversationConversationParticipant],
@@ -1058,7 +1103,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
             messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1075,16 +1121,14 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Identity", identity),
-                    param[str | None]("MessagingBinding.Address", messaging_binding_address),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("Identity", identity),
+                param[str | None]("MessagingBinding.Address", messaging_binding_address),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
@@ -1107,7 +1151,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1144,7 +1189,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1178,7 +1224,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1210,7 +1257,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1247,7 +1295,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1287,7 +1336,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1352,7 +1402,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1365,17 +1416,15 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("Identity", identity),
-                    param[int | None]("LastReadMessageIndex", last_read_message_index),
-                    param[str | None]("LastReadTimestamp", last_read_timestamp),
-                ],
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("Identity", identity),
+                param[int | None]("LastReadMessageIndex", last_read_message_index),
+                param[str | None]("LastReadTimestamp", last_read_timestamp),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConversationConversationParticipant],
@@ -1430,7 +1479,8 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1449,17 +1499,15 @@ class ConversationsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Se
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Identity", identity),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[int | None]("LastReadMessageIndex", last_read_message_index),
-                    param[str | None]("LastReadTimestamp", last_read_timestamp),
-                ],
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Identity", identity),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[int | None]("LastReadMessageIndex", last_read_message_index),
+                param[str | None]("LastReadTimestamp", last_read_timestamp),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
@@ -1508,7 +1556,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 Communication mask for the Conversation participant with Identity.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1521,19 +1570,17 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Identity", identity),
-                    param[str | None]("MessagingBinding.Address", messaging_binding_address),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("Identity", identity),
+                param[str | None]("MessagingBinding.Address", messaging_binding_address),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1582,7 +1629,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
             messaging_binding_projected_address: The address of the Twilio phone number that is used in Group MMS.
             role_sid: The SID of a conversation-level `Role
                 <https://www.twilio.com/docs/conversations/api/role-resource>`__ to assign to the participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1599,19 +1647,17 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Identity", identity),
-                    param[str | None]("MessagingBinding.Address", messaging_binding_address),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("Identity", identity),
+                param[str | None]("MessagingBinding.Address", messaging_binding_address),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1631,7 +1677,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1644,7 +1691,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1668,7 +1715,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1687,7 +1735,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1702,7 +1750,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1711,7 +1760,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
             url_template=self._server.default7("/v1/Conversations/{ConversationSid}/Participants/{Sid}"),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1734,7 +1783,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this participant.
             sid: A 34 character string that uniquely identifies this resource. Alternatively, you can pass a
                 Participant's ``identity`` rather than the SID.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1749,7 +1799,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1771,7 +1821,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1785,7 +1836,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConversationParticipantResponse],
+            decoder=async_json_decoder[ListConversationParticipantResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1811,7 +1862,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1829,7 +1881,7 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceConversationParticipantResponse],
+            decoder=async_json_decoder[ListServiceConversationParticipantResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1876,7 +1928,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1889,20 +1942,18 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[str | None]("Identity", identity),
-                    param[int | None]("LastReadMessageIndex", last_read_message_index),
-                    param[str | None]("LastReadTimestamp", last_read_timestamp),
-                ],
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[str | None]("Identity", identity),
+                param[int | None]("LastReadMessageIndex", last_read_message_index),
+                param[str | None]("LastReadTimestamp", last_read_timestamp),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1954,7 +2005,8 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
             last_read_timestamp: Timestamp of last “read” message in the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1973,20 +2025,18 @@ class AsyncConversationsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRaw
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Identity", identity),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                    param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
-                    param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
-                    param[int | None]("LastReadMessageIndex", last_read_message_index),
-                    param[str | None]("LastReadTimestamp", last_read_timestamp),
-                ],
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Identity", identity),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
+                param[str | None]("MessagingBinding.ProxyAddress", messaging_binding_proxy_address),
+                param[str | None]("MessagingBinding.ProjectedAddress", messaging_binding_projected_address),
+                param[int | None]("LastReadMessageIndex", last_read_message_index),
+                param[str | None]("LastReadTimestamp", last_read_timestamp),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

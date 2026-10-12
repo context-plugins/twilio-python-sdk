@@ -13,5 +13,5 @@ class ListVerificationTemplateResponse(SdkBaseModel):
 
 
 class ListVerificationTemplateResponseDict(TypedDict):
-    templates: NotRequired[list[VerifyV2VerificationTemplate | VerifyV2VerificationTemplateDict]]
-    meta: NotRequired[Meta | MetaDict]
+    templates: NotRequired[list[VerifyV2VerificationTemplateDict]]
+    meta: NotRequired[MetaDict]

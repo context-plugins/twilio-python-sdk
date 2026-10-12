@@ -9,9 +9,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_sender_id_registration_embedded_session_error import (
     CreateSenderIdRegistrationEmbeddedSessionErrorBody,
@@ -42,7 +44,8 @@ class NumbersV1SenderIdRegistrationEmbeddedSession:
         Args:
             bundle_sid: The unique identifier of the registration (BU-prefixed).
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -50,9 +53,11 @@ class NumbersV1SenderIdRegistrationEmbeddedSession:
         Raises:
             ApiError: Bad Request Not Found Conflict - Registration not in editable state Internal Server Error
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.create_sender_id_registration_embedded_session(
-            bundle_sid, body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sender_id_registration_embedded_session(
+                bundle_sid, body, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse:
@@ -76,7 +81,8 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSession:
         Args:
             bundle_sid: The unique identifier of the registration (BU-prefixed).
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
@@ -84,11 +90,11 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSession:
         Raises:
             ApiError: Bad Request Not Found Conflict - Registration not in editable state Internal Server Error
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sender_id_registration_embedded_session(
                 bundle_sid, body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse:
@@ -109,7 +115,8 @@ class NumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(SecuredRawResp
         Args:
             bundle_sid: The unique identifier of the registration (BU-prefixed).
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -142,7 +149,8 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(
         Args:
             bundle_sid: The unique identifier of the registration (BU-prefixed).
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -153,7 +161,7 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[NumbersV1CreateEmbeddedSessionRequest | NumbersV1CreateEmbeddedSessionRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1CreateEmbeddedSessionResponse],
+            decoder=async_json_decoder[NumbersV1CreateEmbeddedSessionResponse],
             error_mapper=create_sender_id_registration_embedded_session_error_mapper,
             request_options=request_options,
         )

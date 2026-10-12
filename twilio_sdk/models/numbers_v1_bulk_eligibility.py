@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class NumbersV1BulkEligibility(SdkBaseModel):
@@ -14,7 +14,7 @@ class NumbersV1BulkEligibility(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """This is the url of the request that you're trying to reach out to locate the resource."""
 
-    results: Optional[list[Any | None]] = UNSET
+    results: OptionalNullable[list[Any]] = UNSET
     """The result set that contains the eligibility check response for each requested number, each result has at least
     the following attributes: phone_number: The requested phone number ,hosting_account_sid: The account sid where the
     phone number will be hosted, country: Phone number’s country, eligibility_status: Indicates the eligibility status
@@ -35,7 +35,7 @@ class NumbersV1BulkEligibility(SdkBaseModel):
 class NumbersV1BulkEligibilityDict(TypedDict):
     request_id: NotRequired[str | None]
     url: NotRequired[str | None]
-    results: NotRequired[list[Any | None]]
+    results: NotRequired[list[Any] | None]
     friendly_name: NotRequired[str | None]
     status: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]

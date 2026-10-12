@@ -16,12 +16,5 @@ class ListServiceConversationScopedWebhookResponse(SdkBaseModel):
 
 
 class ListServiceConversationScopedWebhookResponseDict(TypedDict):
-    webhooks: NotRequired[
-        list[
-            (
-                ConversationsV1ServiceServiceConversationServiceConversationScopedWebhook
-                | ConversationsV1ServiceServiceConversationServiceConversationScopedWebhookDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    webhooks: NotRequired[list[ConversationsV1ServiceServiceConversationServiceConversationScopedWebhookDict]]
+    meta: NotRequired[MetaDict]

@@ -10,9 +10,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.messaging_v1_request_managed_cert import MessagingV1RequestManagedCert
 from ..server.server import Server
@@ -29,14 +31,15 @@ class MessagingV1RequestManagedCertApi:
 
         Args:
             domain_sid: Unique string used to identify the domain that this certificate should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_request_managed_cert(domain_sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_request_managed_cert(domain_sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> MessagingV1RequestManagedCertApiWithRawResponse:
@@ -54,16 +57,17 @@ class AsyncMessagingV1RequestManagedCertApi:
 
         Args:
             domain_sid: Unique string used to identify the domain that this certificate should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_request_managed_cert(domain_sid, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1RequestManagedCertApiWithRawResponse:
@@ -78,7 +82,8 @@ class MessagingV1RequestManagedCertApiWithRawResponse(SecuredRawResponse[RawClie
 
         Args:
             domain_sid: Unique string used to identify the domain that this certificate should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -104,7 +109,8 @@ class AsyncMessagingV1RequestManagedCertApiWithRawResponse(
 
         Args:
             domain_sid: Unique string used to identify the domain that this certificate should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -114,7 +120,7 @@ class AsyncMessagingV1RequestManagedCertApiWithRawResponse(
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1RequestManagedCert],
+            decoder=async_json_decoder[MessagingV1RequestManagedCert],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

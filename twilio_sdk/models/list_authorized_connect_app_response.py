@@ -30,6 +30,4 @@ class ListAuthorizedConnectAppResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    authorized_connect_apps: NotRequired[
-        list[ApiV2010AccountAuthorizedConnectApp | ApiV2010AccountAuthorizedConnectAppDict]
-    ]
+    authorized_connect_apps: NotRequired[list[ApiV2010AccountAuthorizedConnectAppDict]]

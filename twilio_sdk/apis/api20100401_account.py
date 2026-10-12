@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account import ApiV2010Account
 from ..models.enums.account_enum_status import AccountEnumStatusOrStr
@@ -33,30 +35,32 @@ class Api20100401Account:
         Args:
             friendly_name: A human readable description of the account to create, defaults to ``SubAccount Created at
                 {YYYY-MM-DD HH:MM meridian}``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_account(
-            friendly_name=friendly_name, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_account(friendly_name=friendly_name, request_options=request_options)
+        )
 
     def fetch_account(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiV2010Account:
         """Fetch the account specified by the provided Account Sid
 
         Args:
             sid: The Account Sid that uniquely identifies the account to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_account(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_account(sid, request_options=request_options))
 
     def list_account(
         self,
@@ -76,21 +80,24 @@ class Api20100401Account:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_account(
-            friendly_name=friendly_name,
-            status=status,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_account(
+                friendly_name=friendly_name,
+                status=status,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_account(
         self,
@@ -106,16 +113,19 @@ class Api20100401Account:
             sid: The Account Sid that uniquely identifies the account to update
             friendly_name: Update the human-readable description of this Account
             status: The status of this account. Usually ``active``, but can be ``suspended`` or ``closed``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_account(
-            sid, friendly_name=friendly_name, status=status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_account(
+                sid, friendly_name=friendly_name, status=status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401AccountWithRawResponse:
@@ -134,30 +144,32 @@ class AsyncApi20100401Account:
         Args:
             friendly_name: A human readable description of the account to create, defaults to ``SubAccount Created at
                 {YYYY-MM-DD HH:MM meridian}``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_account(friendly_name=friendly_name, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_account(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiV2010Account:
         """Fetch the account specified by the provided Account Sid
 
         Args:
             sid: The Account Sid that uniquely identifies the account to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_account(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_account(sid, request_options=request_options))
 
     async def list_account(
         self,
@@ -177,14 +189,15 @@ class AsyncApi20100401Account:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_account(
                 friendly_name=friendly_name,
                 status=status,
@@ -192,8 +205,8 @@ class AsyncApi20100401Account:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_account(
         self,
@@ -209,18 +222,19 @@ class AsyncApi20100401Account:
             sid: The Account Sid that uniquely identifies the account to update
             friendly_name: Update the human-readable description of this Account
             status: The status of this account. Usually ``active``, but can be ``suspended`` or ``closed``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_account(
                 sid, friendly_name=friendly_name, status=status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401AccountWithRawResponse:
@@ -236,7 +250,8 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         Args:
             friendly_name: A human readable description of the account to create, defaults to ``SubAccount Created at
                 {YYYY-MM-DD HH:MM meridian}``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -244,7 +259,7 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010Account],
             error_mapper=raw_error_response,
@@ -258,7 +273,8 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
         Args:
             sid: The Account Sid that uniquely identifies the account to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -290,7 +306,8 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,7 +341,8 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             sid: The Account Sid that uniquely identifies the account to update
             friendly_name: Update the human-readable description of this Account
             status: The status of this account. Usually ``active``, but can be ``suspended`` or ``closed``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -334,10 +352,7 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[AccountEnumStatusOrStr | None]("Status", status),
-                ],
+                param[str | None]("FriendlyName", friendly_name), param[AccountEnumStatusOrStr | None]("Status", status)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010Account],
@@ -355,7 +370,8 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         Args:
             friendly_name: A human readable description of the account to create, defaults to ``SubAccount Created at
                 {YYYY-MM-DD HH:MM meridian}``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -363,9 +379,9 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("FriendlyName", friendly_name)]),
+            body=form_body(param[str | None]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010Account],
+            decoder=async_json_decoder[ApiV2010Account],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -377,7 +393,8 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
 
         Args:
             sid: The Account Sid that uniquely identifies the account to fetch
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -386,7 +403,7 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default("/2010-04-01/Accounts/{Sid}.json"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010Account],
+            decoder=async_json_decoder[ApiV2010Account],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -409,7 +426,8 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -424,7 +442,7 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListAccountResponse],
+            decoder=async_json_decoder[ListAccountResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -443,7 +461,8 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             sid: The Account Sid that uniquely identifies the account to update
             friendly_name: Update the human-readable description of this Account
             status: The status of this account. Usually ``active``, but can be ``suspended`` or ``closed``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -453,13 +472,10 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[AccountEnumStatusOrStr | None]("Status", status),
-                ],
+                param[str | None]("FriendlyName", friendly_name), param[AccountEnumStatusOrStr | None]("Status", status)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010Account],
+            decoder=async_json_decoder[ApiV2010Account],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

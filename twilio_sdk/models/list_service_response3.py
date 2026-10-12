@@ -13,5 +13,5 @@ class ListServiceResponse3(SdkBaseModel):
 
 
 class ListServiceResponse3Dict(TypedDict):
-    services: NotRequired[list[ProxyV1Service | ProxyV1ServiceDict]]
-    meta: NotRequired[Meta | MetaDict]
+    services: NotRequired[list[ProxyV1ServiceDict]]
+    meta: NotRequired[MetaDict]

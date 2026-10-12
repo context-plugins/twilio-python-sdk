@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_sip_sip_credential_list_sip_credential import (
     ApiV2010AccountSipSipCredentialListSipCredential,
@@ -45,16 +48,19 @@ class Api20100401Credential:
                 response to Twilio's challenge of the initial INVITE. It can be up to 32 characters long.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_sip_credential(
-            account_sid, credential_list_sid, username, password, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sip_credential(
+                account_sid, credential_list_sid, username, password, request_options=request_options
+            ),
+        )
 
     def delete_sip_credential(
         self,
@@ -71,16 +77,19 @@ class Api20100401Credential:
             credential_list_sid: The unique id that identifies the credential list that contains the desired
                 credentials.
             sid: The unique id that identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sip_credential(
-            account_sid, credential_list_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_sip_credential(
+                account_sid, credential_list_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_sip_credential(
         self,
@@ -96,16 +105,19 @@ class Api20100401Credential:
             account_sid: The unique id of the Account that is responsible for this resource.
             credential_list_sid: The unique id that identifies the credential list that contains the desired credential.
             sid: The unique id that identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sip_credential(
-            account_sid, credential_list_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_sip_credential(
+                account_sid, credential_list_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_sip_credential(
         self,
@@ -126,21 +138,24 @@ class Api20100401Credential:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sip_credential(
-            account_sid,
-            credential_list_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sip_credential(
+                account_sid,
+                credential_list_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_sip_credential(
         self,
@@ -159,16 +174,19 @@ class Api20100401Credential:
             sid: The unique id that identifies the resource to update.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_sip_credential(
-            account_sid, credential_list_sid, sid, password=password, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_sip_credential(
+                account_sid, credential_list_sid, sid, password=password, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401CredentialWithRawResponse:
@@ -197,18 +215,19 @@ class AsyncApi20100401Credential:
                 response to Twilio's challenge of the initial INVITE. It can be up to 32 characters long.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sip_credential(
                 account_sid, credential_list_sid, username, password, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_sip_credential(
         self,
@@ -225,18 +244,19 @@ class AsyncApi20100401Credential:
             credential_list_sid: The unique id that identifies the credential list that contains the desired
                 credentials.
             sid: The unique id that identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sip_credential(
                 account_sid, credential_list_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_sip_credential(
         self,
@@ -252,18 +272,19 @@ class AsyncApi20100401Credential:
             account_sid: The unique id of the Account that is responsible for this resource.
             credential_list_sid: The unique id that identifies the credential list that contains the desired credential.
             sid: The unique id that identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_sip_credential(
                 account_sid, credential_list_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_sip_credential(
         self,
@@ -284,14 +305,15 @@ class AsyncApi20100401Credential:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sip_credential(
                 account_sid,
                 credential_list_sid,
@@ -299,8 +321,8 @@ class AsyncApi20100401Credential:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_sip_credential(
         self,
@@ -319,18 +341,19 @@ class AsyncApi20100401Credential:
             sid: The unique id that identifies the resource to update.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_sip_credential(
                 account_sid, credential_list_sid, sid, password=password, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401CredentialWithRawResponse:
@@ -356,7 +379,8 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
                 response to Twilio's challenge of the initial INVITE. It can be up to 32 characters long.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -367,7 +391,7 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
             ),
             path_params=[param[str]("AccountSid", account_sid), param[str]("CredentialListSid", credential_list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("Username", username), param[str]("Password", password)]),
+            body=form_body(param[str]("Username", username), param[str]("Password", password)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
             error_mapper=raw_error_response,
@@ -389,7 +413,8 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
             credential_list_sid: The unique id that identifies the credential list that contains the desired
                 credentials.
             sid: The unique id that identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -424,7 +449,8 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
             account_sid: The unique id of the Account that is responsible for this resource.
             credential_list_sid: The unique id that identifies the credential list that contains the desired credential.
             sid: The unique id that identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -463,7 +489,8 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -501,7 +528,8 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
             sid: The unique id that identifies the resource to update.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -516,7 +544,7 @@ class Api20100401CredentialWithRawResponse(SecuredRawResponse[RawClient, Server,
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("Password", password)]),
+            body=form_body(param[str | None]("Password", password)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
             error_mapper=raw_error_response,
@@ -543,7 +571,8 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
                 response to Twilio's challenge of the initial INVITE. It can be up to 32 characters long.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -554,9 +583,9 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             ),
             path_params=[param[str]("AccountSid", account_sid), param[str]("CredentialListSid", credential_list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("Username", username), param[str]("Password", password)]),
+            body=form_body(param[str]("Username", username), param[str]("Password", password)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
+            decoder=async_json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -576,7 +605,8 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             credential_list_sid: The unique id that identifies the credential list that contains the desired
                 credentials.
             sid: The unique id that identifies the resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -592,7 +622,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -611,7 +641,8 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             account_sid: The unique id of the Account that is responsible for this resource.
             credential_list_sid: The unique id that identifies the credential list that contains the desired credential.
             sid: The unique id that identifies the resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -626,7 +657,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
+            decoder=async_json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -650,7 +681,8 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -666,7 +698,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSipCredentialResponse],
+            decoder=async_json_decoder[ListSipCredentialResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -688,7 +720,8 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
             sid: The unique id that identifies the resource to update.
             password: The password that the username will use when authenticating SIP requests. The password must be a
                 minimum of 12 characters, contain at least 1 digit, and have mixed case. (eg ``IWasAtSignal2018``)
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -703,9 +736,9 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str | None]("Password", password)]),
+            body=form_body(param[str | None]("Password", password)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
+            decoder=async_json_decoder[ApiV2010AccountSipSipCredentialListSipCredential],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

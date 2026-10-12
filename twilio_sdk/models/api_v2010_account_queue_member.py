@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class ApiV2010AccountQueueMember(SdkBaseModel):
@@ -13,13 +13,13 @@ class ApiV2010AccountQueueMember(SdkBaseModel):
     date_enqueued: OptionalNullable[str] = UNSET
     """The date that the member was enqueued, given in RFC 2822 format."""
 
-    position: Optional[int] = UNSET
+    position: int = 0
     """This member's current position in the queue."""
 
     uri: OptionalNullable[str] = UNSET
     """The URI of the resource, relative to ``https://api.twilio.com``."""
 
-    wait_time: Optional[int] = UNSET
+    wait_time: int = 0
     """The number of seconds the member has been in the queue."""
 
     queue_sid: OptionalNullable[str] = UNSET

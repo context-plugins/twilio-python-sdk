@@ -13,5 +13,5 @@ class ListFlowRevisionResponse(SdkBaseModel):
 
 
 class ListFlowRevisionResponseDict(TypedDict):
-    revisions: NotRequired[list[StudioV2FlowFlowRevision | StudioV2FlowFlowRevisionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    revisions: NotRequired[list[StudioV2FlowFlowRevisionDict]]
+    meta: NotRequired[MetaDict]

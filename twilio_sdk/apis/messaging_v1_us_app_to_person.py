@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_us_app_to_person_response import ListUsAppToPersonResponse
 from ..models.unions.messaging_v1_service_us_app_to_person_response import MessagingV1ServiceUsAppToPersonResponse
@@ -97,36 +100,39 @@ class MessagingV1UsAppToPerson:
             direct_lending: A boolean that specifies whether campaign allows direct lending or not.
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_us_app_to_person(
-            messaging_service_sid,
-            brand_registration_sid,
-            description,
-            message_flow,
-            message_samples,
-            us_app_to_person_usecase,
-            has_embedded_links,
-            has_embedded_phone,
-            x_twilio_api_version=x_twilio_api_version,
-            opt_in_message=opt_in_message,
-            opt_out_message=opt_out_message,
-            help_message=help_message,
-            opt_in_keywords=opt_in_keywords,
-            opt_out_keywords=opt_out_keywords,
-            help_keywords=help_keywords,
-            subscriber_opt_in=subscriber_opt_in,
-            age_gated=age_gated,
-            direct_lending=direct_lending,
-            privacy_policy_url=privacy_policy_url,
-            terms_and_conditions_url=terms_and_conditions_url,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_us_app_to_person(
+                messaging_service_sid,
+                brand_registration_sid,
+                description,
+                message_flow,
+                message_samples,
+                us_app_to_person_usecase,
+                has_embedded_links,
+                has_embedded_phone,
+                x_twilio_api_version=x_twilio_api_version,
+                opt_in_message=opt_in_message,
+                opt_out_message=opt_out_message,
+                help_message=help_message,
+                opt_in_keywords=opt_in_keywords,
+                opt_out_keywords=opt_out_keywords,
+                help_keywords=help_keywords,
+                subscriber_opt_in=subscriber_opt_in,
+                age_gated=age_gated,
+                direct_lending=direct_lending,
+                privacy_policy_url=privacy_policy_url,
+                terms_and_conditions_url=terms_and_conditions_url,
+                request_options=request_options,
+            ),
+        )
 
     def delete_us_app_to_person(
         self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -137,16 +143,17 @@ class MessagingV1UsAppToPerson:
             messaging_service_sid: The SID of the `Messaging Service
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to delete the resource from.
             sid: The SID of the US A2P Compliance resource to delete ``QE2c6890da8086d771620e9b13fadeba0b``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_us_app_to_person(
-            messaging_service_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_us_app_to_person(messaging_service_sid, sid, request_options=request_options)
+        )
 
     def fetch_us_app_to_person(
         self,
@@ -163,16 +170,19 @@ class MessagingV1UsAppToPerson:
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to fetch the resource from.
             sid: The SID of the US A2P Compliance resource to fetch ``QE2c6890da8086d771620e9b13fadeba0b``.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_us_app_to_person(
-            messaging_service_sid, sid, x_twilio_api_version=x_twilio_api_version, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_us_app_to_person(
+                messaging_service_sid, sid, x_twilio_api_version=x_twilio_api_version, request_options=request_options
+            ),
+        )
 
     def list_us_app_to_person(
         self,
@@ -193,21 +203,24 @@ class MessagingV1UsAppToPerson:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_us_app_to_person(
-            messaging_service_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            x_twilio_api_version=x_twilio_api_version,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_us_app_to_person(
+                messaging_service_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                x_twilio_api_version=x_twilio_api_version,
+                request_options=request_options,
+            ),
+        )
 
     def update_us_app_to_person(
         self,
@@ -246,28 +259,31 @@ class MessagingV1UsAppToPerson:
             x_twilio_api_version: The version of the Messaging API to use for this request
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_us_app_to_person(
-            messaging_service_sid,
-            sid,
-            has_embedded_links,
-            has_embedded_phone,
-            message_samples,
-            message_flow,
-            description,
-            age_gated,
-            direct_lending,
-            x_twilio_api_version=x_twilio_api_version,
-            privacy_policy_url=privacy_policy_url,
-            terms_and_conditions_url=terms_and_conditions_url,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_us_app_to_person(
+                messaging_service_sid,
+                sid,
+                has_embedded_links,
+                has_embedded_phone,
+                message_samples,
+                message_flow,
+                description,
+                age_gated,
+                direct_lending,
+                x_twilio_api_version=x_twilio_api_version,
+                privacy_policy_url=privacy_policy_url,
+                terms_and_conditions_url=terms_and_conditions_url,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1UsAppToPersonWithRawResponse:
@@ -350,14 +366,15 @@ class AsyncMessagingV1UsAppToPerson:
             direct_lending: A boolean that specifies whether campaign allows direct lending or not.
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_us_app_to_person(
                 messaging_service_sid,
                 brand_registration_sid,
@@ -380,8 +397,8 @@ class AsyncMessagingV1UsAppToPerson:
                 privacy_policy_url=privacy_policy_url,
                 terms_and_conditions_url=terms_and_conditions_url,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_us_app_to_person(
         self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -392,18 +409,19 @@ class AsyncMessagingV1UsAppToPerson:
             messaging_service_sid: The SID of the `Messaging Service
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to delete the resource from.
             sid: The SID of the US A2P Compliance resource to delete ``QE2c6890da8086d771620e9b13fadeba0b``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_us_app_to_person(
                 messaging_service_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_us_app_to_person(
         self,
@@ -420,18 +438,19 @@ class AsyncMessagingV1UsAppToPerson:
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to fetch the resource from.
             sid: The SID of the US A2P Compliance resource to fetch ``QE2c6890da8086d771620e9b13fadeba0b``.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_us_app_to_person(
                 messaging_service_sid, sid, x_twilio_api_version=x_twilio_api_version, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_us_app_to_person(
         self,
@@ -452,14 +471,15 @@ class AsyncMessagingV1UsAppToPerson:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_us_app_to_person(
                 messaging_service_sid,
                 page_size=page_size,
@@ -467,8 +487,8 @@ class AsyncMessagingV1UsAppToPerson:
                 page_token=page_token,
                 x_twilio_api_version=x_twilio_api_version,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_us_app_to_person(
         self,
@@ -507,14 +527,15 @@ class AsyncMessagingV1UsAppToPerson:
             x_twilio_api_version: The version of the Messaging API to use for this request
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_us_app_to_person(
                 messaging_service_sid,
                 sid,
@@ -529,8 +550,8 @@ class AsyncMessagingV1UsAppToPerson:
                 privacy_policy_url=privacy_policy_url,
                 terms_and_conditions_url=terms_and_conditions_url,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1UsAppToPersonWithRawResponse:
@@ -610,7 +631,8 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             direct_lending: A boolean that specifies whether campaign allows direct lending or not.
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -622,26 +644,24 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
                 param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
             ],
             body=form_body(
-                [
-                    param[str]("BrandRegistrationSid", brand_registration_sid),
-                    param[str]("Description", description),
-                    param[str]("MessageFlow", message_flow),
-                    param[list[str]]("MessageSamples", message_samples),
-                    param[str]("UsAppToPersonUsecase", us_app_to_person_usecase),
-                    param[bool]("HasEmbeddedLinks", has_embedded_links),
-                    param[bool]("HasEmbeddedPhone", has_embedded_phone),
-                    param[str | None]("OptInMessage", opt_in_message),
-                    param[str | None]("OptOutMessage", opt_out_message),
-                    param[str | None]("HelpMessage", help_message),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[list[str] | None]("OptOutKeywords", opt_out_keywords),
-                    param[list[str] | None]("HelpKeywords", help_keywords),
-                    param[bool | None]("SubscriberOptIn", subscriber_opt_in),
-                    param[bool | None]("AgeGated", age_gated),
-                    param[bool | None]("DirectLending", direct_lending),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                ],
+                param[str]("BrandRegistrationSid", brand_registration_sid),
+                param[str]("Description", description),
+                param[str]("MessageFlow", message_flow),
+                param[list[str]]("MessageSamples", message_samples),
+                param[str]("UsAppToPersonUsecase", us_app_to_person_usecase),
+                param[bool]("HasEmbeddedLinks", has_embedded_links),
+                param[bool]("HasEmbeddedPhone", has_embedded_phone),
+                param[str | None]("OptInMessage", opt_in_message),
+                param[str | None]("OptOutMessage", opt_out_message),
+                param[str | None]("HelpMessage", help_message),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[list[str] | None]("OptOutKeywords", opt_out_keywords),
+                param[list[str] | None]("HelpKeywords", help_keywords),
+                param[bool | None]("SubscriberOptIn", subscriber_opt_in),
+                param[bool | None]("AgeGated", age_gated),
+                param[bool | None]("DirectLending", direct_lending),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceUsAppToPersonResponse],
@@ -658,7 +678,8 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             messaging_service_sid: The SID of the `Messaging Service
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to delete the resource from.
             sid: The SID of the US A2P Compliance resource to delete ``QE2c6890da8086d771620e9b13fadeba0b``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -688,7 +709,8 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to fetch the resource from.
             sid: The SID of the US A2P Compliance resource to fetch ``QE2c6890da8086d771620e9b13fadeba0b``.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -722,7 +744,8 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -779,7 +802,8 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             x_twilio_api_version: The version of the Messaging API to use for this request
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -791,17 +815,15 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
                 param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
             ],
             body=form_body(
-                [
-                    param[bool]("HasEmbeddedLinks", has_embedded_links),
-                    param[bool]("HasEmbeddedPhone", has_embedded_phone),
-                    param[list[str]]("MessageSamples", message_samples),
-                    param[str]("MessageFlow", message_flow),
-                    param[str]("Description", description),
-                    param[bool]("AgeGated", age_gated),
-                    param[bool]("DirectLending", direct_lending),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                ],
+                param[bool]("HasEmbeddedLinks", has_embedded_links),
+                param[bool]("HasEmbeddedPhone", has_embedded_phone),
+                param[list[str]]("MessageSamples", message_samples),
+                param[str]("MessageFlow", message_flow),
+                param[str]("Description", description),
+                param[bool]("AgeGated", age_gated),
+                param[bool]("DirectLending", direct_lending),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceUsAppToPersonResponse],
@@ -883,7 +905,8 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             direct_lending: A boolean that specifies whether campaign allows direct lending or not.
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -895,29 +918,27 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
             ],
             body=form_body(
-                [
-                    param[str]("BrandRegistrationSid", brand_registration_sid),
-                    param[str]("Description", description),
-                    param[str]("MessageFlow", message_flow),
-                    param[list[str]]("MessageSamples", message_samples),
-                    param[str]("UsAppToPersonUsecase", us_app_to_person_usecase),
-                    param[bool]("HasEmbeddedLinks", has_embedded_links),
-                    param[bool]("HasEmbeddedPhone", has_embedded_phone),
-                    param[str | None]("OptInMessage", opt_in_message),
-                    param[str | None]("OptOutMessage", opt_out_message),
-                    param[str | None]("HelpMessage", help_message),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[list[str] | None]("OptOutKeywords", opt_out_keywords),
-                    param[list[str] | None]("HelpKeywords", help_keywords),
-                    param[bool | None]("SubscriberOptIn", subscriber_opt_in),
-                    param[bool | None]("AgeGated", age_gated),
-                    param[bool | None]("DirectLending", direct_lending),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                ],
+                param[str]("BrandRegistrationSid", brand_registration_sid),
+                param[str]("Description", description),
+                param[str]("MessageFlow", message_flow),
+                param[list[str]]("MessageSamples", message_samples),
+                param[str]("UsAppToPersonUsecase", us_app_to_person_usecase),
+                param[bool]("HasEmbeddedLinks", has_embedded_links),
+                param[bool]("HasEmbeddedPhone", has_embedded_phone),
+                param[str | None]("OptInMessage", opt_in_message),
+                param[str | None]("OptOutMessage", opt_out_message),
+                param[str | None]("HelpMessage", help_message),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[list[str] | None]("OptOutKeywords", opt_out_keywords),
+                param[list[str] | None]("HelpKeywords", help_keywords),
+                param[bool | None]("SubscriberOptIn", subscriber_opt_in),
+                param[bool | None]("AgeGated", age_gated),
+                param[bool | None]("DirectLending", direct_lending),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ServiceUsAppToPersonResponse],
+            decoder=async_json_decoder[MessagingV1ServiceUsAppToPersonResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -931,7 +952,8 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             messaging_service_sid: The SID of the `Messaging Service
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to delete the resource from.
             sid: The SID of the US A2P Compliance resource to delete ``QE2c6890da8086d771620e9b13fadeba0b``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -941,7 +963,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -961,7 +983,8 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
                 <https://www.twilio.com/docs/messaging/api/service-resource>`__ to fetch the resource from.
             sid: The SID of the US A2P Compliance resource to fetch ``QE2c6890da8086d771620e9b13fadeba0b``.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -971,7 +994,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("X-Twilio-Api-Version", x_twilio_api_version)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ServiceUsAppToPersonResponse],
+            decoder=async_json_decoder[MessagingV1ServiceUsAppToPersonResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -995,7 +1018,8 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             x_twilio_api_version: The version of the Messaging API to use for this request
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1010,7 +1034,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             ],
             headers=[param[str | None]("X-Twilio-Api-Version", x_twilio_api_version)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListUsAppToPersonResponse],
+            decoder=async_json_decoder[ListUsAppToPersonResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1052,7 +1076,8 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             x_twilio_api_version: The version of the Messaging API to use for this request
             privacy_policy_url: The URL of the privacy policy for the campaign.
             terms_and_conditions_url: The URL of the terms and conditions for the campaign.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1064,20 +1089,18 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
             ],
             body=form_body(
-                [
-                    param[bool]("HasEmbeddedLinks", has_embedded_links),
-                    param[bool]("HasEmbeddedPhone", has_embedded_phone),
-                    param[list[str]]("MessageSamples", message_samples),
-                    param[str]("MessageFlow", message_flow),
-                    param[str]("Description", description),
-                    param[bool]("AgeGated", age_gated),
-                    param[bool]("DirectLending", direct_lending),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                ],
+                param[bool]("HasEmbeddedLinks", has_embedded_links),
+                param[bool]("HasEmbeddedPhone", has_embedded_phone),
+                param[list[str]]("MessageSamples", message_samples),
+                param[str]("MessageFlow", message_flow),
+                param[str]("Description", description),
+                param[bool]("AgeGated", age_gated),
+                param[bool]("DirectLending", direct_lending),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1ServiceUsAppToPersonResponse],
+            decoder=async_json_decoder[MessagingV1ServiceUsAppToPersonResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

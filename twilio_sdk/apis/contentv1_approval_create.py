@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.content_approval_request import ContentApprovalRequest, ContentApprovalRequestDict
 from ..models.content_v1_content_approval_create import ContentV1ContentApprovalCreate
@@ -36,16 +38,17 @@ class Contentv1ApprovalCreate:
         Args:
             content_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_approval_create(
-            content_sid, body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_approval_create(content_sid, body, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> Contentv1ApprovalCreateWithRawResponse:
@@ -68,16 +71,17 @@ class AsyncContentv1ApprovalCreate:
         Args:
             content_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_approval_create(content_sid, body, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncContentv1ApprovalCreateWithRawResponse:
@@ -97,7 +101,8 @@ class Contentv1ApprovalCreateWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             content_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -127,7 +132,8 @@ class AsyncContentv1ApprovalCreateWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             content_sid: Value sent with the request.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -138,7 +144,7 @@ class AsyncContentv1ApprovalCreateWithRawResponse(SecuredRawResponse[AsyncRawCli
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentApprovalRequest | ContentApprovalRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ContentV1ContentApprovalCreate],
+            decoder=async_json_decoder[ContentV1ContentApprovalCreate],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

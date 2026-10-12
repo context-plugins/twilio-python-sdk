@@ -30,11 +30,4 @@ class ListRecordingAddOnResultPayloadResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    payloads: NotRequired[
-        list[
-            (
-                ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload
-                | ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadDict
-            )
-        ]
-    ]
+    payloads: NotRequired[list[ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayloadDict]]

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class FlexV1PluginConfigurationConfiguredPlugin(SdkBaseModel):
@@ -19,7 +19,7 @@ class FlexV1PluginConfigurationConfiguredPlugin(SdkBaseModel):
     plugin_version_sid: OptionalNullable[str] = UNSET
     """The SID of the Flex Plugin Version."""
 
-    phase: Optional[int] = UNSET
+    phase: int = 0
     """The phase this Flex Plugin would initialize at runtime."""
 
     plugin_url: OptionalNullable[str] = UNSET

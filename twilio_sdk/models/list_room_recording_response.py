@@ -13,5 +13,5 @@ class ListRoomRecordingResponse(SdkBaseModel):
 
 
 class ListRoomRecordingResponseDict(TypedDict):
-    recordings: NotRequired[list[VideoV1RoomRoomRecording | VideoV1RoomRoomRecordingDict]]
-    meta: NotRequired[Meta | MetaDict]
+    recordings: NotRequired[list[VideoV1RoomRoomRecordingDict]]
+    meta: NotRequired[MetaDict]

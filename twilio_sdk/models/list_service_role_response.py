@@ -16,5 +16,5 @@ class ListServiceRoleResponse(SdkBaseModel):
 
 
 class ListServiceRoleResponseDict(TypedDict):
-    roles: NotRequired[list[ConversationsV1ServiceServiceRole | ConversationsV1ServiceServiceRoleDict]]
-    meta: NotRequired[Meta | MetaDict]
+    roles: NotRequired[list[ConversationsV1ServiceServiceRoleDict]]
+    meta: NotRequired[MetaDict]

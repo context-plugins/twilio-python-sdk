@@ -25,4 +25,4 @@ class SenderIdValidationResultDict(TypedDict):
     iso_country: str
     purpose: SenderIdPurposeOrStr
     sender_id: str
-    failures: list[SenderIdValidationFailure | SenderIdValidationFailureDict]
+    failures: list[SenderIdValidationFailureDict]

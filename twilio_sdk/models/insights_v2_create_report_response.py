@@ -26,5 +26,5 @@ class InsightsV2CreateReportResponseDict(TypedDict):
     account_sid: NotRequired[str]
     report_id: NotRequired[str]
     status: NotRequired[ReportStatusOrStr]
-    request_meta: NotRequired[ReportMetadata | ReportMetadataDict]
+    request_meta: NotRequired[ReportMetadataDict]
     url: NotRequired[str | None]

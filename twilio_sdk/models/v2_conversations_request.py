@@ -25,5 +25,5 @@ class V2ConversationsRequest(SdkBaseModel):
 class V2ConversationsRequestDict(TypedDict):
     configuration_id: str
     name: NotRequired[str]
-    configuration: NotRequired[Configuration3 | Configuration3Dict]
-    participants: NotRequired[list[Participant | ParticipantDict]]
+    configuration: NotRequired[Configuration3Dict]
+    participants: NotRequired[list[ParticipantDict]]

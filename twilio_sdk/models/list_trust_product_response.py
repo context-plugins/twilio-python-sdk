@@ -13,5 +13,5 @@ class ListTrustProductResponse(SdkBaseModel):
 
 
 class ListTrustProductResponseDict(TypedDict):
-    results: NotRequired[list[TrusthubV1TrustProduct | TrusthubV1TrustProductDict]]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1TrustProductDict]]
+    meta: NotRequired[MetaDict]

@@ -13,5 +13,5 @@ class ListShortCodeResponse1(SdkBaseModel):
 
 
 class ListShortCodeResponse1Dict(TypedDict):
-    short_codes: NotRequired[list[MessagingV1ServiceShortCode | MessagingV1ServiceShortCodeDict]]
-    meta: NotRequired[Meta | MetaDict]
+    short_codes: NotRequired[list[MessagingV1ServiceShortCodeDict]]
+    meta: NotRequired[MetaDict]

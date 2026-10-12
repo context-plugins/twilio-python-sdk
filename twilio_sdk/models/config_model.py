@@ -19,7 +19,7 @@ class ConfigModel(SdkBaseModel):
 
 
 class ConfigModelDict(TypedDict):
-    relying_party: NotRequired[RelyingParty | RelyingPartyDict]
+    relying_party: NotRequired[RelyingPartyDict]
     authenticator_attachment: NotRequired[AuthenticatorAttachment1OrStr]
     discoverable_credentials: NotRequired[DiscoverableCredentialsOrStr]
     user_verification: NotRequired[UserVerificationOrStr]

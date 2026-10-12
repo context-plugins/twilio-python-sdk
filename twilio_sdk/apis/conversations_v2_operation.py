@@ -1,7 +1,17 @@
 from __future__ import annotations
 
 from ..auth import AsyncAuthSchemes, AuthSchemes
-from ..core import ApiResult, AsyncRawClient, RawClient, RequestOptionsOrDict, SecuredRawResponse, json_decoder, param
+from ..core import (
+    ApiResult,
+    AsyncRawClient,
+    RawClient,
+    RequestOptionsOrDict,
+    SecuredRawResponse,
+    async_json_decoder,
+    json_decoder,
+    param,
+    unwrap,
+)
 from ..errors.fetch_operation_status_error import FetchOperationStatusErrorBody, fetch_operation_status_error_mapper
 from ..models.conversations_v2_operation_status import ConversationsV2OperationStatus
 from ..server.server import Server
@@ -19,7 +29,8 @@ class ConversationsV2Operation:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Operation status
@@ -27,7 +38,7 @@ class ConversationsV2Operation:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.fetch_operation_status(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_operation_status(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> ConversationsV2OperationWithRawResponse:
@@ -46,7 +57,8 @@ class AsyncConversationsV2Operation:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Operation status
@@ -54,7 +66,7 @@ class AsyncConversationsV2Operation:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (await self._with_raw_response.fetch_operation_status(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_operation_status(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncConversationsV2OperationWithRawResponse:
@@ -70,7 +82,8 @@ class ConversationsV2OperationWithRawResponse(SecuredRawResponse[RawClient, Serv
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -94,7 +107,8 @@ class AsyncConversationsV2OperationWithRawResponse(SecuredRawResponse[AsyncRawCl
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -103,7 +117,7 @@ class AsyncConversationsV2OperationWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default7("/v2/ControlPlane/Operations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2OperationStatus],
+            decoder=async_json_decoder[ConversationsV2OperationStatus],
             error_mapper=fetch_operation_status_error_mapper,
             request_options=request_options,
         )

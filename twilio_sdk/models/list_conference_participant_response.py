@@ -16,7 +16,5 @@ class ListConferenceParticipantResponse(SdkBaseModel):
 
 
 class ListConferenceParticipantResponseDict(TypedDict):
-    participants: NotRequired[
-        list[InsightsV1ConferenceConferenceParticipant | InsightsV1ConferenceConferenceParticipantDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[InsightsV1ConferenceConferenceParticipantDict]]
+    meta: NotRequired[MetaDict]

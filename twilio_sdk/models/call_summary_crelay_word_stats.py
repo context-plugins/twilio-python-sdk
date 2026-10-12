@@ -13,4 +13,4 @@ class CallSummaryCrelayWordStats(SdkBaseModel):
 
 class CallSummaryCrelayWordStatsDict(TypedDict):
     total: NotRequired[int]
-    words_per_minute: NotRequired[CallSummaryCrelayRateStats | CallSummaryCrelayRateStatsDict]
+    words_per_minute: NotRequired[CallSummaryCrelayRateStatsDict]

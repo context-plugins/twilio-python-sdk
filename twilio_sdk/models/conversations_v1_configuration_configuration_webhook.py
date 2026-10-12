@@ -15,7 +15,7 @@ class ConversationsV1ConfigurationConfigurationWebhook(SdkBaseModel):
     method: Optional[AmdStatusCallbackMethodOrStr] = UNSET
     """The HTTP method to be used when sending a webhook request."""
 
-    filters: Optional[list[str | None]] = UNSET
+    filters: OptionalNullable[list[str]] = UNSET
     """The list of webhook event triggers that are enabled for this Service: ``onMessageAdded``, ``onMessageUpdated``,
     ``onMessageRemoved``, ``onMessageAdd``, ``onMessageUpdate``, ``onMessageRemove``, ``onConversationUpdated``,
     ``onConversationRemoved``, ``onConversationAdd``, ``onConversationAdded``, ``onConversationRemove``,
@@ -39,7 +39,7 @@ class ConversationsV1ConfigurationConfigurationWebhook(SdkBaseModel):
 class ConversationsV1ConfigurationConfigurationWebhookDict(TypedDict):
     account_sid: NotRequired[str | None]
     method: NotRequired[AmdStatusCallbackMethodOrStr]
-    filters: NotRequired[list[str | None]]
+    filters: NotRequired[list[str] | None]
     pre_webhook_url: NotRequired[str | None]
     post_webhook_url: NotRequired[str | None]
     target: NotRequired[ConfigurationWebhookEnumTargetOrStr]

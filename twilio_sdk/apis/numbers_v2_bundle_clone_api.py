@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.numbers_v2_bundle_clone import NumbersV2BundleClone
 from ..server.server import Server
@@ -41,20 +43,23 @@ class NumbersV2BundleCloneApi:
                 bundle needs to be cloned.
             move_to_draft: If set to true, the cloned bundle will be in the DRAFT state, else it will be twilio-approved
             friendly_name: The string that you assigned to describe the cloned bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_bundle_clone(
-            bundle_sid,
-            target_account_sid,
-            move_to_draft=move_to_draft,
-            friendly_name=friendly_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_bundle_clone(
+                bundle_sid,
+                target_account_sid,
+                move_to_draft=move_to_draft,
+                friendly_name=friendly_name,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2BundleCloneApiWithRawResponse:
@@ -83,22 +88,23 @@ class AsyncNumbersV2BundleCloneApi:
                 bundle needs to be cloned.
             move_to_draft: If set to true, the cloned bundle will be in the DRAFT state, else it will be twilio-approved
             friendly_name: The string that you assigned to describe the cloned bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_bundle_clone(
                 bundle_sid,
                 target_account_sid,
                 move_to_draft=move_to_draft,
                 friendly_name=friendly_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2BundleCloneApiWithRawResponse:
@@ -124,7 +130,8 @@ class NumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[RawClient, Serve
                 bundle needs to be cloned.
             move_to_draft: If set to true, the cloned bundle will be in the DRAFT state, else it will be twilio-approved
             friendly_name: The string that you assigned to describe the cloned bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -134,11 +141,9 @@ class NumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("TargetAccountSid", target_account_sid),
-                    param[bool | None]("MoveToDraft", move_to_draft),
-                    param[str | None]("FriendlyName", friendly_name),
-                ],
+                param[str]("TargetAccountSid", target_account_sid),
+                param[bool | None]("MoveToDraft", move_to_draft),
+                param[str | None]("FriendlyName", friendly_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2BundleClone],
@@ -166,7 +171,8 @@ class AsyncNumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[AsyncRawCli
                 bundle needs to be cloned.
             move_to_draft: If set to true, the cloned bundle will be in the DRAFT state, else it will be twilio-approved
             friendly_name: The string that you assigned to describe the cloned bundle.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -176,14 +182,12 @@ class AsyncNumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("TargetAccountSid", target_account_sid),
-                    param[bool | None]("MoveToDraft", move_to_draft),
-                    param[str | None]("FriendlyName", friendly_name),
-                ],
+                param[str]("TargetAccountSid", target_account_sid),
+                param[bool | None]("MoveToDraft", move_to_draft),
+                param[str | None]("FriendlyName", friendly_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2BundleClone],
+            decoder=async_json_decoder[NumbersV2BundleClone],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

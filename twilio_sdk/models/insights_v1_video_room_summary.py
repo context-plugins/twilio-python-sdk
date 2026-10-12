@@ -57,7 +57,7 @@ class InsightsV1VideoRoomSummary(SdkBaseModel):
     max_concurrent_participants: OptionalNullable[int] = UNSET
     """Maximum number of participants allowed in the room at the same time allowed by the application settings."""
 
-    codecs: Optional[list[VideoRoomSummaryEnumCodecOrStr | None]] = UNSET
+    codecs: OptionalNullable[list[VideoRoomSummaryEnumCodecOrStr]] = UNSET
     """Codecs used by participants in the room. Can be ``VP8``, ``H264``, or ``VP9``."""
 
     media_region: Optional[VideoRoomSummaryEnumTwilioRealmOrStr] = UNSET
@@ -99,7 +99,7 @@ class InsightsV1VideoRoomSummaryDict(TypedDict):
     unique_participant_identities: NotRequired[int | None]
     concurrent_participants: NotRequired[int | None]
     max_concurrent_participants: NotRequired[int | None]
-    codecs: NotRequired[list[VideoRoomSummaryEnumCodecOrStr | None]]
+    codecs: NotRequired[list[VideoRoomSummaryEnumCodecOrStr] | None]
     media_region: NotRequired[VideoRoomSummaryEnumTwilioRealmOrStr]
     duration_sec: NotRequired[int | None]
     total_participant_duration_sec: NotRequired[int | None]

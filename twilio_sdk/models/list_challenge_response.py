@@ -13,5 +13,5 @@ class ListChallengeResponse(SdkBaseModel):
 
 
 class ListChallengeResponseDict(TypedDict):
-    challenges: NotRequired[list[VerifyV2ServiceEntityChallenge | VerifyV2ServiceEntityChallengeDict]]
-    meta: NotRequired[Meta | MetaDict]
+    challenges: NotRequired[list[VerifyV2ServiceEntityChallengeDict]]
+    meta: NotRequired[MetaDict]

@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_insights_questionnaires_question import FlexV1InsightsQuestionnairesQuestion
 from ..models.list_insights_questionnaires_question_response import ListInsightsQuestionnairesQuestionResponse
@@ -45,22 +48,25 @@ class FlexV1InsightsQuestionnairesQuestionApi:
             allow_na: The flag to enable for disable NA for answer.
             authorization: The Authorization HTTP request header
             description: The description for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_insights_questionnaires_question(
-            category_sid,
-            question,
-            answer_set_id,
-            allow_na,
-            authorization=authorization,
-            description=description,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_insights_questionnaires_question(
+                category_sid,
+                question,
+                answer_set_id,
+                allow_na,
+                authorization=authorization,
+                description=description,
+                request_options=request_options,
+            ),
+        )
 
     def delete_insights_questionnaires_question(
         self,
@@ -74,16 +80,19 @@ class FlexV1InsightsQuestionnairesQuestionApi:
         Args:
             question_sid: The SID of the question
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_insights_questionnaires_question(
-            question_sid, authorization=authorization, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_insights_questionnaires_question(
+                question_sid, authorization=authorization, request_options=request_options
+            ),
+        )
 
     def list_insights_questionnaires_question(
         self,
@@ -103,21 +112,24 @@ class FlexV1InsightsQuestionnairesQuestionApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_insights_questionnaires_question(
-            category_sid=category_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            authorization=authorization,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_insights_questionnaires_question(
+                category_sid=category_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                authorization=authorization,
+                request_options=request_options,
+            ),
+        )
 
     def update_insights_questionnaires_question(
         self,
@@ -141,23 +153,26 @@ class FlexV1InsightsQuestionnairesQuestionApi:
             question: The question.
             description: The description for the question.
             answer_set_id: The answer_set for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_insights_questionnaires_question(
-            question_sid,
-            allow_na,
-            authorization=authorization,
-            category_sid=category_sid,
-            question=question,
-            description=description,
-            answer_set_id=answer_set_id,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_insights_questionnaires_question(
+                question_sid,
+                allow_na,
+                authorization=authorization,
+                category_sid=category_sid,
+                question=question,
+                description=description,
+                answer_set_id=answer_set_id,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1InsightsQuestionnairesQuestionApiWithRawResponse:
@@ -188,14 +203,15 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
             allow_na: The flag to enable for disable NA for answer.
             authorization: The Authorization HTTP request header
             description: The description for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_insights_questionnaires_question(
                 category_sid,
                 question,
@@ -204,8 +220,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
                 authorization=authorization,
                 description=description,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_insights_questionnaires_question(
         self,
@@ -219,18 +235,19 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
         Args:
             question_sid: The SID of the question
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_insights_questionnaires_question(
                 question_sid, authorization=authorization, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_insights_questionnaires_question(
         self,
@@ -250,14 +267,15 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_insights_questionnaires_question(
                 category_sid=category_sid,
                 page_size=page_size,
@@ -265,8 +283,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
                 page_token=page_token,
                 authorization=authorization,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_insights_questionnaires_question(
         self,
@@ -290,14 +308,15 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
             question: The question.
             description: The description for the question.
             answer_set_id: The answer_set for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_insights_questionnaires_question(
                 question_sid,
                 allow_na,
@@ -307,8 +326,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
                 description=description,
                 answer_set_id=answer_set_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse:
@@ -336,7 +355,8 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             allow_na: The flag to enable for disable NA for answer.
             authorization: The Authorization HTTP request header
             description: The description for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -345,13 +365,11 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CategorySid", category_sid),
-                    param[str]("Question", question),
-                    param[str]("AnswerSetId", answer_set_id),
-                    param[bool]("AllowNa", allow_na),
-                    param[str | None]("Description", description),
-                ],
+                param[str]("CategorySid", category_sid),
+                param[str]("Question", question),
+                param[str]("AnswerSetId", answer_set_id),
+                param[bool]("AllowNa", allow_na),
+                param[str | None]("Description", description),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsQuestionnairesQuestion],
@@ -371,7 +389,8 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
         Args:
             question_sid: The SID of the question
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -404,7 +423,8 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -446,7 +466,8 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             question: The question.
             description: The description for the question.
             answer_set_id: The answer_set for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -456,13 +477,11 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool]("AllowNa", allow_na),
-                    param[str | None]("CategorySid", category_sid),
-                    param[str | None]("Question", question),
-                    param[str | None]("Description", description),
-                    param[str | None]("AnswerSetId", answer_set_id),
-                ],
+                param[bool]("AllowNa", allow_na),
+                param[str | None]("CategorySid", category_sid),
+                param[str | None]("Question", question),
+                param[str | None]("Description", description),
+                param[str | None]("AnswerSetId", answer_set_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsQuestionnairesQuestion],
@@ -494,7 +513,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             allow_na: The flag to enable for disable NA for answer.
             authorization: The Authorization HTTP request header
             description: The description for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -503,16 +523,14 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CategorySid", category_sid),
-                    param[str]("Question", question),
-                    param[str]("AnswerSetId", answer_set_id),
-                    param[bool]("AllowNa", allow_na),
-                    param[str | None]("Description", description),
-                ],
+                param[str]("CategorySid", category_sid),
+                param[str]("Question", question),
+                param[str]("AnswerSetId", answer_set_id),
+                param[bool]("AllowNa", allow_na),
+                param[str | None]("Description", description),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1InsightsQuestionnairesQuestion],
+            decoder=async_json_decoder[FlexV1InsightsQuestionnairesQuestion],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -529,7 +547,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
         Args:
             question_sid: The SID of the question
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -539,7 +558,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -562,7 +581,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -577,7 +597,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             ],
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListInsightsQuestionnairesQuestionResponse],
+            decoder=async_json_decoder[ListInsightsQuestionnairesQuestionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -604,7 +624,8 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             question: The question.
             description: The description for the question.
             answer_set_id: The answer_set for the question.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -614,16 +635,14 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool]("AllowNa", allow_na),
-                    param[str | None]("CategorySid", category_sid),
-                    param[str | None]("Question", question),
-                    param[str | None]("Description", description),
-                    param[str | None]("AnswerSetId", answer_set_id),
-                ],
+                param[bool]("AllowNa", allow_na),
+                param[str | None]("CategorySid", category_sid),
+                param[str | None]("Question", question),
+                param[str | None]("Description", description),
+                param[str | None]("AnswerSetId", answer_set_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1InsightsQuestionnairesQuestion],
+            decoder=async_json_decoder[FlexV1InsightsQuestionnairesQuestion],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_customer_profile_evaluation_response import ListCustomerProfileEvaluationResponse
 from ..models.trusthub_v1_customer_profile_customer_profile_evaluation import (
@@ -34,16 +36,19 @@ class TrusthubV1CustomerProfilesEvaluations:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             policy_sid: The unique string of a policy that is associated to the customer_profile resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_customer_profile_evaluation(
-            customer_profile_sid, policy_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_customer_profile_evaluation(
+                customer_profile_sid, policy_sid, request_options=request_options
+            ),
+        )
 
     def fetch_customer_profile_evaluation(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -53,16 +58,19 @@ class TrusthubV1CustomerProfilesEvaluations:
         Args:
             customer_profile_sid: The unique string that we created to identify the customer_profile resource.
             sid: The unique string that identifies the Evaluation resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_customer_profile_evaluation(
-            customer_profile_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_customer_profile_evaluation(
+                customer_profile_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_customer_profile_evaluation(
         self,
@@ -80,16 +88,23 @@ class TrusthubV1CustomerProfilesEvaluations:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_customer_profile_evaluation(
-            customer_profile_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_customer_profile_evaluation(
+                customer_profile_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1CustomerProfilesEvaluationsWithRawResponse:
@@ -108,18 +123,19 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             policy_sid: The unique string of a policy that is associated to the customer_profile resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_customer_profile_evaluation(
                 customer_profile_sid, policy_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_customer_profile_evaluation(
         self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -129,18 +145,19 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
         Args:
             customer_profile_sid: The unique string that we created to identify the customer_profile resource.
             sid: The unique string that identifies the Evaluation resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_customer_profile_evaluation(
                 customer_profile_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_customer_profile_evaluation(
         self,
@@ -158,22 +175,23 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_customer_profile_evaluation(
                 customer_profile_sid,
                 page_size=page_size,
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse:
@@ -189,7 +207,8 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             policy_sid: The unique string of a policy that is associated to the customer_profile resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -198,7 +217,7 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("PolicySid", policy_sid)]),
+            body=form_body(param[str]("PolicySid", policy_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
             error_mapper=raw_error_response,
@@ -213,7 +232,8 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
         Args:
             customer_profile_sid: The unique string that we created to identify the customer_profile resource.
             sid: The unique string that identifies the Evaluation resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -243,7 +263,8 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -274,7 +295,8 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
         Args:
             customer_profile_sid: The unique string that we created to identify the CustomerProfile resource.
             policy_sid: The unique string of a policy that is associated to the customer_profile resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -283,9 +305,9 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("PolicySid", policy_sid)]),
+            body=form_body(param[str]("PolicySid", policy_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
+            decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -298,7 +320,8 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
         Args:
             customer_profile_sid: The unique string that we created to identify the customer_profile resource.
             sid: The unique string that identifies the Evaluation resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -307,7 +330,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
+            decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -328,7 +351,8 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -342,7 +366,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCustomerProfileEvaluationResponse],
+            decoder=async_json_decoder[ListCustomerProfileEvaluationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -11,11 +11,13 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.create_new_passkeys_factor_request import (
     CreateNewPasskeysFactorRequest,
@@ -93,32 +95,35 @@ class VerifyV2NewFactor:
             metadata: Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for
                 the inclusion of device information. It must be a stringified JSON with only strings values eg. ``{"os":
                 "Android"}``. Can be up to 1024 characters in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_new_factor(
-            service_sid,
-            identity,
-            friendly_name,
-            factor_type,
-            binding_alg=binding_alg,
-            binding_public_key=binding_public_key,
-            config_app_id=config_app_id,
-            config_notification_platform=config_notification_platform,
-            config_notification_token=config_notification_token,
-            config_sdk_version=config_sdk_version,
-            binding_secret=binding_secret,
-            config_time_step=config_time_step,
-            config_skew=config_skew,
-            config_code_length=config_code_length,
-            config_alg=config_alg,
-            metadata=metadata,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_new_factor(
+                service_sid,
+                identity,
+                friendly_name,
+                factor_type,
+                binding_alg=binding_alg,
+                binding_public_key=binding_public_key,
+                config_app_id=config_app_id,
+                config_notification_platform=config_notification_platform,
+                config_notification_token=config_notification_token,
+                config_sdk_version=config_sdk_version,
+                binding_secret=binding_secret,
+                config_time_step=config_time_step,
+                config_skew=config_skew,
+                config_code_length=config_code_length,
+                config_alg=config_alg,
+                metadata=metadata,
+                request_options=request_options,
+            ),
+        )
 
     def create_new_factor_passkey(
         self,
@@ -132,16 +137,17 @@ class VerifyV2NewFactor:
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_new_factor_passkey(
-            service_sid, body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_new_factor_passkey(service_sid, body, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2NewFactorWithRawResponse:
@@ -212,14 +218,15 @@ class AsyncVerifyV2NewFactor:
             metadata: Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for
                 the inclusion of device information. It must be a stringified JSON with only strings values eg. ``{"os":
                 "Android"}``. Can be up to 1024 characters in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_new_factor(
                 service_sid,
                 identity,
@@ -238,8 +245,8 @@ class AsyncVerifyV2NewFactor:
                 config_alg=config_alg,
                 metadata=metadata,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_new_factor_passkey(
         self,
@@ -253,16 +260,17 @@ class AsyncVerifyV2NewFactor:
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_new_factor_passkey(service_sid, body, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2NewFactorWithRawResponse:
@@ -330,7 +338,8 @@ class VerifyV2NewFactorWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             metadata: Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for
                 the inclusion of device information. It must be a stringified JSON with only strings values eg. ``{"os":
                 "Android"}``. Can be up to 1024 characters in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -340,24 +349,22 @@ class VerifyV2NewFactorWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[NewFactorEnumFactorTypesOrStr]("FactorType", factor_type),
-                    param[str | None]("Binding.Alg", binding_alg),
-                    param[str | None]("Binding.PublicKey", binding_public_key),
-                    param[str | None]("Config.AppId", config_app_id),
-                    param[NewFactorEnumNotificationPlatformsOrStr | None](
-                        "Config.NotificationPlatform", config_notification_platform
-                    ),
-                    param[str | None]("Config.NotificationToken", config_notification_token),
-                    param[str | None]("Config.SdkVersion", config_sdk_version),
-                    param[str | None]("Binding.Secret", binding_secret),
-                    param[int | None]("Config.TimeStep", config_time_step),
-                    param[int | None]("Config.Skew", config_skew),
-                    param[int | None]("Config.CodeLength", config_code_length),
-                    param[NewFactorEnumTotpAlgorithmsOrStr | None]("Config.Alg", config_alg),
-                    param[Any | None]("Metadata", metadata),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[NewFactorEnumFactorTypesOrStr]("FactorType", factor_type),
+                param[str | None]("Binding.Alg", binding_alg),
+                param[str | None]("Binding.PublicKey", binding_public_key),
+                param[str | None]("Config.AppId", config_app_id),
+                param[NewFactorEnumNotificationPlatformsOrStr | None](
+                    "Config.NotificationPlatform", config_notification_platform
+                ),
+                param[str | None]("Config.NotificationToken", config_notification_token),
+                param[str | None]("Config.SdkVersion", config_sdk_version),
+                param[str | None]("Binding.Secret", binding_secret),
+                param[int | None]("Config.TimeStep", config_time_step),
+                param[int | None]("Config.Skew", config_skew),
+                param[int | None]("Config.CodeLength", config_code_length),
+                param[NewFactorEnumTotpAlgorithmsOrStr | None]("Config.Alg", config_alg),
+                param[Any | None]("Metadata", metadata),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceEntityNewFactor],
@@ -377,7 +384,8 @@ class VerifyV2NewFactorWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -455,7 +463,8 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             metadata: Custom metadata associated with the factor. This is added by the Device/SDK directly to allow for
                 the inclusion of device information. It must be a stringified JSON with only strings values eg. ``{"os":
                 "Android"}``. Can be up to 1024 characters in length.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -465,27 +474,25 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[NewFactorEnumFactorTypesOrStr]("FactorType", factor_type),
-                    param[str | None]("Binding.Alg", binding_alg),
-                    param[str | None]("Binding.PublicKey", binding_public_key),
-                    param[str | None]("Config.AppId", config_app_id),
-                    param[NewFactorEnumNotificationPlatformsOrStr | None](
-                        "Config.NotificationPlatform", config_notification_platform
-                    ),
-                    param[str | None]("Config.NotificationToken", config_notification_token),
-                    param[str | None]("Config.SdkVersion", config_sdk_version),
-                    param[str | None]("Binding.Secret", binding_secret),
-                    param[int | None]("Config.TimeStep", config_time_step),
-                    param[int | None]("Config.Skew", config_skew),
-                    param[int | None]("Config.CodeLength", config_code_length),
-                    param[NewFactorEnumTotpAlgorithmsOrStr | None]("Config.Alg", config_alg),
-                    param[Any | None]("Metadata", metadata),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[NewFactorEnumFactorTypesOrStr]("FactorType", factor_type),
+                param[str | None]("Binding.Alg", binding_alg),
+                param[str | None]("Binding.PublicKey", binding_public_key),
+                param[str | None]("Config.AppId", config_app_id),
+                param[NewFactorEnumNotificationPlatformsOrStr | None](
+                    "Config.NotificationPlatform", config_notification_platform
+                ),
+                param[str | None]("Config.NotificationToken", config_notification_token),
+                param[str | None]("Config.SdkVersion", config_sdk_version),
+                param[str | None]("Binding.Secret", binding_secret),
+                param[int | None]("Config.TimeStep", config_time_step),
+                param[int | None]("Config.Skew", config_skew),
+                param[int | None]("Config.CodeLength", config_code_length),
+                param[NewFactorEnumTotpAlgorithmsOrStr | None]("Config.Alg", config_alg),
+                param[Any | None]("Metadata", metadata),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceEntityNewFactor],
+            decoder=async_json_decoder[VerifyV2ServiceEntityNewFactor],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -502,7 +509,8 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         Args:
             service_sid: The unique SID identifier of the Service.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -513,7 +521,7 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateNewPasskeysFactorRequest | CreateNewPasskeysFactorRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2ServicesPasskeysFactorsResponse],
+            decoder=async_json_decoder[V2ServicesPasskeysFactorsResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

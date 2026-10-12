@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.tollfree_verification_enum_business_registration_authority import (
     TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr,
@@ -38,7 +41,7 @@ class MessagingV1TollfreeVerificationApi:
         business_name: str,
         business_website: str,
         notification_email: str,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None],
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None,
         use_case_summary: str,
         production_message_sample: str,
         opt_in_image_urls: list[str],
@@ -127,67 +130,71 @@ class MessagingV1TollfreeVerificationApi:
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_tollfree_verification(
-            business_name,
-            business_website,
-            notification_email,
-            use_case_categories,
-            use_case_summary,
-            production_message_sample,
-            opt_in_image_urls,
-            opt_in_type,
-            message_volume,
-            tollfree_phone_number_sid,
-            customer_profile_sid=customer_profile_sid,
-            business_street_address=business_street_address,
-            business_street_address2=business_street_address2,
-            business_city=business_city,
-            business_state_province_region=business_state_province_region,
-            business_postal_code=business_postal_code,
-            business_country=business_country,
-            additional_information=additional_information,
-            business_contact_first_name=business_contact_first_name,
-            business_contact_last_name=business_contact_last_name,
-            business_contact_email=business_contact_email,
-            business_contact_phone=business_contact_phone,
-            external_reference_id=external_reference_id,
-            business_registration_number=business_registration_number,
-            business_registration_authority=business_registration_authority,
-            business_registration_country=business_registration_country,
-            business_type=business_type,
-            business_registration_phone_number=business_registration_phone_number,
-            doing_business_as=doing_business_as,
-            opt_in_confirmation_message=opt_in_confirmation_message,
-            help_message_sample=help_message_sample,
-            privacy_policy_url=privacy_policy_url,
-            terms_and_conditions_url=terms_and_conditions_url,
-            age_gated_content=age_gated_content,
-            opt_in_keywords=opt_in_keywords,
-            vetting_provider=vetting_provider,
-            vetting_id=vetting_id,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_tollfree_verification(
+                business_name,
+                business_website,
+                notification_email,
+                use_case_categories,
+                use_case_summary,
+                production_message_sample,
+                opt_in_image_urls,
+                opt_in_type,
+                message_volume,
+                tollfree_phone_number_sid,
+                customer_profile_sid=customer_profile_sid,
+                business_street_address=business_street_address,
+                business_street_address2=business_street_address2,
+                business_city=business_city,
+                business_state_province_region=business_state_province_region,
+                business_postal_code=business_postal_code,
+                business_country=business_country,
+                additional_information=additional_information,
+                business_contact_first_name=business_contact_first_name,
+                business_contact_last_name=business_contact_last_name,
+                business_contact_email=business_contact_email,
+                business_contact_phone=business_contact_phone,
+                external_reference_id=external_reference_id,
+                business_registration_number=business_registration_number,
+                business_registration_authority=business_registration_authority,
+                business_registration_country=business_registration_country,
+                business_type=business_type,
+                business_registration_phone_number=business_registration_phone_number,
+                doing_business_as=doing_business_as,
+                opt_in_confirmation_message=opt_in_confirmation_message,
+                help_message_sample=help_message_sample,
+                privacy_policy_url=privacy_policy_url,
+                terms_and_conditions_url=terms_and_conditions_url,
+                age_gated_content=age_gated_content,
+                opt_in_keywords=opt_in_keywords,
+                vetting_provider=vetting_provider,
+                vetting_id=vetting_id,
+                request_options=request_options,
+            ),
+        )
 
     def delete_tollfree_verification(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a tollfree verification
 
         Args:
             sid: The unique string to identify Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_tollfree_verification(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_tollfree_verification(sid, request_options=request_options))
 
     def fetch_tollfree_verification(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -196,14 +203,15 @@ class MessagingV1TollfreeVerificationApi:
 
         Args:
             sid: A unique string identifying a Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_tollfree_verification(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_tollfree_verification(sid, request_options=request_options))
 
     def list_tollfree_verification(
         self,
@@ -229,24 +237,27 @@ class MessagingV1TollfreeVerificationApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             trust_product_sid: The trust product sids / tollfree bundle sids of tollfree verifications
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_tollfree_verification(
-            tollfree_phone_number_sid=tollfree_phone_number_sid,
-            status=status,
-            external_reference_id=external_reference_id,
-            include_sub_accounts=include_sub_accounts,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            trust_product_sid=trust_product_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_tollfree_verification(
+                tollfree_phone_number_sid=tollfree_phone_number_sid,
+                status=status,
+                external_reference_id=external_reference_id,
+                include_sub_accounts=include_sub_accounts,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                trust_product_sid=trust_product_sid,
+                request_options=request_options,
+            ),
+        )
 
     def update_tollfree_verification(
         self,
@@ -255,7 +266,7 @@ class MessagingV1TollfreeVerificationApi:
         business_name: str | None = None,
         business_website: str | None = None,
         notification_email: str | None = None,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None = None,
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None = None,
         use_case_summary: str | None = None,
         production_message_sample: str | None = None,
         opt_in_image_urls: list[str] | None = None,
@@ -339,52 +350,55 @@ class MessagingV1TollfreeVerificationApi:
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_tollfree_verification(
-            sid,
-            business_name=business_name,
-            business_website=business_website,
-            notification_email=notification_email,
-            use_case_categories=use_case_categories,
-            use_case_summary=use_case_summary,
-            production_message_sample=production_message_sample,
-            opt_in_image_urls=opt_in_image_urls,
-            opt_in_type=opt_in_type,
-            message_volume=message_volume,
-            business_street_address=business_street_address,
-            business_street_address2=business_street_address2,
-            business_city=business_city,
-            business_state_province_region=business_state_province_region,
-            business_postal_code=business_postal_code,
-            business_country=business_country,
-            additional_information=additional_information,
-            business_contact_first_name=business_contact_first_name,
-            business_contact_last_name=business_contact_last_name,
-            business_contact_email=business_contact_email,
-            business_contact_phone=business_contact_phone,
-            edit_reason=edit_reason,
-            business_registration_number=business_registration_number,
-            business_registration_authority=business_registration_authority,
-            business_registration_country=business_registration_country,
-            business_type=business_type,
-            business_registration_phone_number=business_registration_phone_number,
-            doing_business_as=doing_business_as,
-            opt_in_confirmation_message=opt_in_confirmation_message,
-            help_message_sample=help_message_sample,
-            privacy_policy_url=privacy_policy_url,
-            terms_and_conditions_url=terms_and_conditions_url,
-            age_gated_content=age_gated_content,
-            opt_in_keywords=opt_in_keywords,
-            vetting_provider=vetting_provider,
-            vetting_id=vetting_id,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_tollfree_verification(
+                sid,
+                business_name=business_name,
+                business_website=business_website,
+                notification_email=notification_email,
+                use_case_categories=use_case_categories,
+                use_case_summary=use_case_summary,
+                production_message_sample=production_message_sample,
+                opt_in_image_urls=opt_in_image_urls,
+                opt_in_type=opt_in_type,
+                message_volume=message_volume,
+                business_street_address=business_street_address,
+                business_street_address2=business_street_address2,
+                business_city=business_city,
+                business_state_province_region=business_state_province_region,
+                business_postal_code=business_postal_code,
+                business_country=business_country,
+                additional_information=additional_information,
+                business_contact_first_name=business_contact_first_name,
+                business_contact_last_name=business_contact_last_name,
+                business_contact_email=business_contact_email,
+                business_contact_phone=business_contact_phone,
+                edit_reason=edit_reason,
+                business_registration_number=business_registration_number,
+                business_registration_authority=business_registration_authority,
+                business_registration_country=business_registration_country,
+                business_type=business_type,
+                business_registration_phone_number=business_registration_phone_number,
+                doing_business_as=doing_business_as,
+                opt_in_confirmation_message=opt_in_confirmation_message,
+                help_message_sample=help_message_sample,
+                privacy_policy_url=privacy_policy_url,
+                terms_and_conditions_url=terms_and_conditions_url,
+                age_gated_content=age_gated_content,
+                opt_in_keywords=opt_in_keywords,
+                vetting_provider=vetting_provider,
+                vetting_id=vetting_id,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1TollfreeVerificationApiWithRawResponse:
@@ -400,7 +414,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         business_name: str,
         business_website: str,
         notification_email: str,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None],
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None,
         use_case_summary: str,
         production_message_sample: str,
         opt_in_image_urls: list[str],
@@ -489,14 +503,15 @@ class AsyncMessagingV1TollfreeVerificationApi:
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_tollfree_verification(
                 business_name,
                 business_website,
@@ -536,8 +551,8 @@ class AsyncMessagingV1TollfreeVerificationApi:
                 vetting_provider=vetting_provider,
                 vetting_id=vetting_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_tollfree_verification(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -546,16 +561,15 @@ class AsyncMessagingV1TollfreeVerificationApi:
 
         Args:
             sid: The unique string to identify Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_tollfree_verification(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_tollfree_verification(sid, request_options=request_options))
 
     async def fetch_tollfree_verification(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -564,16 +578,15 @@ class AsyncMessagingV1TollfreeVerificationApi:
 
         Args:
             sid: A unique string identifying a Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_tollfree_verification(sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_tollfree_verification(sid, request_options=request_options))
 
     async def list_tollfree_verification(
         self,
@@ -599,14 +612,15 @@ class AsyncMessagingV1TollfreeVerificationApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             trust_product_sid: The trust product sids / tollfree bundle sids of tollfree verifications
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_tollfree_verification(
                 tollfree_phone_number_sid=tollfree_phone_number_sid,
                 status=status,
@@ -617,8 +631,8 @@ class AsyncMessagingV1TollfreeVerificationApi:
                 page_token=page_token,
                 trust_product_sid=trust_product_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_tollfree_verification(
         self,
@@ -627,7 +641,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         business_name: str | None = None,
         business_website: str | None = None,
         notification_email: str | None = None,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None = None,
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None = None,
         use_case_summary: str | None = None,
         production_message_sample: str | None = None,
         opt_in_image_urls: list[str] | None = None,
@@ -711,14 +725,15 @@ class AsyncMessagingV1TollfreeVerificationApi:
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_tollfree_verification(
                 sid,
                 business_name=business_name,
@@ -757,8 +772,8 @@ class AsyncMessagingV1TollfreeVerificationApi:
                 vetting_provider=vetting_provider,
                 vetting_id=vetting_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1TollfreeVerificationApiWithRawResponse:
@@ -771,7 +786,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
         business_name: str,
         business_website: str,
         notification_email: str,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None],
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None,
         use_case_summary: str,
         production_message_sample: str,
         opt_in_image_urls: list[str],
@@ -860,7 +875,8 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -869,49 +885,47 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             url_template=self._server.default1("/v1/Tollfree/Verifications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("BusinessName", business_name),
-                    param[str]("BusinessWebsite", business_website),
-                    param[str]("NotificationEmail", notification_email),
-                    param[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None]](
-                        "UseCaseCategories", use_case_categories
-                    ),
-                    param[str]("UseCaseSummary", use_case_summary),
-                    param[str]("ProductionMessageSample", production_message_sample),
-                    param[list[str]]("OptInImageUrls", opt_in_image_urls),
-                    param[TollfreeVerificationEnumOptInTypeOrStr]("OptInType", opt_in_type),
-                    param[str]("MessageVolume", message_volume),
-                    param[str]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
-                    param[str | None]("CustomerProfileSid", customer_profile_sid),
-                    param[str | None]("BusinessStreetAddress", business_street_address),
-                    param[str | None]("BusinessStreetAddress2", business_street_address2),
-                    param[str | None]("BusinessCity", business_city),
-                    param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
-                    param[str | None]("BusinessPostalCode", business_postal_code),
-                    param[str | None]("BusinessCountry", business_country),
-                    param[str | None]("AdditionalInformation", additional_information),
-                    param[str | None]("BusinessContactFirstName", business_contact_first_name),
-                    param[str | None]("BusinessContactLastName", business_contact_last_name),
-                    param[str | None]("BusinessContactEmail", business_contact_email),
-                    param[str | None]("BusinessContactPhone", business_contact_phone),
-                    param[str | None]("ExternalReferenceId", external_reference_id),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                    param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
-                    param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
-                    param[str | None]("DoingBusinessAs", doing_business_as),
-                    param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
-                    param[str | None]("HelpMessageSample", help_message_sample),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                    param[bool | None]("AgeGatedContent", age_gated_content),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[str]("BusinessName", business_name),
+                param[str]("BusinessWebsite", business_website),
+                param[str]("NotificationEmail", notification_email),
+                param[list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None](
+                    "UseCaseCategories", use_case_categories
+                ),
+                param[str]("UseCaseSummary", use_case_summary),
+                param[str]("ProductionMessageSample", production_message_sample),
+                param[list[str]]("OptInImageUrls", opt_in_image_urls),
+                param[TollfreeVerificationEnumOptInTypeOrStr]("OptInType", opt_in_type),
+                param[str]("MessageVolume", message_volume),
+                param[str]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
+                param[str | None]("CustomerProfileSid", customer_profile_sid),
+                param[str | None]("BusinessStreetAddress", business_street_address),
+                param[str | None]("BusinessStreetAddress2", business_street_address2),
+                param[str | None]("BusinessCity", business_city),
+                param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
+                param[str | None]("BusinessPostalCode", business_postal_code),
+                param[str | None]("BusinessCountry", business_country),
+                param[str | None]("AdditionalInformation", additional_information),
+                param[str | None]("BusinessContactFirstName", business_contact_first_name),
+                param[str | None]("BusinessContactLastName", business_contact_last_name),
+                param[str | None]("BusinessContactEmail", business_contact_email),
+                param[str | None]("BusinessContactPhone", business_contact_phone),
+                param[str | None]("ExternalReferenceId", external_reference_id),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessRegistrationCountry", business_registration_country),
+                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
+                param[str | None]("DoingBusinessAs", doing_business_as),
+                param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
+                param[str | None]("HelpMessageSample", help_message_sample),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
+                param[bool | None]("AgeGatedContent", age_gated_content),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1TollfreeVerification],
@@ -926,7 +940,8 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
 
         Args:
             sid: The unique string to identify Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -948,7 +963,8 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
 
         Args:
             sid: A unique string identifying a Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -986,7 +1002,8 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             trust_product_sid: The trust product sids / tollfree bundle sids of tollfree verifications
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1016,7 +1033,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
         business_name: str | None = None,
         business_website: str | None = None,
         notification_email: str | None = None,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None = None,
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None = None,
         use_case_summary: str | None = None,
         production_message_sample: str | None = None,
         opt_in_image_urls: list[str] | None = None,
@@ -1100,7 +1117,8 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1110,47 +1128,45 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("BusinessName", business_name),
-                    param[str | None]("BusinessWebsite", business_website),
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None](
-                        "UseCaseCategories", use_case_categories
-                    ),
-                    param[str | None]("UseCaseSummary", use_case_summary),
-                    param[str | None]("ProductionMessageSample", production_message_sample),
-                    param[list[str] | None]("OptInImageUrls", opt_in_image_urls),
-                    param[TollfreeVerificationEnumOptInTypeOrStr | None]("OptInType", opt_in_type),
-                    param[str | None]("MessageVolume", message_volume),
-                    param[str | None]("BusinessStreetAddress", business_street_address),
-                    param[str | None]("BusinessStreetAddress2", business_street_address2),
-                    param[str | None]("BusinessCity", business_city),
-                    param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
-                    param[str | None]("BusinessPostalCode", business_postal_code),
-                    param[str | None]("BusinessCountry", business_country),
-                    param[str | None]("AdditionalInformation", additional_information),
-                    param[str | None]("BusinessContactFirstName", business_contact_first_name),
-                    param[str | None]("BusinessContactLastName", business_contact_last_name),
-                    param[str | None]("BusinessContactEmail", business_contact_email),
-                    param[str | None]("BusinessContactPhone", business_contact_phone),
-                    param[str | None]("EditReason", edit_reason),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                    param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
-                    param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
-                    param[str | None]("DoingBusinessAs", doing_business_as),
-                    param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
-                    param[str | None]("HelpMessageSample", help_message_sample),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                    param[bool | None]("AgeGatedContent", age_gated_content),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[str | None]("BusinessName", business_name),
+                param[str | None]("BusinessWebsite", business_website),
+                param[str | None]("NotificationEmail", notification_email),
+                param[list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None](
+                    "UseCaseCategories", use_case_categories
+                ),
+                param[str | None]("UseCaseSummary", use_case_summary),
+                param[str | None]("ProductionMessageSample", production_message_sample),
+                param[list[str] | None]("OptInImageUrls", opt_in_image_urls),
+                param[TollfreeVerificationEnumOptInTypeOrStr | None]("OptInType", opt_in_type),
+                param[str | None]("MessageVolume", message_volume),
+                param[str | None]("BusinessStreetAddress", business_street_address),
+                param[str | None]("BusinessStreetAddress2", business_street_address2),
+                param[str | None]("BusinessCity", business_city),
+                param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
+                param[str | None]("BusinessPostalCode", business_postal_code),
+                param[str | None]("BusinessCountry", business_country),
+                param[str | None]("AdditionalInformation", additional_information),
+                param[str | None]("BusinessContactFirstName", business_contact_first_name),
+                param[str | None]("BusinessContactLastName", business_contact_last_name),
+                param[str | None]("BusinessContactEmail", business_contact_email),
+                param[str | None]("BusinessContactPhone", business_contact_phone),
+                param[str | None]("EditReason", edit_reason),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessRegistrationCountry", business_registration_country),
+                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
+                param[str | None]("DoingBusinessAs", doing_business_as),
+                param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
+                param[str | None]("HelpMessageSample", help_message_sample),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
+                param[bool | None]("AgeGatedContent", age_gated_content),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1TollfreeVerification],
@@ -1167,7 +1183,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         business_name: str,
         business_website: str,
         notification_email: str,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None],
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None,
         use_case_summary: str,
         production_message_sample: str,
         opt_in_image_urls: list[str],
@@ -1256,7 +1272,8 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1265,52 +1282,50 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             url_template=self._server.default1("/v1/Tollfree/Verifications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("BusinessName", business_name),
-                    param[str]("BusinessWebsite", business_website),
-                    param[str]("NotificationEmail", notification_email),
-                    param[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None]](
-                        "UseCaseCategories", use_case_categories
-                    ),
-                    param[str]("UseCaseSummary", use_case_summary),
-                    param[str]("ProductionMessageSample", production_message_sample),
-                    param[list[str]]("OptInImageUrls", opt_in_image_urls),
-                    param[TollfreeVerificationEnumOptInTypeOrStr]("OptInType", opt_in_type),
-                    param[str]("MessageVolume", message_volume),
-                    param[str]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
-                    param[str | None]("CustomerProfileSid", customer_profile_sid),
-                    param[str | None]("BusinessStreetAddress", business_street_address),
-                    param[str | None]("BusinessStreetAddress2", business_street_address2),
-                    param[str | None]("BusinessCity", business_city),
-                    param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
-                    param[str | None]("BusinessPostalCode", business_postal_code),
-                    param[str | None]("BusinessCountry", business_country),
-                    param[str | None]("AdditionalInformation", additional_information),
-                    param[str | None]("BusinessContactFirstName", business_contact_first_name),
-                    param[str | None]("BusinessContactLastName", business_contact_last_name),
-                    param[str | None]("BusinessContactEmail", business_contact_email),
-                    param[str | None]("BusinessContactPhone", business_contact_phone),
-                    param[str | None]("ExternalReferenceId", external_reference_id),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                    param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
-                    param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
-                    param[str | None]("DoingBusinessAs", doing_business_as),
-                    param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
-                    param[str | None]("HelpMessageSample", help_message_sample),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                    param[bool | None]("AgeGatedContent", age_gated_content),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[str]("BusinessName", business_name),
+                param[str]("BusinessWebsite", business_website),
+                param[str]("NotificationEmail", notification_email),
+                param[list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None](
+                    "UseCaseCategories", use_case_categories
+                ),
+                param[str]("UseCaseSummary", use_case_summary),
+                param[str]("ProductionMessageSample", production_message_sample),
+                param[list[str]]("OptInImageUrls", opt_in_image_urls),
+                param[TollfreeVerificationEnumOptInTypeOrStr]("OptInType", opt_in_type),
+                param[str]("MessageVolume", message_volume),
+                param[str]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
+                param[str | None]("CustomerProfileSid", customer_profile_sid),
+                param[str | None]("BusinessStreetAddress", business_street_address),
+                param[str | None]("BusinessStreetAddress2", business_street_address2),
+                param[str | None]("BusinessCity", business_city),
+                param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
+                param[str | None]("BusinessPostalCode", business_postal_code),
+                param[str | None]("BusinessCountry", business_country),
+                param[str | None]("AdditionalInformation", additional_information),
+                param[str | None]("BusinessContactFirstName", business_contact_first_name),
+                param[str | None]("BusinessContactLastName", business_contact_last_name),
+                param[str | None]("BusinessContactEmail", business_contact_email),
+                param[str | None]("BusinessContactPhone", business_contact_phone),
+                param[str | None]("ExternalReferenceId", external_reference_id),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessRegistrationCountry", business_registration_country),
+                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
+                param[str | None]("DoingBusinessAs", doing_business_as),
+                param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
+                param[str | None]("HelpMessageSample", help_message_sample),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
+                param[bool | None]("AgeGatedContent", age_gated_content),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1TollfreeVerification],
+            decoder=async_json_decoder[MessagingV1TollfreeVerification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1322,7 +1337,8 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
 
         Args:
             sid: The unique string to identify Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1332,7 +1348,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1344,7 +1360,8 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
 
         Args:
             sid: A unique string identifying a Tollfree Verification.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1353,7 +1370,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1TollfreeVerification],
+            decoder=async_json_decoder[MessagingV1TollfreeVerification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1382,7 +1399,8 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             trust_product_sid: The trust product sids / tollfree bundle sids of tollfree verifications
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1400,7 +1418,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
                 param[list[str] | None]("TrustProductSid", trust_product_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTollfreeVerificationResponse],
+            decoder=async_json_decoder[ListTollfreeVerificationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1412,7 +1430,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         business_name: str | None = None,
         business_website: str | None = None,
         notification_email: str | None = None,
-        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None = None,
+        use_case_categories: list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None = None,
         use_case_summary: str | None = None,
         production_message_sample: str | None = None,
         opt_in_image_urls: list[str] | None = None,
@@ -1496,7 +1514,8 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             opt_in_keywords: List of keywords that users can text in to opt in to receive messages.
             vetting_provider: The third-party political vetting provider.
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1506,50 +1525,48 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("BusinessName", business_name),
-                    param[str | None]("BusinessWebsite", business_website),
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[list[TollfreeVerificationEnumUseCaseCategoryOrStr | None] | None](
-                        "UseCaseCategories", use_case_categories
-                    ),
-                    param[str | None]("UseCaseSummary", use_case_summary),
-                    param[str | None]("ProductionMessageSample", production_message_sample),
-                    param[list[str] | None]("OptInImageUrls", opt_in_image_urls),
-                    param[TollfreeVerificationEnumOptInTypeOrStr | None]("OptInType", opt_in_type),
-                    param[str | None]("MessageVolume", message_volume),
-                    param[str | None]("BusinessStreetAddress", business_street_address),
-                    param[str | None]("BusinessStreetAddress2", business_street_address2),
-                    param[str | None]("BusinessCity", business_city),
-                    param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
-                    param[str | None]("BusinessPostalCode", business_postal_code),
-                    param[str | None]("BusinessCountry", business_country),
-                    param[str | None]("AdditionalInformation", additional_information),
-                    param[str | None]("BusinessContactFirstName", business_contact_first_name),
-                    param[str | None]("BusinessContactLastName", business_contact_last_name),
-                    param[str | None]("BusinessContactEmail", business_contact_email),
-                    param[str | None]("BusinessContactPhone", business_contact_phone),
-                    param[str | None]("EditReason", edit_reason),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                    param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
-                    param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
-                    param[str | None]("DoingBusinessAs", doing_business_as),
-                    param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
-                    param[str | None]("HelpMessageSample", help_message_sample),
-                    param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
-                    param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
-                    param[bool | None]("AgeGatedContent", age_gated_content),
-                    param[list[str] | None]("OptInKeywords", opt_in_keywords),
-                    param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[str | None]("BusinessName", business_name),
+                param[str | None]("BusinessWebsite", business_website),
+                param[str | None]("NotificationEmail", notification_email),
+                param[list[TollfreeVerificationEnumUseCaseCategoryOrStr] | None](
+                    "UseCaseCategories", use_case_categories
+                ),
+                param[str | None]("UseCaseSummary", use_case_summary),
+                param[str | None]("ProductionMessageSample", production_message_sample),
+                param[list[str] | None]("OptInImageUrls", opt_in_image_urls),
+                param[TollfreeVerificationEnumOptInTypeOrStr | None]("OptInType", opt_in_type),
+                param[str | None]("MessageVolume", message_volume),
+                param[str | None]("BusinessStreetAddress", business_street_address),
+                param[str | None]("BusinessStreetAddress2", business_street_address2),
+                param[str | None]("BusinessCity", business_city),
+                param[str | None]("BusinessStateProvinceRegion", business_state_province_region),
+                param[str | None]("BusinessPostalCode", business_postal_code),
+                param[str | None]("BusinessCountry", business_country),
+                param[str | None]("AdditionalInformation", additional_information),
+                param[str | None]("BusinessContactFirstName", business_contact_first_name),
+                param[str | None]("BusinessContactLastName", business_contact_last_name),
+                param[str | None]("BusinessContactEmail", business_contact_email),
+                param[str | None]("BusinessContactPhone", business_contact_phone),
+                param[str | None]("EditReason", edit_reason),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[TollfreeVerificationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessRegistrationCountry", business_registration_country),
+                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[str | None]("BusinessRegistrationPhoneNumber", business_registration_phone_number),
+                param[str | None]("DoingBusinessAs", doing_business_as),
+                param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
+                param[str | None]("HelpMessageSample", help_message_sample),
+                param[str | None]("PrivacyPolicyUrl", privacy_policy_url),
+                param[str | None]("TermsAndConditionsUrl", terms_and_conditions_url),
+                param[bool | None]("AgeGatedContent", age_gated_content),
+                param[list[str] | None]("OptInKeywords", opt_in_keywords),
+                param[TollfreeVerificationEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1TollfreeVerification],
+            decoder=async_json_decoder[MessagingV1TollfreeVerification],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

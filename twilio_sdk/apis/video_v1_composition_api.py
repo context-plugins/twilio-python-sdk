@@ -12,11 +12,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.composition_enum_format import CompositionEnumFormatOrStr
@@ -38,7 +41,7 @@ class VideoV1CompositionApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionEnumFormatOrStr | None = None,
+        format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -71,7 +74,7 @@ class VideoV1CompositionApi:
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the composition's media files as specified in the POST request that created
+            format_: The container format of the composition's media files as specified in the POST request that created
                 the Composition resource. See `POST Parameters
                 <https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters>`__ for more
                 information.
@@ -85,53 +88,58 @@ class VideoV1CompositionApi:
                 joins for a while as well as if all the Participants leave the room and join later, because those gaps
                 will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_composition(
-            room_sid,
-            video_layout=video_layout,
-            audio_sources=audio_sources,
-            audio_sources_excluded=audio_sources_excluded,
-            resolution=resolution,
-            format=format,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            trim=trim,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_composition(
+                room_sid,
+                video_layout=video_layout,
+                audio_sources=audio_sources,
+                audio_sources_excluded=audio_sources_excluded,
+                resolution=resolution,
+                format_=format_,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                trim=trim,
+                request_options=request_options,
+            ),
+        )
 
     def delete_composition(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a Recording Composition resource identified by a Composition SID.
 
         Args:
             sid: The SID of the Composition resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_composition(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_composition(sid, request_options=request_options))
 
     def fetch_composition(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VideoV1Composition:
         """Returns a single Composition resource identified by a Composition SID.
 
         Args:
             sid: The SID of the Composition resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_composition(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_composition(sid, request_options=request_options))
 
     def list_composition(
         self,
@@ -157,23 +165,26 @@ class VideoV1CompositionApi:
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_composition(
-            status=status,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            room_sid=room_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_composition(
+                status=status,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                room_sid=room_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1CompositionApiWithRawResponse:
@@ -192,7 +203,7 @@ class AsyncVideoV1CompositionApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionEnumFormatOrStr | None = None,
+        format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -225,7 +236,7 @@ class AsyncVideoV1CompositionApi:
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the composition's media files as specified in the POST request that created
+            format_: The container format of the composition's media files as specified in the POST request that created
                 the Composition resource. See `POST Parameters
                 <https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters>`__ for more
                 information.
@@ -239,41 +250,43 @@ class AsyncVideoV1CompositionApi:
                 joins for a while as well as if all the Participants leave the room and join later, because those gaps
                 will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_composition(
                 room_sid,
                 video_layout=video_layout,
                 audio_sources=audio_sources,
                 audio_sources_excluded=audio_sources_excluded,
                 resolution=resolution,
-                format=format,
+                format_=format_,
                 status_callback=status_callback,
                 status_callback_method=status_callback_method,
                 trim=trim,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_composition(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a Recording Composition resource identified by a Composition SID.
 
         Args:
             sid: The SID of the Composition resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_composition(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_composition(sid, request_options=request_options))
 
     async def fetch_composition(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -282,14 +295,15 @@ class AsyncVideoV1CompositionApi:
 
         Args:
             sid: The SID of the Composition resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_composition(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_composition(sid, request_options=request_options))
 
     async def list_composition(
         self,
@@ -315,14 +329,15 @@ class AsyncVideoV1CompositionApi:
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_composition(
                 status=status,
                 date_created_after=date_created_after,
@@ -332,8 +347,8 @@ class AsyncVideoV1CompositionApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1CompositionApiWithRawResponse:
@@ -349,7 +364,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionEnumFormatOrStr | None = None,
+        format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -382,7 +397,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the composition's media files as specified in the POST request that created
+            format_: The container format of the composition's media files as specified in the POST request that created
                 the Composition resource. See `POST Parameters
                 <https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters>`__ for more
                 information.
@@ -396,7 +411,8 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
                 joins for a while as well as if all the Participants leave the room and join later, because those gaps
                 will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -405,17 +421,15 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             url_template=self._server.default6("/v1/Compositions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("RoomSid", room_sid),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[str | None]("Resolution", resolution),
-                    param[CompositionEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("Trim", trim),
-                ],
+                param[str]("RoomSid", room_sid),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[str | None]("Resolution", resolution),
+                param[CompositionEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Composition],
@@ -430,7 +444,8 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
         Args:
             sid: The SID of the Composition resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -452,7 +467,8 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
         Args:
             sid: The SID of the Composition resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -490,7 +506,8 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -522,7 +539,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionEnumFormatOrStr | None = None,
+        format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -555,7 +572,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the composition's media files as specified in the POST request that created
+            format_: The container format of the composition's media files as specified in the POST request that created
                 the Composition resource. See `POST Parameters
                 <https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters>`__ for more
                 information.
@@ -569,7 +586,8 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 joins for a while as well as if all the Participants leave the room and join later, because those gaps
                 will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -578,20 +596,18 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Compositions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("RoomSid", room_sid),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[str | None]("Resolution", resolution),
-                    param[CompositionEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("Trim", trim),
-                ],
+                param[str]("RoomSid", room_sid),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[str | None]("Resolution", resolution),
+                param[CompositionEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Composition],
+            decoder=async_json_decoder[VideoV1Composition],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -603,7 +619,8 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
 
         Args:
             sid: The SID of the Composition resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -613,7 +630,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -625,7 +642,8 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
 
         Args:
             sid: The SID of the Composition resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -634,7 +652,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default6("/v1/Compositions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1Composition],
+            decoder=async_json_decoder[VideoV1Composition],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -663,7 +681,8 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -680,7 +699,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCompositionResponse],
+            decoder=async_json_decoder[ListCompositionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

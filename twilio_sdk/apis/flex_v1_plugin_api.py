@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_plugin import FlexV1Plugin
 from ..models.list_plugin_response import ListPluginResponse
@@ -41,20 +43,23 @@ class FlexV1PluginApi:
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you create to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_plugin(
-            unique_name,
-            flex_metadata=flex_metadata,
-            friendly_name=friendly_name,
-            description=description,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_plugin(
+                unique_name,
+                flex_metadata=flex_metadata,
+                friendly_name=friendly_name,
+                description=description,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_plugin(
         self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -64,16 +69,17 @@ class FlexV1PluginApi:
         Args:
             sid: The SID of the Flex Plugin resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_plugin(
-            sid, flex_metadata=flex_metadata, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_plugin(sid, flex_metadata=flex_metadata, request_options=request_options)
+        )
 
     def list_plugin(
         self,
@@ -91,20 +97,23 @@ class FlexV1PluginApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_plugin(
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            flex_metadata=flex_metadata,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_plugin(
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                flex_metadata=flex_metadata,
+                request_options=request_options,
+            ),
+        )
 
     def update_plugin(
         self,
@@ -123,20 +132,23 @@ class FlexV1PluginApi:
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you update to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_plugin(
-            sid,
-            flex_metadata=flex_metadata,
-            friendly_name=friendly_name,
-            description=description,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_plugin(
+                sid,
+                flex_metadata=flex_metadata,
+                friendly_name=friendly_name,
+                description=description,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1PluginApiWithRawResponse:
@@ -164,22 +176,23 @@ class AsyncFlexV1PluginApi:
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you create to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_plugin(
                 unique_name,
                 flex_metadata=flex_metadata,
                 friendly_name=friendly_name,
                 description=description,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_plugin(
         self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -189,18 +202,19 @@ class AsyncFlexV1PluginApi:
         Args:
             sid: The SID of the Flex Plugin resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_plugin(
                 sid, flex_metadata=flex_metadata, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_plugin(
         self,
@@ -218,22 +232,23 @@ class AsyncFlexV1PluginApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_plugin(
                 page_size=page_size,
                 page=page,
                 page_token=page_token,
                 flex_metadata=flex_metadata,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_plugin(
         self,
@@ -252,22 +267,23 @@ class AsyncFlexV1PluginApi:
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you update to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_plugin(
                 sid,
                 flex_metadata=flex_metadata,
                 friendly_name=friendly_name,
                 description=description,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1PluginApiWithRawResponse:
@@ -292,7 +308,8 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you create to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -301,11 +318,9 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             url_template=self._server.default13("/v1/PluginService/Plugins"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("UniqueName", unique_name),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Description", description),
-                ],
+                param[str]("UniqueName", unique_name),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Description", description),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Plugin],
@@ -321,7 +336,8 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         Args:
             sid: The SID of the Flex Plugin resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -352,7 +368,8 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -388,7 +405,8 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you update to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -398,7 +416,7 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("FriendlyName", friendly_name), param[str | None]("Description", description)]
+                param[str | None]("FriendlyName", friendly_name), param[str | None]("Description", description)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Plugin],
@@ -425,7 +443,8 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you create to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -434,14 +453,12 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default13("/v1/PluginService/Plugins"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("UniqueName", unique_name),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Description", description),
-                ],
+                param[str]("UniqueName", unique_name),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Description", description),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Plugin],
+            decoder=async_json_decoder[FlexV1Plugin],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -454,7 +471,8 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         Args:
             sid: The SID of the Flex Plugin resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -464,7 +482,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Plugin],
+            decoder=async_json_decoder[FlexV1Plugin],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -485,7 +503,8 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -499,7 +518,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             ],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListPluginResponse],
+            decoder=async_json_decoder[ListPluginResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -521,7 +540,8 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             friendly_name: The Flex Plugin's friendly name.
             description: A descriptive string that you update to describe the plugin resource. It can be up to 500
                 characters long
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -531,10 +551,10 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("FriendlyName", friendly_name), param[str | None]("Description", description)]
+                param[str | None]("FriendlyName", friendly_name), param[str | None]("Description", description)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1Plugin],
+            decoder=async_json_decoder[FlexV1Plugin],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -34,4 +34,4 @@ class BrandedCallingDict(TypedDict):
     answer_rate: NotRequired[float]
     human_answer_rate: NotRequired[float]
     engagement_rate: NotRequired[float]
-    by_use_case: NotRequired[list[BrandedUseCaseDetail | BrandedUseCaseDetailDict]]
+    by_use_case: NotRequired[list[BrandedUseCaseDetailDict]]

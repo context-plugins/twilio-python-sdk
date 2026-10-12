@@ -13,5 +13,5 @@ class ListInsightsQuestionnairesResponse(SdkBaseModel):
 
 
 class ListInsightsQuestionnairesResponseDict(TypedDict):
-    questionnaires: NotRequired[list[FlexV1InsightsQuestionnaires | FlexV1InsightsQuestionnairesDict]]
-    meta: NotRequired[Meta | MetaDict]
+    questionnaires: NotRequired[list[FlexV1InsightsQuestionnairesDict]]
+    meta: NotRequired[MetaDict]

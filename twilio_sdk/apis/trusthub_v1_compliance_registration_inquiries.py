@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.compliance_registration_enum_business_identity_type import (
     ComplianceRegistrationEnumBusinessIdentityTypeOrStr,
@@ -119,55 +121,58 @@ class TrusthubV1ComplianceRegistrationInquiries:
             isv_registering_for_self_or_tenant: Indicates if the isv registering for self or tenant.
             status_callback_url: The url we call to inform you of bundle changes.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_compliance_registration(
-            end_user_type,
-            phone_number_type,
-            business_identity_type=business_identity_type,
-            business_registration_authority=business_registration_authority,
-            business_legal_name=business_legal_name,
-            notification_email=notification_email,
-            accepted_notification_receipt=accepted_notification_receipt,
-            business_registration_number=business_registration_number,
-            business_website_url=business_website_url,
-            friendly_name=friendly_name,
-            authorized_representative1_first_name=authorized_representative1_first_name,
-            authorized_representative1_last_name=authorized_representative1_last_name,
-            authorized_representative1_phone=authorized_representative1_phone,
-            authorized_representative1_email=authorized_representative1_email,
-            authorized_representative1_date_of_birth=authorized_representative1_date_of_birth,
-            address_street=address_street,
-            address_street_secondary=address_street_secondary,
-            address_city=address_city,
-            address_subdivision=address_subdivision,
-            address_postal_code=address_postal_code,
-            address_country_code=address_country_code,
-            emergency_address_street=emergency_address_street,
-            emergency_address_street_secondary=emergency_address_street_secondary,
-            emergency_address_city=emergency_address_city,
-            emergency_address_subdivision=emergency_address_subdivision,
-            emergency_address_postal_code=emergency_address_postal_code,
-            emergency_address_country_code=emergency_address_country_code,
-            use_address_as_emergency_address=use_address_as_emergency_address,
-            file_name=file_name,
-            file=file,
-            first_name=first_name,
-            last_name=last_name,
-            date_of_birth=date_of_birth,
-            individual_email=individual_email,
-            individual_phone=individual_phone,
-            is_isv_embed=is_isv_embed,
-            isv_registering_for_self_or_tenant=isv_registering_for_self_or_tenant,
-            status_callback_url=status_callback_url,
-            theme_set_id=theme_set_id,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_compliance_registration(
+                end_user_type,
+                phone_number_type,
+                business_identity_type=business_identity_type,
+                business_registration_authority=business_registration_authority,
+                business_legal_name=business_legal_name,
+                notification_email=notification_email,
+                accepted_notification_receipt=accepted_notification_receipt,
+                business_registration_number=business_registration_number,
+                business_website_url=business_website_url,
+                friendly_name=friendly_name,
+                authorized_representative1_first_name=authorized_representative1_first_name,
+                authorized_representative1_last_name=authorized_representative1_last_name,
+                authorized_representative1_phone=authorized_representative1_phone,
+                authorized_representative1_email=authorized_representative1_email,
+                authorized_representative1_date_of_birth=authorized_representative1_date_of_birth,
+                address_street=address_street,
+                address_street_secondary=address_street_secondary,
+                address_city=address_city,
+                address_subdivision=address_subdivision,
+                address_postal_code=address_postal_code,
+                address_country_code=address_country_code,
+                emergency_address_street=emergency_address_street,
+                emergency_address_street_secondary=emergency_address_street_secondary,
+                emergency_address_city=emergency_address_city,
+                emergency_address_subdivision=emergency_address_subdivision,
+                emergency_address_postal_code=emergency_address_postal_code,
+                emergency_address_country_code=emergency_address_country_code,
+                use_address_as_emergency_address=use_address_as_emergency_address,
+                file_name=file_name,
+                file=file,
+                first_name=first_name,
+                last_name=last_name,
+                date_of_birth=date_of_birth,
+                individual_email=individual_email,
+                individual_phone=individual_phone,
+                is_isv_embed=is_isv_embed,
+                isv_registering_for_self_or_tenant=isv_registering_for_self_or_tenant,
+                status_callback_url=status_callback_url,
+                theme_set_id=theme_set_id,
+                request_options=request_options,
+            ),
+        )
 
     def update_compliance_registration(
         self,
@@ -186,16 +191,19 @@ class TrusthubV1ComplianceRegistrationInquiries:
                 call.
             is_isv_embed: Indicates if the inquiry is being started from an ISV embedded component.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_compliance_registration(
-            registration_id, is_isv_embed=is_isv_embed, theme_set_id=theme_set_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_compliance_registration(
+                registration_id, is_isv_embed=is_isv_embed, theme_set_id=theme_set_id, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1ComplianceRegistrationInquiriesWithRawResponse:
@@ -294,14 +302,15 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
             isv_registering_for_self_or_tenant: Indicates if the isv registering for self or tenant.
             status_callback_url: The url we call to inform you of bundle changes.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_compliance_registration(
                 end_user_type,
                 phone_number_type,
@@ -343,8 +352,8 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
                 status_callback_url=status_callback_url,
                 theme_set_id=theme_set_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_compliance_registration(
         self,
@@ -363,18 +372,19 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
                 call.
             is_isv_embed: Indicates if the inquiry is being started from an ISV embedded component.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_compliance_registration(
                 registration_id, is_isv_embed=is_isv_embed, theme_set_id=theme_set_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse:
@@ -470,7 +480,8 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
             isv_registering_for_self_or_tenant: Indicates if the isv registering for self or tenant.
             status_callback_url: The url we call to inform you of bundle changes.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -481,51 +492,49 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
             ),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[CustomerTypeOrStr]("EndUserType", end_user_type),
-                    param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
-                    param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
-                        "BusinessIdentityType", business_identity_type
-                    ),
-                    param[ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessLegalName", business_legal_name),
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[bool | None]("AcceptedNotificationReceipt", accepted_notification_receipt),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[str | None]("BusinessWebsiteUrl", business_website_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("AuthorizedRepresentative1FirstName", authorized_representative1_first_name),
-                    param[str | None]("AuthorizedRepresentative1LastName", authorized_representative1_last_name),
-                    param[str | None]("AuthorizedRepresentative1Phone", authorized_representative1_phone),
-                    param[str | None]("AuthorizedRepresentative1Email", authorized_representative1_email),
-                    param[str | None]("AuthorizedRepresentative1DateOfBirth", authorized_representative1_date_of_birth),
-                    param[str | None]("AddressStreet", address_street),
-                    param[str | None]("AddressStreetSecondary", address_street_secondary),
-                    param[str | None]("AddressCity", address_city),
-                    param[str | None]("AddressSubdivision", address_subdivision),
-                    param[str | None]("AddressPostalCode", address_postal_code),
-                    param[str | None]("AddressCountryCode", address_country_code),
-                    param[str | None]("EmergencyAddressStreet", emergency_address_street),
-                    param[str | None]("EmergencyAddressStreetSecondary", emergency_address_street_secondary),
-                    param[str | None]("EmergencyAddressCity", emergency_address_city),
-                    param[str | None]("EmergencyAddressSubdivision", emergency_address_subdivision),
-                    param[str | None]("EmergencyAddressPostalCode", emergency_address_postal_code),
-                    param[str | None]("EmergencyAddressCountryCode", emergency_address_country_code),
-                    param[bool | None]("UseAddressAsEmergencyAddress", use_address_as_emergency_address),
-                    param[str | None]("FileName", file_name),
-                    param[str | None]("File", file),
-                    param[str | None]("FirstName", first_name),
-                    param[str | None]("LastName", last_name),
-                    param[str | None]("DateOfBirth", date_of_birth),
-                    param[str | None]("IndividualEmail", individual_email),
-                    param[str | None]("IndividualPhone", individual_phone),
-                    param[bool | None]("IsIsvEmbed", is_isv_embed),
-                    param[str | None]("IsvRegisteringForSelfOrTenant", isv_registering_for_self_or_tenant),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[str | None]("ThemeSetId", theme_set_id),
-                ],
+                param[CustomerTypeOrStr]("EndUserType", end_user_type),
+                param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
+                param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
+                    "BusinessIdentityType", business_identity_type
+                ),
+                param[ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessLegalName", business_legal_name),
+                param[str | None]("NotificationEmail", notification_email),
+                param[bool | None]("AcceptedNotificationReceipt", accepted_notification_receipt),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[str | None]("BusinessWebsiteUrl", business_website_url),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("AuthorizedRepresentative1FirstName", authorized_representative1_first_name),
+                param[str | None]("AuthorizedRepresentative1LastName", authorized_representative1_last_name),
+                param[str | None]("AuthorizedRepresentative1Phone", authorized_representative1_phone),
+                param[str | None]("AuthorizedRepresentative1Email", authorized_representative1_email),
+                param[str | None]("AuthorizedRepresentative1DateOfBirth", authorized_representative1_date_of_birth),
+                param[str | None]("AddressStreet", address_street),
+                param[str | None]("AddressStreetSecondary", address_street_secondary),
+                param[str | None]("AddressCity", address_city),
+                param[str | None]("AddressSubdivision", address_subdivision),
+                param[str | None]("AddressPostalCode", address_postal_code),
+                param[str | None]("AddressCountryCode", address_country_code),
+                param[str | None]("EmergencyAddressStreet", emergency_address_street),
+                param[str | None]("EmergencyAddressStreetSecondary", emergency_address_street_secondary),
+                param[str | None]("EmergencyAddressCity", emergency_address_city),
+                param[str | None]("EmergencyAddressSubdivision", emergency_address_subdivision),
+                param[str | None]("EmergencyAddressPostalCode", emergency_address_postal_code),
+                param[str | None]("EmergencyAddressCountryCode", emergency_address_country_code),
+                param[bool | None]("UseAddressAsEmergencyAddress", use_address_as_emergency_address),
+                param[str | None]("FileName", file_name),
+                param[str | None]("File", file),
+                param[str | None]("FirstName", first_name),
+                param[str | None]("LastName", last_name),
+                param[str | None]("DateOfBirth", date_of_birth),
+                param[str | None]("IndividualEmail", individual_email),
+                param[str | None]("IndividualPhone", individual_phone),
+                param[bool | None]("IsIsvEmbed", is_isv_embed),
+                param[str | None]("IsvRegisteringForSelfOrTenant", isv_registering_for_self_or_tenant),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[str | None]("ThemeSetId", theme_set_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1ComplianceRegistration],
@@ -550,7 +559,8 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
                 call.
             is_isv_embed: Indicates if the inquiry is being started from an ISV embedded component.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -562,7 +572,7 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
             path_params=[param[str]("RegistrationId", registration_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[bool | None]("IsIsvEmbed", is_isv_embed), param[str | None]("ThemeSetId", theme_set_id)]
+                param[bool | None]("IsIsvEmbed", is_isv_embed), param[str | None]("ThemeSetId", theme_set_id)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1ComplianceRegistration],
@@ -662,7 +672,8 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
             isv_registering_for_self_or_tenant: Indicates if the isv registering for self or tenant.
             status_callback_url: The url we call to inform you of bundle changes.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -673,54 +684,52 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
             ),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[CustomerTypeOrStr]("EndUserType", end_user_type),
-                    param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
-                    param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
-                        "BusinessIdentityType", business_identity_type
-                    ),
-                    param[ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None](
-                        "BusinessRegistrationAuthority", business_registration_authority
-                    ),
-                    param[str | None]("BusinessLegalName", business_legal_name),
-                    param[str | None]("NotificationEmail", notification_email),
-                    param[bool | None]("AcceptedNotificationReceipt", accepted_notification_receipt),
-                    param[str | None]("BusinessRegistrationNumber", business_registration_number),
-                    param[str | None]("BusinessWebsiteUrl", business_website_url),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("AuthorizedRepresentative1FirstName", authorized_representative1_first_name),
-                    param[str | None]("AuthorizedRepresentative1LastName", authorized_representative1_last_name),
-                    param[str | None]("AuthorizedRepresentative1Phone", authorized_representative1_phone),
-                    param[str | None]("AuthorizedRepresentative1Email", authorized_representative1_email),
-                    param[str | None]("AuthorizedRepresentative1DateOfBirth", authorized_representative1_date_of_birth),
-                    param[str | None]("AddressStreet", address_street),
-                    param[str | None]("AddressStreetSecondary", address_street_secondary),
-                    param[str | None]("AddressCity", address_city),
-                    param[str | None]("AddressSubdivision", address_subdivision),
-                    param[str | None]("AddressPostalCode", address_postal_code),
-                    param[str | None]("AddressCountryCode", address_country_code),
-                    param[str | None]("EmergencyAddressStreet", emergency_address_street),
-                    param[str | None]("EmergencyAddressStreetSecondary", emergency_address_street_secondary),
-                    param[str | None]("EmergencyAddressCity", emergency_address_city),
-                    param[str | None]("EmergencyAddressSubdivision", emergency_address_subdivision),
-                    param[str | None]("EmergencyAddressPostalCode", emergency_address_postal_code),
-                    param[str | None]("EmergencyAddressCountryCode", emergency_address_country_code),
-                    param[bool | None]("UseAddressAsEmergencyAddress", use_address_as_emergency_address),
-                    param[str | None]("FileName", file_name),
-                    param[str | None]("File", file),
-                    param[str | None]("FirstName", first_name),
-                    param[str | None]("LastName", last_name),
-                    param[str | None]("DateOfBirth", date_of_birth),
-                    param[str | None]("IndividualEmail", individual_email),
-                    param[str | None]("IndividualPhone", individual_phone),
-                    param[bool | None]("IsIsvEmbed", is_isv_embed),
-                    param[str | None]("IsvRegisteringForSelfOrTenant", isv_registering_for_self_or_tenant),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[str | None]("ThemeSetId", theme_set_id),
-                ],
+                param[CustomerTypeOrStr]("EndUserType", end_user_type),
+                param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
+                param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
+                    "BusinessIdentityType", business_identity_type
+                ),
+                param[ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None](
+                    "BusinessRegistrationAuthority", business_registration_authority
+                ),
+                param[str | None]("BusinessLegalName", business_legal_name),
+                param[str | None]("NotificationEmail", notification_email),
+                param[bool | None]("AcceptedNotificationReceipt", accepted_notification_receipt),
+                param[str | None]("BusinessRegistrationNumber", business_registration_number),
+                param[str | None]("BusinessWebsiteUrl", business_website_url),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("AuthorizedRepresentative1FirstName", authorized_representative1_first_name),
+                param[str | None]("AuthorizedRepresentative1LastName", authorized_representative1_last_name),
+                param[str | None]("AuthorizedRepresentative1Phone", authorized_representative1_phone),
+                param[str | None]("AuthorizedRepresentative1Email", authorized_representative1_email),
+                param[str | None]("AuthorizedRepresentative1DateOfBirth", authorized_representative1_date_of_birth),
+                param[str | None]("AddressStreet", address_street),
+                param[str | None]("AddressStreetSecondary", address_street_secondary),
+                param[str | None]("AddressCity", address_city),
+                param[str | None]("AddressSubdivision", address_subdivision),
+                param[str | None]("AddressPostalCode", address_postal_code),
+                param[str | None]("AddressCountryCode", address_country_code),
+                param[str | None]("EmergencyAddressStreet", emergency_address_street),
+                param[str | None]("EmergencyAddressStreetSecondary", emergency_address_street_secondary),
+                param[str | None]("EmergencyAddressCity", emergency_address_city),
+                param[str | None]("EmergencyAddressSubdivision", emergency_address_subdivision),
+                param[str | None]("EmergencyAddressPostalCode", emergency_address_postal_code),
+                param[str | None]("EmergencyAddressCountryCode", emergency_address_country_code),
+                param[bool | None]("UseAddressAsEmergencyAddress", use_address_as_emergency_address),
+                param[str | None]("FileName", file_name),
+                param[str | None]("File", file),
+                param[str | None]("FirstName", first_name),
+                param[str | None]("LastName", last_name),
+                param[str | None]("DateOfBirth", date_of_birth),
+                param[str | None]("IndividualEmail", individual_email),
+                param[str | None]("IndividualPhone", individual_phone),
+                param[bool | None]("IsIsvEmbed", is_isv_embed),
+                param[str | None]("IsvRegisteringForSelfOrTenant", isv_registering_for_self_or_tenant),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[str | None]("ThemeSetId", theme_set_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1ComplianceRegistration],
+            decoder=async_json_decoder[TrusthubV1ComplianceRegistration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -742,7 +751,8 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
                 call.
             is_isv_embed: Indicates if the inquiry is being started from an ISV embedded component.
             theme_set_id: Theme id for styling the inquiry form.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -754,10 +764,10 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
             path_params=[param[str]("RegistrationId", registration_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[bool | None]("IsIsvEmbed", is_isv_embed), param[str | None]("ThemeSetId", theme_set_id)]
+                param[bool | None]("IsIsvEmbed", is_isv_embed), param[str | None]("ThemeSetId", theme_set_id)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1ComplianceRegistration],
+            decoder=async_json_decoder[TrusthubV1ComplianceRegistration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

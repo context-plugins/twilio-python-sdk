@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.regulation_enum_end_user_type import RegulationEnumEndUserTypeOrStr
 from ..models.list_regulation_response import ListRegulationResponse
@@ -31,16 +33,19 @@ class NumbersV2Regulation:
             sid: The unique string that identifies the Regulation resource.
             include_constraints: A boolean parameter indicating whether to include constraints or not for supporting end
                 user, documents and their fields
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_regulation(
-            sid, include_constraints=include_constraints, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_regulation(
+                sid, include_constraints=include_constraints, request_options=request_options
+            ),
+        )
 
     def list_regulation(
         self,
@@ -65,23 +70,26 @@ class NumbersV2Regulation:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_regulation(
-            end_user_type=end_user_type,
-            iso_country=iso_country,
-            number_type=number_type,
-            include_constraints=include_constraints,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_regulation(
+                end_user_type=end_user_type,
+                iso_country=iso_country,
+                number_type=number_type,
+                include_constraints=include_constraints,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2RegulationWithRawResponse:
@@ -101,18 +109,19 @@ class AsyncNumbersV2Regulation:
             sid: The unique string that identifies the Regulation resource.
             include_constraints: A boolean parameter indicating whether to include constraints or not for supporting end
                 user, documents and their fields
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_regulation(
                 sid, include_constraints=include_constraints, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_regulation(
         self,
@@ -137,14 +146,15 @@ class AsyncNumbersV2Regulation:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_regulation(
                 end_user_type=end_user_type,
                 iso_country=iso_country,
@@ -154,8 +164,8 @@ class AsyncNumbersV2Regulation:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2RegulationWithRawResponse:
@@ -172,7 +182,8 @@ class NumbersV2RegulationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             sid: The unique string that identifies the Regulation resource.
             include_constraints: A boolean parameter indicating whether to include constraints or not for supporting end
                 user, documents and their fields
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -210,7 +221,8 @@ class NumbersV2RegulationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -243,7 +255,8 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             sid: The unique string that identifies the Regulation resource.
             include_constraints: A boolean parameter indicating whether to include constraints or not for supporting end
                 user, documents and their fields
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -253,7 +266,7 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             path_params=[param[str]("Sid", sid)],
             query_params=[param[bool | None]("IncludeConstraints", include_constraints)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceRegulation],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceRegulation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -281,7 +294,8 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -298,7 +312,7 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRegulationResponse],
+            decoder=async_json_decoder[ListRegulationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

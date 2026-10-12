@@ -73,7 +73,7 @@ class InsightsV1CallSummaries(SdkBaseModel):
     <https://www.twilio.com/docs/voice/voice-insights/api/call/details-call-summary#edges-and-their-properties>`__ for
     the object properties."""
 
-    tags: Optional[list[str | None]] = UNSET
+    tags: OptionalNullable[list[str]] = UNSET
     """Tags applied to calls by Voice Insights analysis indicating a condition that could result in subjective
     degradation of the call quality."""
 
@@ -121,7 +121,7 @@ class InsightsV1CallSummariesDict(TypedDict):
     client_edge: NotRequired[Any | None]
     sdk_edge: NotRequired[Any | None]
     sip_edge: NotRequired[Any | None]
-    tags: NotRequired[list[str | None]]
+    tags: NotRequired[list[str] | None]
     url: NotRequired[str | None]
     attributes: NotRequired[Any | None]
     properties: NotRequired[Any | None]

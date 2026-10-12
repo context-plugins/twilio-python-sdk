@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_participant_conversation_response import ListParticipantConversationResponse
 from ..models.list_service_participant_conversation_response import ListServiceParticipantConversationResponse
@@ -44,21 +46,24 @@ class ConversationsV1ParticipantConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_participant_conversation(
-            identity=identity,
-            address=address,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_participant_conversation(
+                identity=identity,
+                address=address,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def list_service_participant_conversation(
         self,
@@ -87,22 +92,25 @@ class ConversationsV1ParticipantConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_participant_conversation(
-            chat_service_sid,
-            identity=identity,
-            address=address,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_participant_conversation(
+                chat_service_sid,
+                identity=identity,
+                address=address,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1ParticipantConversationApiWithRawResponse:
@@ -136,14 +144,15 @@ class AsyncConversationsV1ParticipantConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_participant_conversation(
                 identity=identity,
                 address=address,
@@ -151,8 +160,8 @@ class AsyncConversationsV1ParticipantConversationApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_service_participant_conversation(
         self,
@@ -181,14 +190,15 @@ class AsyncConversationsV1ParticipantConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_participant_conversation(
                 chat_service_sid,
                 identity=identity,
@@ -197,8 +207,8 @@ class AsyncConversationsV1ParticipantConversationApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1ParticipantConversationApiWithRawResponse:
@@ -229,7 +239,8 @@ class ConversationsV1ParticipantConversationApiWithRawResponse(SecuredRawRespons
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -276,7 +287,8 @@ class ConversationsV1ParticipantConversationApiWithRawResponse(SecuredRawRespons
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,7 +336,8 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -339,7 +352,7 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListParticipantConversationResponse],
+            decoder=async_json_decoder[ListParticipantConversationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -371,7 +384,8 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -387,7 +401,7 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceParticipantConversationResponse],
+            decoder=async_json_decoder[ListServiceParticipantConversationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

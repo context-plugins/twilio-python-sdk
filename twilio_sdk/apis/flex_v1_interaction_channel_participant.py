@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.interaction_channel_participant_enum_status import InteractionChannelParticipantEnumStatusOrStr
 from ..models.enums.interaction_channel_participant_enum_type import InteractionChannelParticipantEnumTypeOrStr
@@ -47,21 +49,24 @@ class FlexV1InteractionChannelParticipant:
             type_: Participant type. Can be: ``agent``, ``customer``, ``supervisor``, ``external``, ``unknown``
             media_properties: JSON representing the Media Properties for the new Participant.
             routing_properties: Object representing the Routing Properties for the new Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_interaction_channel_participant(
-            interaction_sid,
-            channel_sid,
-            type_,
-            media_properties,
-            routing_properties=routing_properties,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_interaction_channel_participant(
+                interaction_sid,
+                channel_sid,
+                type_,
+                media_properties,
+                routing_properties=routing_properties,
+                request_options=request_options,
+            ),
+        )
 
     def list_interaction_channel_participant(
         self,
@@ -81,21 +86,24 @@ class FlexV1InteractionChannelParticipant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_interaction_channel_participant(
-            interaction_sid,
-            channel_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_interaction_channel_participant(
+                interaction_sid,
+                channel_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_interaction_channel_participant(
         self,
@@ -113,16 +121,19 @@ class FlexV1InteractionChannelParticipant:
             channel_sid: The Channel Sid for this Participant.
             sid: The unique string created by Twilio to identify an Interaction Channel resource.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_interaction_channel_participant(
-            interaction_sid, channel_sid, sid, status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_interaction_channel_participant(
+                interaction_sid, channel_sid, sid, status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1InteractionChannelParticipantWithRawResponse:
@@ -151,14 +162,15 @@ class AsyncFlexV1InteractionChannelParticipant:
             type_: Participant type. Can be: ``agent``, ``customer``, ``supervisor``, ``external``, ``unknown``
             media_properties: JSON representing the Media Properties for the new Participant.
             routing_properties: Object representing the Routing Properties for the new Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_interaction_channel_participant(
                 interaction_sid,
                 channel_sid,
@@ -166,8 +178,8 @@ class AsyncFlexV1InteractionChannelParticipant:
                 media_properties,
                 routing_properties=routing_properties,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_interaction_channel_participant(
         self,
@@ -187,14 +199,15 @@ class AsyncFlexV1InteractionChannelParticipant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_interaction_channel_participant(
                 interaction_sid,
                 channel_sid,
@@ -202,8 +215,8 @@ class AsyncFlexV1InteractionChannelParticipant:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_interaction_channel_participant(
         self,
@@ -221,18 +234,19 @@ class AsyncFlexV1InteractionChannelParticipant:
             channel_sid: The Channel Sid for this Participant.
             sid: The unique string created by Twilio to identify an Interaction Channel resource.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_interaction_channel_participant(
                 interaction_sid, channel_sid, sid, status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1InteractionChannelParticipantWithRawResponse:
@@ -258,7 +272,8 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             type_: Participant type. Can be: ``agent``, ``customer``, ``supervisor``, ``external``, ``unknown``
             media_properties: JSON representing the Media Properties for the new Participant.
             routing_properties: Object representing the Routing Properties for the new Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -268,11 +283,9 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[InteractionChannelParticipantEnumTypeOrStr]("Type", type_),
-                    param[Any]("MediaProperties", media_properties),
-                    param[Any | None]("RoutingProperties", routing_properties),
-                ],
+                param[InteractionChannelParticipantEnumTypeOrStr]("Type", type_),
+                param[Any]("MediaProperties", media_properties),
+                param[Any | None]("RoutingProperties", routing_properties),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
@@ -298,7 +311,8 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -333,7 +347,8 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             channel_sid: The Channel Sid for this Participant.
             sid: The unique string created by Twilio to identify an Interaction Channel resource.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -348,7 +363,7 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[InteractionChannelParticipantEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[InteractionChannelParticipantEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
             error_mapper=raw_error_response,
@@ -377,7 +392,8 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             type_: Participant type. Can be: ``agent``, ``customer``, ``supervisor``, ``external``, ``unknown``
             media_properties: JSON representing the Media Properties for the new Participant.
             routing_properties: Object representing the Routing Properties for the new Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -387,14 +403,12 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[InteractionChannelParticipantEnumTypeOrStr]("Type", type_),
-                    param[Any]("MediaProperties", media_properties),
-                    param[Any | None]("RoutingProperties", routing_properties),
-                ],
+                param[InteractionChannelParticipantEnumTypeOrStr]("Type", type_),
+                param[Any]("MediaProperties", media_properties),
+                param[Any | None]("RoutingProperties", routing_properties),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
+            decoder=async_json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -417,7 +431,8 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -431,7 +446,7 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListInteractionChannelParticipantResponse],
+            decoder=async_json_decoder[ListInteractionChannelParticipantResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -452,7 +467,8 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             channel_sid: The Channel Sid for this Participant.
             sid: The unique string created by Twilio to identify an Interaction Channel resource.
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -467,9 +483,9 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[InteractionChannelParticipantEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[InteractionChannelParticipantEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
+            decoder=async_json_decoder[FlexV1InteractionInteractionChannelInteractionChannelParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

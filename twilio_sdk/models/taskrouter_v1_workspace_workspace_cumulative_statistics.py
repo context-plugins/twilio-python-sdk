@@ -4,14 +4,14 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceWorkspaceCumulativeStatistics(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Workspace resource."""
 
-    avg_task_acceptance_time: Optional[int] = UNSET
+    avg_task_acceptance_time: int = 0
     """The average time in seconds between Task creation and acceptance."""
 
     start_time: OptionalNullable[RFC3339DateTime] = UNSET
@@ -22,22 +22,22 @@ class TaskrouterV1WorkspaceWorkspaceCumulativeStatistics(SdkBaseModel):
     """The end of the interval during which these statistics were calculated, in `ISO 8601
     <https://en.wikipedia.org/wiki/ISO_8601>`__ format."""
 
-    reservations_created: Optional[int] = UNSET
+    reservations_created: int = 0
     """The total number of Reservations that were created for Workers."""
 
-    reservations_accepted: Optional[int] = UNSET
+    reservations_accepted: int = 0
     """The total number of Reservations accepted by Workers."""
 
-    reservations_rejected: Optional[int] = UNSET
+    reservations_rejected: int = 0
     """The total number of Reservations that were rejected."""
 
-    reservations_timed_out: Optional[int] = UNSET
+    reservations_timed_out: int = 0
     """The total number of Reservations that were timed out."""
 
-    reservations_canceled: Optional[int] = UNSET
+    reservations_canceled: int = 0
     """The total number of Reservations that were canceled."""
 
-    reservations_rescinded: Optional[int] = UNSET
+    reservations_rescinded: int = 0
     """The total number of Reservations that were rescinded."""
 
     split_by_wait_time: OptionalNullable[Any] = UNSET
@@ -50,22 +50,22 @@ class TaskrouterV1WorkspaceWorkspaceCumulativeStatistics(SdkBaseModel):
     wait_duration_until_canceled: OptionalNullable[Any] = UNSET
     """The wait duration statistics (``avg``, ``min``, ``max``, ``total``) for Tasks that were canceled."""
 
-    tasks_canceled: Optional[int] = UNSET
+    tasks_canceled: int = 0
     """The total number of Tasks that were canceled."""
 
-    tasks_completed: Optional[int] = UNSET
+    tasks_completed: int = 0
     """The total number of Tasks that were completed."""
 
-    tasks_created: Optional[int] = UNSET
+    tasks_created: int = 0
     """The total number of Tasks created."""
 
-    tasks_deleted: Optional[int] = UNSET
+    tasks_deleted: int = 0
     """The total number of Tasks that were deleted."""
 
-    tasks_moved: Optional[int] = UNSET
+    tasks_moved: int = 0
     """The total number of Tasks that were moved from one queue to another."""
 
-    tasks_timed_out_in_workflow: Optional[int] = UNSET
+    tasks_timed_out_in_workflow: int = 0
     """The total number of Tasks that were timed out of their Workflows (and deleted)."""
 
     workspace_sid: OptionalNullable[str] = UNSET

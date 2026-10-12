@@ -13,5 +13,5 @@ class ListInsightsAssessmentsCommentResponse(SdkBaseModel):
 
 
 class ListInsightsAssessmentsCommentResponseDict(TypedDict):
-    comments: NotRequired[list[FlexV1InsightsAssessmentsComment | FlexV1InsightsAssessmentsCommentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    comments: NotRequired[list[FlexV1InsightsAssessmentsCommentDict]]
+    meta: NotRequired[MetaDict]

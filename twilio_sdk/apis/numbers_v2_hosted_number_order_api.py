@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.dependent_order_enum_status import DependentOrderEnumStatusOrStr
@@ -76,46 +79,50 @@ class NumbersV2HostedNumberOrderApi:
                 messages sent to this number. If a ``SmsApplicationSid`` is present, Twilio will ignore all of the SMS
                 urls above and use those set on the application.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_hosted_number_order(
-            phone_number,
-            contact_phone_number,
-            address_sid,
-            email,
-            account_sid=account_sid,
-            friendly_name=friendly_name,
-            cc_emails=cc_emails,
-            sms_url=sms_url,
-            sms_method=sms_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_capability=sms_capability,
-            sms_fallback_method=sms_fallback_method,
-            status_callback_url=status_callback_url,
-            status_callback_method=status_callback_method,
-            sms_application_sid=sms_application_sid,
-            contact_title=contact_title,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_hosted_number_order(
+                phone_number,
+                contact_phone_number,
+                address_sid,
+                email,
+                account_sid=account_sid,
+                friendly_name=friendly_name,
+                cc_emails=cc_emails,
+                sms_url=sms_url,
+                sms_method=sms_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_capability=sms_capability,
+                sms_fallback_method=sms_fallback_method,
+                status_callback_url=status_callback_url,
+                status_callback_method=status_callback_method,
+                sms_application_sid=sms_application_sid,
+                contact_title=contact_title,
+                request_options=request_options,
+            ),
+        )
 
     def delete_hosted_number_order(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Cancel the HostedNumberOrder (only available when the status is in ``received``).
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_hosted_number_order(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_hosted_number_order(sid, request_options=request_options))
 
     def fetch_hosted_number_order(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -124,14 +131,15 @@ class NumbersV2HostedNumberOrderApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_hosted_number_order(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_hosted_number_order(sid, request_options=request_options))
 
     def list_hosted_number_order(
         self,
@@ -159,24 +167,27 @@ class NumbersV2HostedNumberOrderApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_hosted_number_order(
-            status=status,
-            sms_capability=sms_capability,
-            phone_number=phone_number,
-            incoming_phone_number_sid=incoming_phone_number_sid,
-            friendly_name=friendly_name,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_hosted_number_order(
+                status=status,
+                sms_capability=sms_capability,
+                phone_number=phone_number,
+                incoming_phone_number_sid=incoming_phone_number_sid,
+                friendly_name=friendly_name,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_hosted_number_order(
         self,
@@ -199,20 +210,23 @@ class NumbersV2HostedNumberOrderApi:
             verification_call_delay: The number of seconds to wait before initiating the ownership verification call.
                 Can be a value between 0 and 60, inclusive.
             verification_call_extension: The numerical extension to dial when making the ownership verification call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_hosted_number_order(
-            sid,
-            status,
-            verification_call_delay=verification_call_delay,
-            verification_call_extension=verification_call_extension,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_hosted_number_order(
+                sid,
+                status,
+                verification_call_delay=verification_call_delay,
+                verification_call_extension=verification_call_extension,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2HostedNumberOrderApiWithRawResponse:
@@ -272,14 +286,15 @@ class AsyncNumbersV2HostedNumberOrderApi:
                 messages sent to this number. If a ``SmsApplicationSid`` is present, Twilio will ignore all of the SMS
                 urls above and use those set on the application.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_hosted_number_order(
                 phone_number,
                 contact_phone_number,
@@ -298,8 +313,8 @@ class AsyncNumbersV2HostedNumberOrderApi:
                 sms_application_sid=sms_application_sid,
                 contact_title=contact_title,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_hosted_number_order(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -308,14 +323,15 @@ class AsyncNumbersV2HostedNumberOrderApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_hosted_number_order(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_hosted_number_order(sid, request_options=request_options))
 
     async def fetch_hosted_number_order(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -324,14 +340,15 @@ class AsyncNumbersV2HostedNumberOrderApi:
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_hosted_number_order(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_hosted_number_order(sid, request_options=request_options))
 
     async def list_hosted_number_order(
         self,
@@ -359,14 +376,15 @@ class AsyncNumbersV2HostedNumberOrderApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_hosted_number_order(
                 status=status,
                 sms_capability=sms_capability,
@@ -377,8 +395,8 @@ class AsyncNumbersV2HostedNumberOrderApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_hosted_number_order(
         self,
@@ -401,22 +419,23 @@ class AsyncNumbersV2HostedNumberOrderApi:
             verification_call_delay: The number of seconds to wait before initiating the ownership verification call.
                 Can be a value between 0 and 60, inclusive.
             verification_call_extension: The numerical extension to dial when making the ownership verification call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_hosted_number_order(
                 sid,
                 status,
                 verification_call_delay=verification_call_delay,
                 verification_call_extension=verification_call_extension,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2HostedNumberOrderApiWithRawResponse:
@@ -473,7 +492,8 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
                 messages sent to this number. If a ``SmsApplicationSid`` is present, Twilio will ignore all of the SMS
                 urls above and use those set on the application.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -482,24 +502,22 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             url_template=self._server.default5("/v2/HostedNumber/Orders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str]("ContactPhoneNumber", contact_phone_number),
-                    param[str]("AddressSid", address_sid),
-                    param[str]("Email", email),
-                    param[str | None]("AccountSid", account_sid),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[list[str] | None]("CcEmails", cc_emails),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[bool | None]("SmsCapability", sms_capability),
-                    param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("SmsApplicationSid", sms_application_sid),
-                    param[str | None]("ContactTitle", contact_title),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str]("ContactPhoneNumber", contact_phone_number),
+                param[str]("AddressSid", address_sid),
+                param[str]("Email", email),
+                param[str | None]("AccountSid", account_sid),
+                param[str | None]("FriendlyName", friendly_name),
+                param[list[str] | None]("CcEmails", cc_emails),
+                param[str | None]("SmsUrl", sms_url),
+                param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[bool | None]("SmsCapability", sms_capability),
+                param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("SmsApplicationSid", sms_application_sid),
+                param[str | None]("ContactTitle", contact_title),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2HostedNumberOrder],
@@ -514,7 +532,8 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -536,7 +555,8 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -576,7 +596,8 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -620,7 +641,8 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             verification_call_delay: The number of seconds to wait before initiating the ownership verification call.
                 Can be a value between 0 and 60, inclusive.
             verification_call_extension: The numerical extension to dial when making the ownership verification call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -630,11 +652,9 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[DependentOrderEnumStatusOrStr]("Status", status),
-                    param[int | None]("VerificationCallDelay", verification_call_delay),
-                    param[str | None]("VerificationCallExtension", verification_call_extension),
-                ],
+                param[DependentOrderEnumStatusOrStr]("Status", status),
+                param[int | None]("VerificationCallDelay", verification_call_delay),
+                param[str | None]("VerificationCallExtension", verification_call_extension),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2HostedNumberOrder],
@@ -693,7 +713,8 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
                 messages sent to this number. If a ``SmsApplicationSid`` is present, Twilio will ignore all of the SMS
                 urls above and use those set on the application.
             contact_title: The title of the person authorized to sign the Authorization Document for this phone number.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -702,27 +723,25 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             url_template=self._server.default5("/v2/HostedNumber/Orders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str]("ContactPhoneNumber", contact_phone_number),
-                    param[str]("AddressSid", address_sid),
-                    param[str]("Email", email),
-                    param[str | None]("AccountSid", account_sid),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[list[str] | None]("CcEmails", cc_emails),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[bool | None]("SmsCapability", sms_capability),
-                    param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("StatusCallbackUrl", status_callback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("SmsApplicationSid", sms_application_sid),
-                    param[str | None]("ContactTitle", contact_title),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str]("ContactPhoneNumber", contact_phone_number),
+                param[str]("AddressSid", address_sid),
+                param[str]("Email", email),
+                param[str | None]("AccountSid", account_sid),
+                param[str | None]("FriendlyName", friendly_name),
+                param[list[str] | None]("CcEmails", cc_emails),
+                param[str | None]("SmsUrl", sms_url),
+                param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[bool | None]("SmsCapability", sms_capability),
+                param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("StatusCallbackUrl", status_callback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("SmsApplicationSid", sms_application_sid),
+                param[str | None]("ContactTitle", contact_title),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2HostedNumberOrder],
+            decoder=async_json_decoder[NumbersV2HostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -734,7 +753,8 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -744,7 +764,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -756,7 +776,8 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
 
         Args:
             sid: A 34 character string that uniquely identifies this HostedNumberOrder.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -765,7 +786,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2HostedNumberOrder],
+            decoder=async_json_decoder[NumbersV2HostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -796,7 +817,8 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -814,7 +836,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListHostedNumberOrderResponse],
+            decoder=async_json_decoder[ListHostedNumberOrderResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -840,7 +862,8 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             verification_call_delay: The number of seconds to wait before initiating the ownership verification call.
                 Can be a value between 0 and 60, inclusive.
             verification_call_extension: The numerical extension to dial when making the ownership verification call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -850,14 +873,12 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[DependentOrderEnumStatusOrStr]("Status", status),
-                    param[int | None]("VerificationCallDelay", verification_call_delay),
-                    param[str | None]("VerificationCallExtension", verification_call_extension),
-                ],
+                param[DependentOrderEnumStatusOrStr]("Status", status),
+                param[int | None]("VerificationCallDelay", verification_call_delay),
+                param[str | None]("VerificationCallExtension", verification_call_extension),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2HostedNumberOrder],
+            decoder=async_json_decoder[NumbersV2HostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

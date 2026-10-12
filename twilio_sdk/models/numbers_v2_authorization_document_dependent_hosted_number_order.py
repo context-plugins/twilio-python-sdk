@@ -61,7 +61,7 @@ class NumbersV2AuthorizationDocumentDependentHostedNumberOrder(SdkBaseModel):
     email: OptionalNullable[str] = UNSET
     """Email of the owner of this phone number that is being hosted."""
 
-    cc_emails: Optional[list[str | None]] = UNSET
+    cc_emails: OptionalNullable[list[str]] = UNSET
     """Email recipients who will be informed when an Authorization Document has been sent and signed"""
 
     contact_title: OptionalNullable[str] = UNSET
@@ -80,13 +80,13 @@ class NumbersV2AuthorizationDocumentDependentHostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[Capabilities | CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesDict | None]
     friendly_name: NotRequired[str | None]
     status: NotRequired[DependentHostedNumberOrderEnumStatusOrStr]
     failure_reason: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     email: NotRequired[str | None]
-    cc_emails: NotRequired[list[str | None]]
+    cc_emails: NotRequired[list[str] | None]
     contact_title: NotRequired[str | None]
     contact_phone_number: NotRequired[str | None]

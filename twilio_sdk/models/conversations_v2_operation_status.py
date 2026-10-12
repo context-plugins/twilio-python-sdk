@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .enums.status21 import Status21OrStr
 from .error import Error, ErrorDict
 
@@ -29,7 +29,7 @@ class ConversationsV2OperationStatus(SdkBaseModel):
     error: OptionalNullable[Error] = UNSET
     """Error details if the operation failed. Follows RFC 9457 Problem Details."""
 
-    related: Optional[dict[str, str | None]] = UNSET
+    related: OptionalNullable[dict[str, str]] = UNSET
     """Named resource identifiers associated with this operation. Keys depend on the operation type:
     - config-create, config-update, config-delete: configurationId
     - conversation-delete: conversationId"""
@@ -41,5 +41,5 @@ class ConversationsV2OperationStatusDict(TypedDict):
     created_at: RFC3339DateTime
     completed_at: NotRequired[RFC3339DateTime | None]
     status_url: str
-    error: NotRequired[Error | ErrorDict | None]
-    related: NotRequired[dict[str, str | None]]
+    error: NotRequired[ErrorDict | None]
+    related: NotRequired[dict[str, str] | None]

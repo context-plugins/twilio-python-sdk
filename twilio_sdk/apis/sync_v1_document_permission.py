@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_document_permission_response import ListDocumentPermissionResponse
 from ..models.sync_v1_service_document_document_permission import SyncV1ServiceDocumentDocumentPermission
@@ -37,16 +40,19 @@ class SyncV1DocumentPermission:
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_document_permission(
-            service_sid, document_sid, identity, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_document_permission(
+                service_sid, document_sid, identity, request_options=request_options
+            ),
+        )
 
     def fetch_document_permission(
         self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
@@ -60,16 +66,19 @@ class SyncV1DocumentPermission:
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_document_permission(
-            service_sid, document_sid, identity, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_document_permission(
+                service_sid, document_sid, identity, request_options=request_options
+            ),
+        )
 
     def list_document_permission(
         self,
@@ -91,21 +100,24 @@ class SyncV1DocumentPermission:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_document_permission(
-            service_sid,
-            document_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_document_permission(
+                service_sid,
+                document_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_document_permission(
         self,
@@ -130,16 +142,19 @@ class SyncV1DocumentPermission:
             read: Whether the identity can read the Sync Document. Default value is ``false``.
             write: Whether the identity can update the Sync Document. Default value is ``false``.
             manage: Whether the identity can delete the Sync Document. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_document_permission(
-            service_sid, document_sid, identity, read, write, manage, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_document_permission(
+                service_sid, document_sid, identity, read, write, manage, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1DocumentPermissionWithRawResponse:
@@ -162,18 +177,19 @@ class AsyncSyncV1DocumentPermission:
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_document_permission(
                 service_sid, document_sid, identity, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_document_permission(
         self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
@@ -187,18 +203,19 @@ class AsyncSyncV1DocumentPermission:
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_document_permission(
                 service_sid, document_sid, identity, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_document_permission(
         self,
@@ -220,14 +237,15 @@ class AsyncSyncV1DocumentPermission:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_document_permission(
                 service_sid,
                 document_sid,
@@ -235,8 +253,8 @@ class AsyncSyncV1DocumentPermission:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_document_permission(
         self,
@@ -261,18 +279,19 @@ class AsyncSyncV1DocumentPermission:
             read: Whether the identity can read the Sync Document. Default value is ``false``.
             write: Whether the identity can update the Sync Document. Default value is ``false``.
             manage: Whether the identity can delete the Sync Document. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_document_permission(
                 service_sid, document_sid, identity, read, write, manage, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1DocumentPermissionWithRawResponse:
@@ -292,7 +311,8 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -325,7 +345,8 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -365,7 +386,8 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -407,7 +429,8 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             read: Whether the identity can read the Sync Document. Default value is ``false``.
             write: Whether the identity can update the Sync Document. Default value is ``false``.
             manage: Whether the identity can delete the Sync Document. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -422,7 +445,7 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
                 param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)]),
+            body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceDocumentDocumentPermission],
             error_mapper=raw_error_response,
@@ -443,7 +466,8 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -459,7 +483,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -476,7 +500,8 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 Document resource's ``sid`` or its ``unique_name``.
             identity: The application-defined string that uniquely identifies the User's Document Permission resource to
                 fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -491,7 +516,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str]("Identity", identity),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceDocumentDocumentPermission],
+            decoder=async_json_decoder[SyncV1ServiceDocumentDocumentPermission],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -516,7 +541,8 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -530,7 +556,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListDocumentPermissionResponse],
+            decoder=async_json_decoder[ListDocumentPermissionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -558,7 +584,8 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             read: Whether the identity can read the Sync Document. Default value is ``false``.
             write: Whether the identity can update the Sync Document. Default value is ``false``.
             manage: Whether the identity can delete the Sync Document. Default value is ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -573,9 +600,9 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)]),
+            body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceDocumentDocumentPermission],
+            decoder=async_json_decoder[SyncV1ServiceDocumentDocumentPermission],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

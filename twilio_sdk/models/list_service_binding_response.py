@@ -16,5 +16,5 @@ class ListServiceBindingResponse(SdkBaseModel):
 
 
 class ListServiceBindingResponseDict(TypedDict):
-    bindings: NotRequired[list[ConversationsV1ServiceServiceBinding | ConversationsV1ServiceServiceBindingDict]]
-    meta: NotRequired[Meta | MetaDict]
+    bindings: NotRequired[list[ConversationsV1ServiceServiceBindingDict]]
+    meta: NotRequired[MetaDict]

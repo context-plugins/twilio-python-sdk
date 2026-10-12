@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.content_create_request import ContentCreateRequest, ContentCreateRequestDict
 from ..models.content_update_request import ContentUpdateRequest, ContentUpdateRequestDict
@@ -37,42 +40,45 @@ class Contentv1ContentApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_content(body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_content(body, request_options=request_options))
 
     def delete_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Deletes a Content resource
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_content(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_content(sid, request_options=request_options))
 
     def fetch_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ContentV1Content:
         """Fetch a Content resource by its unique Content Sid
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_content(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_content(sid, request_options=request_options))
 
     def list_content(
         self,
@@ -88,16 +94,19 @@ class Contentv1ContentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_content(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_content(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_content(
         self,
@@ -111,14 +120,15 @@ class Contentv1ContentApi:
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to update.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_content(sid, body, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_content(sid, body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> Contentv1ContentApiWithRawResponse:
@@ -139,42 +149,45 @@ class AsyncContentv1ContentApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_content(body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_content(body, request_options=request_options))
 
     async def delete_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Deletes a Content resource
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_content(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_content(sid, request_options=request_options))
 
     async def fetch_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ContentV1Content:
         """Fetch a Content resource by its unique Content Sid
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_content(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_content(sid, request_options=request_options))
 
     async def list_content(
         self,
@@ -190,18 +203,19 @@ class AsyncContentv1ContentApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_content(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_content(
         self,
@@ -215,14 +229,15 @@ class AsyncContentv1ContentApi:
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to update.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.update_content(sid, body, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.update_content(sid, body, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncContentv1ContentApiWithRawResponse:
@@ -240,7 +255,8 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -262,7 +278,8 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -284,7 +301,8 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -312,7 +330,8 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -342,7 +361,8 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to update.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -370,7 +390,8 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -380,7 +401,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentCreateRequest | ContentCreateRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ContentV1Content],
+            decoder=async_json_decoder[ContentV1Content],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -392,7 +413,8 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -402,7 +424,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -414,7 +436,8 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
 
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -423,7 +446,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default2("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ContentV1Content],
+            decoder=async_json_decoder[ContentV1Content],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -442,7 +465,8 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -455,7 +479,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListContentResponse],
+            decoder=async_json_decoder[ListContentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -472,7 +496,8 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             sid: The Twilio-provided string that uniquely identifies the Content resource to update.
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -483,7 +508,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentUpdateRequest | ContentUpdateRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ContentV1Content],
+            decoder=async_json_decoder[ContentV1Content],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

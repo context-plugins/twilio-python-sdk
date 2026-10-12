@@ -10,9 +10,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
     empty_response,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.porting_webhook_configuration_delete_enum_webhook_type import (
     PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr,
@@ -34,16 +36,19 @@ class NumbersV1PortingWebhookConfigurationDeleteApi:
 
         Args:
             webhook_type: The webhook type for the configuration to be delete. ``PORT_IN``, ``PORT_OUT``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_porting_webhook_configuration_delete(
-            webhook_type, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_porting_webhook_configuration_delete(
+                webhook_type, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse:
@@ -66,18 +71,19 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApi:
 
         Args:
             webhook_type: The webhook type for the configuration to be delete. ``PORT_IN``, ``PORT_OUT``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_porting_webhook_configuration_delete(
                 webhook_type, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse:
@@ -95,7 +101,8 @@ class NumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(SecuredRawRes
 
         Args:
             webhook_type: The webhook type for the configuration to be delete. ``PORT_IN``, ``PORT_OUT``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -124,7 +131,8 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(
 
         Args:
             webhook_type: The webhook type for the configuration to be delete. ``PORT_IN``, ``PORT_OUT``
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -134,7 +142,7 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(
             path_params=[param[PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr]("WebhookType", webhook_type)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )

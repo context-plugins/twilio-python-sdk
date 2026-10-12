@@ -16,7 +16,5 @@ class ListVideoParticipantSummaryResponse(SdkBaseModel):
 
 
 class ListVideoParticipantSummaryResponseDict(TypedDict):
-    participants: NotRequired[
-        list[InsightsV1VideoRoomSummaryVideoParticipantSummary | InsightsV1VideoRoomSummaryVideoParticipantSummaryDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[InsightsV1VideoRoomSummaryVideoParticipantSummaryDict]]
+    meta: NotRequired[MetaDict]

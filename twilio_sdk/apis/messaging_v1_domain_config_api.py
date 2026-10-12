@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.messaging_v1_domain_config import MessagingV1DomainConfig
 from ..server.server import Server
@@ -30,14 +32,15 @@ class MessagingV1DomainConfigApi:
 
         Args:
             domain_sid: Unique string used to identify the domain that this config should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_domain_config(domain_sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_domain_config(domain_sid, request_options=request_options))
 
     def update_domain_config(
         self,
@@ -63,21 +66,24 @@ class MessagingV1DomainConfigApi:
             disable_https: Customer's choice to send links with/without "https://" attached to shortened url. If true,
                 messages will not be sent with https:// at the beginning of the url. If false, messages will be sent
                 with https:// at the beginning of the url. False is the default behavior if it is not specified.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_domain_config(
-            domain_sid,
-            fallback_url=fallback_url,
-            callback_url=callback_url,
-            continue_on_failure=continue_on_failure,
-            disable_https=disable_https,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_domain_config(
+                domain_sid,
+                fallback_url=fallback_url,
+                callback_url=callback_url,
+                continue_on_failure=continue_on_failure,
+                disable_https=disable_https,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1DomainConfigApiWithRawResponse:
@@ -95,14 +101,15 @@ class AsyncMessagingV1DomainConfigApi:
 
         Args:
             domain_sid: Unique string used to identify the domain that this config should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_domain_config(domain_sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_domain_config(domain_sid, request_options=request_options))
 
     async def update_domain_config(
         self,
@@ -128,14 +135,15 @@ class AsyncMessagingV1DomainConfigApi:
             disable_https: Customer's choice to send links with/without "https://" attached to shortened url. If true,
                 messages will not be sent with https:// at the beginning of the url. If false, messages will be sent
                 with https:// at the beginning of the url. False is the default behavior if it is not specified.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_domain_config(
                 domain_sid,
                 fallback_url=fallback_url,
@@ -143,8 +151,8 @@ class AsyncMessagingV1DomainConfigApi:
                 continue_on_failure=continue_on_failure,
                 disable_https=disable_https,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1DomainConfigApiWithRawResponse:
@@ -159,7 +167,8 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
 
         Args:
             domain_sid: Unique string used to identify the domain that this config should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -197,7 +206,8 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
             disable_https: Customer's choice to send links with/without "https://" attached to shortened url. If true,
                 messages will not be sent with https:// at the beginning of the url. If false, messages will be sent
                 with https:// at the beginning of the url. False is the default behavior if it is not specified.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -207,12 +217,10 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[bool | None]("ContinueOnFailure", continue_on_failure),
-                    param[bool | None]("DisableHttps", disable_https),
-                ],
+                param[str | None]("FallbackUrl", fallback_url),
+                param[str | None]("CallbackUrl", callback_url),
+                param[bool | None]("ContinueOnFailure", continue_on_failure),
+                param[bool | None]("DisableHttps", disable_https),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1DomainConfig],
@@ -229,7 +237,8 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
 
         Args:
             domain_sid: Unique string used to identify the domain that this config should be associated with.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -238,7 +247,7 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
             url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1DomainConfig],
+            decoder=async_json_decoder[MessagingV1DomainConfig],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -267,7 +276,8 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
             disable_https: Customer's choice to send links with/without "https://" attached to shortened url. If true,
                 messages will not be sent with https:// at the beginning of the url. If false, messages will be sent
                 with https:// at the beginning of the url. False is the default behavior if it is not specified.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -277,15 +287,13 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[str | None]("CallbackUrl", callback_url),
-                    param[bool | None]("ContinueOnFailure", continue_on_failure),
-                    param[bool | None]("DisableHttps", disable_https),
-                ],
+                param[str | None]("FallbackUrl", fallback_url),
+                param[str | None]("CallbackUrl", callback_url),
+                param[bool | None]("ContinueOnFailure", continue_on_failure),
+                param[bool | None]("DisableHttps", disable_https),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1DomainConfig],
+            decoder=async_json_decoder[MessagingV1DomainConfig],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

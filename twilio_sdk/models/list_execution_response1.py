@@ -13,5 +13,5 @@ class ListExecutionResponse1(SdkBaseModel):
 
 
 class ListExecutionResponse1Dict(TypedDict):
-    executions: NotRequired[list[StudioV2FlowExecution | StudioV2FlowExecutionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    executions: NotRequired[list[StudioV2FlowExecutionDict]]
+    meta: NotRequired[MetaDict]

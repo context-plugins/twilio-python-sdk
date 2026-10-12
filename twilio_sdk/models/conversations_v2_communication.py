@@ -50,11 +50,11 @@ class ConversationsV2CommunicationDict(TypedDict):
     id: str
     conversation_id: str
     account_id: str
-    author: ConversationsV2ParticipantAddress | ConversationsV2ParticipantAddressDict
-    content: Content | ContentDict
+    author: ConversationsV2ParticipantAddressDict
+    content: ContentDict
     channel_id: NotRequired[str]
     resource_id: NotRequired[str]
-    recipients: list[Recipient | RecipientDict]
+    recipients: list[RecipientDict]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]
     occurred_at: NotRequired[RFC3339DateTime]

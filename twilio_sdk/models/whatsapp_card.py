@@ -22,4 +22,4 @@ class WhatsappCardDict(TypedDict):
     footer: NotRequired[str]
     media: NotRequired[list[str]]
     header_text: NotRequired[str]
-    actions: NotRequired[list[CardAction | CardActionDict]]
+    actions: NotRequired[list[CardActionDict]]

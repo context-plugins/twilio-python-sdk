@@ -27,4 +27,4 @@ class ListSigningKeyResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    signing_keys: NotRequired[list[ApiV2010AccountSigningKey | ApiV2010AccountSigningKeyDict]]
+    signing_keys: NotRequired[list[ApiV2010AccountSigningKeyDict]]

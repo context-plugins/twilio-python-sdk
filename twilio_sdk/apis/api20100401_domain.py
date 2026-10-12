@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_sip_sip_domain import ApiV2010AccountSipSipDomain
 from ..models.enums.voice_fallback_method7 import VoiceFallbackMethod7OrStr
@@ -78,30 +81,33 @@ class Api20100401Domain:
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_sip_domain(
-            account_sid,
-            domain_name,
-            friendly_name=friendly_name,
-            voice_url=voice_url,
-            voice_method=voice_method,
-            voice_fallback_url=voice_fallback_url,
-            voice_fallback_method=voice_fallback_method,
-            voice_status_callback_url=voice_status_callback_url,
-            voice_status_callback_method=voice_status_callback_method,
-            sip_registration=sip_registration,
-            emergency_calling_enabled=emergency_calling_enabled,
-            secure=secure,
-            byoc_trunk_sid=byoc_trunk_sid,
-            emergency_caller_sid=emergency_caller_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_sip_domain(
+                account_sid,
+                domain_name,
+                friendly_name=friendly_name,
+                voice_url=voice_url,
+                voice_method=voice_method,
+                voice_fallback_url=voice_fallback_url,
+                voice_fallback_method=voice_fallback_method,
+                voice_status_callback_url=voice_status_callback_url,
+                voice_status_callback_method=voice_status_callback_method,
+                sip_registration=sip_registration,
+                emergency_calling_enabled=emergency_calling_enabled,
+                secure=secure,
+                byoc_trunk_sid=byoc_trunk_sid,
+                emergency_caller_sid=emergency_caller_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_sip_domain(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -112,14 +118,15 @@ class Api20100401Domain:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resources to delete.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_sip_domain(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_sip_domain(account_sid, sid, request_options=request_options))
 
     def fetch_sip_domain(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -130,14 +137,15 @@ class Api20100401Domain:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_sip_domain(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_sip_domain(account_sid, sid, request_options=request_options))
 
     def list_sip_domain(
         self,
@@ -156,16 +164,19 @@ class Api20100401Domain:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_sip_domain(
-            account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_sip_domain(
+                account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_sip_domain(
         self,
@@ -218,31 +229,34 @@ class Api20100401Domain:
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_sip_domain(
-            account_sid,
-            sid,
-            friendly_name=friendly_name,
-            voice_fallback_method=voice_fallback_method,
-            voice_fallback_url=voice_fallback_url,
-            voice_method=voice_method,
-            voice_status_callback_method=voice_status_callback_method,
-            voice_status_callback_url=voice_status_callback_url,
-            voice_url=voice_url,
-            sip_registration=sip_registration,
-            domain_name=domain_name,
-            emergency_calling_enabled=emergency_calling_enabled,
-            secure=secure,
-            byoc_trunk_sid=byoc_trunk_sid,
-            emergency_caller_sid=emergency_caller_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_sip_domain(
+                account_sid,
+                sid,
+                friendly_name=friendly_name,
+                voice_fallback_method=voice_fallback_method,
+                voice_fallback_url=voice_fallback_url,
+                voice_method=voice_method,
+                voice_status_callback_method=voice_status_callback_method,
+                voice_status_callback_url=voice_status_callback_url,
+                voice_url=voice_url,
+                sip_registration=sip_registration,
+                domain_name=domain_name,
+                emergency_calling_enabled=emergency_calling_enabled,
+                secure=secure,
+                byoc_trunk_sid=byoc_trunk_sid,
+                emergency_caller_sid=emergency_caller_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401DomainWithRawResponse:
@@ -302,14 +316,15 @@ class AsyncApi20100401Domain:
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_sip_domain(
                 account_sid,
                 domain_name,
@@ -326,8 +341,8 @@ class AsyncApi20100401Domain:
                 byoc_trunk_sid=byoc_trunk_sid,
                 emergency_caller_sid=emergency_caller_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_sip_domain(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -338,16 +353,17 @@ class AsyncApi20100401Domain:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resources to delete.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_sip_domain(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_sip_domain(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -358,16 +374,15 @@ class AsyncApi20100401Domain:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_sip_domain(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_sip_domain(account_sid, sid, request_options=request_options))
 
     async def list_sip_domain(
         self,
@@ -386,18 +401,19 @@ class AsyncApi20100401Domain:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_sip_domain(
                 account_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_sip_domain(
         self,
@@ -450,14 +466,15 @@ class AsyncApi20100401Domain:
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_sip_domain(
                 account_sid,
                 sid,
@@ -475,8 +492,8 @@ class AsyncApi20100401Domain:
                 byoc_trunk_sid=byoc_trunk_sid,
                 emergency_caller_sid=emergency_caller_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401DomainWithRawResponse:
@@ -533,7 +550,8 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -543,23 +561,21 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("DomainName", domain_name),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                    param[VoiceStatusCallbackMethod1OrStr | None](
-                        "VoiceStatusCallbackMethod", voice_status_callback_method
-                    ),
-                    param[bool | None]("SipRegistration", sip_registration),
-                    param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
-                    param[bool | None]("Secure", secure),
-                    param[str | None]("ByocTrunkSid", byoc_trunk_sid),
-                    param[str | None]("EmergencyCallerSid", emergency_caller_sid),
-                ],
+                param[str]("DomainName", domain_name),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
+                param[VoiceStatusCallbackMethod1OrStr | None](
+                    "VoiceStatusCallbackMethod", voice_status_callback_method
+                ),
+                param[bool | None]("SipRegistration", sip_registration),
+                param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
+                param[bool | None]("Secure", secure),
+                param[str | None]("ByocTrunkSid", byoc_trunk_sid),
+                param[str | None]("EmergencyCallerSid", emergency_caller_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipDomain],
@@ -576,7 +592,8 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resources to delete.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -600,7 +617,8 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -631,7 +649,8 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -701,7 +720,8 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -711,23 +731,21 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
-                    param[VoiceStatusCallbackMethod1OrStr | None](
-                        "VoiceStatusCallbackMethod", voice_status_callback_method
-                    ),
-                    param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[bool | None]("SipRegistration", sip_registration),
-                    param[str | None]("DomainName", domain_name),
-                    param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
-                    param[bool | None]("Secure", secure),
-                    param[str | None]("ByocTrunkSid", byoc_trunk_sid),
-                    param[str | None]("EmergencyCallerSid", emergency_caller_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceStatusCallbackMethod1OrStr | None](
+                    "VoiceStatusCallbackMethod", voice_status_callback_method
+                ),
+                param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
+                param[str | None]("VoiceUrl", voice_url),
+                param[bool | None]("SipRegistration", sip_registration),
+                param[str | None]("DomainName", domain_name),
+                param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
+                param[bool | None]("Secure", secure),
+                param[str | None]("ByocTrunkSid", byoc_trunk_sid),
+                param[str | None]("EmergencyCallerSid", emergency_caller_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipDomain],
@@ -786,7 +804,8 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -796,26 +815,24 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("DomainName", domain_name),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                    param[VoiceStatusCallbackMethod1OrStr | None](
-                        "VoiceStatusCallbackMethod", voice_status_callback_method
-                    ),
-                    param[bool | None]("SipRegistration", sip_registration),
-                    param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
-                    param[bool | None]("Secure", secure),
-                    param[str | None]("ByocTrunkSid", byoc_trunk_sid),
-                    param[str | None]("EmergencyCallerSid", emergency_caller_sid),
-                ],
+                param[str]("DomainName", domain_name),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
+                param[VoiceStatusCallbackMethod1OrStr | None](
+                    "VoiceStatusCallbackMethod", voice_status_callback_method
+                ),
+                param[bool | None]("SipRegistration", sip_registration),
+                param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
+                param[bool | None]("Secure", secure),
+                param[str | None]("ByocTrunkSid", byoc_trunk_sid),
+                param[str | None]("EmergencyCallerSid", emergency_caller_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipDomain],
+            decoder=async_json_decoder[ApiV2010AccountSipSipDomain],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -829,7 +846,8 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resources to delete.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -839,7 +857,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -853,7 +871,8 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 SipDomain resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the SipDomain resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -862,7 +881,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipDomain],
+            decoder=async_json_decoder[ApiV2010AccountSipSipDomain],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -884,7 +903,8 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -898,7 +918,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSipDomainResponse],
+            decoder=async_json_decoder[ListSipDomainResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -954,7 +974,8 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 associated with.
             emergency_caller_sid: Whether an emergency caller sid is configured for the domain. If present, this phone
                 number will be used as the callback for the emergency call.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -964,26 +985,24 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
-                    param[VoiceStatusCallbackMethod1OrStr | None](
-                        "VoiceStatusCallbackMethod", voice_status_callback_method
-                    ),
-                    param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[bool | None]("SipRegistration", sip_registration),
-                    param[str | None]("DomainName", domain_name),
-                    param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
-                    param[bool | None]("Secure", secure),
-                    param[str | None]("ByocTrunkSid", byoc_trunk_sid),
-                    param[str | None]("EmergencyCallerSid", emergency_caller_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceStatusCallbackMethod1OrStr | None](
+                    "VoiceStatusCallbackMethod", voice_status_callback_method
+                ),
+                param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
+                param[str | None]("VoiceUrl", voice_url),
+                param[bool | None]("SipRegistration", sip_registration),
+                param[str | None]("DomainName", domain_name),
+                param[bool | None]("EmergencyCallingEnabled", emergency_calling_enabled),
+                param[bool | None]("Secure", secure),
+                param[str | None]("ByocTrunkSid", byoc_trunk_sid),
+                param[str | None]("EmergencyCallerSid", emergency_caller_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountSipSipDomain],
+            decoder=async_json_decoder[ApiV2010AccountSipSipDomain],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

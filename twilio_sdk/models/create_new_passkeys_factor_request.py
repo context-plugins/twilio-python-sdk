@@ -15,4 +15,4 @@ class CreateNewPasskeysFactorRequest(SdkBaseModel):
 class CreateNewPasskeysFactorRequestDict(TypedDict):
     friendly_name: str
     identity: str
-    config: NotRequired[ConfigModel | ConfigModelDict]
+    config: NotRequired[ConfigModelDict]

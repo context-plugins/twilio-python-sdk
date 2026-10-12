@@ -13,5 +13,5 @@ class ListContentAndApprovalsResponse(SdkBaseModel):
 
 
 class ListContentAndApprovalsResponseDict(TypedDict):
-    contents: NotRequired[list[ContentV1ContentAndApprovals | ContentV1ContentAndApprovalsDict]]
-    meta: NotRequired[Meta | MetaDict]
+    contents: NotRequired[list[ContentV1ContentAndApprovalsDict]]
+    meta: NotRequired[MetaDict]

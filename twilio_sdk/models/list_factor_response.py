@@ -13,5 +13,5 @@ class ListFactorResponse(SdkBaseModel):
 
 
 class ListFactorResponseDict(TypedDict):
-    factors: NotRequired[list[VerifyV2ServiceEntityFactor | VerifyV2ServiceEntityFactorDict]]
-    meta: NotRequired[Meta | MetaDict]
+    factors: NotRequired[list[VerifyV2ServiceEntityFactorDict]]
+    meta: NotRequired[MetaDict]

@@ -16,7 +16,5 @@ class ListConfigurationAddressResponse(SdkBaseModel):
 
 
 class ListConfigurationAddressResponseDict(TypedDict):
-    address_configurations: NotRequired[
-        list[ConversationsV1ConfigurationAddress | ConversationsV1ConfigurationAddressDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    address_configurations: NotRequired[list[ConversationsV1ConfigurationAddressDict]]
+    meta: NotRequired[MetaDict]

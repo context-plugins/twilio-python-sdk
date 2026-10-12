@@ -16,5 +16,5 @@ class ListServiceConversationMessageReceiptResponse(SdkBaseModel):
 
 
 class ListServiceConversationMessageReceiptResponseDict(TypedDict):
-    delivery_receipts: NotRequired[list[ServiceConversationMessageReceipt | ServiceConversationMessageReceiptDict]]
-    meta: NotRequired[Meta | MetaDict]
+    delivery_receipts: NotRequired[list[ServiceConversationMessageReceiptDict]]
+    meta: NotRequired[MetaDict]

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_plugin_plugin_version import FlexV1PluginPluginVersion
 from ..models.list_plugin_version_response import ListPluginVersionResponse
@@ -48,24 +50,27 @@ class FlexV1PluginVersions:
             private: Whether this Flex Plugin Version requires authorization.
             cli_version: The version of Flex Plugins CLI used to create this plugin
             validate_status: The validation status of the plugin, indicating whether it has been validated
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_plugin_version(
-            plugin_sid,
-            version,
-            plugin_url,
-            flex_metadata=flex_metadata,
-            changelog=changelog,
-            private=private,
-            cli_version=cli_version,
-            validate_status=validate_status,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_plugin_version(
+                plugin_sid,
+                version,
+                plugin_url,
+                flex_metadata=flex_metadata,
+                changelog=changelog,
+                private=private,
+                cli_version=cli_version,
+                validate_status=validate_status,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_plugin_version(
         self,
@@ -81,16 +86,19 @@ class FlexV1PluginVersions:
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_plugin_version(
-            plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_plugin_version(
+                plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
+            ),
+        )
 
     def list_plugin_version(
         self,
@@ -110,21 +118,24 @@ class FlexV1PluginVersions:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_plugin_version(
-            plugin_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            flex_metadata=flex_metadata,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_plugin_version(
+                plugin_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                flex_metadata=flex_metadata,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1PluginVersionsWithRawResponse:
@@ -159,14 +170,15 @@ class AsyncFlexV1PluginVersions:
             private: Whether this Flex Plugin Version requires authorization.
             cli_version: The version of Flex Plugins CLI used to create this plugin
             validate_status: The validation status of the plugin, indicating whether it has been validated
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_plugin_version(
                 plugin_sid,
                 version,
@@ -177,8 +189,8 @@ class AsyncFlexV1PluginVersions:
                 cli_version=cli_version,
                 validate_status=validate_status,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_plugin_version(
         self,
@@ -194,18 +206,19 @@ class AsyncFlexV1PluginVersions:
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_plugin_version(
                 plugin_sid, sid, flex_metadata=flex_metadata, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_plugin_version(
         self,
@@ -225,14 +238,15 @@ class AsyncFlexV1PluginVersions:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_plugin_version(
                 plugin_sid,
                 page_size=page_size,
@@ -240,8 +254,8 @@ class AsyncFlexV1PluginVersions:
                 page_token=page_token,
                 flex_metadata=flex_metadata,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1PluginVersionsWithRawResponse:
@@ -273,7 +287,8 @@ class FlexV1PluginVersionsWithRawResponse(SecuredRawResponse[RawClient, Server, 
             private: Whether this Flex Plugin Version requires authorization.
             cli_version: The version of Flex Plugins CLI used to create this plugin
             validate_status: The validation status of the plugin, indicating whether it has been validated
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -283,14 +298,12 @@ class FlexV1PluginVersionsWithRawResponse(SecuredRawResponse[RawClient, Server, 
             path_params=[param[str]("PluginSid", plugin_sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Version", version),
-                    param[str]("PluginUrl", plugin_url),
-                    param[str | None]("Changelog", changelog),
-                    param[bool | None]("Private", private),
-                    param[str | None]("CliVersion", cli_version),
-                    param[str | None]("ValidateStatus", validate_status),
-                ],
+                param[str]("Version", version),
+                param[str]("PluginUrl", plugin_url),
+                param[str | None]("Changelog", changelog),
+                param[bool | None]("Private", private),
+                param[str | None]("CliVersion", cli_version),
+                param[str | None]("ValidateStatus", validate_status),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1PluginPluginVersion],
@@ -312,7 +325,8 @@ class FlexV1PluginVersionsWithRawResponse(SecuredRawResponse[RawClient, Server, 
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -345,7 +359,8 @@ class FlexV1PluginVersionsWithRawResponse(SecuredRawResponse[RawClient, Server, 
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -391,7 +406,8 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             private: Whether this Flex Plugin Version requires authorization.
             cli_version: The version of Flex Plugins CLI used to create this plugin
             validate_status: The validation status of the plugin, indicating whether it has been validated
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -401,17 +417,15 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("PluginSid", plugin_sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Version", version),
-                    param[str]("PluginUrl", plugin_url),
-                    param[str | None]("Changelog", changelog),
-                    param[bool | None]("Private", private),
-                    param[str | None]("CliVersion", cli_version),
-                    param[str | None]("ValidateStatus", validate_status),
-                ],
+                param[str]("Version", version),
+                param[str]("PluginUrl", plugin_url),
+                param[str | None]("Changelog", changelog),
+                param[bool | None]("Private", private),
+                param[str | None]("CliVersion", cli_version),
+                param[str | None]("ValidateStatus", validate_status),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1PluginPluginVersion],
+            decoder=async_json_decoder[FlexV1PluginPluginVersion],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -430,7 +444,8 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             plugin_sid: The SID of the Flex Plugin the resource to belongs to.
             sid: The SID of the Flex Plugin Version resource to fetch.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -440,7 +455,7 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             path_params=[param[str]("PluginSid", plugin_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1PluginPluginVersion],
+            decoder=async_json_decoder[FlexV1PluginPluginVersion],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -463,7 +478,8 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             flex_metadata: The Flex-Metadata HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -478,7 +494,7 @@ class AsyncFlexV1PluginVersionsWithRawResponse(SecuredRawResponse[AsyncRawClient
             ],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListPluginVersionResponse],
+            decoder=async_json_decoder[ListPluginVersionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

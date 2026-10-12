@@ -60,19 +60,10 @@ class MessagingV2ChannelsSenderResponseDict(TypedDict):
     sid: NotRequired[str | None]
     status: NotRequired[ChannelsSenderEnumStatusOrStr]
     sender_id: NotRequired[str | None]
-    configuration: NotRequired[
-        MessagingV2ChannelsSenderConfiguration | MessagingV2ChannelsSenderConfigurationDict | None
-    ]
-    webhook: NotRequired[MessagingV2ChannelsSenderWebhook | MessagingV2ChannelsSenderWebhookDict | None]
-    profile: NotRequired[
-        MessagingV2ChannelsSenderProfileGenericResponse | MessagingV2ChannelsSenderProfileGenericResponseDict | None
-    ]
-    properties: NotRequired[MessagingV2ChannelsSenderProperties | MessagingV2ChannelsSenderPropertiesDict | None]
-    offline_reasons: NotRequired[
-        (
-            list[MessagingV2ChannelsSenderOfflineReasonsItems | MessagingV2ChannelsSenderOfflineReasonsItemsDict | None]
-            | None
-        )
-    ]
-    compliance: NotRequired[MessagingV2RcsComplianceResponse | MessagingV2RcsComplianceResponseDict | None]
+    configuration: NotRequired[MessagingV2ChannelsSenderConfigurationDict | None]
+    webhook: NotRequired[MessagingV2ChannelsSenderWebhookDict | None]
+    profile: NotRequired[MessagingV2ChannelsSenderProfileGenericResponseDict | None]
+    properties: NotRequired[MessagingV2ChannelsSenderPropertiesDict | None]
+    offline_reasons: NotRequired[list[MessagingV2ChannelsSenderOfflineReasonsItemsDict | None] | None]
+    compliance: NotRequired[MessagingV2RcsComplianceResponseDict | None]
     url: NotRequired[str | None]

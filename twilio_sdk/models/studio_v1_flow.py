@@ -21,7 +21,7 @@ class StudioV1Flow(SdkBaseModel):
     status: Optional[FlowEnumStatusOrStr] = UNSET
     """The status of the Flow. Can be: ``draft`` or ``published``."""
 
-    version: Optional[int] = UNSET
+    version: int = 0
     """The latest version number of the Flow's definition."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET

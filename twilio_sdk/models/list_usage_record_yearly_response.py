@@ -30,6 +30,4 @@ class ListUsageRecordYearlyResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    usage_records: NotRequired[
-        list[ApiV2010AccountUsageUsageRecordUsageRecordYearly | ApiV2010AccountUsageUsageRecordUsageRecordYearlyDict]
-    ]
+    usage_records: NotRequired[list[ApiV2010AccountUsageUsageRecordUsageRecordYearlyDict]]

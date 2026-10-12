@@ -55,7 +55,7 @@ class ConversationsV2Configuration(SdkBaseModel):
     intelligence_configuration_ids: Optional[list[str]] = Field(default=UNSET, alias="intelligenceConfigurationIds")
     """A list of Conversational Intelligence configuration IDs."""
 
-    memory_extraction_enabled: Optional[bool] = Field(default=UNSET, alias="memoryExtractionEnabled")
+    memory_extraction_enabled: bool = Field(default=False, alias="memoryExtractionEnabled")
     """Whether memory extraction is enabled for conversations under this configuration. Defaults to false."""
 
     conversations_v1_bridge: Optional[ConversationsV2ConversationsV1Bridge] = Field(
@@ -80,13 +80,11 @@ class ConversationsV2ConfigurationDict(TypedDict):
     description: str
     conversation_grouping_type: ConversationGroupingTypeOrStr
     memory_store_id: str
-    channel_settings: NotRequired[dict[str, ConversationsV2ChannelSetting | ConversationsV2ChannelSettingDict]]
-    status_callbacks: NotRequired[list[ConversationsV2StatusCallbackConfig | ConversationsV2StatusCallbackConfigDict]]
+    channel_settings: NotRequired[dict[str, ConversationsV2ChannelSettingDict]]
+    status_callbacks: NotRequired[list[ConversationsV2StatusCallbackConfigDict]]
     intelligence_configuration_ids: NotRequired[list[str]]
     memory_extraction_enabled: NotRequired[bool]
-    conversations_v1_bridge: NotRequired[
-        ConversationsV2ConversationsV1Bridge | ConversationsV2ConversationsV1BridgeDict
-    ]
+    conversations_v1_bridge: NotRequired[ConversationsV2ConversationsV1BridgeDict]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]
     version: NotRequired[int]

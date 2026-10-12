@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.workspace_enum_queue_order import WorkspaceEnumQueueOrderOrStr
 from ..models.list_workspace_response import ListWorkspaceResponse
@@ -64,36 +67,40 @@ class TaskrouterV1WorkspaceApi:
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_workspace(
-            friendly_name,
-            event_callback_url=event_callback_url,
-            events_filter=events_filter,
-            multi_task_enabled=multi_task_enabled,
-            template=template,
-            prioritize_queue_order=prioritize_queue_order,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_workspace(
+                friendly_name,
+                event_callback_url=event_callback_url,
+                events_filter=events_filter,
+                multi_task_enabled=multi_task_enabled,
+                template=template,
+                prioritize_queue_order=prioritize_queue_order,
+                request_options=request_options,
+            ),
+        )
 
     def delete_workspace(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Send a ``DELETE`` request.
 
         Args:
             sid: The SID of the Workspace resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_workspace(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_workspace(sid, request_options=request_options))
 
     def fetch_workspace(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -102,14 +109,15 @@ class TaskrouterV1WorkspaceApi:
 
         Args:
             sid: The SID of the Workspace resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_workspace(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_workspace(sid, request_options=request_options))
 
     def list_workspace(
         self,
@@ -128,20 +136,23 @@ class TaskrouterV1WorkspaceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_workspace(
-            friendly_name=friendly_name,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_workspace(
+                friendly_name=friendly_name,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_workspace(
         self,
@@ -184,24 +195,27 @@ class TaskrouterV1WorkspaceApi:
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_workspace(
-            sid,
-            default_activity_sid=default_activity_sid,
-            event_callback_url=event_callback_url,
-            events_filter=events_filter,
-            friendly_name=friendly_name,
-            multi_task_enabled=multi_task_enabled,
-            timeout_activity_sid=timeout_activity_sid,
-            prioritize_queue_order=prioritize_queue_order,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_workspace(
+                sid,
+                default_activity_sid=default_activity_sid,
+                event_callback_url=event_callback_url,
+                events_filter=events_filter,
+                friendly_name=friendly_name,
+                multi_task_enabled=multi_task_enabled,
+                timeout_activity_sid=timeout_activity_sid,
+                prioritize_queue_order=prioritize_queue_order,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1WorkspaceApiWithRawResponse:
@@ -250,14 +264,15 @@ class AsyncTaskrouterV1WorkspaceApi:
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_workspace(
                 friendly_name,
                 event_callback_url=event_callback_url,
@@ -266,22 +281,23 @@ class AsyncTaskrouterV1WorkspaceApi:
                 template=template,
                 prioritize_queue_order=prioritize_queue_order,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_workspace(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Send a ``DELETE`` request.
 
         Args:
             sid: The SID of the Workspace resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_workspace(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_workspace(sid, request_options=request_options))
 
     async def fetch_workspace(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -290,14 +306,15 @@ class AsyncTaskrouterV1WorkspaceApi:
 
         Args:
             sid: The SID of the Workspace resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_workspace(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_workspace(sid, request_options=request_options))
 
     async def list_workspace(
         self,
@@ -316,22 +333,23 @@ class AsyncTaskrouterV1WorkspaceApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_workspace(
                 friendly_name=friendly_name,
                 page_size=page_size,
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_workspace(
         self,
@@ -374,14 +392,15 @@ class AsyncTaskrouterV1WorkspaceApi:
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_workspace(
                 sid,
                 default_activity_sid=default_activity_sid,
@@ -392,8 +411,8 @@ class AsyncTaskrouterV1WorkspaceApi:
                 timeout_activity_sid=timeout_activity_sid,
                 prioritize_queue_order=prioritize_queue_order,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1WorkspaceApiWithRawResponse:
@@ -439,7 +458,8 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -448,14 +468,12 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             url_template=self._server.default8("/v1/Workspaces"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("EventCallbackUrl", event_callback_url),
-                    param[str | None]("EventsFilter", events_filter),
-                    param[bool | None]("MultiTaskEnabled", multi_task_enabled),
-                    param[str | None]("Template", template),
-                    param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("EventCallbackUrl", event_callback_url),
+                param[str | None]("EventsFilter", events_filter),
+                param[bool | None]("MultiTaskEnabled", multi_task_enabled),
+                param[str | None]("Template", template),
+                param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1Workspace],
@@ -470,7 +488,8 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
 
         Args:
             sid: The SID of the Workspace resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -492,7 +511,8 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
 
         Args:
             sid: The SID of the Workspace resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -523,7 +543,8 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -583,7 +604,8 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -593,15 +615,13 @@ class TaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("DefaultActivitySid", default_activity_sid),
-                    param[str | None]("EventCallbackUrl", event_callback_url),
-                    param[str | None]("EventsFilter", events_filter),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("MultiTaskEnabled", multi_task_enabled),
-                    param[str | None]("TimeoutActivitySid", timeout_activity_sid),
-                    param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
-                ],
+                param[str | None]("DefaultActivitySid", default_activity_sid),
+                param[str | None]("EventCallbackUrl", event_callback_url),
+                param[str | None]("EventsFilter", events_filter),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("MultiTaskEnabled", multi_task_enabled),
+                param[str | None]("TimeoutActivitySid", timeout_activity_sid),
+                param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1Workspace],
@@ -649,7 +669,8 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -658,17 +679,15 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default8("/v1/Workspaces"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str | None]("EventCallbackUrl", event_callback_url),
-                    param[str | None]("EventsFilter", events_filter),
-                    param[bool | None]("MultiTaskEnabled", multi_task_enabled),
-                    param[str | None]("Template", template),
-                    param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str | None]("EventCallbackUrl", event_callback_url),
+                param[str | None]("EventsFilter", events_filter),
+                param[bool | None]("MultiTaskEnabled", multi_task_enabled),
+                param[str | None]("Template", template),
+                param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1Workspace],
+            decoder=async_json_decoder[TaskrouterV1Workspace],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -680,7 +699,8 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
 
         Args:
             sid: The SID of the Workspace resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -690,7 +710,7 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -702,7 +722,8 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
 
         Args:
             sid: The SID of the Workspace resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -711,7 +732,7 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default8("/v1/Workspaces/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1Workspace],
+            decoder=async_json_decoder[TaskrouterV1Workspace],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -733,7 +754,8 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -747,7 +769,7 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListWorkspaceResponse],
+            decoder=async_json_decoder[ListWorkspaceResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -793,7 +815,8 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             prioritize_queue_order: The type of TaskQueue to prioritize when Workers are receiving Tasks from both types
                 of TaskQueues. Can be: ``LIFO`` or ``FIFO`` and the default is ``FIFO``. For more information, see
                 `Queue Ordering <https://www.twilio.com/docs/taskrouter/queue-ordering-last-first-out-lifo>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -803,18 +826,16 @@ class AsyncTaskrouterV1WorkspaceApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("DefaultActivitySid", default_activity_sid),
-                    param[str | None]("EventCallbackUrl", event_callback_url),
-                    param[str | None]("EventsFilter", events_filter),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("MultiTaskEnabled", multi_task_enabled),
-                    param[str | None]("TimeoutActivitySid", timeout_activity_sid),
-                    param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
-                ],
+                param[str | None]("DefaultActivitySid", default_activity_sid),
+                param[str | None]("EventCallbackUrl", event_callback_url),
+                param[str | None]("EventsFilter", events_filter),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("MultiTaskEnabled", multi_task_enabled),
+                param[str | None]("TimeoutActivitySid", timeout_activity_sid),
+                param[WorkspaceEnumQueueOrderOrStr | None]("PrioritizeQueueOrder", prioritize_queue_order),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1Workspace],
+            decoder=async_json_decoder[TaskrouterV1Workspace],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

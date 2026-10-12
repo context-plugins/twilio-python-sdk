@@ -27,4 +27,4 @@ class ListQueueResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    queues: NotRequired[list[ApiV2010AccountQueue | ApiV2010AccountQueueDict]]
+    queues: NotRequired[list[ApiV2010AccountQueueDict]]

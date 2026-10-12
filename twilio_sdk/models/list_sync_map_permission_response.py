@@ -16,5 +16,5 @@ class ListSyncMapPermissionResponse(SdkBaseModel):
 
 
 class ListSyncMapPermissionResponseDict(TypedDict):
-    permissions: NotRequired[list[SyncV1ServiceSyncMapSyncMapPermission | SyncV1ServiceSyncMapSyncMapPermissionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    permissions: NotRequired[list[SyncV1ServiceSyncMapSyncMapPermissionDict]]
+    meta: NotRequired[MetaDict]

@@ -32,7 +32,7 @@ class VerifyV2ServiceAccessToken(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this resource."""
 
-    ttl: Optional[int] = UNSET
+    ttl: int = 0
     """How long, in seconds, the access token is valid. Max: 5 minutes"""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET

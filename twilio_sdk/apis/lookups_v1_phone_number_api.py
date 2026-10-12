@@ -10,9 +10,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.lookups_v1_phone_number import LookupsV1PhoneNumber
 from ..server.server import Server
@@ -49,21 +51,24 @@ class LookupsV1PhoneNumberApi:
                 <https://www.twilio.com/docs/add-ons>`__.
             add_ons_data: Data specific to the add-on you would like to invoke. The content and format of this value
                 depends on the add-on.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_phone_number2(
-            phone_number,
-            country_code=country_code,
-            type_=type_,
-            add_ons=add_ons,
-            add_ons_data=add_ons_data,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_phone_number2(
+                phone_number,
+                country_code=country_code,
+                type_=type_,
+                add_ons=add_ons,
+                add_ons_data=add_ons_data,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> LookupsV1PhoneNumberApiWithRawResponse:
@@ -101,14 +106,15 @@ class AsyncLookupsV1PhoneNumberApi:
                 <https://www.twilio.com/docs/add-ons>`__.
             add_ons_data: Data specific to the add-on you would like to invoke. The content and format of this value
                 depends on the add-on.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_phone_number2(
                 phone_number,
                 country_code=country_code,
@@ -116,8 +122,8 @@ class AsyncLookupsV1PhoneNumberApi:
                 add_ons=add_ons,
                 add_ons_data=add_ons_data,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncLookupsV1PhoneNumberApiWithRawResponse:
@@ -152,7 +158,8 @@ class LookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[RawClient, Serve
                 <https://www.twilio.com/docs/add-ons>`__.
             add_ons_data: Data specific to the add-on you would like to invoke. The content and format of this value
                 depends on the add-on.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -201,7 +208,8 @@ class AsyncLookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[AsyncRawCli
                 <https://www.twilio.com/docs/add-ons>`__.
             add_ons_data: Data specific to the add-on you would like to invoke. The content and format of this value
                 depends on the add-on.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -216,7 +224,7 @@ class AsyncLookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[Any | None]("AddOnsData", add_ons_data),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[LookupsV1PhoneNumber],
+            decoder=async_json_decoder[LookupsV1PhoneNumber],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

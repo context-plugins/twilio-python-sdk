@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.numbers_v1_porting_portability import NumbersV1PortingPortability
 from ..server.server import Server
@@ -36,19 +38,22 @@ class NumbersV1PortingPortabilityApi:
                 account already has the number in its inventory or a different sub account. If this is not provided, the
                 authenticated account will be assumed to be the target account.
             address_sid: Address Sid of customer to which the number will be ported.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_porting_portability(
-            phone_number,
-            target_account_sid=target_account_sid,
-            address_sid=address_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_porting_portability(
+                phone_number,
+                target_account_sid=target_account_sid,
+                address_sid=address_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1PortingPortabilityApiWithRawResponse:
@@ -75,21 +80,22 @@ class AsyncNumbersV1PortingPortabilityApi:
                 account already has the number in its inventory or a different sub account. If this is not provided, the
                 authenticated account will be assumed to be the target account.
             address_sid: Address Sid of customer to which the number will be ported.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_porting_portability(
                 phone_number,
                 target_account_sid=target_account_sid,
                 address_sid=address_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1PortingPortabilityApiWithRawResponse:
@@ -113,7 +119,8 @@ class NumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[RawClient
                 account already has the number in its inventory or a different sub account. If this is not provided, the
                 authenticated account will be assumed to be the target account.
             address_sid: Address Sid of customer to which the number will be ported.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -148,7 +155,8 @@ class AsyncNumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[Asyn
                 account already has the number in its inventory or a different sub account. If this is not provided, the
                 authenticated account will be assumed to be the target account.
             address_sid: Address Sid of customer to which the number will be ported.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -160,7 +168,7 @@ class AsyncNumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("TargetAccountSid", target_account_sid), param[str | None]("AddressSid", address_sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1PortingPortability],
+            decoder=async_json_decoder[NumbersV1PortingPortability],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

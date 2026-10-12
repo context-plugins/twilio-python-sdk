@@ -13,5 +13,5 @@ class ListTaskChannelResponse(SdkBaseModel):
 
 
 class ListTaskChannelResponseDict(TypedDict):
-    channels: NotRequired[list[TaskrouterV1WorkspaceTaskChannel | TaskrouterV1WorkspaceTaskChannelDict]]
-    meta: NotRequired[Meta | MetaDict]
+    channels: NotRequired[list[TaskrouterV1WorkspaceTaskChannelDict]]
+    meta: NotRequired[MetaDict]

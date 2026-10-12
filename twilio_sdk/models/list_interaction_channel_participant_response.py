@@ -16,12 +16,5 @@ class ListInteractionChannelParticipantResponse(SdkBaseModel):
 
 
 class ListInteractionChannelParticipantResponseDict(TypedDict):
-    participants: NotRequired[
-        list[
-            (
-                FlexV1InteractionInteractionChannelInteractionChannelParticipant
-                | FlexV1InteractionInteractionChannelInteractionChannelParticipantDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    participants: NotRequired[list[FlexV1InteractionInteractionChannelInteractionChannelParticipantDict]]
+    meta: NotRequired[MetaDict]

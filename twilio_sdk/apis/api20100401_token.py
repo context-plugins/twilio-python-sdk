@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_token import ApiV2010AccountToken
 from ..server.server import Server
@@ -33,14 +35,15 @@ class Api20100401Token:
                 resource.
             ttl: The duration in seconds for which the generated credentials are valid. The default value is 86400 (24
                 hours).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_token(account_sid, ttl=ttl, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_token(account_sid, ttl=ttl, request_options=request_options))
 
     @property
     def with_raw_response(self) -> Api20100401TokenWithRawResponse:
@@ -61,16 +64,15 @@ class AsyncApi20100401Token:
                 resource.
             ttl: The duration in seconds for which the generated credentials are valid. The default value is 86400 (24
                 hours).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.create_token(account_sid, ttl=ttl, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.create_token(account_sid, ttl=ttl, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncApi20100401TokenWithRawResponse:
@@ -88,7 +90,8 @@ class Api20100401TokenWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 resource.
             ttl: The duration in seconds for which the generated credentials are valid. The default value is 86400 (24
                 hours).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -97,7 +100,7 @@ class Api20100401TokenWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Tokens.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Ttl", ttl)]),
+            body=form_body(param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountToken],
             error_mapper=raw_error_response,
@@ -116,7 +119,8 @@ class AsyncApi20100401TokenWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 resource.
             ttl: The duration in seconds for which the generated credentials are valid. The default value is 86400 (24
                 hours).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -125,9 +129,9 @@ class AsyncApi20100401TokenWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Tokens.json"),
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Ttl", ttl)]),
+            body=form_body(param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountToken],
+            decoder=async_json_decoder[ApiV2010AccountToken],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

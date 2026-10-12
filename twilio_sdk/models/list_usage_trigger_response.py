@@ -30,4 +30,4 @@ class ListUsageTriggerResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    usage_triggers: NotRequired[list[ApiV2010AccountUsageUsageTrigger | ApiV2010AccountUsageUsageTriggerDict]]
+    usage_triggers: NotRequired[list[ApiV2010AccountUsageUsageTriggerDict]]

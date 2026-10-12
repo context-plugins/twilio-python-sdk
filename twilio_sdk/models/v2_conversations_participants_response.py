@@ -13,5 +13,5 @@ class V2ConversationsParticipantsResponse(SdkBaseModel):
 
 
 class V2ConversationsParticipantsResponseDict(TypedDict):
-    participants: list[ConversationsV2Participant | ConversationsV2ParticipantDict]
-    meta: Meta2 | Meta2Dict
+    participants: list[ConversationsV2ParticipantDict]
+    meta: Meta2Dict

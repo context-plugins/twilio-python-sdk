@@ -4,11 +4,11 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class SyncV1ServiceSyncListSyncListItem(SdkBaseModel):
-    index: Optional[int] = UNSET
+    index: int = 0
     """The automatically generated index of the List Item. The ``index`` values of the List Items in a Sync List can
     have gaps in their sequence."""
 

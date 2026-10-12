@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_bucket_response import ListBucketResponse
 from ..models.verify_v2_service_rate_limit_bucket import VerifyV2ServiceRateLimitBucket
@@ -29,7 +32,7 @@ class VerifyV2Bucket:
         self,
         service_sid: str,
         rate_limit_sid: str,
-        max: int,
+        max_: int,
         interval: int,
         *,
         request_options: RequestOptionsOrDict | None = None,
@@ -40,18 +43,21 @@ class VerifyV2Bucket:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/verify/api/service>`__ the resource is
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_bucket(
-            service_sid, rate_limit_sid, max, interval, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_bucket(
+                service_sid, rate_limit_sid, max_, interval, request_options=request_options
+            ),
+        )
 
     def delete_bucket(
         self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -63,16 +69,17 @@ class VerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_bucket(
-            service_sid, rate_limit_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_bucket(service_sid, rate_limit_sid, sid, request_options=request_options)
+        )
 
     def fetch_bucket(
         self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -84,16 +91,17 @@ class VerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_bucket(
-            service_sid, rate_limit_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_bucket(service_sid, rate_limit_sid, sid, request_options=request_options)
+        )
 
     def list_bucket(
         self,
@@ -114,21 +122,24 @@ class VerifyV2Bucket:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_bucket(
-            service_sid,
-            rate_limit_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_bucket(
+                service_sid,
+                rate_limit_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_bucket(
         self,
@@ -136,7 +147,7 @@ class VerifyV2Bucket:
         rate_limit_sid: str,
         sid: str,
         *,
-        max: int | None = None,
+        max_: int | None = None,
         interval: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimitBucket:
@@ -147,18 +158,21 @@ class VerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_bucket(
-            service_sid, rate_limit_sid, sid, max=max, interval=interval, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_bucket(
+                service_sid, rate_limit_sid, sid, max_=max_, interval=interval, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2BucketWithRawResponse:
@@ -173,7 +187,7 @@ class AsyncVerifyV2Bucket:
         self,
         service_sid: str,
         rate_limit_sid: str,
-        max: int,
+        max_: int,
         interval: int,
         *,
         request_options: RequestOptionsOrDict | None = None,
@@ -184,20 +198,21 @@ class AsyncVerifyV2Bucket:
             service_sid: The SID of the `Service <https://www.twilio.com/docs/verify/api/service>`__ the resource is
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_bucket(
-                service_sid, rate_limit_sid, max, interval, request_options=request_options
-            )
-        ).unwrap()
+                service_sid, rate_limit_sid, max_, interval, request_options=request_options
+            ),
+        )
 
     async def delete_bucket(
         self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -209,18 +224,19 @@ class AsyncVerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_bucket(
                 service_sid, rate_limit_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_bucket(
         self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -232,18 +248,19 @@ class AsyncVerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_bucket(
                 service_sid, rate_limit_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_bucket(
         self,
@@ -264,14 +281,15 @@ class AsyncVerifyV2Bucket:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_bucket(
                 service_sid,
                 rate_limit_sid,
@@ -279,8 +297,8 @@ class AsyncVerifyV2Bucket:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_bucket(
         self,
@@ -288,7 +306,7 @@ class AsyncVerifyV2Bucket:
         rate_limit_sid: str,
         sid: str,
         *,
-        max: int | None = None,
+        max_: int | None = None,
         interval: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimitBucket:
@@ -299,20 +317,21 @@ class AsyncVerifyV2Bucket:
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_bucket(
-                service_sid, rate_limit_sid, sid, max=max, interval=interval, request_options=request_options
-            )
-        ).unwrap()
+                service_sid, rate_limit_sid, sid, max_=max_, interval=interval, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2BucketWithRawResponse:
@@ -324,7 +343,7 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         self,
         service_sid: str,
         rate_limit_sid: str,
-        max: int,
+        max_: int,
         interval: int,
         *,
         request_options: RequestOptionsOrDict | None = None,
@@ -335,9 +354,10 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             service_sid: The SID of the `Service <https://www.twilio.com/docs/verify/api/service>`__ the resource is
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -346,7 +366,7 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int]("Max", max), param[int]("Interval", interval)]),
+            body=form_body(param[int]("Max", max_), param[int]("Interval", interval)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceRateLimitBucket],
             error_mapper=raw_error_response,
@@ -363,7 +383,8 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -392,7 +413,8 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -429,7 +451,8 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -454,7 +477,7 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         rate_limit_sid: str,
         sid: str,
         *,
-        max: int | None = None,
+        max_: int | None = None,
         interval: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimitBucket, RawError]:
@@ -465,9 +488,10 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -480,7 +504,7 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Max", max), param[int | None]("Interval", interval)]),
+            body=form_body(param[int | None]("Max", max_), param[int | None]("Interval", interval)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceRateLimitBucket],
             error_mapper=raw_error_response,
@@ -493,7 +517,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         self,
         service_sid: str,
         rate_limit_sid: str,
-        max: int,
+        max_: int,
         interval: int,
         *,
         request_options: RequestOptionsOrDict | None = None,
@@ -504,9 +528,10 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             service_sid: The SID of the `Service <https://www.twilio.com/docs/verify/api/service>`__ the resource is
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -515,9 +540,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int]("Max", max), param[int]("Interval", interval)]),
+            body=form_body(param[int]("Max", max_), param[int]("Interval", interval)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceRateLimitBucket],
+            decoder=async_json_decoder[VerifyV2ServiceRateLimitBucket],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -532,7 +557,8 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -546,7 +572,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -561,7 +587,8 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -574,7 +601,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceRateLimitBucket],
+            decoder=async_json_decoder[VerifyV2ServiceRateLimitBucket],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -598,7 +625,8 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -612,7 +640,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListBucketResponse],
+            decoder=async_json_decoder[ListBucketResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -623,7 +651,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         rate_limit_sid: str,
         sid: str,
         *,
-        max: int | None = None,
+        max_: int | None = None,
         interval: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimitBucket, RawError]:
@@ -634,9 +662,10 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 associated with.
             rate_limit_sid: The Twilio-provided string that uniquely identifies the Rate Limit resource.
             sid: A 34 character string that uniquely identifies this Bucket.
-            max: Maximum number of requests permitted in during the interval.
+            max_: Maximum number of requests permitted in during the interval.
             interval: Number of seconds that the rate limit will be enforced over.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -649,9 +678,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[int | None]("Max", max), param[int | None]("Interval", interval)]),
+            body=form_body(param[int | None]("Max", max_), param[int | None]("Interval", interval)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceRateLimitBucket],
+            decoder=async_json_decoder[VerifyV2ServiceRateLimitBucket],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -20,7 +20,7 @@ class ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration(SdkB
     post_webhook_url: OptionalNullable[str] = UNSET
     """The absolute url the post-event webhook request should be sent to."""
 
-    filters: Optional[list[str | None]] = UNSET
+    filters: OptionalNullable[list[str]] = UNSET
     """The list of events that your configured webhook targets will receive. Events not configured here will not fire.
     Possible values are ``onParticipantAdd``, ``onParticipantAdded``, ``onDeliveryUpdated``, ``onConversationUpdated``,
     ``onConversationRemove``, ``onParticipantRemove``, ``onConversationUpdate``, ``onMessageAdd``, ``onMessageRemoved``,
@@ -40,6 +40,6 @@ class ConversationsV1ServiceServiceConfigurationServiceWebhookConfigurationDict(
     chat_service_sid: NotRequired[str | None]
     pre_webhook_url: NotRequired[str | None]
     post_webhook_url: NotRequired[str | None]
-    filters: NotRequired[list[str | None]]
+    filters: NotRequired[list[str] | None]
     method: NotRequired[AmdStatusCallbackMethodOrStr]
     url: NotRequired[str | None]

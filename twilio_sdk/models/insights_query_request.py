@@ -16,4 +16,4 @@ class InsightsQueryRequest(SdkBaseModel):
 
 class InsightsQueryRequestDict(TypedDict):
     domain: NotRequired[str]
-    query: QueryDefinition | QueryDefinitionDict
+    query: QueryDefinitionDict

@@ -23,5 +23,5 @@ class TwilioFlowsDict(TypedDict):
     button_text: str
     subtitle: NotRequired[str]
     media_url: NotRequired[str]
-    pages: list[FlowsPage | FlowsPageDict]
+    pages: list[FlowsPageDict]
     type_: str

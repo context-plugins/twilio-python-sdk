@@ -19,4 +19,4 @@ class ConversationsV2SendMessageActionRequest(SdkBaseModel):
 
 class ConversationsV2SendMessageActionRequestDict(TypedDict):
     type_: str
-    payload: ConversationsV2SendMessagePayload | ConversationsV2SendMessagePayloadDict
+    payload: ConversationsV2SendMessagePayloadDict

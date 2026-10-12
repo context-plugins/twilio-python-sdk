@@ -14,5 +14,5 @@ class ChannelSettings(SdkBaseModel):
 
 
 class ChannelSettingsDict(TypedDict):
-    status_timeouts: NotRequired[StatusTimeouts | StatusTimeoutsDict]
-    capture_rules: NotRequired[list[CaptureRule | CaptureRuleDict]]
+    status_timeouts: NotRequired[StatusTimeoutsDict]
+    capture_rules: NotRequired[list[CaptureRuleDict]]

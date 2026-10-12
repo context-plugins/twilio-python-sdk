@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.dependent_order_enum_verification_type import DependentOrderEnumVerificationTypeOrStr
@@ -79,33 +81,36 @@ class NumbersV3HostedNumbersHostedNumberOrderApi:
             verification_document_sid: Optional. The unique sid identifier of the Identity Document that represents the
                 document for verifying ownership of the number to be hosted. Required when VerificationType is
                 phone-bill.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_hosted_numbers_hosted_number_order(
-            phone_number,
-            sms_capability,
-            account_sid=account_sid,
-            friendly_name=friendly_name,
-            unique_name=unique_name,
-            cc_emails=cc_emails,
-            sms_url=sms_url,
-            sms_method=sms_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_fallback_method=sms_fallback_method,
-            status_callback_url=status_callback_url,
-            status_callback_method=status_callback_method,
-            sms_application_sid=sms_application_sid,
-            address_sid=address_sid,
-            email=email,
-            verification_type=verification_type,
-            verification_document_sid=verification_document_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_hosted_numbers_hosted_number_order(
+                phone_number,
+                sms_capability,
+                account_sid=account_sid,
+                friendly_name=friendly_name,
+                unique_name=unique_name,
+                cc_emails=cc_emails,
+                sms_url=sms_url,
+                sms_method=sms_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_fallback_method=sms_fallback_method,
+                status_callback_url=status_callback_url,
+                status_callback_method=status_callback_method,
+                sms_application_sid=sms_application_sid,
+                address_sid=address_sid,
+                email=email,
+                verification_type=verification_type,
+                verification_document_sid=verification_document_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse:
@@ -170,14 +175,15 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApi:
             verification_document_sid: Optional. The unique sid identifier of the Identity Document that represents the
                 document for verifying ownership of the number to be hosted. Required when VerificationType is
                 phone-bill.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_hosted_numbers_hosted_number_order(
                 phone_number,
                 sms_capability,
@@ -197,8 +203,8 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApi:
                 verification_type=verification_type,
                 verification_document_sid=verification_document_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse:
@@ -260,7 +266,8 @@ class NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(SecuredRawRespon
             verification_document_sid: Optional. The unique sid identifier of the Identity Document that represents the
                 document for verifying ownership of the number to be hosted. Required when VerificationType is
                 phone-bill.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -269,25 +276,23 @@ class NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(SecuredRawRespon
             url_template=self._server.default5("/v3/HostedNumbers/HostedNumberOrders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("phoneNumber", phone_number),
-                    param[bool]("smsCapability", sms_capability),
-                    param[str | None]("accountSid", account_sid),
-                    param[str | None]("friendlyName", friendly_name),
-                    param[str | None]("uniqueName", unique_name),
-                    param[list[str] | None]("ccEmails", cc_emails),
-                    param[str | None]("smsUrl", sms_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
-                    param[str | None]("smsFallbackUrl", sms_fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
-                    param[str | None]("statusCallbackUrl", status_callback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
-                    param[str | None]("smsApplicationSid", sms_application_sid),
-                    param[str | None]("addressSid", address_sid),
-                    param[str | None]("email", email),
-                    param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
-                    param[str | None]("verificationDocumentSid", verification_document_sid),
-                ],
+                param[str]("phoneNumber", phone_number),
+                param[bool]("smsCapability", sms_capability),
+                param[str | None]("accountSid", account_sid),
+                param[str | None]("friendlyName", friendly_name),
+                param[str | None]("uniqueName", unique_name),
+                param[list[str] | None]("ccEmails", cc_emails),
+                param[str | None]("smsUrl", sms_url),
+                param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
+                param[str | None]("smsFallbackUrl", sms_fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
+                param[str | None]("statusCallbackUrl", status_callback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
+                param[str | None]("smsApplicationSid", sms_application_sid),
+                param[str | None]("addressSid", address_sid),
+                param[str | None]("email", email),
+                param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
+                param[str | None]("verificationDocumentSid", verification_document_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV3HostedNumbersHostedNumberOrder],
@@ -353,7 +358,8 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(
             verification_document_sid: Optional. The unique sid identifier of the Identity Document that represents the
                 document for verifying ownership of the number to be hosted. Required when VerificationType is
                 phone-bill.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -362,28 +368,26 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(
             url_template=self._server.default5("/v3/HostedNumbers/HostedNumberOrders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("phoneNumber", phone_number),
-                    param[bool]("smsCapability", sms_capability),
-                    param[str | None]("accountSid", account_sid),
-                    param[str | None]("friendlyName", friendly_name),
-                    param[str | None]("uniqueName", unique_name),
-                    param[list[str] | None]("ccEmails", cc_emails),
-                    param[str | None]("smsUrl", sms_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
-                    param[str | None]("smsFallbackUrl", sms_fallback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
-                    param[str | None]("statusCallbackUrl", status_callback_url),
-                    param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
-                    param[str | None]("smsApplicationSid", sms_application_sid),
-                    param[str | None]("addressSid", address_sid),
-                    param[str | None]("email", email),
-                    param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
-                    param[str | None]("verificationDocumentSid", verification_document_sid),
-                ],
+                param[str]("phoneNumber", phone_number),
+                param[bool]("smsCapability", sms_capability),
+                param[str | None]("accountSid", account_sid),
+                param[str | None]("friendlyName", friendly_name),
+                param[str | None]("uniqueName", unique_name),
+                param[list[str] | None]("ccEmails", cc_emails),
+                param[str | None]("smsUrl", sms_url),
+                param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
+                param[str | None]("smsFallbackUrl", sms_fallback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
+                param[str | None]("statusCallbackUrl", status_callback_url),
+                param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
+                param[str | None]("smsApplicationSid", sms_application_sid),
+                param[str | None]("addressSid", address_sid),
+                param[str | None]("email", email),
+                param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
+                param[str | None]("verificationDocumentSid", verification_document_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV3HostedNumbersHostedNumberOrder],
+            decoder=async_json_decoder[NumbersV3HostedNumbersHostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

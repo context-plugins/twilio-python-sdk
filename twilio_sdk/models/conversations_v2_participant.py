@@ -49,6 +49,6 @@ class ConversationsV2ParticipantDict(TypedDict):
     name: str
     type_: NotRequired[Type2OrStr]
     profile_id: NotRequired[str]
-    addresses: NotRequired[list[ConversationsV2Address | ConversationsV2AddressDict]]
+    addresses: NotRequired[list[ConversationsV2AddressDict]]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]

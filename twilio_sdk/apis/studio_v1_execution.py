@@ -12,11 +12,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.execution_enum_status import ExecutionEnumStatusOrStr
 from ..models.list_execution_response import ListExecutionResponse
@@ -50,16 +53,19 @@ class StudioV1Execution:
                 reference the variable ``{{flow.data.name}}``, which returns "Zeke". Note: the JSON value must
                 explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you
                 may need to add quotes or URL encode the JSON string.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_execution(
-            flow_sid, to, from_, parameters=parameters, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_execution(
+                flow_sid, to, from_, parameters=parameters, request_options=request_options
+            ),
+        )
 
     def delete_execution(self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete the Execution and all Steps relating to it.
@@ -67,14 +73,15 @@ class StudioV1Execution:
         Args:
             flow_sid: The SID of the Flow with the Execution resources to delete.
             sid: The SID of the Execution resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_execution(flow_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_execution(flow_sid, sid, request_options=request_options))
 
     def fetch_execution(
         self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -84,14 +91,15 @@ class StudioV1Execution:
         Args:
             flow_sid: The SID of the Flow with the Execution resource to fetch
             sid: The SID of the Execution resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_execution(flow_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_execution(flow_sid, sid, request_options=request_options))
 
     def list_execution(
         self,
@@ -115,22 +123,25 @@ class StudioV1Execution:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_execution(
-            flow_sid,
-            date_created_from=date_created_from,
-            date_created_to=date_created_to,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_execution(
+                flow_sid,
+                date_created_from=date_created_from,
+                date_created_to=date_created_to,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_execution(
         self,
@@ -146,14 +157,15 @@ class StudioV1Execution:
             flow_sid: The SID of the Flow with the Execution resources to update.
             sid: The SID of the Execution resource to update.
             status: The status of the Execution. Can be: ``active`` or ``ended``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_execution(flow_sid, sid, status, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_execution(flow_sid, sid, status, request_options=request_options))
 
     @property
     def with_raw_response(self) -> StudioV1ExecutionWithRawResponse:
@@ -186,18 +198,19 @@ class AsyncStudioV1Execution:
                 reference the variable ``{{flow.data.name}}``, which returns "Zeke". Note: the JSON value must
                 explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you
                 may need to add quotes or URL encode the JSON string.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_execution(
                 flow_sid, to, from_, parameters=parameters, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_execution(
         self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -207,14 +220,15 @@ class AsyncStudioV1Execution:
         Args:
             flow_sid: The SID of the Flow with the Execution resources to delete.
             sid: The SID of the Execution resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_execution(flow_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_execution(flow_sid, sid, request_options=request_options))
 
     async def fetch_execution(
         self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -224,14 +238,15 @@ class AsyncStudioV1Execution:
         Args:
             flow_sid: The SID of the Flow with the Execution resource to fetch
             sid: The SID of the Execution resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_execution(flow_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_execution(flow_sid, sid, request_options=request_options))
 
     async def list_execution(
         self,
@@ -255,14 +270,15 @@ class AsyncStudioV1Execution:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_execution(
                 flow_sid,
                 date_created_from=date_created_from,
@@ -271,8 +287,8 @@ class AsyncStudioV1Execution:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_execution(
         self,
@@ -288,16 +304,17 @@ class AsyncStudioV1Execution:
             flow_sid: The SID of the Flow with the Execution resources to update.
             sid: The SID of the Execution resource to update.
             status: The status of the Execution. Can be: ``active`` or ``ended``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_execution(flow_sid, sid, status, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncStudioV1ExecutionWithRawResponse:
@@ -327,7 +344,8 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 reference the variable ``{{flow.data.name}}``, which returns "Zeke". Note: the JSON value must
                 explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you
                 may need to add quotes or URL encode the JSON string.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -337,7 +355,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str]("To", to), param[str]("From", from_), param[Any | None]("Parameters", parameters)]
+                param[str]("To", to), param[str]("From", from_), param[Any | None]("Parameters", parameters)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowExecution],
@@ -353,7 +371,8 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         Args:
             flow_sid: The SID of the Flow with the Execution resources to delete.
             sid: The SID of the Execution resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -376,7 +395,8 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         Args:
             flow_sid: The SID of the Flow with the Execution resource to fetch
             sid: The SID of the Execution resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -412,7 +432,8 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -447,7 +468,8 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             flow_sid: The SID of the Flow with the Execution resources to update.
             sid: The SID of the Execution resource to update.
             status: The status of the Execution. Can be: ``active`` or ``ended``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -456,7 +478,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[ExecutionEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowExecution],
             error_mapper=raw_error_response,
@@ -487,7 +509,8 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 reference the variable ``{{flow.data.name}}``, which returns "Zeke". Note: the JSON value must
                 explicitly be passed as a string, not as a hash object. Depending on your particular HTTP library, you
                 may need to add quotes or URL encode the JSON string.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -497,10 +520,10 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str]("To", to), param[str]("From", from_), param[Any | None]("Parameters", parameters)]
+                param[str]("To", to), param[str]("From", from_), param[Any | None]("Parameters", parameters)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowExecution],
+            decoder=async_json_decoder[StudioV1FlowExecution],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -513,7 +536,8 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         Args:
             flow_sid: The SID of the Flow with the Execution resources to delete.
             sid: The SID of the Execution resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -523,7 +547,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -536,7 +560,8 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         Args:
             flow_sid: The SID of the Flow with the Execution resource to fetch
             sid: The SID of the Execution resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -545,7 +570,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowExecution],
+            decoder=async_json_decoder[StudioV1FlowExecution],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -572,7 +597,8 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -588,7 +614,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListExecutionResponse],
+            decoder=async_json_decoder[ListExecutionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -607,7 +633,8 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             flow_sid: The SID of the Flow with the Execution resources to update.
             sid: The SID of the Execution resource to update.
             status: The status of the Execution. Can be: ``active`` or ``ended``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -616,9 +643,9 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[ExecutionEnumStatusOrStr]("Status", status)]),
+            body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowExecution],
+            decoder=async_json_decoder[StudioV1FlowExecution],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

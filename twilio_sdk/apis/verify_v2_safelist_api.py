@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.verify_v2_safelist import VerifyV2Safelist
 from ..server.server import Server
@@ -32,14 +35,15 @@ class VerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be added in SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_safelist(phone_number, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.create_safelist(phone_number, request_options=request_options))
 
     def delete_safelist(self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a phone number from SafeList.
@@ -47,14 +51,15 @@ class VerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be removed from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_safelist(phone_number, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_safelist(phone_number, request_options=request_options))
 
     def fetch_safelist(
         self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
@@ -64,14 +69,15 @@ class VerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be fetched from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_safelist(phone_number, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_safelist(phone_number, request_options=request_options))
 
     @property
     def with_raw_response(self) -> VerifyV2SafelistApiWithRawResponse:
@@ -90,14 +96,15 @@ class AsyncVerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be added in SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.create_safelist(phone_number, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.create_safelist(phone_number, request_options=request_options))
 
     async def delete_safelist(self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a phone number from SafeList.
@@ -105,14 +112,15 @@ class AsyncVerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be removed from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_safelist(phone_number, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_safelist(phone_number, request_options=request_options))
 
     async def fetch_safelist(
         self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
@@ -122,14 +130,15 @@ class AsyncVerifyV2SafelistApi:
         Args:
             phone_number: The phone number to be fetched from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_safelist(phone_number, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_safelist(phone_number, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2SafelistApiWithRawResponse:
@@ -145,7 +154,8 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             phone_number: The phone number to be added in SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -153,7 +163,7 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             http_method="POST",
             url_template=self._server.default3("/v2/SafeList/Numbers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("PhoneNumber", phone_number)]),
+            body=form_body(param[str]("PhoneNumber", phone_number)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2Safelist],
             error_mapper=raw_error_response,
@@ -168,7 +178,8 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             phone_number: The phone number to be removed from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -191,7 +202,8 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             phone_number: The phone number to be fetched from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -215,7 +227,8 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             phone_number: The phone number to be added in SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -223,9 +236,9 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             http_method="POST",
             url_template=self._server.default3("/v2/SafeList/Numbers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("PhoneNumber", phone_number)]),
+            body=form_body(param[str]("PhoneNumber", phone_number)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2Safelist],
+            decoder=async_json_decoder[VerifyV2Safelist],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -238,7 +251,8 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             phone_number: The phone number to be removed from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -248,7 +262,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             path_params=[param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -261,7 +275,8 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             phone_number: The phone number to be fetched from SafeList. Phone numbers must be in `E.164 format
                 <https://www.twilio.com/docs/glossary/what-e164>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -270,7 +285,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2Safelist],
+            decoder=async_json_decoder[VerifyV2Safelist],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

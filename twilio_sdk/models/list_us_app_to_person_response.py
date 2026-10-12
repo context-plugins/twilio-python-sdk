@@ -16,5 +16,5 @@ class ListUsAppToPersonResponse(SdkBaseModel):
 
 
 class ListUsAppToPersonResponseDict(TypedDict):
-    compliance: NotRequired[list[MessagingV1ServiceUsAppToPersonResponse | MessagingV1ServiceUsAppToPersonResponseDict]]
-    meta: NotRequired[Meta | MetaDict]
+    compliance: NotRequired[list[MessagingV1ServiceUsAppToPersonResponseDict]]
+    meta: NotRequired[MetaDict]

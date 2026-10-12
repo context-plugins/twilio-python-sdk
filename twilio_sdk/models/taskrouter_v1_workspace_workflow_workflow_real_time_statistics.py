@@ -4,14 +4,14 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Workflow resource."""
 
-    longest_task_waiting_age: Optional[int] = UNSET
+    longest_task_waiting_age: int = 0
     """The age of the longest waiting Task."""
 
     longest_task_waiting_sid: OptionalNullable[str] = UNSET
@@ -25,7 +25,7 @@ class TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics(SdkBaseModel):
     """The number of Tasks by their current status. For example: ``{"pending": "1", "reserved": "3", "assigned": "2",
     "completed": "5"}``."""
 
-    total_tasks: Optional[int] = UNSET
+    total_tasks: int = 0
     """The total number of Tasks."""
 
     workflow_sid: OptionalNullable[str] = UNSET

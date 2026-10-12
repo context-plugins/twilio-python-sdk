@@ -15,4 +15,4 @@ class LookupJobRequest(SdkBaseModel):
 class LookupJobRequestDict(TypedDict):
     friendly_name: NotRequired[str | None]
     description: NotRequired[str | None]
-    thresholds: NotRequired[JobThresholds | JobThresholdsDict]
+    thresholds: NotRequired[JobThresholdsDict]

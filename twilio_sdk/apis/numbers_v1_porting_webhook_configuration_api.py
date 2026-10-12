@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.numbers_v1_porting_webhook_configuration import NumbersV1PortingWebhookConfiguration
 from ..server.server import Server
@@ -31,16 +33,17 @@ class NumbersV1PortingWebhookConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_porting_webhook_configuration(
-            body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_porting_webhook_configuration(body=body, request_options=request_options)
+        )
 
     @property
     def with_raw_response(self) -> NumbersV1PortingWebhookConfigurationApiWithRawResponse:
@@ -58,18 +61,19 @@ class AsyncNumbersV1PortingWebhookConfigurationApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_porting_webhook_configuration(
                 body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV1PortingWebhookConfigurationApiWithRawResponse:
@@ -84,7 +88,8 @@ class NumbersV1PortingWebhookConfigurationApiWithRawResponse(SecuredRawResponse[
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -110,7 +115,8 @@ class AsyncNumbersV1PortingWebhookConfigurationApiWithRawResponse(
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -120,7 +126,7 @@ class AsyncNumbersV1PortingWebhookConfigurationApiWithRawResponse(
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Any | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV1PortingWebhookConfiguration],
+            decoder=async_json_decoder[NumbersV1PortingWebhookConfiguration],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_message import ApiV2010AccountMessage
 from ..models.enums.message_enum_address_retention import MessageEnumAddressRetentionOrStr
@@ -160,42 +163,45 @@ class Api20100401Message:
                 Content API users, the SID is found in Twilio's response when `creating the Template
                 <https://www.twilio.com/docs/content/content-api-resources#create-templates>`__ or by `fetching your
                 Templates <https://www.twilio.com/docs/content/content-api-resources#fetch-all-content-resources>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_message(
-            account_sid,
-            to,
-            status_callback=status_callback,
-            application_sid=application_sid,
-            max_price=max_price,
-            provide_feedback=provide_feedback,
-            attempt=attempt,
-            validity_period=validity_period,
-            force_delivery=force_delivery,
-            content_retention=content_retention,
-            address_retention=address_retention,
-            smart_encoded=smart_encoded,
-            persistent_action=persistent_action,
-            traffic_type=traffic_type,
-            shorten_urls=shorten_urls,
-            schedule_type=schedule_type,
-            send_at=send_at,
-            send_as_mms=send_as_mms,
-            content_variables=content_variables,
-            risk_check=risk_check,
-            from_=from_,
-            fallback_from=fallback_from,
-            messaging_service_sid=messaging_service_sid,
-            body=body,
-            media_url=media_url,
-            content_sid=content_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_message(
+                account_sid,
+                to,
+                status_callback=status_callback,
+                application_sid=application_sid,
+                max_price=max_price,
+                provide_feedback=provide_feedback,
+                attempt=attempt,
+                validity_period=validity_period,
+                force_delivery=force_delivery,
+                content_retention=content_retention,
+                address_retention=address_retention,
+                smart_encoded=smart_encoded,
+                persistent_action=persistent_action,
+                traffic_type=traffic_type,
+                shorten_urls=shorten_urls,
+                schedule_type=schedule_type,
+                send_at=send_at,
+                send_as_mms=send_as_mms,
+                content_variables=content_variables,
+                risk_check=risk_check,
+                from_=from_,
+                fallback_from=fallback_from,
+                messaging_service_sid=messaging_service_sid,
+                body=body,
+                media_url=media_url,
+                content_sid=content_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_message(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -206,14 +212,15 @@ class Api20100401Message:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource you wish to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_message(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_message(account_sid, sid, request_options=request_options))
 
     def fetch_message(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -224,14 +231,15 @@ class Api20100401Message:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource to be fetched
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_message(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_message(account_sid, sid, request_options=request_options))
 
     def list_message(
         self,
@@ -271,25 +279,28 @@ class Api20100401Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_message(
-            account_sid,
-            to=to,
-            from_=from_,
-            date_sent=date_sent,
-            date_sent_query=date_sent_query,
-            date_sent_query_query=date_sent_query_query,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_message(
+                account_sid,
+                to=to,
+                from_=from_,
+                date_sent=date_sent,
+                date_sent_query=date_sent_query,
+                date_sent_query_query=date_sent_query_query,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_message(
         self,
@@ -309,16 +320,19 @@ class Api20100401Message:
             body: The new ``body`` of the Message resource. To redact the text content of a Message, this parameter's
                 value must be an empty string
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_message(
-            account_sid, sid, body=body, status=status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_message(
+                account_sid, sid, body=body, status=status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401MessageWithRawResponse:
@@ -457,14 +471,15 @@ class AsyncApi20100401Message:
                 Content API users, the SID is found in Twilio's response when `creating the Template
                 <https://www.twilio.com/docs/content/content-api-resources#create-templates>`__ or by `fetching your
                 Templates <https://www.twilio.com/docs/content/content-api-resources#fetch-all-content-resources>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_message(
                 account_sid,
                 to,
@@ -493,8 +508,8 @@ class AsyncApi20100401Message:
                 media_url=media_url,
                 content_sid=content_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_message(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -505,16 +520,15 @@ class AsyncApi20100401Message:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource you wish to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_message(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_message(account_sid, sid, request_options=request_options))
 
     async def fetch_message(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -525,14 +539,15 @@ class AsyncApi20100401Message:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource to be fetched
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_message(account_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_message(account_sid, sid, request_options=request_options))
 
     async def list_message(
         self,
@@ -572,14 +587,15 @@ class AsyncApi20100401Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_message(
                 account_sid,
                 to=to,
@@ -591,8 +607,8 @@ class AsyncApi20100401Message:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_message(
         self,
@@ -612,18 +628,19 @@ class AsyncApi20100401Message:
             body: The new ``body`` of the Message resource. To redact the text content of a Message, this parameter's
                 value must be an empty string
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_message(
                 account_sid, sid, body=body, status=status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401MessageWithRawResponse:
@@ -759,7 +776,8 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 Content API users, the SID is found in Twilio's response when `creating the Template
                 <https://www.twilio.com/docs/content/content-api-resources#create-templates>`__ or by `fetching your
                 Templates <https://www.twilio.com/docs/content/content-api-resources#fetch-all-content-resources>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -769,33 +787,31 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("ApplicationSid", application_sid),
-                    param[float | None]("MaxPrice", max_price),
-                    param[bool | None]("ProvideFeedback", provide_feedback),
-                    param[int | None]("Attempt", attempt),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("ForceDelivery", force_delivery),
-                    param[MessageEnumContentRetentionOrStr | None]("ContentRetention", content_retention),
-                    param[MessageEnumAddressRetentionOrStr | None]("AddressRetention", address_retention),
-                    param[bool | None]("SmartEncoded", smart_encoded),
-                    param[list[str] | None]("PersistentAction", persistent_action),
-                    param[MessageEnumTrafficTypeOrStr | None]("TrafficType", traffic_type),
-                    param[bool | None]("ShortenUrls", shorten_urls),
-                    param[MessageEnumScheduleTypeOrStr | None]("ScheduleType", schedule_type),
-                    param[RFC3339DateTime | None]("SendAt", send_at),
-                    param[bool | None]("SendAsMms", send_as_mms),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
-                    param[str | None]("From", from_),
-                    param[str | None]("FallbackFrom", fallback_from),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Body", body),
-                    param[list[str] | None]("MediaUrl", media_url),
-                    param[str | None]("ContentSid", content_sid),
-                ],
+                param[str]("To", to),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("ApplicationSid", application_sid),
+                param[float | None]("MaxPrice", max_price),
+                param[bool | None]("ProvideFeedback", provide_feedback),
+                param[int | None]("Attempt", attempt),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("ForceDelivery", force_delivery),
+                param[MessageEnumContentRetentionOrStr | None]("ContentRetention", content_retention),
+                param[MessageEnumAddressRetentionOrStr | None]("AddressRetention", address_retention),
+                param[bool | None]("SmartEncoded", smart_encoded),
+                param[list[str] | None]("PersistentAction", persistent_action),
+                param[MessageEnumTrafficTypeOrStr | None]("TrafficType", traffic_type),
+                param[bool | None]("ShortenUrls", shorten_urls),
+                param[MessageEnumScheduleTypeOrStr | None]("ScheduleType", schedule_type),
+                param[RFC3339DateTime | None]("SendAt", send_at),
+                param[bool | None]("SendAsMms", send_as_mms),
+                param[str | None]("ContentVariables", content_variables),
+                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[str | None]("From", from_),
+                param[str | None]("FallbackFrom", fallback_from),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Body", body),
+                param[list[str] | None]("MediaUrl", media_url),
+                param[str | None]("ContentSid", content_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountMessage],
@@ -812,7 +828,8 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource you wish to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -836,7 +853,8 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource to be fetched
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -888,7 +906,8 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -930,7 +949,8 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             body: The new ``body`` of the Message resource. To redact the text content of a Message, this parameter's
                 value must be an empty string
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -940,7 +960,7 @@ class Api20100401MessageWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("Body", body), param[MessageEnumUpdateStatusOrStr | None]("Status", status)]
+                param[str | None]("Body", body), param[MessageEnumUpdateStatusOrStr | None]("Status", status)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountMessage],
@@ -1078,7 +1098,8 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 Content API users, the SID is found in Twilio's response when `creating the Template
                 <https://www.twilio.com/docs/content/content-api-resources#create-templates>`__ or by `fetching your
                 Templates <https://www.twilio.com/docs/content/content-api-resources#fetch-all-content-resources>`__.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1088,36 +1109,34 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("ApplicationSid", application_sid),
-                    param[float | None]("MaxPrice", max_price),
-                    param[bool | None]("ProvideFeedback", provide_feedback),
-                    param[int | None]("Attempt", attempt),
-                    param[int | None]("ValidityPeriod", validity_period),
-                    param[bool | None]("ForceDelivery", force_delivery),
-                    param[MessageEnumContentRetentionOrStr | None]("ContentRetention", content_retention),
-                    param[MessageEnumAddressRetentionOrStr | None]("AddressRetention", address_retention),
-                    param[bool | None]("SmartEncoded", smart_encoded),
-                    param[list[str] | None]("PersistentAction", persistent_action),
-                    param[MessageEnumTrafficTypeOrStr | None]("TrafficType", traffic_type),
-                    param[bool | None]("ShortenUrls", shorten_urls),
-                    param[MessageEnumScheduleTypeOrStr | None]("ScheduleType", schedule_type),
-                    param[RFC3339DateTime | None]("SendAt", send_at),
-                    param[bool | None]("SendAsMms", send_as_mms),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
-                    param[str | None]("From", from_),
-                    param[str | None]("FallbackFrom", fallback_from),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Body", body),
-                    param[list[str] | None]("MediaUrl", media_url),
-                    param[str | None]("ContentSid", content_sid),
-                ],
+                param[str]("To", to),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("ApplicationSid", application_sid),
+                param[float | None]("MaxPrice", max_price),
+                param[bool | None]("ProvideFeedback", provide_feedback),
+                param[int | None]("Attempt", attempt),
+                param[int | None]("ValidityPeriod", validity_period),
+                param[bool | None]("ForceDelivery", force_delivery),
+                param[MessageEnumContentRetentionOrStr | None]("ContentRetention", content_retention),
+                param[MessageEnumAddressRetentionOrStr | None]("AddressRetention", address_retention),
+                param[bool | None]("SmartEncoded", smart_encoded),
+                param[list[str] | None]("PersistentAction", persistent_action),
+                param[MessageEnumTrafficTypeOrStr | None]("TrafficType", traffic_type),
+                param[bool | None]("ShortenUrls", shorten_urls),
+                param[MessageEnumScheduleTypeOrStr | None]("ScheduleType", schedule_type),
+                param[RFC3339DateTime | None]("SendAt", send_at),
+                param[bool | None]("SendAsMms", send_as_mms),
+                param[str | None]("ContentVariables", content_variables),
+                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[str | None]("From", from_),
+                param[str | None]("FallbackFrom", fallback_from),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Body", body),
+                param[list[str] | None]("MediaUrl", media_url),
+                param[str | None]("ContentSid", content_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountMessage],
+            decoder=async_json_decoder[ApiV2010AccountMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1131,7 +1150,8 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource you wish to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1141,7 +1161,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1155,7 +1175,8 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ associated with the
                 Message resource
             sid: The SID of the Message resource to be fetched
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1164,7 +1185,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Messages/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountMessage],
+            decoder=async_json_decoder[ApiV2010AccountMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1207,7 +1228,8 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1226,7 +1248,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListMessageResponse],
+            decoder=async_json_decoder[ListMessageResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1249,7 +1271,8 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             body: The new ``body`` of the Message resource. To redact the text content of a Message, this parameter's
                 value must be an empty string
             status: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1259,10 +1282,10 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [param[str | None]("Body", body), param[MessageEnumUpdateStatusOrStr | None]("Status", status)]
+                param[str | None]("Body", body), param[MessageEnumUpdateStatusOrStr | None]("Status", status)
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountMessage],
+            decoder=async_json_decoder[ApiV2010AccountMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

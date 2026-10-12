@@ -16,7 +16,5 @@ class ListDestinationAlphaSenderResponse(SdkBaseModel):
 
 
 class ListDestinationAlphaSenderResponseDict(TypedDict):
-    alpha_senders: NotRequired[
-        list[MessagingV1ServiceDestinationAlphaSender | MessagingV1ServiceDestinationAlphaSenderDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    alpha_senders: NotRequired[list[MessagingV1ServiceDestinationAlphaSenderDict]]
+    meta: NotRequired[MetaDict]

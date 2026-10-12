@@ -13,5 +13,5 @@ class ListChannelResponse(SdkBaseModel):
 
 
 class ListChannelResponseDict(TypedDict):
-    flex_chat_channels: NotRequired[list[FlexV1Channel | FlexV1ChannelDict]]
-    meta: NotRequired[Meta | MetaDict]
+    flex_chat_channels: NotRequired[list[FlexV1ChannelDict]]
+    meta: NotRequired[MetaDict]

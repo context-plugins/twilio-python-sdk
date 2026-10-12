@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import SdkBaseModel
 
 
 class CallSummaryCrelayInterruptions(SdkBaseModel):
-    customer_to_agent: Optional[int] = UNSET
-    agent_to_customer: Optional[int] = UNSET
+    customer_to_agent: int = 0
+    agent_to_customer: int = 0
 
 
 class CallSummaryCrelayInterruptionsDict(TypedDict):

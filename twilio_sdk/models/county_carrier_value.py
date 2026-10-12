@@ -13,4 +13,4 @@ class CountyCarrierValue(SdkBaseModel):
 
 class CountyCarrierValueDict(TypedDict):
     country: NotRequired[str]
-    carriers: NotRequired[list[Carrier | CarrierDict]]
+    carriers: NotRequired[list[CarrierDict]]

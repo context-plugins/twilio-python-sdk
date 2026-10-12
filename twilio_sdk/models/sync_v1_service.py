@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class SyncV1Service(SdkBaseModel):
@@ -52,7 +52,7 @@ class SyncV1Service(SdkBaseModel):
     where the ``endpoint_disconnected`` event occurs immediately after disconnection. When ``true``, intervening
     reconnections can prevent the ``endpoint_disconnected`` event."""
 
-    reachability_debouncing_window: Optional[int] = UNSET
+    reachability_debouncing_window: int = 0
     """The reachability event delay in milliseconds if ``reachability_debouncing_enabled`` = ``true``. Must be between
     1,000 and 30,000 and defaults to 5,000. This is the number of milliseconds after the last running client
     disconnects, and a Sync identity is declared offline, before ``webhook_url`` is called, if all endpoints remain

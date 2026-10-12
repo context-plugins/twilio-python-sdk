@@ -11,4 +11,4 @@ class RateLimitListResponse(SdkBaseModel):
 
 
 class RateLimitListResponseDict(TypedDict):
-    rate_limits: NotRequired[list[RateLimitResponse | RateLimitResponseDict]]
+    rate_limits: NotRequired[list[RateLimitResponseDict]]

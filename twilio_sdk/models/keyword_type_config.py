@@ -17,5 +17,5 @@ class KeywordTypeConfig(SdkBaseModel):
 
 
 class KeywordTypeConfigDict(TypedDict):
-    keywords: list[KeywordItem | KeywordItemDict]
+    keywords: list[KeywordItemDict]
     message: str

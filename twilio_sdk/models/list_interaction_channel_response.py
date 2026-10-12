@@ -16,5 +16,5 @@ class ListInteractionChannelResponse(SdkBaseModel):
 
 
 class ListInteractionChannelResponseDict(TypedDict):
-    channels: NotRequired[list[FlexV1InteractionInteractionChannel | FlexV1InteractionInteractionChannelDict]]
-    meta: NotRequired[Meta | MetaDict]
+    channels: NotRequired[list[FlexV1InteractionInteractionChannelDict]]
+    meta: NotRequired[MetaDict]

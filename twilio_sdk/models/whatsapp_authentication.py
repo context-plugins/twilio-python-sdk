@@ -17,4 +17,4 @@ class WhatsappAuthentication(SdkBaseModel):
 class WhatsappAuthenticationDict(TypedDict):
     add_security_recommendation: NotRequired[bool]
     code_expiration_minutes: NotRequired[float]
-    actions: list[AuthenticationAction | AuthenticationActionDict]
+    actions: list[AuthenticationActionDict]

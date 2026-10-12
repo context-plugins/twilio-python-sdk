@@ -16,5 +16,5 @@ class NumbersV1A2PRegistrationDetailsCampaignList(SdkBaseModel):
 
 
 class NumbersV1A2PRegistrationDetailsCampaignListDict(TypedDict):
-    data: list[NumbersV1A2PRegistrationDetails | NumbersV1A2PRegistrationDetailsDict]
+    data: list[NumbersV1A2PRegistrationDetailsDict]
     next_token: NotRequired[str | None]

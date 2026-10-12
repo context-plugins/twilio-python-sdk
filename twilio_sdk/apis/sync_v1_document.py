@@ -11,11 +11,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_document_response import ListDocumentResponse
 from ..models.sync_v1_service_document import SyncV1ServiceDocument
@@ -45,16 +48,19 @@ class SyncV1Document:
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (the Sync Document's time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_document(
-            service_sid, unique_name=unique_name, data=data, ttl=ttl, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_document(
+                service_sid, unique_name=unique_name, data=data, ttl=ttl, request_options=request_options
+            ),
+        )
 
     def delete_document(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -66,14 +72,15 @@ class SyncV1Document:
                 Document resource to delete.
             sid: The SID of the Document resource to delete. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_document(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_document(service_sid, sid, request_options=request_options))
 
     def fetch_document(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -85,14 +92,15 @@ class SyncV1Document:
                 Document resource to fetch.
             sid: The SID of the Document resource to fetch. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_document(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_document(service_sid, sid, request_options=request_options))
 
     def list_document(
         self,
@@ -111,16 +119,19 @@ class SyncV1Document:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_document(
-            service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_document(
+                service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_document(
         self,
@@ -144,16 +155,19 @@ class SyncV1Document:
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_document(
-            service_sid, sid, if_match=if_match, data=data, ttl=ttl, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_document(
+                service_sid, sid, if_match=if_match, data=data, ttl=ttl, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> SyncV1DocumentWithRawResponse:
@@ -183,18 +197,19 @@ class AsyncSyncV1Document:
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (the Sync Document's time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_document(
                 service_sid, unique_name=unique_name, data=data, ttl=ttl, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_document(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -206,16 +221,15 @@ class AsyncSyncV1Document:
                 Document resource to delete.
             sid: The SID of the Document resource to delete. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.delete_document(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.delete_document(service_sid, sid, request_options=request_options))
 
     async def fetch_document(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -227,16 +241,15 @@ class AsyncSyncV1Document:
                 Document resource to fetch.
             sid: The SID of the Document resource to fetch. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_document(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_document(service_sid, sid, request_options=request_options))
 
     async def list_document(
         self,
@@ -255,18 +268,19 @@ class AsyncSyncV1Document:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_document(
                 service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_document(
         self,
@@ -290,18 +304,19 @@ class AsyncSyncV1Document:
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_document(
                 service_sid, sid, if_match=if_match, data=data, ttl=ttl, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncSyncV1DocumentWithRawResponse:
@@ -328,7 +343,8 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (the Sync Document's time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -338,11 +354,9 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("UniqueName", unique_name),
-                    param[Any | None]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                ],
+                param[str | None]("UniqueName", unique_name),
+                param[Any | None]("Data", data),
+                param[int | None]("Ttl", ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceDocument],
@@ -360,7 +374,8 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 Document resource to delete.
             sid: The SID of the Document resource to delete. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -385,7 +400,8 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 Document resource to fetch.
             sid: The SID of the Document resource to fetch. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -416,7 +432,8 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -457,7 +474,8 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -466,7 +484,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Data", data), param[int | None]("Ttl", ttl)]),
+            body=form_body(param[Any | None]("Data", data), param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceDocument],
             error_mapper=raw_error_response,
@@ -494,7 +512,8 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (the Sync Document's time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -504,14 +523,12 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("UniqueName", unique_name),
-                    param[Any | None]("Data", data),
-                    param[int | None]("Ttl", ttl),
-                ],
+                param[str | None]("UniqueName", unique_name),
+                param[Any | None]("Data", data),
+                param[int | None]("Ttl", ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceDocument],
+            decoder=async_json_decoder[SyncV1ServiceDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -526,7 +543,8 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 Document resource to delete.
             sid: The SID of the Document resource to delete. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -536,7 +554,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -551,7 +569,8 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 Document resource to fetch.
             sid: The SID of the Document resource to fetch. Can be the Document resource's ``sid`` or its
                 ``unique_name``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -560,7 +579,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceDocument],
+            decoder=async_json_decoder[SyncV1ServiceDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -582,7 +601,8 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -596,7 +616,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListDocumentResponse],
+            decoder=async_json_decoder[ListDocumentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -623,7 +643,8 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 up to 16 KiB in length.
             ttl: How long, `in seconds <https://www.twilio.com/docs/sync/limits#sync-payload-limits>`__, before the Sync
                 Document expires and is deleted (time-to-live).
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -632,9 +653,9 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[Any | None]("Data", data), param[int | None]("Ttl", ttl)]),
+            body=form_body(param[Any | None]("Data", data), param[int | None]("Ttl", ttl)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[SyncV1ServiceDocument],
+            decoder=async_json_decoder[SyncV1ServiceDocument],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

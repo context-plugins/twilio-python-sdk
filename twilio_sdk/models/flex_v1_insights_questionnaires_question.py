@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class FlexV1InsightsQuestionnairesQuestion(SdkBaseModel):
@@ -30,7 +30,7 @@ class FlexV1InsightsQuestionnairesQuestion(SdkBaseModel):
     allow_na: OptionalNullable[bool] = UNSET
     """The flag to enable for disable NA for answer."""
 
-    usage: Optional[int] = UNSET
+    usage: int = 0
     """Integer value that tells a particular question is used by how many questionnaires"""
 
     answer_set: OptionalNullable[Any] = UNSET

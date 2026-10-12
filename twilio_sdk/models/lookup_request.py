@@ -11,4 +11,4 @@ class LookupRequest(SdkBaseModel):
 
 
 class LookupRequestDict(TypedDict):
-    phone_numbers: NotRequired[list[LookupRequestWithCorId | LookupRequestWithCorIdDict]]
+    phone_numbers: NotRequired[list[LookupRequestWithCorIdDict]]

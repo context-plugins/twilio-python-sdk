@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_conference_participant import ApiV2010AccountConferenceParticipant
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
@@ -238,69 +241,72 @@ class Api20100401Participant:
             client_notification_url: The URL that we should use to deliver ``push call notification``.
             caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255
                 characters. Only applicable for calls to sip address.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_participant(
-            account_sid,
-            conference_sid,
-            from_,
-            to,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            status_callback_event=status_callback_event,
-            label=label,
-            timeout=timeout,
-            record=record,
-            muted=muted,
-            beep=beep,
-            start_conference_on_enter=start_conference_on_enter,
-            end_conference_on_exit=end_conference_on_exit,
-            wait_url=wait_url,
-            wait_method=wait_method,
-            early_media=early_media,
-            max_participants=max_participants,
-            conference_record=conference_record,
-            conference_trim=conference_trim,
-            conference_status_callback=conference_status_callback,
-            conference_status_callback_method=conference_status_callback_method,
-            conference_status_callback_event=conference_status_callback_event,
-            recording_channels=recording_channels,
-            recording_status_callback=recording_status_callback,
-            recording_status_callback_method=recording_status_callback_method,
-            sip_auth_username=sip_auth_username,
-            sip_auth_password=sip_auth_password,
-            region=region,
-            conference_recording_status_callback=conference_recording_status_callback,
-            conference_recording_status_callback_method=conference_recording_status_callback_method,
-            recording_status_callback_event=recording_status_callback_event,
-            conference_recording_status_callback_event=conference_recording_status_callback_event,
-            coaching=coaching,
-            call_sid_to_coach=call_sid_to_coach,
-            jitter_buffer_size=jitter_buffer_size,
-            byoc=byoc,
-            caller_id=caller_id,
-            call_reason=call_reason,
-            recording_track=recording_track,
-            recording_configuration_id=recording_configuration_id,
-            time_limit=time_limit,
-            machine_detection=machine_detection,
-            machine_detection_timeout=machine_detection_timeout,
-            machine_detection_speech_threshold=machine_detection_speech_threshold,
-            machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
-            machine_detection_silence_timeout=machine_detection_silence_timeout,
-            amd_status_callback=amd_status_callback,
-            amd_status_callback_method=amd_status_callback_method,
-            trim=trim,
-            call_token=call_token,
-            client_notification_url=client_notification_url,
-            caller_display_name=caller_display_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_participant(
+                account_sid,
+                conference_sid,
+                from_,
+                to,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                status_callback_event=status_callback_event,
+                label=label,
+                timeout=timeout,
+                record=record,
+                muted=muted,
+                beep=beep,
+                start_conference_on_enter=start_conference_on_enter,
+                end_conference_on_exit=end_conference_on_exit,
+                wait_url=wait_url,
+                wait_method=wait_method,
+                early_media=early_media,
+                max_participants=max_participants,
+                conference_record=conference_record,
+                conference_trim=conference_trim,
+                conference_status_callback=conference_status_callback,
+                conference_status_callback_method=conference_status_callback_method,
+                conference_status_callback_event=conference_status_callback_event,
+                recording_channels=recording_channels,
+                recording_status_callback=recording_status_callback,
+                recording_status_callback_method=recording_status_callback_method,
+                sip_auth_username=sip_auth_username,
+                sip_auth_password=sip_auth_password,
+                region=region,
+                conference_recording_status_callback=conference_recording_status_callback,
+                conference_recording_status_callback_method=conference_recording_status_callback_method,
+                recording_status_callback_event=recording_status_callback_event,
+                conference_recording_status_callback_event=conference_recording_status_callback_event,
+                coaching=coaching,
+                call_sid_to_coach=call_sid_to_coach,
+                jitter_buffer_size=jitter_buffer_size,
+                byoc=byoc,
+                caller_id=caller_id,
+                call_reason=call_reason,
+                recording_track=recording_track,
+                recording_configuration_id=recording_configuration_id,
+                time_limit=time_limit,
+                machine_detection=machine_detection,
+                machine_detection_timeout=machine_detection_timeout,
+                machine_detection_speech_threshold=machine_detection_speech_threshold,
+                machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
+                machine_detection_silence_timeout=machine_detection_silence_timeout,
+                amd_status_callback=amd_status_callback,
+                amd_status_callback_method=amd_status_callback_method,
+                trim=trim,
+                call_token=call_token,
+                client_notification_url=client_notification_url,
+                caller_display_name=caller_display_name,
+                request_options=request_options,
+            ),
+        )
 
     def delete_participant(
         self,
@@ -319,16 +325,19 @@ class Api20100401Participant:
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to delete. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_participant(
-            account_sid, conference_sid, call_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_participant(
+                account_sid, conference_sid, call_sid, request_options=request_options
+            ),
+        )
 
     def fetch_participant(
         self,
@@ -347,16 +356,19 @@ class Api20100401Participant:
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to fetch. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_participant(
-            account_sid, conference_sid, call_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_participant(
+                account_sid, conference_sid, call_sid, request_options=request_options
+            ),
+        )
 
     def list_participant(
         self,
@@ -383,24 +395,27 @@ class Api20100401Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_participant(
-            account_sid,
-            conference_sid,
-            muted=muted,
-            hold=hold,
-            coaching=coaching,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_participant(
+                account_sid,
+                conference_sid,
+                muted=muted,
+                hold=hold,
+                coaching=coaching,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_participant(
         self,
@@ -463,31 +478,34 @@ class Api20100401Participant:
                 be defined.
             call_sid_to_coach: The SID of the participant who is being ``coached``. The participant being coached is the
                 only participant who can hear the participant who is ``coaching``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_participant(
-            account_sid,
-            conference_sid,
-            call_sid,
-            muted=muted,
-            hold=hold,
-            hold_url=hold_url,
-            hold_method=hold_method,
-            announce_url=announce_url,
-            announce_method=announce_method,
-            wait_url=wait_url,
-            wait_method=wait_method,
-            beep_on_exit=beep_on_exit,
-            end_conference_on_exit=end_conference_on_exit,
-            coaching=coaching,
-            call_sid_to_coach=call_sid_to_coach,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_participant(
+                account_sid,
+                conference_sid,
+                call_sid,
+                muted=muted,
+                hold=hold,
+                hold_url=hold_url,
+                hold_method=hold_method,
+                announce_url=announce_url,
+                announce_method=announce_method,
+                wait_url=wait_url,
+                wait_method=wait_method,
+                beep_on_exit=beep_on_exit,
+                end_conference_on_exit=end_conference_on_exit,
+                coaching=coaching,
+                call_sid_to_coach=call_sid_to_coach,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401ParticipantWithRawResponse:
@@ -703,14 +721,15 @@ class AsyncApi20100401Participant:
             client_notification_url: The URL that we should use to deliver ``push call notification``.
             caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255
                 characters. Only applicable for calls to sip address.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_participant(
                 account_sid,
                 conference_sid,
@@ -766,8 +785,8 @@ class AsyncApi20100401Participant:
                 client_notification_url=client_notification_url,
                 caller_display_name=caller_display_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_participant(
         self,
@@ -786,18 +805,19 @@ class AsyncApi20100401Participant:
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to delete. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_participant(
                 account_sid, conference_sid, call_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_participant(
         self,
@@ -816,18 +836,19 @@ class AsyncApi20100401Participant:
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to fetch. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_participant(
                 account_sid, conference_sid, call_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_participant(
         self,
@@ -854,14 +875,15 @@ class AsyncApi20100401Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_participant(
                 account_sid,
                 conference_sid,
@@ -872,8 +894,8 @@ class AsyncApi20100401Participant:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_participant(
         self,
@@ -936,14 +958,15 @@ class AsyncApi20100401Participant:
                 be defined.
             call_sid_to_coach: The SID of the participant who is being ``coached``. The participant being coached is the
                 only participant who can hear the participant who is ``coaching``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_participant(
                 account_sid,
                 conference_sid,
@@ -961,8 +984,8 @@ class AsyncApi20100401Participant:
                 coaching=coaching,
                 call_sid_to_coach=call_sid_to_coach,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401ParticipantWithRawResponse:
@@ -1175,7 +1198,8 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             client_notification_url: The URL that we should use to deliver ``push call notification``.
             caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255
                 characters. Only applicable for calls to sip address.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1187,67 +1211,65 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             path_params=[param[str]("AccountSid", account_sid), param[str]("ConferenceSid", conference_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("From", from_),
-                    param[str]("To", to),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                    param[str | None]("Label", label),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[bool | None]("Muted", muted),
-                    param[str | None]("Beep", beep),
-                    param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[WaitMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("EarlyMedia", early_media),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[str | None]("ConferenceRecord", conference_record),
-                    param[str | None]("ConferenceTrim", conference_trim),
-                    param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                    param[ConferenceStatusCallbackMethodOrStr | None](
-                        "ConferenceStatusCallbackMethod", conference_status_callback_method
-                    ),
-                    param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[RecordingStatusCallbackMethod2OrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[str | None]("Region", region),
-                    param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                    param[ConferenceRecordingStatusCallbackMethodOrStr | None](
-                        "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
-                    ),
-                    param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
-                    param[list[str] | None](
-                        "ConferenceRecordingStatusCallbackEvent", conference_recording_status_callback_event
-                    ),
-                    param[bool | None]("Coaching", coaching),
-                    param[str | None]("CallSidToCoach", call_sid_to_coach),
-                    param[str | None]("JitterBufferSize", jitter_buffer_size),
-                    param[str | None]("Byoc", byoc),
-                    param[str | None]("CallerId", caller_id),
-                    param[str | None]("CallReason", call_reason),
-                    param[str | None]("RecordingTrack", recording_track),
-                    param[str | None]("RecordingConfigurationId", recording_configuration_id),
-                    param[int | None]("TimeLimit", time_limit),
-                    param[str | None]("MachineDetection", machine_detection),
-                    param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
-                    param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
-                    param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
-                    param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
-                    param[str | None]("AmdStatusCallback", amd_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("AmdStatusCallbackMethod", amd_status_callback_method),
-                    param[str | None]("Trim", trim),
-                    param[str | None]("CallToken", call_token),
-                    param[str | None]("ClientNotificationUrl", client_notification_url),
-                    param[str | None]("CallerDisplayName", caller_display_name),
-                ],
+                param[str]("From", from_),
+                param[str]("To", to),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[str] | None]("StatusCallbackEvent", status_callback_event),
+                param[str | None]("Label", label),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[bool | None]("Muted", muted),
+                param[str | None]("Beep", beep),
+                param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[str | None]("WaitUrl", wait_url),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("EarlyMedia", early_media),
+                param[int | None]("MaxParticipants", max_participants),
+                param[str | None]("ConferenceRecord", conference_record),
+                param[str | None]("ConferenceTrim", conference_trim),
+                param[str | None]("ConferenceStatusCallback", conference_status_callback),
+                param[ConferenceStatusCallbackMethodOrStr | None](
+                    "ConferenceStatusCallbackMethod", conference_status_callback_method
+                ),
+                param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[RecordingStatusCallbackMethod2OrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[str | None]("Region", region),
+                param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
+                param[ConferenceRecordingStatusCallbackMethodOrStr | None](
+                    "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
+                ),
+                param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
+                param[list[str] | None](
+                    "ConferenceRecordingStatusCallbackEvent", conference_recording_status_callback_event
+                ),
+                param[bool | None]("Coaching", coaching),
+                param[str | None]("CallSidToCoach", call_sid_to_coach),
+                param[str | None]("JitterBufferSize", jitter_buffer_size),
+                param[str | None]("Byoc", byoc),
+                param[str | None]("CallerId", caller_id),
+                param[str | None]("CallReason", call_reason),
+                param[str | None]("RecordingTrack", recording_track),
+                param[str | None]("RecordingConfigurationId", recording_configuration_id),
+                param[int | None]("TimeLimit", time_limit),
+                param[str | None]("MachineDetection", machine_detection),
+                param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
+                param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
+                param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
+                param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
+                param[str | None]("AmdStatusCallback", amd_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("AmdStatusCallbackMethod", amd_status_callback_method),
+                param[str | None]("Trim", trim),
+                param[str | None]("CallToken", call_token),
+                param[str | None]("ClientNotificationUrl", client_notification_url),
+                param[str | None]("CallerDisplayName", caller_display_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountConferenceParticipant],
@@ -1272,7 +1294,8 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to delete. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1310,7 +1333,8 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to fetch. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1355,7 +1379,8 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1440,7 +1465,8 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
                 be defined.
             call_sid_to_coach: The SID of the participant who is being ``coached``. The participant being coached is the
                 only participant who can hear the participant who is ``coaching``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1456,20 +1482,18 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("Muted", muted),
-                    param[bool | None]("Hold", hold),
-                    param[str | None]("HoldUrl", hold_url),
-                    param[HoldMethodOrStr | None]("HoldMethod", hold_method),
-                    param[str | None]("AnnounceUrl", announce_url),
-                    param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[WaitMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("BeepOnExit", beep_on_exit),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[bool | None]("Coaching", coaching),
-                    param[str | None]("CallSidToCoach", call_sid_to_coach),
-                ],
+                param[bool | None]("Muted", muted),
+                param[bool | None]("Hold", hold),
+                param[str | None]("HoldUrl", hold_url),
+                param[HoldMethodOrStr | None]("HoldMethod", hold_method),
+                param[str | None]("AnnounceUrl", announce_url),
+                param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
+                param[str | None]("WaitUrl", wait_url),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("BeepOnExit", beep_on_exit),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[bool | None]("Coaching", coaching),
+                param[str | None]("CallSidToCoach", call_sid_to_coach),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountConferenceParticipant],
@@ -1684,7 +1708,8 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             client_notification_url: The URL that we should use to deliver ``push call notification``.
             caller_display_name: The name that populates the display name in the From header. Must be between 2 and 255
                 characters. Only applicable for calls to sip address.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1696,70 +1721,68 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("AccountSid", account_sid), param[str]("ConferenceSid", conference_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("From", from_),
-                    param[str]("To", to),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                    param[str | None]("Label", label),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[bool | None]("Muted", muted),
-                    param[str | None]("Beep", beep),
-                    param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[WaitMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("EarlyMedia", early_media),
-                    param[int | None]("MaxParticipants", max_participants),
-                    param[str | None]("ConferenceRecord", conference_record),
-                    param[str | None]("ConferenceTrim", conference_trim),
-                    param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                    param[ConferenceStatusCallbackMethodOrStr | None](
-                        "ConferenceStatusCallbackMethod", conference_status_callback_method
-                    ),
-                    param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[RecordingStatusCallbackMethod2OrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[str | None]("Region", region),
-                    param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                    param[ConferenceRecordingStatusCallbackMethodOrStr | None](
-                        "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
-                    ),
-                    param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
-                    param[list[str] | None](
-                        "ConferenceRecordingStatusCallbackEvent", conference_recording_status_callback_event
-                    ),
-                    param[bool | None]("Coaching", coaching),
-                    param[str | None]("CallSidToCoach", call_sid_to_coach),
-                    param[str | None]("JitterBufferSize", jitter_buffer_size),
-                    param[str | None]("Byoc", byoc),
-                    param[str | None]("CallerId", caller_id),
-                    param[str | None]("CallReason", call_reason),
-                    param[str | None]("RecordingTrack", recording_track),
-                    param[str | None]("RecordingConfigurationId", recording_configuration_id),
-                    param[int | None]("TimeLimit", time_limit),
-                    param[str | None]("MachineDetection", machine_detection),
-                    param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
-                    param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
-                    param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
-                    param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
-                    param[str | None]("AmdStatusCallback", amd_status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("AmdStatusCallbackMethod", amd_status_callback_method),
-                    param[str | None]("Trim", trim),
-                    param[str | None]("CallToken", call_token),
-                    param[str | None]("ClientNotificationUrl", client_notification_url),
-                    param[str | None]("CallerDisplayName", caller_display_name),
-                ],
+                param[str]("From", from_),
+                param[str]("To", to),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[str] | None]("StatusCallbackEvent", status_callback_event),
+                param[str | None]("Label", label),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[bool | None]("Muted", muted),
+                param[str | None]("Beep", beep),
+                param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[str | None]("WaitUrl", wait_url),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("EarlyMedia", early_media),
+                param[int | None]("MaxParticipants", max_participants),
+                param[str | None]("ConferenceRecord", conference_record),
+                param[str | None]("ConferenceTrim", conference_trim),
+                param[str | None]("ConferenceStatusCallback", conference_status_callback),
+                param[ConferenceStatusCallbackMethodOrStr | None](
+                    "ConferenceStatusCallbackMethod", conference_status_callback_method
+                ),
+                param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[RecordingStatusCallbackMethod2OrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[str | None]("Region", region),
+                param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
+                param[ConferenceRecordingStatusCallbackMethodOrStr | None](
+                    "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
+                ),
+                param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
+                param[list[str] | None](
+                    "ConferenceRecordingStatusCallbackEvent", conference_recording_status_callback_event
+                ),
+                param[bool | None]("Coaching", coaching),
+                param[str | None]("CallSidToCoach", call_sid_to_coach),
+                param[str | None]("JitterBufferSize", jitter_buffer_size),
+                param[str | None]("Byoc", byoc),
+                param[str | None]("CallerId", caller_id),
+                param[str | None]("CallReason", call_reason),
+                param[str | None]("RecordingTrack", recording_track),
+                param[str | None]("RecordingConfigurationId", recording_configuration_id),
+                param[int | None]("TimeLimit", time_limit),
+                param[str | None]("MachineDetection", machine_detection),
+                param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
+                param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
+                param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
+                param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
+                param[str | None]("AmdStatusCallback", amd_status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("AmdStatusCallbackMethod", amd_status_callback_method),
+                param[str | None]("Trim", trim),
+                param[str | None]("CallToken", call_token),
+                param[str | None]("ClientNotificationUrl", client_notification_url),
+                param[str | None]("CallerDisplayName", caller_display_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountConferenceParticipant],
+            decoder=async_json_decoder[ApiV2010AccountConferenceParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1781,7 +1804,8 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to delete. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1797,7 +1821,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1819,7 +1843,8 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             call_sid: The `Call <https://www.twilio.com/docs/voice/api/call-resource>`__ SID or label of the participant
                 to fetch. Non URL safe characters in a label must be percent encoded, for example, a space character is
                 represented as %20.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1834,7 +1859,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str]("CallSid", call_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountConferenceParticipant],
+            decoder=async_json_decoder[ApiV2010AccountConferenceParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1864,7 +1889,8 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1883,7 +1909,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListParticipantResponse],
+            decoder=async_json_decoder[ListParticipantResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1949,7 +1975,8 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 be defined.
             call_sid_to_coach: The SID of the participant who is being ``coached``. The participant being coached is the
                 only participant who can hear the participant who is ``coaching``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1965,23 +1992,21 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[bool | None]("Muted", muted),
-                    param[bool | None]("Hold", hold),
-                    param[str | None]("HoldUrl", hold_url),
-                    param[HoldMethodOrStr | None]("HoldMethod", hold_method),
-                    param[str | None]("AnnounceUrl", announce_url),
-                    param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
-                    param[str | None]("WaitUrl", wait_url),
-                    param[WaitMethodOrStr | None]("WaitMethod", wait_method),
-                    param[bool | None]("BeepOnExit", beep_on_exit),
-                    param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
-                    param[bool | None]("Coaching", coaching),
-                    param[str | None]("CallSidToCoach", call_sid_to_coach),
-                ],
+                param[bool | None]("Muted", muted),
+                param[bool | None]("Hold", hold),
+                param[str | None]("HoldUrl", hold_url),
+                param[HoldMethodOrStr | None]("HoldMethod", hold_method),
+                param[str | None]("AnnounceUrl", announce_url),
+                param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
+                param[str | None]("WaitUrl", wait_url),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
+                param[bool | None]("BeepOnExit", beep_on_exit),
+                param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
+                param[bool | None]("Coaching", coaching),
+                param[str | None]("CallSidToCoach", call_sid_to_coach),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountConferenceParticipant],
+            decoder=async_json_decoder[ApiV2010AccountConferenceParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

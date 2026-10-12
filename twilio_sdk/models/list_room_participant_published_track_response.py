@@ -16,12 +16,5 @@ class ListRoomParticipantPublishedTrackResponse(SdkBaseModel):
 
 
 class ListRoomParticipantPublishedTrackResponseDict(TypedDict):
-    published_tracks: NotRequired[
-        list[
-            (
-                VideoV1RoomRoomParticipantRoomParticipantPublishedTrack
-                | VideoV1RoomRoomParticipantRoomParticipantPublishedTrackDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    published_tracks: NotRequired[list[VideoV1RoomRoomParticipantRoomParticipantPublishedTrackDict]]
+    meta: NotRequired[MetaDict]

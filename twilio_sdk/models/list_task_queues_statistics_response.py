@@ -16,9 +16,5 @@ class ListTaskQueuesStatisticsResponse(SdkBaseModel):
 
 
 class ListTaskQueuesStatisticsResponseDict(TypedDict):
-    task_queues_statistics: NotRequired[
-        list[
-            TaskrouterV1WorkspaceTaskQueueTaskQueuesStatistics | TaskrouterV1WorkspaceTaskQueueTaskQueuesStatisticsDict
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    task_queues_statistics: NotRequired[list[TaskrouterV1WorkspaceTaskQueueTaskQueuesStatisticsDict]]
+    meta: NotRequired[MetaDict]

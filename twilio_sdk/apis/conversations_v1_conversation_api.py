@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_conversation import ConversationsV1Conversation
 from ..models.conversations_v1_service_service_conversation import ConversationsV1ServiceServiceConversation
@@ -71,28 +74,31 @@ class ConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_conversation(
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            unique_name=unique_name,
-            date_created=date_created,
-            date_updated=date_updated,
-            messaging_service_sid=messaging_service_sid,
-            attributes=attributes,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_conversation(
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                unique_name=unique_name,
+                date_created=date_created,
+                date_updated=date_updated,
+                messaging_service_sid=messaging_service_sid,
+                attributes=attributes,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                request_options=request_options,
+            ),
+        )
 
     def create_service_conversation(
         self,
@@ -138,29 +144,32 @@ class ConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_conversation(
-            chat_service_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            unique_name=unique_name,
-            attributes=attributes,
-            messaging_service_sid=messaging_service_sid,
-            date_created=date_created,
-            date_updated=date_updated,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_conversation(
+                chat_service_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                unique_name=unique_name,
+                attributes=attributes,
+                messaging_service_sid=messaging_service_sid,
+                date_created=date_created,
+                date_updated=date_updated,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                request_options=request_options,
+            ),
+        )
 
     def delete_conversation(
         self,
@@ -175,16 +184,19 @@ class ConversationsV1ConversationApi:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_conversation(
-            sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_conversation(
+                sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
+            ),
+        )
 
     def delete_service_conversation(
         self,
@@ -203,16 +215,22 @@ class ConversationsV1ConversationApi:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service_conversation(
-            chat_service_sid, sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_service_conversation(
+                chat_service_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_conversation(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -222,14 +240,15 @@ class ConversationsV1ConversationApi:
         Args:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_conversation(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_conversation(sid, request_options=request_options))
 
     def fetch_service_conversation(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -242,16 +261,17 @@ class ConversationsV1ConversationApi:
                 associated with.
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service_conversation(
-            chat_service_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_service_conversation(chat_service_sid, sid, request_options=request_options)
+        )
 
     def list_conversation(
         self,
@@ -283,22 +303,25 @@ class ConversationsV1ConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_conversation(
-            start_date=start_date,
-            end_date=end_date,
-            state=state,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_conversation(
+                start_date=start_date,
+                end_date=end_date,
+                state=state,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def list_service_conversation(
         self,
@@ -334,23 +357,26 @@ class ConversationsV1ConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_conversation(
-            chat_service_sid,
-            start_date=start_date,
-            end_date=end_date,
-            state=state,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_conversation(
+                chat_service_sid,
+                start_date=start_date,
+                end_date=end_date,
+                state=state,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_conversation(
         self,
@@ -395,29 +421,32 @@ class ConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_conversation(
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            messaging_service_sid=messaging_service_sid,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            unique_name=unique_name,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_conversation(
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                messaging_service_sid=messaging_service_sid,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                unique_name=unique_name,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                request_options=request_options,
+            ),
+        )
 
     def update_service_conversation(
         self,
@@ -466,30 +495,33 @@ class ConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service_conversation(
-            chat_service_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            messaging_service_sid=messaging_service_sid,
-            state=state,
-            timers_inactive=timers_inactive,
-            timers_closed=timers_closed,
-            unique_name=unique_name,
-            bindings_email_address=bindings_email_address,
-            bindings_email_name=bindings_email_name,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service_conversation(
+                chat_service_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                messaging_service_sid=messaging_service_sid,
+                state=state,
+                timers_inactive=timers_inactive,
+                timers_closed=timers_closed,
+                unique_name=unique_name,
+                bindings_email_address=bindings_email_address,
+                bindings_email_name=bindings_email_name,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1ConversationApiWithRawResponse:
@@ -540,14 +572,15 @@ class AsyncConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_conversation(
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 friendly_name=friendly_name,
@@ -562,8 +595,8 @@ class AsyncConversationsV1ConversationApi:
                 bindings_email_address=bindings_email_address,
                 bindings_email_name=bindings_email_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_service_conversation(
         self,
@@ -609,14 +642,15 @@ class AsyncConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_conversation(
                 chat_service_sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -632,8 +666,8 @@ class AsyncConversationsV1ConversationApi:
                 bindings_email_address=bindings_email_address,
                 bindings_email_name=bindings_email_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_conversation(
         self,
@@ -648,18 +682,19 @@ class AsyncConversationsV1ConversationApi:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_conversation(
                 sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service_conversation(
         self,
@@ -678,21 +713,22 @@ class AsyncConversationsV1ConversationApi:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_service_conversation(
                 chat_service_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_conversation(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -702,14 +738,15 @@ class AsyncConversationsV1ConversationApi:
         Args:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_conversation(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_conversation(sid, request_options=request_options))
 
     async def fetch_service_conversation(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -722,18 +759,19 @@ class AsyncConversationsV1ConversationApi:
                 associated with.
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_service_conversation(
                 chat_service_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_conversation(
         self,
@@ -765,14 +803,15 @@ class AsyncConversationsV1ConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_conversation(
                 start_date=start_date,
                 end_date=end_date,
@@ -781,8 +820,8 @@ class AsyncConversationsV1ConversationApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_service_conversation(
         self,
@@ -818,14 +857,15 @@ class AsyncConversationsV1ConversationApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_conversation(
                 chat_service_sid,
                 start_date=start_date,
@@ -835,8 +875,8 @@ class AsyncConversationsV1ConversationApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_conversation(
         self,
@@ -881,14 +921,15 @@ class AsyncConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_conversation(
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -904,8 +945,8 @@ class AsyncConversationsV1ConversationApi:
                 bindings_email_address=bindings_email_address,
                 bindings_email_name=bindings_email_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service_conversation(
         self,
@@ -954,14 +995,15 @@ class AsyncConversationsV1ConversationApi:
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service_conversation(
                 chat_service_sid,
                 sid,
@@ -978,8 +1020,8 @@ class AsyncConversationsV1ConversationApi:
                 bindings_email_address=bindings_email_address,
                 bindings_email_name=bindings_email_name,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1ConversationApiWithRawResponse:
@@ -1027,7 +1069,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1039,19 +1082,17 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Conversation],
@@ -1103,7 +1144,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1116,19 +1158,17 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[ServiceConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[ServiceConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversation],
@@ -1149,7 +1189,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1184,7 +1225,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1210,7 +1252,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         Args:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1235,7 +1278,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
                 associated with.
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1279,7 +1323,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1334,7 +1379,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1399,7 +1445,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1412,19 +1459,17 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[ConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[ConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Conversation],
@@ -1479,7 +1524,8 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1492,19 +1538,17 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[ServiceConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[ServiceConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversation],
@@ -1554,7 +1598,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1566,22 +1611,20 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[str | None]("Attributes", attributes),
-                    param[ConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[str | None]("Attributes", attributes),
+                param[ConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Conversation],
+            decoder=async_json_decoder[ConversationsV1Conversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1630,7 +1673,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1643,22 +1687,20 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[ServiceConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[ServiceConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversation],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1676,7 +1718,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1689,7 +1732,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1711,7 +1754,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1724,7 +1768,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1737,7 +1781,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         Args:
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1746,7 +1791,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default7("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Conversation],
+            decoder=async_json_decoder[ConversationsV1Conversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1762,7 +1807,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 associated with.
             sid: A 34 character string that uniquely identifies this resource. Can also be the ``unique_name`` of the
                 Conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1771,7 +1817,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversation],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1806,7 +1852,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1822,7 +1869,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConversationResponse],
+            decoder=async_json_decoder[ListConversationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1861,7 +1908,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1878,7 +1926,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceConversationResponse],
+            decoder=async_json_decoder[ListServiceConversationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1926,7 +1974,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1939,22 +1988,20 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[ConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[ConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Conversation],
+            decoder=async_json_decoder[ConversationsV1Conversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2006,7 +2053,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             bindings_email_address: The default email address that will be used when sending outbound emails in this
                 conversation.
             bindings_email_name: The default name that will be used when sending outbound emails in this conversation.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -2019,22 +2067,20 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MessagingServiceSid", messaging_service_sid),
-                    param[ServiceConversationEnumStateOrStr | None]("State", state),
-                    param[str | None]("Timers.Inactive", timers_inactive),
-                    param[str | None]("Timers.Closed", timers_closed),
-                    param[str | None]("UniqueName", unique_name),
-                    param[str | None]("Bindings.Email.Address", bindings_email_address),
-                    param[str | None]("Bindings.Email.Name", bindings_email_name),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MessagingServiceSid", messaging_service_sid),
+                param[ServiceConversationEnumStateOrStr | None]("State", state),
+                param[str | None]("Timers.Inactive", timers_inactive),
+                param[str | None]("Timers.Closed", timers_closed),
+                param[str | None]("UniqueName", unique_name),
+                param[str | None]("Bindings.Email.Address", bindings_email_address),
+                param[str | None]("Bindings.Email.Name", bindings_email_name),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversation],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversation],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

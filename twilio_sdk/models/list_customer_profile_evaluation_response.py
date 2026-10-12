@@ -16,9 +16,5 @@ class ListCustomerProfileEvaluationResponse(SdkBaseModel):
 
 
 class ListCustomerProfileEvaluationResponseDict(TypedDict):
-    results: NotRequired[
-        list[
-            TrusthubV1CustomerProfileCustomerProfileEvaluation | TrusthubV1CustomerProfileCustomerProfileEvaluationDict
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1CustomerProfileCustomerProfileEvaluationDict]]
+    meta: NotRequired[MetaDict]

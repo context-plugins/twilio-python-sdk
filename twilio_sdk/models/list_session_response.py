@@ -13,5 +13,5 @@ class ListSessionResponse(SdkBaseModel):
 
 
 class ListSessionResponseDict(TypedDict):
-    sessions: NotRequired[list[ProxyV1ServiceSession | ProxyV1ServiceSessionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    sessions: NotRequired[list[ProxyV1ServiceSessionDict]]
+    meta: NotRequired[MetaDict]

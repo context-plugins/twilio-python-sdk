@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.brand_vetting_enum_vetting_provider import BrandVettingEnumVettingProviderOrStr
 from ..models.list_brand_vetting_response import ListBrandVettingResponse
@@ -40,16 +42,19 @@ class MessagingV1BrandVetting:
             vetting_provider: The third-party provider that has conducted the vetting. One of “CampaignVerify” (Campaign
                 Verify tokens) or “AEGIS” (Secondary Vetting).
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_brand_vetting(
-            brand_sid, vetting_provider, vetting_id=vetting_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_brand_vetting(
+                brand_sid, vetting_provider, vetting_id=vetting_id, request_options=request_options
+            ),
+        )
 
     def fetch_brand_vetting(
         self, brand_sid: str, brand_vetting_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -59,16 +64,17 @@ class MessagingV1BrandVetting:
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             brand_vetting_sid: The Twilio SID of the third-party vetting record.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_brand_vetting(
-            brand_sid, brand_vetting_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_brand_vetting(brand_sid, brand_vetting_sid, request_options=request_options)
+        )
 
     def list_brand_vetting(
         self,
@@ -82,16 +88,19 @@ class MessagingV1BrandVetting:
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             vetting_provider: The third-party provider of the vettings to read
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_brand_vetting(
-            brand_sid, vetting_provider=vetting_provider, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_brand_vetting(
+                brand_sid, vetting_provider=vetting_provider, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> MessagingV1BrandVettingWithRawResponse:
@@ -117,18 +126,19 @@ class AsyncMessagingV1BrandVetting:
             vetting_provider: The third-party provider that has conducted the vetting. One of “CampaignVerify” (Campaign
                 Verify tokens) or “AEGIS” (Secondary Vetting).
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_brand_vetting(
                 brand_sid, vetting_provider, vetting_id=vetting_id, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_brand_vetting(
         self, brand_sid: str, brand_vetting_sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -138,18 +148,19 @@ class AsyncMessagingV1BrandVetting:
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             brand_vetting_sid: The Twilio SID of the third-party vetting record.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_brand_vetting(
                 brand_sid, brand_vetting_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_brand_vetting(
         self,
@@ -163,18 +174,19 @@ class AsyncMessagingV1BrandVetting:
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             vetting_provider: The third-party provider of the vettings to read
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_brand_vetting(
                 brand_sid, vetting_provider=vetting_provider, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncMessagingV1BrandVettingWithRawResponse:
@@ -197,7 +209,8 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
             vetting_provider: The third-party provider that has conducted the vetting. One of “CampaignVerify” (Campaign
                 Verify tokens) or “AEGIS” (Secondary Vetting).
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -207,10 +220,8 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
             path_params=[param[str]("BrandSid", brand_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[BrandVettingEnumVettingProviderOrStr]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[BrandVettingEnumVettingProviderOrStr]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1BrandRegistrationsBrandVetting],
@@ -226,7 +237,8 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             brand_vetting_sid: The Twilio SID of the third-party vetting record.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -252,7 +264,8 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             vetting_provider: The third-party provider of the vettings to read
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -284,7 +297,8 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             vetting_provider: The third-party provider that has conducted the vetting. One of “CampaignVerify” (Campaign
                 Verify tokens) or “AEGIS” (Secondary Vetting).
             vetting_id: The unique ID of the vetting
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -294,13 +308,11 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("BrandSid", brand_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[BrandVettingEnumVettingProviderOrStr]("VettingProvider", vetting_provider),
-                    param[str | None]("VettingId", vetting_id),
-                ],
+                param[BrandVettingEnumVettingProviderOrStr]("VettingProvider", vetting_provider),
+                param[str | None]("VettingId", vetting_id),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1BrandRegistrationsBrandVetting],
+            decoder=async_json_decoder[MessagingV1BrandRegistrationsBrandVetting],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -313,7 +325,8 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             brand_vetting_sid: The Twilio SID of the third-party vetting record.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,7 +335,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}"),
             path_params=[param[str]("BrandSid", brand_sid), param[str]("BrandVettingSid", brand_vetting_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[MessagingV1BrandRegistrationsBrandVetting],
+            decoder=async_json_decoder[MessagingV1BrandRegistrationsBrandVetting],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -339,7 +352,8 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             brand_sid: The SID of the Brand Registration resource of the vettings to read .
             vetting_provider: The third-party provider of the vettings to read
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -349,7 +363,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("BrandSid", brand_sid)],
             query_params=[param[BrandVettingEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListBrandVettingResponse],
+            decoder=async_json_decoder[ListBrandVettingResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

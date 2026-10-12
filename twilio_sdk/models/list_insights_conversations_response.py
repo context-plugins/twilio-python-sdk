@@ -13,5 +13,5 @@ class ListInsightsConversationsResponse(SdkBaseModel):
 
 
 class ListInsightsConversationsResponseDict(TypedDict):
-    conversations: NotRequired[list[FlexV1InsightsConversations | FlexV1InsightsConversationsDict]]
-    meta: NotRequired[Meta | MetaDict]
+    conversations: NotRequired[list[FlexV1InsightsConversationsDict]]
+    meta: NotRequired[MetaDict]

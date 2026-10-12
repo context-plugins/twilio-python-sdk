@@ -12,4 +12,4 @@ class LocaleResponse(SdkBaseModel):
 
 
 class LocaleResponseDict(TypedDict):
-    languages: list[LanguageProperties | LanguagePropertiesDict]
+    languages: list[LanguagePropertiesDict]

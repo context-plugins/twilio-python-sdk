@@ -13,5 +13,5 @@ class ListFlowResponse(SdkBaseModel):
 
 
 class ListFlowResponseDict(TypedDict):
-    flows: NotRequired[list[StudioV1Flow | StudioV1FlowDict]]
-    meta: NotRequired[Meta | MetaDict]
+    flows: NotRequired[list[StudioV1FlowDict]]
+    meta: NotRequired[MetaDict]

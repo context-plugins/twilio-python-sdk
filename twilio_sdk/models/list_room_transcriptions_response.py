@@ -13,5 +13,5 @@ class ListRoomTranscriptionsResponse(SdkBaseModel):
 
 
 class ListRoomTranscriptionsResponseDict(TypedDict):
-    transcriptions: NotRequired[list[VideoV1RoomRoomTranscriptions | VideoV1RoomRoomTranscriptionsDict]]
-    meta: NotRequired[Meta | MetaDict]
+    transcriptions: NotRequired[list[VideoV1RoomRoomTranscriptionsDict]]
+    meta: NotRequired[MetaDict]

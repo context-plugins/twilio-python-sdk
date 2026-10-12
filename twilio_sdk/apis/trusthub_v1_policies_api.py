@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_policies_response import ListPoliciesResponse
 from ..models.trusthub_v1_policies import TrusthubV1Policies
@@ -26,14 +28,15 @@ class TrusthubV1PoliciesApi:
 
         Args:
             sid: The unique string that identifies the Policy resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_policies(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_policies(sid, request_options=request_options))
 
     def list_policies(
         self,
@@ -49,16 +52,19 @@ class TrusthubV1PoliciesApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_policies(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_policies(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1PoliciesApiWithRawResponse:
@@ -76,14 +82,15 @@ class AsyncTrusthubV1PoliciesApi:
 
         Args:
             sid: The unique string that identifies the Policy resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_policies(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_policies(sid, request_options=request_options))
 
     async def list_policies(
         self,
@@ -99,18 +106,19 @@ class AsyncTrusthubV1PoliciesApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_policies(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1PoliciesApiWithRawResponse:
@@ -125,7 +133,8 @@ class TrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
         Args:
             sid: The unique string that identifies the Policy resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -153,7 +162,8 @@ class TrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -180,7 +190,8 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
 
         Args:
             sid: The unique string that identifies the Policy resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -189,7 +200,7 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default9("/v1/Policies/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1Policies],
+            decoder=async_json_decoder[TrusthubV1Policies],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -208,7 +219,8 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -221,7 +233,7 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListPoliciesResponse],
+            decoder=async_json_decoder[ListPoliciesResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

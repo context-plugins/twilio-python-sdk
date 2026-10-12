@@ -29,7 +29,7 @@ class V2ControlPlaneConfigurationsRequest(SdkBaseModel):
     intelligence_configuration_ids: Optional[list[str]] = Field(default=UNSET, alias="intelligenceConfigurationIds")
     """A list of Conversational Intelligence configuration IDs."""
 
-    memory_extraction_enabled: Optional[bool] = Field(default=UNSET, alias="memoryExtractionEnabled")
+    memory_extraction_enabled: bool = Field(default=False, alias="memoryExtractionEnabled")
     """Whether memory extraction is enabled for conversations under this configuration. Defaults to false."""
 
 
@@ -38,7 +38,7 @@ class V2ControlPlaneConfigurationsRequestDict(TypedDict):
     description: str
     conversation_grouping_type: ConversationGroupingType3OrStr
     memory_store_id: str
-    channel_settings: NotRequired[dict[str, ChannelSettings | ChannelSettingsDict]]
-    status_callbacks: NotRequired[list[StatusCallback | StatusCallbackDict]]
+    channel_settings: NotRequired[dict[str, ChannelSettingsDict]]
+    status_callbacks: NotRequired[list[StatusCallbackDict]]
     intelligence_configuration_ids: NotRequired[list[str]]
     memory_extraction_enabled: NotRequired[bool]

@@ -46,5 +46,5 @@ class ConversationsV2ConversationDict(TypedDict):
     name: NotRequired[str | None]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]
-    configuration: NotRequired[Configuration | ConfigurationDict]
-    participants: NotRequired[list[ConversationsV2Participant | ConversationsV2ParticipantDict]]
+    configuration: NotRequired[ConfigurationDict]
+    participants: NotRequired[list[ConversationsV2ParticipantDict]]

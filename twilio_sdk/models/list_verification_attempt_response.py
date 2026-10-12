@@ -13,5 +13,5 @@ class ListVerificationAttemptResponse(SdkBaseModel):
 
 
 class ListVerificationAttemptResponseDict(TypedDict):
-    attempts: NotRequired[list[VerifyV2VerificationAttempt | VerifyV2VerificationAttemptDict]]
-    meta: NotRequired[Meta | MetaDict]
+    attempts: NotRequired[list[VerifyV2VerificationAttemptDict]]
+    meta: NotRequired[MetaDict]

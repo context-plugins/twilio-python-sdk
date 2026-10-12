@@ -59,7 +59,7 @@ class NumbersV2HostedNumberOrder(SdkBaseModel):
     email: OptionalNullable[str] = UNSET
     """Email of the owner of this phone number that is being hosted."""
 
-    cc_emails: Optional[list[str | None]] = UNSET
+    cc_emails: OptionalNullable[list[str]] = UNSET
     """A list of emails that LOA document for this HostedNumberOrder will be carbon copied to."""
 
     url: OptionalNullable[str] = UNSET
@@ -78,13 +78,13 @@ class NumbersV2HostedNumberOrder(SdkBaseModel):
     next_step: OptionalNullable[str] = UNSET
     """The next step you need to take to complete the hosted number order and request it successfully."""
 
-    verification_attempts: Optional[int] = UNSET
+    verification_attempts: int = 0
     """The number of attempts made to verify ownership via a call for the hosted phone number."""
 
-    verification_call_sids: Optional[list[str | None]] = UNSET
+    verification_call_sids: OptionalNullable[list[str]] = UNSET
     """The Call SIDs that identify the calls placed to verify ownership."""
 
-    verification_call_delay: Optional[int] = UNSET
+    verification_call_delay: int = 0
     """The number of seconds to wait before initiating the ownership verification call. Can be a value between 0 and 60,
     inclusive."""
 
@@ -106,21 +106,21 @@ class NumbersV2HostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[Capabilities | CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesDict | None]
     friendly_name: NotRequired[str | None]
     status: NotRequired[DependentOrderEnumStatusOrStr]
     failure_reason: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     email: NotRequired[str | None]
-    cc_emails: NotRequired[list[str | None]]
+    cc_emails: NotRequired[list[str] | None]
     url: NotRequired[str | None]
     contact_title: NotRequired[str | None]
     contact_phone_number: NotRequired[str | None]
     bulk_hosting_request_sid: NotRequired[str | None]
     next_step: NotRequired[str | None]
     verification_attempts: NotRequired[int]
-    verification_call_sids: NotRequired[list[str | None]]
+    verification_call_sids: NotRequired[list[str] | None]
     verification_call_delay: NotRequired[int]
     verification_call_extension: NotRequired[str | None]
     verification_code: NotRequired[str | None]

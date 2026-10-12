@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_service_service_user import ConversationsV1ServiceServiceUser
 from ..models.conversations_v1_user import ConversationsV1User
@@ -54,22 +57,25 @@ class ConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_user(
-            chat_service_sid,
-            identity,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            attributes=attributes,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_user(
+                chat_service_sid,
+                identity,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                attributes=attributes,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     def create_user(
         self,
@@ -93,21 +99,24 @@ class ConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_user(
-            identity,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            attributes=attributes,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_user(
+                identity,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                attributes=attributes,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service_user(
         self,
@@ -125,16 +134,22 @@ class ConversationsV1UserApi:
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service_user(
-            chat_service_sid, sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_service_user(
+                chat_service_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_user(
         self,
@@ -149,16 +164,19 @@ class ConversationsV1UserApi:
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_user(
-            sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_user(
+                sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
+            ),
+        )
 
     def fetch_service_user(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -170,16 +188,17 @@ class ConversationsV1UserApi:
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the User resource from.
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service_user(
-            chat_service_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_service_user(chat_service_sid, sid, request_options=request_options)
+        )
 
     def fetch_user(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ConversationsV1User:
         """Fetch a conversation user from your account's default service
@@ -187,14 +206,15 @@ class ConversationsV1UserApi:
         Args:
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_user(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_user(sid, request_options=request_options))
 
     def list_service_user(
         self,
@@ -213,16 +233,19 @@ class ConversationsV1UserApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_user(
-            chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_user(
+                chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def list_user(
         self,
@@ -238,16 +261,19 @@ class ConversationsV1UserApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_user(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_user(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_service_user(
         self,
@@ -274,22 +300,25 @@ class ConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service_user(
-            chat_service_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            attributes=attributes,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service_user(
+                chat_service_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                attributes=attributes,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     def update_user(
         self,
@@ -312,21 +341,24 @@ class ConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_user(
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            friendly_name=friendly_name,
-            attributes=attributes,
-            role_sid=role_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_user(
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                friendly_name=friendly_name,
+                attributes=attributes,
+                role_sid=role_sid,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1UserApiWithRawResponse:
@@ -363,14 +395,15 @@ class AsyncConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_user(
                 chat_service_sid,
                 identity,
@@ -379,8 +412,8 @@ class AsyncConversationsV1UserApi:
                 attributes=attributes,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_user(
         self,
@@ -404,14 +437,15 @@ class AsyncConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_user(
                 identity,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -419,8 +453,8 @@ class AsyncConversationsV1UserApi:
                 attributes=attributes,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service_user(
         self,
@@ -438,21 +472,22 @@ class AsyncConversationsV1UserApi:
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_service_user(
                 chat_service_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_user(
         self,
@@ -467,18 +502,19 @@ class AsyncConversationsV1UserApi:
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_user(
                 sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_service_user(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -490,16 +526,17 @@ class AsyncConversationsV1UserApi:
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the User resource from.
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_service_user(chat_service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_user(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ConversationsV1User:
         """Fetch a conversation user from your account's default service
@@ -507,14 +544,15 @@ class AsyncConversationsV1UserApi:
         Args:
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_user(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_user(sid, request_options=request_options))
 
     async def list_service_user(
         self,
@@ -533,18 +571,19 @@ class AsyncConversationsV1UserApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_user(
                 chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_user(
         self,
@@ -560,18 +599,19 @@ class AsyncConversationsV1UserApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_user(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service_user(
         self,
@@ -598,14 +638,15 @@ class AsyncConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service_user(
                 chat_service_sid,
                 sid,
@@ -614,8 +655,8 @@ class AsyncConversationsV1UserApi:
                 attributes=attributes,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_user(
         self,
@@ -638,14 +679,15 @@ class AsyncConversationsV1UserApi:
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_user(
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -653,8 +695,8 @@ class AsyncConversationsV1UserApi:
                 attributes=attributes,
                 role_sid=role_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1UserApiWithRawResponse:
@@ -688,7 +730,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -701,12 +744,10 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str]("Identity", identity),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceUser],
@@ -736,7 +777,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -748,12 +790,10 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str]("Identity", identity),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1User],
@@ -777,7 +817,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -808,7 +849,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -836,7 +878,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the User resource from.
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -858,7 +901,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
         Args:
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -889,7 +933,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -922,7 +967,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -965,7 +1011,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -978,11 +1025,9 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceUser],
@@ -1011,7 +1056,8 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1024,11 +1070,9 @@ class ConversationsV1UserApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1User],
@@ -1064,7 +1108,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1077,15 +1122,13 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str]("Identity", identity),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceUser],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1112,7 +1155,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1124,15 +1168,13 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str]("Identity", identity),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1User],
+            decoder=async_json_decoder[ConversationsV1User],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1153,7 +1195,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1166,7 +1209,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1184,7 +1227,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             sid: The SID of the User resource to delete. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to delete.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1197,7 +1241,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1212,7 +1256,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the User resource from.
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1221,7 +1266,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Users/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceUser],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1234,7 +1279,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         Args:
             sid: The SID of the User resource to fetch. This value can be either the ``sid`` or the ``identity`` of the
                 User resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1243,7 +1289,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Users/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1User],
+            decoder=async_json_decoder[ConversationsV1User],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1265,7 +1311,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1279,7 +1326,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceUserResponse],
+            decoder=async_json_decoder[ListServiceUserResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1298,7 +1345,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1311,7 +1359,7 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListUserResponse],
+            decoder=async_json_decoder[ListUserResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1341,7 +1389,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1354,14 +1403,12 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceUser],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1387,7 +1434,8 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 ``{}`` is returned.
             role_sid: The SID of a service-level `Role <https://www.twilio.com/docs/conversations/api/role-resource>`__
                 to assign to the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1400,14 +1448,12 @@ class AsyncConversationsV1UserApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("RoleSid", role_sid),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("RoleSid", role_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1User],
+            decoder=async_json_decoder[ConversationsV1User],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -27,4 +27,4 @@ class ListOutgoingCallerIdResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    outgoing_caller_ids: NotRequired[list[ApiV2010AccountOutgoingCallerId | ApiV2010AccountOutgoingCallerIdDict]]
+    outgoing_caller_ids: NotRequired[list[ApiV2010AccountOutgoingCallerIdDict]]

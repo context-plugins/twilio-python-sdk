@@ -9,9 +9,11 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.verification_attempts_summary_enum_channels import VerificationAttemptsSummaryEnumChannelsOrStr
 from ..models.verify_v2_verification_attempts_summary import VerifyV2VerificationAttemptsSummary
@@ -48,22 +50,25 @@ class VerifyV2VerificationAttemptsSummaryApi:
             channel: Filter Verification Attempts considered on the summary aggregation by communication channel.
             destination_prefix: Filter the Verification Attempts considered on the summary aggregation by Destination
                 prefix. It is the prefix of a phone number in E.164 format.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_verification_attempts_summary(
-            verify_service_sid=verify_service_sid,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            country=country,
-            channel=channel,
-            destination_prefix=destination_prefix,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_verification_attempts_summary(
+                verify_service_sid=verify_service_sid,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                country=country,
+                channel=channel,
+                destination_prefix=destination_prefix,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VerifyV2VerificationAttemptsSummaryApiWithRawResponse:
@@ -100,14 +105,15 @@ class AsyncVerifyV2VerificationAttemptsSummaryApi:
             channel: Filter Verification Attempts considered on the summary aggregation by communication channel.
             destination_prefix: Filter the Verification Attempts considered on the summary aggregation by Destination
                 prefix. It is the prefix of a phone number in E.164 format.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_verification_attempts_summary(
                 verify_service_sid=verify_service_sid,
                 date_created_after=date_created_after,
@@ -116,8 +122,8 @@ class AsyncVerifyV2VerificationAttemptsSummaryApi:
                 channel=channel,
                 destination_prefix=destination_prefix,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2VerificationAttemptsSummaryApiWithRawResponse:
@@ -151,7 +157,8 @@ class VerifyV2VerificationAttemptsSummaryApiWithRawResponse(SecuredRawResponse[R
             channel: Filter Verification Attempts considered on the summary aggregation by communication channel.
             destination_prefix: Filter the Verification Attempts considered on the summary aggregation by Destination
                 prefix. It is the prefix of a phone number in E.164 format.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -202,7 +209,8 @@ class AsyncVerifyV2VerificationAttemptsSummaryApiWithRawResponse(
             channel: Filter Verification Attempts considered on the summary aggregation by communication channel.
             destination_prefix: Filter the Verification Attempts considered on the summary aggregation by Destination
                 prefix. It is the prefix of a phone number in E.164 format.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -218,7 +226,7 @@ class AsyncVerifyV2VerificationAttemptsSummaryApiWithRawResponse(
                 param[str | None]("DestinationPrefix", destination_prefix),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2VerificationAttemptsSummary],
+            decoder=async_json_decoder[VerifyV2VerificationAttemptsSummary],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

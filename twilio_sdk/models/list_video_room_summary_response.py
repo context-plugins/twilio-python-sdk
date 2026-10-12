@@ -13,5 +13,5 @@ class ListVideoRoomSummaryResponse(SdkBaseModel):
 
 
 class ListVideoRoomSummaryResponseDict(TypedDict):
-    rooms: NotRequired[list[InsightsV1VideoRoomSummary | InsightsV1VideoRoomSummaryDict]]
-    meta: NotRequired[Meta | MetaDict]
+    rooms: NotRequired[list[InsightsV1VideoRoomSummaryDict]]
+    meta: NotRequired[MetaDict]

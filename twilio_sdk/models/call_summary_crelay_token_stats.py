@@ -13,4 +13,4 @@ class CallSummaryCrelayTokenStats(SdkBaseModel):
 
 class CallSummaryCrelayTokenStatsDict(TypedDict):
     total: NotRequired[int]
-    tokens_per_second: NotRequired[CallSummaryCrelayRateStats | CallSummaryCrelayRateStatsDict]
+    tokens_per_second: NotRequired[CallSummaryCrelayRateStatsDict]

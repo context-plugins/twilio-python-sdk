@@ -13,5 +13,5 @@ class ListRecordingResponse1(SdkBaseModel):
 
 
 class ListRecordingResponse1Dict(TypedDict):
-    recordings: NotRequired[list[VideoV1Recording | VideoV1RecordingDict]]
-    meta: NotRequired[Meta | MetaDict]
+    recordings: NotRequired[list[VideoV1RecordingDict]]
+    meta: NotRequired[MetaDict]

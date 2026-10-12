@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.numbers_v2_bulk_hosted_number_order import NumbersV2BulkHostedNumberOrder
 from ..server.server import Server
@@ -31,16 +33,17 @@ class NumbersV2BulkHostedNumberOrderApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_bulk_hosted_number_order(
-            body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_bulk_hosted_number_order(body=body, request_options=request_options)
+        )
 
     def fetch_bulk_hosted_number_order(
         self,
@@ -56,16 +59,19 @@ class NumbersV2BulkHostedNumberOrderApi:
             order_status: Order status can be used for filtering on Hosted Number Order status values. To see a complete
                 list of order statuses, please check
                 'https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values'.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_bulk_hosted_number_order(
-            bulk_hosting_sid, order_status=order_status, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_bulk_hosted_number_order(
+                bulk_hosting_sid, order_status=order_status, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2BulkHostedNumberOrderApiWithRawResponse:
@@ -83,16 +89,17 @@ class AsyncNumbersV2BulkHostedNumberOrderApi:
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_bulk_hosted_number_order(body=body, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_bulk_hosted_number_order(
         self,
@@ -108,18 +115,19 @@ class AsyncNumbersV2BulkHostedNumberOrderApi:
             order_status: Order status can be used for filtering on Hosted Number Order status values. To see a complete
                 list of order statuses, please check
                 'https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values'.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_bulk_hosted_number_order(
                 bulk_hosting_sid, order_status=order_status, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse:
@@ -134,7 +142,8 @@ class NumbersV2BulkHostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawCli
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -163,7 +172,8 @@ class NumbersV2BulkHostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawCli
             order_status: Order status can be used for filtering on Hosted Number Order status values. To see a complete
                 list of order statuses, please check
                 'https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values'.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -189,7 +199,8 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
 
         Args:
             body: The request body.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -199,7 +210,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Any | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2BulkHostedNumberOrder],
+            decoder=async_json_decoder[NumbersV2BulkHostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -218,7 +229,8 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
             order_status: Order status can be used for filtering on Hosted Number Order status values. To see a complete
                 list of order statuses, please check
                 'https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values'.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -228,7 +240,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
             path_params=[param[str]("BulkHostingSid", bulk_hosting_sid)],
             query_params=[param[str | None]("OrderStatus", order_status)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2BulkHostedNumberOrder],
+            decoder=async_json_decoder[NumbersV2BulkHostedNumberOrder],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

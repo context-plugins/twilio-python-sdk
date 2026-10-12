@@ -26,4 +26,4 @@ class ParticipantDict(TypedDict):
     name: NotRequired[str]
     type_: NotRequired[Type11OrStr]
     profile_id: NotRequired[str]
-    addresses: NotRequired[list[Address1 | Address1Dict]]
+    addresses: NotRequired[list[Address1Dict]]

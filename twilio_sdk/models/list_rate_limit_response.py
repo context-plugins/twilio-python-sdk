@@ -13,5 +13,5 @@ class ListRateLimitResponse(SdkBaseModel):
 
 
 class ListRateLimitResponseDict(TypedDict):
-    rate_limits: NotRequired[list[VerifyV2ServiceRateLimit | VerifyV2ServiceRateLimitDict]]
-    meta: NotRequired[Meta | MetaDict]
+    rate_limits: NotRequired[list[VerifyV2ServiceRateLimitDict]]
+    meta: NotRequired[MetaDict]

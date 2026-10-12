@@ -13,5 +13,5 @@ class ListCompositionResponse(SdkBaseModel):
 
 
 class ListCompositionResponseDict(TypedDict):
-    compositions: NotRequired[list[VideoV1Composition | VideoV1CompositionDict]]
-    meta: NotRequired[Meta | MetaDict]
+    compositions: NotRequired[list[VideoV1CompositionDict]]
+    meta: NotRequired[MetaDict]

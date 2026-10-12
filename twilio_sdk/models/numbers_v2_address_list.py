@@ -16,5 +16,5 @@ class NumbersV2AddressList(SdkBaseModel):
 
 
 class NumbersV2AddressListDict(TypedDict):
-    addresses: NotRequired[list[NumbersV2Address | NumbersV2AddressDict]]
-    paging: NotRequired[Paging | PagingDict]
+    addresses: NotRequired[list[NumbersV2AddressDict]]
+    paging: NotRequired[PagingDict]

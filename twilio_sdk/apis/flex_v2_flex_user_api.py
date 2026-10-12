@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v2_flex_user import FlexV2FlexUser
 from ..server.server import Server
@@ -31,16 +33,17 @@ class FlexV2FlexUserApi:
         Args:
             instance_sid: The unique ID created by Twilio to identify a Flex instance.
             flex_user_sid: The unique id for the flex user to be retrieved.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_flex_user(
-            instance_sid, flex_user_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_flex_user(instance_sid, flex_user_sid, request_options=request_options)
+        )
 
     def update_flex_user(
         self,
@@ -60,16 +63,24 @@ class FlexV2FlexUserApi:
             email: Email of the User.
             user_sid: The unique SID identifier of the Twilio Unified User.
             locale: The locale preference of the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_flex_user(
-            instance_sid, flex_user_sid, email=email, user_sid=user_sid, locale=locale, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_flex_user(
+                instance_sid,
+                flex_user_sid,
+                email=email,
+                user_sid=user_sid,
+                locale=locale,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV2FlexUserApiWithRawResponse:
@@ -88,16 +99,17 @@ class AsyncFlexV2FlexUserApi:
         Args:
             instance_sid: The unique ID created by Twilio to identify a Flex instance.
             flex_user_sid: The unique id for the flex user to be retrieved.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_flex_user(instance_sid, flex_user_sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def update_flex_user(
         self,
@@ -117,14 +129,15 @@ class AsyncFlexV2FlexUserApi:
             email: Email of the User.
             user_sid: The unique SID identifier of the Twilio Unified User.
             locale: The locale preference of the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_flex_user(
                 instance_sid,
                 flex_user_sid,
@@ -132,8 +145,8 @@ class AsyncFlexV2FlexUserApi:
                 user_sid=user_sid,
                 locale=locale,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV2FlexUserApiWithRawResponse:
@@ -149,7 +162,8 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         Args:
             instance_sid: The unique ID created by Twilio to identify a Flex instance.
             flex_user_sid: The unique id for the flex user to be retrieved.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -181,7 +195,8 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             email: Email of the User.
             user_sid: The unique SID identifier of the Twilio Unified User.
             locale: The locale preference of the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -191,11 +206,9 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Email", email),
-                    param[str | None]("UserSid", user_sid),
-                    param[str | None]("Locale", locale),
-                ],
+                param[str | None]("Email", email),
+                param[str | None]("UserSid", user_sid),
+                param[str | None]("Locale", locale),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV2FlexUser],
@@ -213,7 +226,8 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         Args:
             instance_sid: The unique ID created by Twilio to identify a Flex instance.
             flex_user_sid: The unique id for the flex user to be retrieved.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -222,7 +236,7 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV2FlexUser],
+            decoder=async_json_decoder[FlexV2FlexUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -245,7 +259,8 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             email: Email of the User.
             user_sid: The unique SID identifier of the Twilio Unified User.
             locale: The locale preference of the user.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -255,14 +270,12 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Email", email),
-                    param[str | None]("UserSid", user_sid),
-                    param[str | None]("Locale", locale),
-                ],
+                param[str | None]("Email", email),
+                param[str | None]("UserSid", user_sid),
+                param[str | None]("Locale", locale),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV2FlexUser],
+            decoder=async_json_decoder[FlexV2FlexUser],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

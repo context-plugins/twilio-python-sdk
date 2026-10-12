@@ -4,7 +4,7 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class MessagingV1ServiceUsAppToPerson(SdkBaseModel):
@@ -24,7 +24,7 @@ class MessagingV1ServiceUsAppToPerson(SdkBaseModel):
     description: OptionalNullable[str] = UNSET
     """A short description of what this SMS campaign does. Min length: 40 characters. Max length: 4096 characters."""
 
-    message_samples: Optional[list[str | None]] = UNSET
+    message_samples: OptionalNullable[list[str]] = UNSET
     """An array of sample message strings, min two and max five. Min length for each sample: 20 chars. Max length for
     each sample: 1024 chars."""
 
@@ -85,17 +85,17 @@ class MessagingV1ServiceUsAppToPerson(SdkBaseModel):
     required if managing help keywords yourself (i.e. not using Twilio's Default or Advanced Opt Out features). 20
     character minimum. 320 character maximum."""
 
-    opt_in_keywords: Optional[list[str | None]] = UNSET
+    opt_in_keywords: OptionalNullable[list[str]] = UNSET
     """If end users can text in a keyword to start receiving messages from this campaign, those keywords must be
     provided. This field is required if end users can text in a keyword to start receiving messages from this campaign.
     Values must be alphanumeric. 255 character maximum."""
 
-    opt_out_keywords: Optional[list[str | None]] = UNSET
+    opt_out_keywords: OptionalNullable[list[str]] = UNSET
     """End users should be able to text in a keyword to stop receiving messages from this campaign. Those keywords must
     be provided. This field is required if managing opt out keywords yourself (i.e. not using Twilio's Default or
     Advanced Opt Out features). Values must be alphanumeric. 255 character maximum."""
 
-    help_keywords: Optional[list[str | None]] = UNSET
+    help_keywords: OptionalNullable[list[str]] = UNSET
     """End users should be able to text in a keyword to receive help. Those keywords must be provided as part of the
     campaign registration request. This field is required if managing help keywords yourself (i.e. not using Twilio's
     Default or Advanced Opt Out features). Values must be alphanumeric. 255 character maximum."""
@@ -115,7 +115,7 @@ class MessagingV1ServiceUsAppToPerson(SdkBaseModel):
     """A boolean that specifies whether campaign is a mock or not. Mock campaigns will be automatically created if using
     a mock brand. Mock campaigns should only be used for testing purposes."""
 
-    errors: Optional[list[Any | None]] = UNSET
+    errors: OptionalNullable[list[Any]] = UNSET
     """Details indicating why a campaign registration failed. These errors can indicate one or more fields that were
     incorrect or did not meet review requirements."""
 
@@ -126,7 +126,7 @@ class MessagingV1ServiceUsAppToPersonDict(TypedDict):
     brand_registration_sid: NotRequired[str | None]
     messaging_service_sid: NotRequired[str | None]
     description: NotRequired[str | None]
-    message_samples: NotRequired[list[str | None]]
+    message_samples: NotRequired[list[str] | None]
     us_app_to_person_usecase: NotRequired[str | None]
     has_embedded_links: NotRequired[bool | None]
     has_embedded_phone: NotRequired[bool | None]
@@ -141,11 +141,11 @@ class MessagingV1ServiceUsAppToPersonDict(TypedDict):
     opt_in_message: NotRequired[str | None]
     opt_out_message: NotRequired[str | None]
     help_message: NotRequired[str | None]
-    opt_in_keywords: NotRequired[list[str | None]]
-    opt_out_keywords: NotRequired[list[str | None]]
-    help_keywords: NotRequired[list[str | None]]
+    opt_in_keywords: NotRequired[list[str] | None]
+    opt_out_keywords: NotRequired[list[str] | None]
+    help_keywords: NotRequired[list[str] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
     mock: NotRequired[bool | None]
-    errors: NotRequired[list[Any | None]]
+    errors: NotRequired[list[Any] | None]

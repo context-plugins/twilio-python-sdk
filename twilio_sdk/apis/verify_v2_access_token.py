@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.access_token_enum_factor_types import AccessTokenEnumFactorTypesOrStr
 from ..models.verify_v2_service_access_token import VerifyV2ServiceAccessToken
@@ -43,21 +45,24 @@ class VerifyV2AccessToken:
             factor_type: The Type of the Factor. Currently only ``push`` is supported.
             factor_friendly_name: The friendly name of the factor that is going to be created with this access token
             ttl: How long, in seconds, the access token is valid. Can be an integer between 60 and 300. Default is 60.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_access_token(
-            service_sid,
-            identity,
-            factor_type,
-            factor_friendly_name=factor_friendly_name,
-            ttl=ttl,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_access_token(
+                service_sid,
+                identity,
+                factor_type,
+                factor_friendly_name=factor_friendly_name,
+                ttl=ttl,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_access_token(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -67,14 +72,15 @@ class VerifyV2AccessToken:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: A 34 character string that uniquely identifies this Access Token.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_access_token(service_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_access_token(service_sid, sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> VerifyV2AccessTokenWithRawResponse:
@@ -104,14 +110,15 @@ class AsyncVerifyV2AccessToken:
             factor_type: The Type of the Factor. Currently only ``push`` is supported.
             factor_friendly_name: The friendly name of the factor that is going to be created with this access token
             ttl: How long, in seconds, the access token is valid. Can be an integer between 60 and 300. Default is 60.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_access_token(
                 service_sid,
                 identity,
@@ -119,8 +126,8 @@ class AsyncVerifyV2AccessToken:
                 factor_friendly_name=factor_friendly_name,
                 ttl=ttl,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_access_token(
         self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -130,16 +137,17 @@ class AsyncVerifyV2AccessToken:
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: A 34 character string that uniquely identifies this Access Token.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_access_token(service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     @property
     def with_raw_response(self) -> AsyncVerifyV2AccessTokenWithRawResponse:
@@ -166,7 +174,8 @@ class VerifyV2AccessTokenWithRawResponse(SecuredRawResponse[RawClient, Server, A
             factor_type: The Type of the Factor. Currently only ``push`` is supported.
             factor_friendly_name: The friendly name of the factor that is going to be created with this access token
             ttl: How long, in seconds, the access token is valid. Can be an integer between 60 and 300. Default is 60.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -176,12 +185,10 @@ class VerifyV2AccessTokenWithRawResponse(SecuredRawResponse[RawClient, Server, A
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[AccessTokenEnumFactorTypesOrStr]("FactorType", factor_type),
-                    param[str | None]("FactorFriendlyName", factor_friendly_name),
-                    param[int | None]("Ttl", ttl),
-                ],
+                param[str]("Identity", identity),
+                param[AccessTokenEnumFactorTypesOrStr]("FactorType", factor_type),
+                param[str | None]("FactorFriendlyName", factor_friendly_name),
+                param[int | None]("Ttl", ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceAccessToken],
@@ -197,7 +204,8 @@ class VerifyV2AccessTokenWithRawResponse(SecuredRawResponse[RawClient, Server, A
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: A 34 character string that uniquely identifies this Access Token.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -232,7 +240,8 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
             factor_type: The Type of the Factor. Currently only ``push`` is supported.
             factor_friendly_name: The friendly name of the factor that is going to be created with this access token
             ttl: How long, in seconds, the access token is valid. Can be an integer between 60 and 300. Default is 60.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -242,15 +251,13 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Identity", identity),
-                    param[AccessTokenEnumFactorTypesOrStr]("FactorType", factor_type),
-                    param[str | None]("FactorFriendlyName", factor_friendly_name),
-                    param[int | None]("Ttl", ttl),
-                ],
+                param[str]("Identity", identity),
+                param[AccessTokenEnumFactorTypesOrStr]("FactorType", factor_type),
+                param[str | None]("FactorFriendlyName", factor_friendly_name),
+                param[int | None]("Ttl", ttl),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceAccessToken],
+            decoder=async_json_decoder[VerifyV2ServiceAccessToken],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -263,7 +270,8 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
         Args:
             service_sid: The unique SID identifier of the Service.
             sid: A 34 character string that uniquely identifies this Access Token.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -272,7 +280,7 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default3("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VerifyV2ServiceAccessToken],
+            decoder=async_json_decoder[VerifyV2ServiceAccessToken],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -19,7 +19,7 @@ class V2ConversationsCommunicationsRequest(SdkBaseModel):
 
 
 class V2ConversationsCommunicationsRequestDict(TypedDict):
-    author: Author | AuthorDict
-    content: Content2 | Content2Dict
+    author: AuthorDict
+    content: Content2Dict
     channel_id: NotRequired[str]
-    recipients: list[Recipient2 | Recipient2Dict]
+    recipients: list[Recipient2Dict]

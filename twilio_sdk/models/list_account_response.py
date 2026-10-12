@@ -27,4 +27,4 @@ class ListAccountResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    accounts: NotRequired[list[ApiV2010Account | ApiV2010AccountDict]]
+    accounts: NotRequired[list[ApiV2010AccountDict]]

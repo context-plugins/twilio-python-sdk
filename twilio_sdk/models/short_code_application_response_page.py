@@ -24,4 +24,4 @@ class ShortCodeApplicationResponsePageDict(TypedDict):
     per_page: NotRequired[int]
     has_next: NotRequired[bool]
     has_prev: NotRequired[bool]
-    results: NotRequired[list[ShortCodeApplication | ShortCodeApplicationDict]]
+    results: NotRequired[list[ShortCodeApplicationDict]]

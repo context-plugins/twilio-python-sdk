@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.insights_v1_call import InsightsV1Call
 from ..server.server import Server
@@ -25,14 +27,15 @@ class InsightsV1CallApi:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_call2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_call2(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> InsightsV1CallApiWithRawResponse:
@@ -48,14 +51,15 @@ class AsyncInsightsV1CallApi:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_call2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_call2(sid, request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncInsightsV1CallApiWithRawResponse:
@@ -70,7 +74,8 @@ class InsightsV1CallApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -93,7 +98,8 @@ class AsyncInsightsV1CallApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -102,7 +108,7 @@ class AsyncInsightsV1CallApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             url_template=self._server.default14("/v1/Voice/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[InsightsV1Call],
+            decoder=async_json_decoder[InsightsV1Call],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

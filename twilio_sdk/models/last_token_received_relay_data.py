@@ -19,4 +19,4 @@ class LastTokenReceivedRelayData(SdkBaseModel):
 class LastTokenReceivedRelayDataDict(TypedDict):
     session_id: str
     sequence_number: int
-    last_token_received: LastTokenReceivedEvent | LastTokenReceivedEventDict
+    last_token_received: LastTokenReceivedEventDict

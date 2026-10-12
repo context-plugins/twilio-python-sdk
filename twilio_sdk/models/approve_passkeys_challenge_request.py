@@ -3,9 +3,9 @@ from __future__ import annotations
 from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
+from ..core import SdkBaseModel
 from .enums.authenticator_attachment2 import AuthenticatorAttachment2OrStr
-from .enums.type1 import Type1OrStr
+from .enums.type1 import Type1, Type1OrStr
 from .response1 import Response1, Response1Dict
 
 
@@ -20,7 +20,7 @@ class ApprovePasskeysChallengeRequest(SdkBaseModel):
     """A string that indicates the mechanism by which the WebAuthn implementation is attached to the authenticator at
     the time the associated ``navigator.credentials.create()`` or ``navigator.credentials.get()`` call completes."""
 
-    type_: Optional[Type1OrStr] = Field(default=UNSET, alias="type")
+    type_: Type1OrStr = Field(default=Type1.PUBLIC_KEY, alias="type")
     """The valid credential types supported by the API. The values of this enumeration are used for versioning the
     ``AuthenticatorAssertion`` and ``AuthenticatorAttestation`` structures according to the type of the
     authenticator."""
@@ -36,4 +36,4 @@ class ApprovePasskeysChallengeRequestDict(TypedDict):
     raw_id: str
     authenticator_attachment: AuthenticatorAttachment2OrStr
     type_: NotRequired[Type1OrStr]
-    response: Response1 | Response1Dict
+    response: Response1Dict

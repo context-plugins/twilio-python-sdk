@@ -30,6 +30,4 @@ class ListRecordingAddOnResultResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    add_on_results: NotRequired[
-        list[ApiV2010AccountRecordingRecordingAddOnResult | ApiV2010AccountRecordingRecordingAddOnResultDict]
-    ]
+    add_on_results: NotRequired[list[ApiV2010AccountRecordingRecordingAddOnResultDict]]

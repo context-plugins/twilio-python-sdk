@@ -53,7 +53,7 @@ class ApiV2010AccountConferenceConferenceRecording(SdkBaseModel):
     in-progress recordings, check out how to `Update a Recording Resource
     <https://www.twilio.com/docs/voice/api/recording#update-a-recording-resource>`__."""
 
-    channels: Optional[int] = UNSET
+    channels: int = 0
     """The number of channels in the final recording file. Can be: ``1``, or ``2``. Separating a two leg call into two
     separate channels of the recording file is supported in `Dial
     <https://www.twilio.com/docs/voice/twiml/dial#attributes-record>`__ and `Outbound Rest API

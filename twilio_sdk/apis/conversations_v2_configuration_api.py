@@ -7,9 +7,11 @@ from ..core import (
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_body,
     json_decoder,
     param,
+    unwrap,
 )
 from ..errors.create_configuration_error import CreateConfigurationErrorBody, create_configuration_error_mapper
 from ..errors.delete_configuration_error import DeleteConfigurationErrorBody, delete_configuration_error_mapper
@@ -48,7 +50,8 @@ class ConversationsV2ConfigurationApi:
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to create
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -56,9 +59,11 @@ class ConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.create_configuration(
-            idempotency_key=idempotency_key, body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_configuration(
+                idempotency_key=idempotency_key, body=body, request_options=request_options
+            ),
+        )
 
     def delete_configuration(
         self, sid: str, *, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -70,7 +75,8 @@ class ConversationsV2ConfigurationApi:
             idempotency_key: Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -78,9 +84,11 @@ class ConversationsV2ConfigurationApi:
         Raises:
             ApiError: Not Found Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.delete_configuration(
-            sid, idempotency_key=idempotency_key, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_configuration(
+                sid, idempotency_key=idempotency_key, request_options=request_options
+            ),
+        )
 
     def fetch_configuration2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -89,7 +97,8 @@ class ConversationsV2ConfigurationApi:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -97,7 +106,7 @@ class ConversationsV2ConfigurationApi:
         Raises:
             ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.fetch_configuration2(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_configuration2(sid, request_options=request_options))
 
     def list_configuration(
         self,
@@ -113,7 +122,8 @@ class ConversationsV2ConfigurationApi:
             page_size: Maximum number of items to return in a single response
             page_token: A URL-safe, base64-encoded token representing the page of results to return
             memory_store_id: Filter configurations by Memory Store ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -121,9 +131,14 @@ class ConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.list_configuration(
-            page_size=page_size, page_token=page_token, memory_store_id=memory_store_id, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_configuration(
+                page_size=page_size,
+                page_token=page_token,
+                memory_store_id=memory_store_id,
+                request_options=request_options,
+            ),
+        )
 
     def update_configuration2(
         self,
@@ -141,7 +156,8 @@ class ConversationsV2ConfigurationApi:
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to update
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -149,9 +165,11 @@ class ConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return self._with_raw_response.update_configuration2(
-            sid, idempotency_key=idempotency_key, body=body, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_configuration2(
+                sid, idempotency_key=idempotency_key, body=body, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV2ConfigurationApiWithRawResponse:
@@ -176,7 +194,8 @@ class AsyncConversationsV2ConfigurationApi:
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to create
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -184,11 +203,11 @@ class AsyncConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_configuration(
                 idempotency_key=idempotency_key, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_configuration(
         self, sid: str, *, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None
@@ -200,7 +219,8 @@ class AsyncConversationsV2ConfigurationApi:
             idempotency_key: Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -208,11 +228,11 @@ class AsyncConversationsV2ConfigurationApi:
         Raises:
             ApiError: Not Found Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_configuration(
                 sid, idempotency_key=idempotency_key, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_configuration2(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -221,7 +241,8 @@ class AsyncConversationsV2ConfigurationApi:
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -229,7 +250,7 @@ class AsyncConversationsV2ConfigurationApi:
         Raises:
             ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (await self._with_raw_response.fetch_configuration2(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_configuration2(sid, request_options=request_options))
 
     async def list_configuration(
         self,
@@ -245,7 +266,8 @@ class AsyncConversationsV2ConfigurationApi:
             page_size: Maximum number of items to return in a single response
             page_token: A URL-safe, base64-encoded token representing the page of results to return
             memory_store_id: Filter configurations by Memory Store ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
@@ -253,14 +275,14 @@ class AsyncConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
                 ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_configuration(
                 page_size=page_size,
                 page_token=page_token,
                 memory_store_id=memory_store_id,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_configuration2(
         self,
@@ -278,7 +300,8 @@ class AsyncConversationsV2ConfigurationApi:
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to update
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Accepted - Operation created for asynchronous processing
@@ -286,11 +309,11 @@ class AsyncConversationsV2ConfigurationApi:
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
                 ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_configuration2(
                 sid, idempotency_key=idempotency_key, body=body, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV2ConfigurationApiWithRawResponse:
@@ -312,7 +335,8 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to create
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -337,7 +361,8 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             idempotency_key: Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -359,7 +384,8 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -387,7 +413,8 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             page_size: Maximum number of items to return in a single response
             page_token: A URL-safe, base64-encoded token representing the page of results to return
             memory_store_id: Filter configurations by Memory Store ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -421,7 +448,8 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to update
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -455,7 +483,8 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to create
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -465,7 +494,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             body=json_body[V2ControlPlaneConfigurationsRequest | V2ControlPlaneConfigurationsRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2OperationAccepted],
+            decoder=async_json_decoder[ConversationsV2OperationAccepted],
             error_mapper=create_configuration_error_mapper,
             request_options=request_options,
         )
@@ -480,7 +509,8 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             idempotency_key: Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -490,7 +520,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2OperationAccepted],
+            decoder=async_json_decoder[ConversationsV2OperationAccepted],
             error_mapper=delete_configuration_error_mapper,
             request_options=request_options,
         )
@@ -502,7 +532,8 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
 
         Args:
             sid: Value sent with the request.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -511,7 +542,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2Configuration],
+            decoder=async_json_decoder[ConversationsV2Configuration],
             error_mapper=fetch_configuration2_error_mapper,
             request_options=request_options,
         )
@@ -530,7 +561,8 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             page_size: Maximum number of items to return in a single response
             page_token: A URL-safe, base64-encoded token representing the page of results to return
             memory_store_id: Filter configurations by Memory Store ID
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -543,7 +575,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
                 param[str | None]("memoryStoreId", memory_store_id),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2ControlPlaneConfigurationsResponse],
+            decoder=async_json_decoder[V2ControlPlaneConfigurationsResponse],
             error_mapper=list_configuration_error_mapper,
             request_options=request_options,
         )
@@ -564,7 +596,8 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
                 the original response without creating a duplicate operation. Keys are scoped to account + region with a
                 24-hour TTL.
             body: The configuration to update
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -577,7 +610,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
                 body
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV2OperationAccepted],
+            decoder=async_json_decoder[ConversationsV2OperationAccepted],
             error_mapper=update_configuration2_error_mapper,
             request_options=request_options,
         )

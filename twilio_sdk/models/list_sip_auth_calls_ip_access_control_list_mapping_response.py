@@ -30,4 +30,4 @@ class ListSipAuthCallsIpAccessControlListMappingResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    contents: NotRequired[list[SipAuthCallsIpAccessControlListMapping | SipAuthCallsIpAccessControlListMappingDict]]
+    contents: NotRequired[list[SipAuthCallsIpAccessControlListMappingDict]]

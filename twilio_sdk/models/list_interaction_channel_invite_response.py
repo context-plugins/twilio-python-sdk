@@ -16,12 +16,5 @@ class ListInteractionChannelInviteResponse(SdkBaseModel):
 
 
 class ListInteractionChannelInviteResponseDict(TypedDict):
-    invites: NotRequired[
-        list[
-            (
-                FlexV1InteractionInteractionChannelInteractionChannelInvite
-                | FlexV1InteractionInteractionChannelInteractionChannelInviteDict
-            )
-        ]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    invites: NotRequired[list[FlexV1InteractionInteractionChannelInteractionChannelInviteDict]]
+    meta: NotRequired[MetaDict]

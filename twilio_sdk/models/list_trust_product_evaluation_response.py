@@ -16,7 +16,5 @@ class ListTrustProductEvaluationResponse(SdkBaseModel):
 
 
 class ListTrustProductEvaluationResponseDict(TypedDict):
-    results: NotRequired[
-        list[TrusthubV1TrustProductTrustProductEvaluation | TrusthubV1TrustProductTrustProductEvaluationDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    results: NotRequired[list[TrusthubV1TrustProductTrustProductEvaluationDict]]
+    meta: NotRequired[MetaDict]

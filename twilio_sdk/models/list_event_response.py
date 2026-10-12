@@ -13,5 +13,5 @@ class ListEventResponse(SdkBaseModel):
 
 
 class ListEventResponseDict(TypedDict):
-    events: NotRequired[list[TaskrouterV1WorkspaceEvent | TaskrouterV1WorkspaceEventDict]]
-    meta: NotRequired[Meta | MetaDict]
+    events: NotRequired[list[TaskrouterV1WorkspaceEventDict]]
+    meta: NotRequired[MetaDict]

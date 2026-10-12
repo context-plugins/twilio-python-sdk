@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class ApiV2010AccountSipSipIpAccessControlListSipIpAddress(SdkBaseModel):
@@ -19,7 +19,7 @@ class ApiV2010AccountSipSipIpAccessControlListSipIpAddress(SdkBaseModel):
     """An IP address in dotted decimal notation from which you want to accept traffic. Any SIP requests from this IP
     address will be allowed by Twilio. IPv4 only supported today."""
 
-    cidr_prefix_length: Optional[int] = UNSET
+    cidr_prefix_length: int = 0
     """An integer representing the length of the CIDR prefix to use with this IP address when accepting traffic. By
     default the entire IP address is used."""
 

@@ -74,7 +74,7 @@ class MessagingV1Service(SdkBaseModel):
     synchronous_validation: OptionalNullable[bool] = UNSET
     """Reserved."""
 
-    validity_period: Optional[int] = UNSET
+    validity_period: int = 0
     """How long, in seconds, messages sent from the Service are valid. Can be an integer from ``1`` to ``36,000``.
     Default value is ``36,000``."""
 

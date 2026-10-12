@@ -8,9 +8,11 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_flow_revision_response import ListFlowRevisionResponse
 from ..models.studio_v2_flow_flow_revision import StudioV2FlowFlowRevision
@@ -29,14 +31,15 @@ class StudioV2FlowRevision:
         Args:
             sid: The SID of the Flow resource to fetch.
             revision: Specific Revision number or can be ``LatestPublished`` and ``LatestRevision``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_flow_revision(sid, revision, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_flow_revision(sid, revision, request_options=request_options))
 
     def list_flow_revision(
         self,
@@ -54,16 +57,19 @@ class StudioV2FlowRevision:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_flow_revision(
-            sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_flow_revision(
+                sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> StudioV2FlowRevisionWithRawResponse:
@@ -82,16 +88,15 @@ class AsyncStudioV2FlowRevision:
         Args:
             sid: The SID of the Flow resource to fetch.
             revision: Specific Revision number or can be ``LatestPublished`` and ``LatestRevision``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
-            await self._with_raw_response.fetch_flow_revision(sid, revision, request_options=request_options)
-        ).unwrap()
+        return unwrap(await self._with_raw_response.fetch_flow_revision(sid, revision, request_options=request_options))
 
     async def list_flow_revision(
         self,
@@ -109,18 +114,19 @@ class AsyncStudioV2FlowRevision:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_flow_revision(
                 sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncStudioV2FlowRevisionWithRawResponse:
@@ -136,7 +142,8 @@ class StudioV2FlowRevisionWithRawResponse(SecuredRawResponse[RawClient, Server, 
         Args:
             sid: The SID of the Flow resource to fetch.
             revision: Specific Revision number or can be ``LatestPublished`` and ``LatestRevision``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -166,7 +173,8 @@ class StudioV2FlowRevisionWithRawResponse(SecuredRawResponse[RawClient, Server, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -195,7 +203,8 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
         Args:
             sid: The SID of the Flow resource to fetch.
             revision: Specific Revision number or can be ``LatestPublished`` and ``LatestRevision``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -204,7 +213,7 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
             url_template=self._server.default11("/v2/Flows/{Sid}/Revisions/{Revision}"),
             path_params=[param[str]("Sid", sid), param[str]("Revision", revision)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV2FlowFlowRevision],
+            decoder=async_json_decoder[StudioV2FlowFlowRevision],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -225,7 +234,8 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -239,7 +249,7 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListFlowRevisionResponse],
+            decoder=async_json_decoder[ListFlowRevisionResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

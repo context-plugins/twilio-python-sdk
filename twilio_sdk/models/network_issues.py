@@ -18,5 +18,5 @@ class NetworkIssues(SdkBaseModel):
 
 
 class NetworkIssuesDict(TypedDict):
-    sdk: NotRequired[Sdk | SdkDict]
-    twilio_gateway: NotRequired[TwilioGateway | TwilioGatewayDict]
+    sdk: NotRequired[SdkDict]
+    twilio_gateway: NotRequired[TwilioGatewayDict]

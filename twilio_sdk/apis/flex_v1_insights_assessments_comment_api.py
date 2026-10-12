@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.flex_v1_insights_assessments_comment import FlexV1InsightsAssessmentsComment
 from ..models.list_insights_assessments_comment_response import ListInsightsAssessmentsCommentResponse
@@ -46,23 +48,26 @@ class FlexV1InsightsAssessmentsCommentApi:
             agent_id: The id of the agent.
             offset: The offset
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_insights_assessments_comment(
-            category_id,
-            category_name,
-            comment,
-            segment_id,
-            agent_id,
-            offset,
-            authorization=authorization,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_insights_assessments_comment(
+                category_id,
+                category_name,
+                comment,
+                segment_id,
+                agent_id,
+                offset,
+                authorization=authorization,
+                request_options=request_options,
+            ),
+        )
 
     def list_insights_assessments_comment(
         self,
@@ -84,22 +89,25 @@ class FlexV1InsightsAssessmentsCommentApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_insights_assessments_comment(
-            segment_id=segment_id,
-            agent_id=agent_id,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            authorization=authorization,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_insights_assessments_comment(
+                segment_id=segment_id,
+                agent_id=agent_id,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                authorization=authorization,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> FlexV1InsightsAssessmentsCommentApiWithRawResponse:
@@ -132,14 +140,15 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
             agent_id: The id of the agent.
             offset: The offset
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_insights_assessments_comment(
                 category_id,
                 category_name,
@@ -149,8 +158,8 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
                 offset,
                 authorization=authorization,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_insights_assessments_comment(
         self,
@@ -172,14 +181,15 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_insights_assessments_comment(
                 segment_id=segment_id,
                 agent_id=agent_id,
@@ -188,8 +198,8 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
                 page_token=page_token,
                 authorization=authorization,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse:
@@ -219,7 +229,8 @@ class FlexV1InsightsAssessmentsCommentApiWithRawResponse(SecuredRawResponse[RawC
             agent_id: The id of the agent.
             offset: The offset
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -228,14 +239,12 @@ class FlexV1InsightsAssessmentsCommentApiWithRawResponse(SecuredRawResponse[RawC
             url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CategoryId", category_id),
-                    param[str]("CategoryName", category_name),
-                    param[str]("Comment", comment),
-                    param[str]("SegmentId", segment_id),
-                    param[str]("AgentId", agent_id),
-                    param[float]("Offset", offset),
-                ],
+                param[str]("CategoryId", category_id),
+                param[str]("CategoryName", category_name),
+                param[str]("Comment", comment),
+                param[str]("SegmentId", segment_id),
+                param[str]("AgentId", agent_id),
+                param[float]("Offset", offset),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsAssessmentsComment],
@@ -263,7 +272,8 @@ class FlexV1InsightsAssessmentsCommentApiWithRawResponse(SecuredRawResponse[RawC
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -310,7 +320,8 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             agent_id: The id of the agent.
             offset: The offset
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -319,17 +330,15 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("CategoryId", category_id),
-                    param[str]("CategoryName", category_name),
-                    param[str]("Comment", comment),
-                    param[str]("SegmentId", segment_id),
-                    param[str]("AgentId", agent_id),
-                    param[float]("Offset", offset),
-                ],
+                param[str]("CategoryId", category_id),
+                param[str]("CategoryName", category_name),
+                param[str]("Comment", comment),
+                param[str]("SegmentId", segment_id),
+                param[str]("AgentId", agent_id),
+                param[float]("Offset", offset),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[FlexV1InsightsAssessmentsComment],
+            decoder=async_json_decoder[FlexV1InsightsAssessmentsComment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -354,7 +363,8 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
             authorization: The Authorization HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -370,7 +380,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             ],
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListInsightsAssessmentsCommentResponse],
+            decoder=async_json_decoder[ListInsightsAssessmentsCommentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

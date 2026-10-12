@@ -15,7 +15,5 @@ class NumbersV1PortingBulkUpdateStatusResponse(SdkBaseModel):
 
 
 class NumbersV1PortingBulkUpdateStatusResponseDict(TypedDict):
-    successful_updates: list[
-        NumbersV1PortingBulkPhoneNumberUpdateDetail | NumbersV1PortingBulkPhoneNumberUpdateDetailDict
-    ]
-    failed_updates: list[NumbersV1PortingBulkPhoneNumberUpdateDetail | NumbersV1PortingBulkPhoneNumberUpdateDetailDict]
+    successful_updates: list[NumbersV1PortingBulkPhoneNumberUpdateDetailDict]
+    failed_updates: list[NumbersV1PortingBulkPhoneNumberUpdateDetailDict]

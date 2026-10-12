@@ -21,4 +21,4 @@ class ConversationsV2PatchConversationConfiguration(SdkBaseModel):
 
 
 class ConversationsV2PatchConversationConfigurationDict(TypedDict):
-    status_callbacks: NotRequired[list[ConversationsV2StatusCallbackConfig | ConversationsV2StatusCallbackConfigDict]]
+    status_callbacks: NotRequired[list[ConversationsV2StatusCallbackConfigDict]]

@@ -12,11 +12,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.composition_hook_enum_format import CompositionHookEnumFormatOrStr
@@ -38,7 +41,7 @@ class VideoV1CompositionHookApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -72,8 +75,8 @@ class VideoV1CompositionHookApi:
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             status_callback: The URL we should call using the ``status_callback_method`` to send status information to
                 your application on every composition event. If not provided, status callback events will not be
@@ -85,40 +88,44 @@ class VideoV1CompositionHookApi:
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_composition_hook(
-            friendly_name,
-            enabled=enabled,
-            video_layout=video_layout,
-            audio_sources=audio_sources,
-            audio_sources_excluded=audio_sources_excluded,
-            resolution=resolution,
-            format=format,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            trim=trim,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_composition_hook(
+                friendly_name,
+                enabled=enabled,
+                video_layout=video_layout,
+                audio_sources=audio_sources,
+                audio_sources_excluded=audio_sources_excluded,
+                resolution=resolution,
+                format_=format_,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                trim=trim,
+                request_options=request_options,
+            ),
+        )
 
     def delete_composition_hook(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a Recording CompositionHook resource identified by a ``CompositionHook SID``.
 
         Args:
             sid: The SID of the CompositionHook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_composition_hook(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_composition_hook(sid, request_options=request_options))
 
     def fetch_composition_hook(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -127,14 +134,15 @@ class VideoV1CompositionHookApi:
 
         Args:
             sid: The SID of the CompositionHook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_composition_hook(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_composition_hook(sid, request_options=request_options))
 
     def list_composition_hook(
         self,
@@ -161,23 +169,26 @@ class VideoV1CompositionHookApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_composition_hook(
-            enabled=enabled,
-            date_created_after=date_created_after,
-            date_created_before=date_created_before,
-            friendly_name=friendly_name,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_composition_hook(
+                enabled=enabled,
+                date_created_after=date_created_after,
+                date_created_before=date_created_before,
+                friendly_name=friendly_name,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_composition_hook(
         self,
@@ -189,7 +200,7 @@ class VideoV1CompositionHookApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         trim: bool | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         resolution: str | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
@@ -222,8 +233,8 @@ class VideoV1CompositionHookApi:
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             resolution: A string that describes the columns (width) and rows (height) of the generated composed video in
                 pixels. Defaults to ``640x480``. The string's format is ``{width}x{height}`` where: * 16 <= ``{width}``
@@ -237,27 +248,30 @@ class VideoV1CompositionHookApi:
                 dispatched.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``POST`` or
                 ``GET`` and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_composition_hook(
-            sid,
-            friendly_name,
-            enabled=enabled,
-            video_layout=video_layout,
-            audio_sources=audio_sources,
-            audio_sources_excluded=audio_sources_excluded,
-            trim=trim,
-            format=format,
-            resolution=resolution,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_composition_hook(
+                sid,
+                friendly_name,
+                enabled=enabled,
+                video_layout=video_layout,
+                audio_sources=audio_sources,
+                audio_sources_excluded=audio_sources_excluded,
+                trim=trim,
+                format_=format_,
+                resolution=resolution,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> VideoV1CompositionHookApiWithRawResponse:
@@ -277,7 +291,7 @@ class AsyncVideoV1CompositionHookApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -311,8 +325,8 @@ class AsyncVideoV1CompositionHookApi:
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             status_callback: The URL we should call using the ``status_callback_method`` to send status information to
                 your application on every composition event. If not provided, status callback events will not be
@@ -324,14 +338,15 @@ class AsyncVideoV1CompositionHookApi:
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_composition_hook(
                 friendly_name,
                 enabled=enabled,
@@ -339,27 +354,28 @@ class AsyncVideoV1CompositionHookApi:
                 audio_sources=audio_sources,
                 audio_sources_excluded=audio_sources_excluded,
                 resolution=resolution,
-                format=format,
+                format_=format_,
                 status_callback=status_callback,
                 status_callback_method=status_callback_method,
                 trim=trim,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_composition_hook(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a Recording CompositionHook resource identified by a ``CompositionHook SID``.
 
         Args:
             sid: The SID of the CompositionHook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_composition_hook(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_composition_hook(sid, request_options=request_options))
 
     async def fetch_composition_hook(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -368,14 +384,15 @@ class AsyncVideoV1CompositionHookApi:
 
         Args:
             sid: The SID of the CompositionHook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_composition_hook(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_composition_hook(sid, request_options=request_options))
 
     async def list_composition_hook(
         self,
@@ -402,14 +419,15 @@ class AsyncVideoV1CompositionHookApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_composition_hook(
                 enabled=enabled,
                 date_created_after=date_created_after,
@@ -419,8 +437,8 @@ class AsyncVideoV1CompositionHookApi:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_composition_hook(
         self,
@@ -432,7 +450,7 @@ class AsyncVideoV1CompositionHookApi:
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         trim: bool | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         resolution: str | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
@@ -465,8 +483,8 @@ class AsyncVideoV1CompositionHookApi:
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             resolution: A string that describes the columns (width) and rows (height) of the generated composed video in
                 pixels. Defaults to ``640x480``. The string's format is ``{width}x{height}`` where: * 16 <= ``{width}``
@@ -480,14 +498,15 @@ class AsyncVideoV1CompositionHookApi:
                 dispatched.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``POST`` or
                 ``GET`` and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_composition_hook(
                 sid,
                 friendly_name,
@@ -496,13 +515,13 @@ class AsyncVideoV1CompositionHookApi:
                 audio_sources=audio_sources,
                 audio_sources_excluded=audio_sources_excluded,
                 trim=trim,
-                format=format,
+                format_=format_,
                 resolution=resolution,
                 status_callback=status_callback,
                 status_callback_method=status_callback_method,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncVideoV1CompositionHookApiWithRawResponse:
@@ -519,7 +538,7 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -553,8 +572,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             status_callback: The URL we should call using the ``status_callback_method`` to send status information to
                 your application on every composition event. If not provided, status callback events will not be
@@ -566,7 +585,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -575,18 +595,16 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             url_template=self._server.default6("/v1/CompositionHooks"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[bool | None]("Enabled", enabled),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[str | None]("Resolution", resolution),
-                    param[CompositionHookEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("Trim", trim),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[bool | None]("Enabled", enabled),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[str | None]("Resolution", resolution),
+                param[CompositionHookEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1CompositionHook],
@@ -601,7 +619,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: The SID of the CompositionHook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -623,7 +642,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
         Args:
             sid: The SID of the CompositionHook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -662,7 +682,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -694,7 +715,7 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         trim: bool | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         resolution: str | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
@@ -727,8 +748,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             resolution: A string that describes the columns (width) and rows (height) of the generated composed video in
                 pixels. Defaults to ``640x480``. The string's format is ``{width}x{height}`` where: * 16 <= ``{width}``
@@ -742,7 +763,8 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
                 dispatched.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``POST`` or
                 ``GET`` and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -752,18 +774,16 @@ class VideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[bool | None]("Enabled", enabled),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[bool | None]("Trim", trim),
-                    param[CompositionHookEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("Resolution", resolution),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[bool | None]("Enabled", enabled),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[bool | None]("Trim", trim),
+                param[CompositionHookEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("Resolution", resolution),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1CompositionHook],
@@ -782,7 +802,7 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         resolution: str | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
         trim: bool | None = None,
@@ -816,8 +836,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by
                 the aspect ratio, they are scaled to fit. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             status_callback: The URL we should call using the ``status_callback_method`` to send status information to
                 your application on every composition event. If not provided, status callback events will not be
@@ -829,7 +849,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -838,21 +859,19 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default6("/v1/CompositionHooks"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[bool | None]("Enabled", enabled),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[str | None]("Resolution", resolution),
-                    param[CompositionHookEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("Trim", trim),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[bool | None]("Enabled", enabled),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[str | None]("Resolution", resolution),
+                param[CompositionHookEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1CompositionHook],
+            decoder=async_json_decoder[VideoV1CompositionHook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -864,7 +883,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: The SID of the CompositionHook resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -874,7 +894,7 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -886,7 +906,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
 
         Args:
             sid: The SID of the CompositionHook resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -895,7 +916,7 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
             url_template=self._server.default6("/v1/CompositionHooks/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1CompositionHook],
+            decoder=async_json_decoder[VideoV1CompositionHook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -925,7 +946,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -942,7 +964,7 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCompositionHookResponse],
+            decoder=async_json_decoder[ListCompositionHookResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -957,7 +979,7 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
         audio_sources: list[str] | None = None,
         audio_sources_excluded: list[str] | None = None,
         trim: bool | None = None,
-        format: CompositionHookEnumFormatOrStr | None = None,
+        format_: CompositionHookEnumFormatOrStr | None = None,
         resolution: str | None = None,
         status_callback: str | None = None,
         status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
@@ -990,8 +1012,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 is created and no Participant joins for a while as well as if all the Participants leave the room and
                 join later, because those gaps will be removed. See `Specifying Video Layouts
                 <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info.
-            format: The container format of the media files used by the compositions created by the composition hook. If
-                ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
+            format_: The container format of the media files used by the compositions created by the composition hook.
+                If ``mp4`` or ``webm``, ``audio_sources`` must have one or more tracks and/or a ``video_layout`` element
                 must contain a valid ``video_sources`` list, otherwise an error occurs.
             resolution: A string that describes the columns (width) and rows (height) of the generated composed video in
                 pixels. Defaults to ``640x480``. The string's format is ``{width}x{height}`` where: * 16 <= ``{width}``
@@ -1005,7 +1027,8 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
                 dispatched.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``POST`` or
                 ``GET`` and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1015,21 +1038,19 @@ class AsyncVideoV1CompositionHookApiWithRawResponse(SecuredRawResponse[AsyncRawC
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[bool | None]("Enabled", enabled),
-                    param[Any | None]("VideoLayout", video_layout),
-                    param[list[str] | None]("AudioSources", audio_sources),
-                    param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
-                    param[bool | None]("Trim", trim),
-                    param[CompositionHookEnumFormatOrStr | None]("Format", format),
-                    param[str | None]("Resolution", resolution),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[bool | None]("Enabled", enabled),
+                param[Any | None]("VideoLayout", video_layout),
+                param[list[str] | None]("AudioSources", audio_sources),
+                param[list[str] | None]("AudioSourcesExcluded", audio_sources_excluded),
+                param[bool | None]("Trim", trim),
+                param[CompositionHookEnumFormatOrStr | None]("Format", format_),
+                param[str | None]("Resolution", resolution),
+                param[str | None]("StatusCallback", status_callback),
+                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[VideoV1CompositionHook],
+            decoder=async_json_decoder[VideoV1CompositionHook],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

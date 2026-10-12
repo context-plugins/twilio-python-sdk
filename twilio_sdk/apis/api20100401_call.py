@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_call import ApiV2010AccountCall
 from ..models.enums.async_amd_status_callback_method import AsyncAmdStatusCallbackMethodOrStr
@@ -187,54 +190,57 @@ class Api20100401Call:
                 ``twiml`` and ``url`` are provided then ``twiml`` parameter will be ignored. Max 4000 characters.
             application_sid: The SID of the Application resource that will handle the call, if the call will be handled
                 by an application.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_call(
-            account_sid,
-            to,
-            from_,
-            method=method,
-            fallback_url=fallback_url,
-            fallback_method=fallback_method,
-            status_callback=status_callback,
-            status_callback_event=status_callback_event,
-            status_callback_method=status_callback_method,
-            send_digits=send_digits,
-            timeout=timeout,
-            record=record,
-            recording_channels=recording_channels,
-            recording_status_callback=recording_status_callback,
-            recording_status_callback_method=recording_status_callback_method,
-            recording_configuration_id=recording_configuration_id,
-            sip_auth_username=sip_auth_username,
-            sip_auth_password=sip_auth_password,
-            machine_detection=machine_detection,
-            machine_detection_timeout=machine_detection_timeout,
-            recording_status_callback_event=recording_status_callback_event,
-            trim=trim,
-            caller_id=caller_id,
-            machine_detection_speech_threshold=machine_detection_speech_threshold,
-            machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
-            machine_detection_silence_timeout=machine_detection_silence_timeout,
-            async_amd=async_amd,
-            async_amd_status_callback=async_amd_status_callback,
-            async_amd_status_callback_method=async_amd_status_callback_method,
-            byoc=byoc,
-            call_reason=call_reason,
-            call_token=call_token,
-            recording_track=recording_track,
-            time_limit=time_limit,
-            client_notification_url=client_notification_url,
-            url=url,
-            twiml=twiml,
-            application_sid=application_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_call(
+                account_sid,
+                to,
+                from_,
+                method=method,
+                fallback_url=fallback_url,
+                fallback_method=fallback_method,
+                status_callback=status_callback,
+                status_callback_event=status_callback_event,
+                status_callback_method=status_callback_method,
+                send_digits=send_digits,
+                timeout=timeout,
+                record=record,
+                recording_channels=recording_channels,
+                recording_status_callback=recording_status_callback,
+                recording_status_callback_method=recording_status_callback_method,
+                recording_configuration_id=recording_configuration_id,
+                sip_auth_username=sip_auth_username,
+                sip_auth_password=sip_auth_password,
+                machine_detection=machine_detection,
+                machine_detection_timeout=machine_detection_timeout,
+                recording_status_callback_event=recording_status_callback_event,
+                trim=trim,
+                caller_id=caller_id,
+                machine_detection_speech_threshold=machine_detection_speech_threshold,
+                machine_detection_speech_end_threshold=machine_detection_speech_end_threshold,
+                machine_detection_silence_timeout=machine_detection_silence_timeout,
+                async_amd=async_amd,
+                async_amd_status_callback=async_amd_status_callback,
+                async_amd_status_callback_method=async_amd_status_callback_method,
+                byoc=byoc,
+                call_reason=call_reason,
+                call_token=call_token,
+                recording_track=recording_track,
+                time_limit=time_limit,
+                client_notification_url=client_notification_url,
+                url=url,
+                twiml=twiml,
+                application_sid=application_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_call(self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
@@ -244,14 +250,15 @@ class Api20100401Call:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to delete.
             sid: The Twilio-provided Call SID that uniquely identifies the Call resource to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_call(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_call(account_sid, sid, request_options=request_options))
 
     def fetch_call(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -262,14 +269,15 @@ class Api20100401Call:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to fetch.
             sid: The SID of the Call resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_call(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_call(account_sid, sid, request_options=request_options))
 
     def list_call(
         self,
@@ -316,30 +324,33 @@ class Api20100401Call:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_call(
-            account_sid,
-            to=to,
-            from_=from_,
-            parent_call_sid=parent_call_sid,
-            status=status,
-            start_time=start_time,
-            start_time_query=start_time_query,
-            start_time_query_query=start_time_query_query,
-            end_time=end_time,
-            end_time_query=end_time_query,
-            end_time_query_query=end_time_query_query,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_call(
+                account_sid,
+                to=to,
+                from_=from_,
+                parent_call_sid=parent_call_sid,
+                status=status,
+                start_time=start_time,
+                start_time_query=start_time_query,
+                start_time_query_query=start_time_query_query,
+                end_time=end_time,
+                end_time_query=end_time_query,
+                end_time_query_query=end_time_query_query,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_call(
         self,
@@ -386,27 +397,30 @@ class Api20100401Call:
             twiml: TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url
                 parameters are mutually exclusive
             time_limit: The maximum duration of the call in seconds. Constraints depend on account and configuration.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_call(
-            account_sid,
-            sid,
-            url=url,
-            method=method,
-            status=status,
-            fallback_url=fallback_url,
-            fallback_method=fallback_method,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            twiml=twiml,
-            time_limit=time_limit,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_call(
+                account_sid,
+                sid,
+                url=url,
+                method=method,
+                status=status,
+                fallback_url=fallback_url,
+                fallback_method=fallback_method,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                twiml=twiml,
+                time_limit=time_limit,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401CallWithRawResponse:
@@ -569,14 +583,15 @@ class AsyncApi20100401Call:
                 ``twiml`` and ``url`` are provided then ``twiml`` parameter will be ignored. Max 4000 characters.
             application_sid: The SID of the Application resource that will handle the call, if the call will be handled
                 by an application.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_call(
                 account_sid,
                 to,
@@ -617,8 +632,8 @@ class AsyncApi20100401Call:
                 twiml=twiml,
                 application_sid=application_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_call(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -630,14 +645,15 @@ class AsyncApi20100401Call:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to delete.
             sid: The Twilio-provided Call SID that uniquely identifies the Call resource to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_call(account_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_call(account_sid, sid, request_options=request_options))
 
     async def fetch_call(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -648,14 +664,15 @@ class AsyncApi20100401Call:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to fetch.
             sid: The SID of the Call resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_call(account_sid, sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_call(account_sid, sid, request_options=request_options))
 
     async def list_call(
         self,
@@ -702,14 +719,15 @@ class AsyncApi20100401Call:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_call(
                 account_sid,
                 to=to,
@@ -726,8 +744,8 @@ class AsyncApi20100401Call:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_call(
         self,
@@ -774,14 +792,15 @@ class AsyncApi20100401Call:
             twiml: TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url
                 parameters are mutually exclusive
             time_limit: The maximum duration of the call in seconds. Constraints depend on account and configuration.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_call(
                 account_sid,
                 sid,
@@ -795,8 +814,8 @@ class AsyncApi20100401Call:
                 twiml=twiml,
                 time_limit=time_limit,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401CallWithRawResponse:
@@ -956,7 +975,8 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
                 ``twiml`` and ``url`` are provided then ``twiml`` parameter will be ignored. Max 4000 characters.
             application_sid: The SID of the Application resource that will handle the call, if the call will be handled
                 by an application.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -966,49 +986,47 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str]("From", from_),
-                    param[MethodOrStr | None]("Method", method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                    param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("SendDigits", send_digits),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[RecordingStatusCallbackMethodOrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("RecordingConfigurationId", recording_configuration_id),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[str | None]("MachineDetection", machine_detection),
-                    param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
-                    param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
-                    param[str | None]("Trim", trim),
-                    param[str | None]("CallerId", caller_id),
-                    param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
-                    param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
-                    param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
-                    param[str | None]("AsyncAmd", async_amd),
-                    param[str | None]("AsyncAmdStatusCallback", async_amd_status_callback),
-                    param[AsyncAmdStatusCallbackMethodOrStr | None](
-                        "AsyncAmdStatusCallbackMethod", async_amd_status_callback_method
-                    ),
-                    param[str | None]("Byoc", byoc),
-                    param[str | None]("CallReason", call_reason),
-                    param[str | None]("CallToken", call_token),
-                    param[str | None]("RecordingTrack", recording_track),
-                    param[int | None]("TimeLimit", time_limit),
-                    param[str | None]("ClientNotificationUrl", client_notification_url),
-                    param[str | None]("Url", url),
-                    param[str | None]("Twiml", twiml),
-                    param[str | None]("ApplicationSid", application_sid),
-                ],
+                param[str]("To", to),
+                param[str]("From", from_),
+                param[MethodOrStr | None]("Method", method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[list[str] | None]("StatusCallbackEvent", status_callback_event),
+                param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("SendDigits", send_digits),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[RecordingStatusCallbackMethodOrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("RecordingConfigurationId", recording_configuration_id),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[str | None]("MachineDetection", machine_detection),
+                param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
+                param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
+                param[str | None]("Trim", trim),
+                param[str | None]("CallerId", caller_id),
+                param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
+                param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
+                param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
+                param[str | None]("AsyncAmd", async_amd),
+                param[str | None]("AsyncAmdStatusCallback", async_amd_status_callback),
+                param[AsyncAmdStatusCallbackMethodOrStr | None](
+                    "AsyncAmdStatusCallbackMethod", async_amd_status_callback_method
+                ),
+                param[str | None]("Byoc", byoc),
+                param[str | None]("CallReason", call_reason),
+                param[str | None]("CallToken", call_token),
+                param[str | None]("RecordingTrack", recording_track),
+                param[int | None]("TimeLimit", time_limit),
+                param[str | None]("ClientNotificationUrl", client_notification_url),
+                param[str | None]("Url", url),
+                param[str | None]("Twiml", twiml),
+                param[str | None]("ApplicationSid", application_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCall],
@@ -1026,7 +1044,8 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to delete.
             sid: The Twilio-provided Call SID that uniquely identifies the Call resource to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1050,7 +1069,8 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to fetch.
             sid: The SID of the Call resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1109,7 +1129,8 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1183,7 +1204,8 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             twiml: TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url
                 parameters are mutually exclusive
             time_limit: The maximum duration of the call in seconds. Constraints depend on account and configuration.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1193,17 +1215,15 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Url", url),
-                    param[Method1OrStr | None]("Method", method),
-                    param[CallEnumUpdateStatusOrStr | None]("Status", status),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("Twiml", twiml),
-                    param[int | None]("TimeLimit", time_limit),
-                ],
+                param[str | None]("Url", url),
+                param[Method1OrStr | None]("Method", method),
+                param[CallEnumUpdateStatusOrStr | None]("Status", status),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("Twiml", twiml),
+                param[int | None]("TimeLimit", time_limit),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCall],
@@ -1365,7 +1385,8 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 ``twiml`` and ``url`` are provided then ``twiml`` parameter will be ignored. Max 4000 characters.
             application_sid: The SID of the Application resource that will handle the call, if the call will be handled
                 by an application.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1375,52 +1396,50 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("To", to),
-                    param[str]("From", from_),
-                    param[MethodOrStr | None]("Method", method),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                    param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("SendDigits", send_digits),
-                    param[int | None]("Timeout", timeout),
-                    param[bool | None]("Record", record),
-                    param[str | None]("RecordingChannels", recording_channels),
-                    param[str | None]("RecordingStatusCallback", recording_status_callback),
-                    param[RecordingStatusCallbackMethodOrStr | None](
-                        "RecordingStatusCallbackMethod", recording_status_callback_method
-                    ),
-                    param[str | None]("RecordingConfigurationId", recording_configuration_id),
-                    param[str | None]("SipAuthUsername", sip_auth_username),
-                    param[str | None]("SipAuthPassword", sip_auth_password),
-                    param[str | None]("MachineDetection", machine_detection),
-                    param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
-                    param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
-                    param[str | None]("Trim", trim),
-                    param[str | None]("CallerId", caller_id),
-                    param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
-                    param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
-                    param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
-                    param[str | None]("AsyncAmd", async_amd),
-                    param[str | None]("AsyncAmdStatusCallback", async_amd_status_callback),
-                    param[AsyncAmdStatusCallbackMethodOrStr | None](
-                        "AsyncAmdStatusCallbackMethod", async_amd_status_callback_method
-                    ),
-                    param[str | None]("Byoc", byoc),
-                    param[str | None]("CallReason", call_reason),
-                    param[str | None]("CallToken", call_token),
-                    param[str | None]("RecordingTrack", recording_track),
-                    param[int | None]("TimeLimit", time_limit),
-                    param[str | None]("ClientNotificationUrl", client_notification_url),
-                    param[str | None]("Url", url),
-                    param[str | None]("Twiml", twiml),
-                    param[str | None]("ApplicationSid", application_sid),
-                ],
+                param[str]("To", to),
+                param[str]("From", from_),
+                param[MethodOrStr | None]("Method", method),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[list[str] | None]("StatusCallbackEvent", status_callback_event),
+                param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("SendDigits", send_digits),
+                param[int | None]("Timeout", timeout),
+                param[bool | None]("Record", record),
+                param[str | None]("RecordingChannels", recording_channels),
+                param[str | None]("RecordingStatusCallback", recording_status_callback),
+                param[RecordingStatusCallbackMethodOrStr | None](
+                    "RecordingStatusCallbackMethod", recording_status_callback_method
+                ),
+                param[str | None]("RecordingConfigurationId", recording_configuration_id),
+                param[str | None]("SipAuthUsername", sip_auth_username),
+                param[str | None]("SipAuthPassword", sip_auth_password),
+                param[str | None]("MachineDetection", machine_detection),
+                param[int | None]("MachineDetectionTimeout", machine_detection_timeout),
+                param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
+                param[str | None]("Trim", trim),
+                param[str | None]("CallerId", caller_id),
+                param[int | None]("MachineDetectionSpeechThreshold", machine_detection_speech_threshold),
+                param[int | None]("MachineDetectionSpeechEndThreshold", machine_detection_speech_end_threshold),
+                param[int | None]("MachineDetectionSilenceTimeout", machine_detection_silence_timeout),
+                param[str | None]("AsyncAmd", async_amd),
+                param[str | None]("AsyncAmdStatusCallback", async_amd_status_callback),
+                param[AsyncAmdStatusCallbackMethodOrStr | None](
+                    "AsyncAmdStatusCallbackMethod", async_amd_status_callback_method
+                ),
+                param[str | None]("Byoc", byoc),
+                param[str | None]("CallReason", call_reason),
+                param[str | None]("CallToken", call_token),
+                param[str | None]("RecordingTrack", recording_track),
+                param[int | None]("TimeLimit", time_limit),
+                param[str | None]("ClientNotificationUrl", client_notification_url),
+                param[str | None]("Url", url),
+                param[str | None]("Twiml", twiml),
+                param[str | None]("ApplicationSid", application_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCall],
+            decoder=async_json_decoder[ApiV2010AccountCall],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1435,7 +1454,8 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to delete.
             sid: The Twilio-provided Call SID that uniquely identifies the Call resource to delete
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1445,7 +1465,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1459,7 +1479,8 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Call
                 resource(s) to fetch.
             sid: The SID of the Call resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1468,7 +1489,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCall],
+            decoder=async_json_decoder[ApiV2010AccountCall],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1518,7 +1539,8 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1542,7 +1564,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListCallResponse],
+            decoder=async_json_decoder[ListCallResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1592,7 +1614,8 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             twiml: TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url
                 parameters are mutually exclusive
             time_limit: The maximum duration of the call in seconds. Constraints depend on account and configuration.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1602,20 +1625,18 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("Url", url),
-                    param[Method1OrStr | None]("Method", method),
-                    param[CallEnumUpdateStatusOrStr | None]("Status", status),
-                    param[str | None]("FallbackUrl", fallback_url),
-                    param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[str | None]("Twiml", twiml),
-                    param[int | None]("TimeLimit", time_limit),
-                ],
+                param[str | None]("Url", url),
+                param[Method1OrStr | None]("Method", method),
+                param[CallEnumUpdateStatusOrStr | None]("Status", status),
+                param[str | None]("FallbackUrl", fallback_url),
+                param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[str | None]("Twiml", twiml),
+                param[int | None]("TimeLimit", time_limit),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountCall],
+            decoder=async_json_decoder[ApiV2010AccountCall],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

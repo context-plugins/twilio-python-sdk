@@ -11,10 +11,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.flow_enum_status import FlowEnumStatusOrStr
 from ..models.studio_v2_flow_validate import StudioV2FlowValidate
@@ -41,16 +43,19 @@ class StudioV2FlowValidateApi:
             status: The status of the Flow. Can be: ``draft`` or ``published``.
             definition: JSON representation of flow definition.
             commit_message: Description of change made in the revision.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_flow_validate(
-            friendly_name, status, definition, commit_message=commit_message, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_flow_validate(
+                friendly_name, status, definition, commit_message=commit_message, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> StudioV2FlowValidateApiWithRawResponse:
@@ -77,18 +82,19 @@ class AsyncStudioV2FlowValidateApi:
             status: The status of the Flow. Can be: ``draft`` or ``published``.
             definition: JSON representation of flow definition.
             commit_message: Description of change made in the revision.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_flow_validate(
                 friendly_name, status, definition, commit_message=commit_message, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncStudioV2FlowValidateApiWithRawResponse:
@@ -112,7 +118,8 @@ class StudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             status: The status of the Flow. Can be: ``draft`` or ``published``.
             definition: JSON representation of flow definition.
             commit_message: Description of change made in the revision.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -121,12 +128,10 @@ class StudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             url_template=self._server.default11("/v2/Flows/Validate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[FlowEnumStatusOrStr]("Status", status),
-                    param[Any]("Definition", definition),
-                    param[str | None]("CommitMessage", commit_message),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[FlowEnumStatusOrStr]("Status", status),
+                param[Any]("Definition", definition),
+                param[str | None]("CommitMessage", commit_message),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowValidate],
@@ -152,7 +157,8 @@ class AsyncStudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             status: The status of the Flow. Can be: ``draft`` or ``published``.
             definition: JSON representation of flow definition.
             commit_message: Description of change made in the revision.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -161,15 +167,13 @@ class AsyncStudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default11("/v2/Flows/Validate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[FlowEnumStatusOrStr]("Status", status),
-                    param[Any]("Definition", definition),
-                    param[str | None]("CommitMessage", commit_message),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[FlowEnumStatusOrStr]("Status", status),
+                param[Any]("Definition", definition),
+                param[str | None]("CommitMessage", commit_message),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV2FlowValidate],
+            decoder=async_json_decoder[StudioV2FlowValidate],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

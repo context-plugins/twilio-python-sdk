@@ -60,7 +60,7 @@ class InsightsV1Conference(SdkBaseModel):
     detected_issues: OptionalNullable[Any] = UNSET
     """Potential issues detected by Twilio during the conference."""
 
-    tags: Optional[list[ConferenceEnumTagOrStr | None]] = UNSET
+    tags: OptionalNullable[list[ConferenceEnumTagOrStr]] = UNSET
     """Tags for detected conference conditions and participant behaviors which may be of interest."""
 
     tag_info: OptionalNullable[Any] = UNSET
@@ -93,7 +93,7 @@ class InsightsV1ConferenceDict(TypedDict):
     mixer_region_requested: NotRequired[ConferenceEnumRegionOrStr]
     recording_enabled: NotRequired[bool | None]
     detected_issues: NotRequired[Any | None]
-    tags: NotRequired[list[ConferenceEnumTagOrStr | None]]
+    tags: NotRequired[list[ConferenceEnumTagOrStr] | None]
     tag_info: NotRequired[Any | None]
     processing_state: NotRequired[ConferenceEnumProcessingStateOrStr]
     url: NotRequired[str | None]

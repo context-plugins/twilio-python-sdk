@@ -63,7 +63,7 @@ class InsightsV1ConferenceConferenceParticipant(SdkBaseModel):
     is_coach: OptionalNullable[bool] = UNSET
     """Boolean. Indicated whether participant was a coach."""
 
-    coached_participants: Optional[list[str | None]] = UNSET
+    coached_participants: OptionalNullable[list[str]] = UNSET
     """Call SIDs coached by this participant."""
 
     participant_region: Optional[ConferenceParticipantEnumRegionOrStr] = UNSET
@@ -103,7 +103,7 @@ class InsightsV1ConferenceConferenceParticipantDict(TypedDict):
     outbound_time_in_queue: NotRequired[int | None]
     jitter_buffer_size: NotRequired[ConferenceParticipantEnumJitterBufferSizeOrStr]
     is_coach: NotRequired[bool | None]
-    coached_participants: NotRequired[list[str | None]]
+    coached_participants: NotRequired[list[str] | None]
     participant_region: NotRequired[ConferenceParticipantEnumRegionOrStr]
     conference_region: NotRequired[ConferenceParticipantEnumRegionOrStr]
     call_type: NotRequired[ConferenceParticipantEnumCallTypeOrStr]

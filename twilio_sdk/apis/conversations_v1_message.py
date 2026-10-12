@@ -11,11 +11,14 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_conversation_conversation_message import ConversationsV1ConversationConversationMessage
 from ..models.conversations_v1_service_service_conversation_service_conversation_message import (
@@ -67,27 +70,30 @@ class ConversationsV1Message:
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_conversation_message(
-            conversation_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            author=author,
-            body=body,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            media_sid=media_sid,
-            content_sid=content_sid,
-            content_variables=content_variables,
-            subject=subject,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_conversation_message(
+                conversation_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                author=author,
+                body=body,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                media_sid=media_sid,
+                content_sid=content_sid,
+                content_variables=content_variables,
+                subject=subject,
+                request_options=request_options,
+            ),
+        )
 
     def create_service_conversation_message(
         self,
@@ -128,28 +134,31 @@ class ConversationsV1Message:
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_conversation_message(
-            chat_service_sid,
-            conversation_sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            author=author,
-            body=body,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            media_sid=media_sid,
-            content_sid=content_sid,
-            content_variables=content_variables,
-            subject=subject,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_conversation_message(
+                chat_service_sid,
+                conversation_sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                author=author,
+                body=body,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                media_sid=media_sid,
+                content_sid=content_sid,
+                content_variables=content_variables,
+                subject=subject,
+                request_options=request_options,
+            ),
+        )
 
     def delete_conversation_message(
         self,
@@ -166,16 +175,22 @@ class ConversationsV1Message:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_conversation_message(
-            conversation_sid, sid, x_twilio_webhook_enabled=x_twilio_webhook_enabled, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_conversation_message(
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_service_conversation_message(
         self,
@@ -196,20 +211,23 @@ class ConversationsV1Message:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service_conversation_message(
-            chat_service_sid,
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_service_conversation_message(
+                chat_service_sid,
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def fetch_conversation_message(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -220,16 +238,17 @@ class ConversationsV1Message:
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_conversation_message(
-            conversation_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_conversation_message(conversation_sid, sid, request_options=request_options)
+        )
 
     def fetch_service_conversation_message(
         self,
@@ -248,16 +267,19 @@ class ConversationsV1Message:
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service_conversation_message(
-            chat_service_sid, conversation_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_service_conversation_message(
+                chat_service_sid, conversation_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_conversation_message(
         self,
@@ -279,21 +301,24 @@ class ConversationsV1Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_conversation_message(
-            conversation_sid,
-            order=order,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_conversation_message(
+                conversation_sid,
+                order=order,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def list_service_conversation_message(
         self,
@@ -319,22 +344,25 @@ class ConversationsV1Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_conversation_message(
-            chat_service_sid,
-            conversation_sid,
-            order=order,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_conversation_message(
+                chat_service_sid,
+                conversation_sid,
+                order=order,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_conversation_message(
         self,
@@ -364,25 +392,28 @@ class ConversationsV1Message:
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_conversation_message(
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            author=author,
-            body=body,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            subject=subject,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_conversation_message(
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                author=author,
+                body=body,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                subject=subject,
+                request_options=request_options,
+            ),
+        )
 
     def update_service_conversation_message(
         self,
@@ -416,26 +447,29 @@ class ConversationsV1Message:
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service_conversation_message(
-            chat_service_sid,
-            conversation_sid,
-            sid,
-            x_twilio_webhook_enabled=x_twilio_webhook_enabled,
-            author=author,
-            body=body,
-            date_created=date_created,
-            date_updated=date_updated,
-            attributes=attributes,
-            subject=subject,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service_conversation_message(
+                chat_service_sid,
+                conversation_sid,
+                sid,
+                x_twilio_webhook_enabled=x_twilio_webhook_enabled,
+                author=author,
+                body=body,
+                date_created=date_created,
+                date_updated=date_updated,
+                attributes=attributes,
+                subject=subject,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1MessageWithRawResponse:
@@ -481,14 +515,15 @@ class AsyncConversationsV1Message:
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_conversation_message(
                 conversation_sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
@@ -502,8 +537,8 @@ class AsyncConversationsV1Message:
                 content_variables=content_variables,
                 subject=subject,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def create_service_conversation_message(
         self,
@@ -544,14 +579,15 @@ class AsyncConversationsV1Message:
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_conversation_message(
                 chat_service_sid,
                 conversation_sid,
@@ -566,8 +602,8 @@ class AsyncConversationsV1Message:
                 content_variables=content_variables,
                 subject=subject,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_conversation_message(
         self,
@@ -584,21 +620,22 @@ class AsyncConversationsV1Message:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_conversation_message(
                 conversation_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_service_conversation_message(
         self,
@@ -619,22 +656,23 @@ class AsyncConversationsV1Message:
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_service_conversation_message(
                 chat_service_sid,
                 conversation_sid,
                 sid,
                 x_twilio_webhook_enabled=x_twilio_webhook_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_conversation_message(
         self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -645,18 +683,19 @@ class AsyncConversationsV1Message:
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_conversation_message(
                 conversation_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_service_conversation_message(
         self,
@@ -675,18 +714,19 @@ class AsyncConversationsV1Message:
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_service_conversation_message(
                 chat_service_sid, conversation_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_conversation_message(
         self,
@@ -708,14 +748,15 @@ class AsyncConversationsV1Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_conversation_message(
                 conversation_sid,
                 order=order,
@@ -723,8 +764,8 @@ class AsyncConversationsV1Message:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_service_conversation_message(
         self,
@@ -750,14 +791,15 @@ class AsyncConversationsV1Message:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_conversation_message(
                 chat_service_sid,
                 conversation_sid,
@@ -766,8 +808,8 @@ class AsyncConversationsV1Message:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_conversation_message(
         self,
@@ -797,14 +839,15 @@ class AsyncConversationsV1Message:
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_conversation_message(
                 conversation_sid,
                 sid,
@@ -816,8 +859,8 @@ class AsyncConversationsV1Message:
                 attributes=attributes,
                 subject=subject,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_service_conversation_message(
         self,
@@ -851,14 +894,15 @@ class AsyncConversationsV1Message:
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service_conversation_message(
                 chat_service_sid,
                 conversation_sid,
@@ -871,8 +915,8 @@ class AsyncConversationsV1Message:
                 attributes=attributes,
                 subject=subject,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1MessageWithRawResponse:
@@ -915,7 +959,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -928,17 +973,15 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MediaSid", media_sid),
-                    param[str | None]("ContentSid", content_sid),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MediaSid", media_sid),
+                param[str | None]("ContentSid", content_sid),
+                param[str | None]("ContentVariables", content_variables),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConversationConversationMessage],
@@ -985,7 +1028,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1002,17 +1046,15 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MediaSid", media_sid),
-                    param[str | None]("ContentSid", content_sid),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MediaSid", media_sid),
+                param[str | None]("ContentSid", content_sid),
+                param[str | None]("ContentVariables", content_variables),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
@@ -1035,7 +1077,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1072,7 +1115,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1105,7 +1149,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1136,7 +1181,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1176,7 +1222,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1220,7 +1267,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1272,7 +1320,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1285,14 +1334,12 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConversationConversationMessage],
@@ -1332,7 +1379,8 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1351,14 +1399,12 @@ class ConversationsV1MessageWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
@@ -1403,7 +1449,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1416,20 +1463,18 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MediaSid", media_sid),
-                    param[str | None]("ContentSid", content_sid),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MediaSid", media_sid),
+                param[str | None]("ContentSid", content_sid),
+                param[str | None]("ContentVariables", content_variables),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1473,7 +1518,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             content_variables: A structurally valid JSON string that contains values to resolve Rich Content template
                 variables.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1490,20 +1536,18 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("MediaSid", media_sid),
-                    param[str | None]("ContentSid", content_sid),
-                    param[str | None]("ContentVariables", content_variables),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("MediaSid", media_sid),
+                param[str | None]("ContentSid", content_sid),
+                param[str | None]("ContentVariables", content_variables),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1523,7 +1567,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1536,7 +1581,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1560,7 +1605,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
             x_twilio_webhook_enabled: The X-Twilio-Webhook-Enabled HTTP request header
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1579,7 +1625,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1593,7 +1639,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1602,7 +1649,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Conversations/{ConversationSid}/Messages/{Sid}"),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1624,7 +1671,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             conversation_sid: The unique ID of the `Conversation
                 <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ for this message.
             sid: A 34 character string that uniquely identifies this resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1639,7 +1687,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1664,7 +1712,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1679,7 +1728,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConversationMessageResponse],
+            decoder=async_json_decoder[ListConversationMessageResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1708,7 +1757,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 100.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1727,7 +1777,7 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceConversationMessageResponse],
+            decoder=async_json_decoder[ListServiceConversationMessageResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1760,7 +1810,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1773,17 +1824,15 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ConversationConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ConversationConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1820,7 +1869,8 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
             attributes: A string metadata field you can use to store any data you wish. The string value must contain
                 structurally valid JSON if specified. **Note** that if the attributes are not set "{}" will be returned.
             subject: The subject of the message, can be up to 256 characters long.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1839,17 +1889,15 @@ class AsyncConversationsV1MessageWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
-                [
-                    param[str | None]("Author", author),
-                    param[str | None]("Body", body),
-                    param[RFC3339DateTime | None]("DateCreated", date_created),
-                    param[RFC3339DateTime | None]("DateUpdated", date_updated),
-                    param[str | None]("Attributes", attributes),
-                    param[str | None]("Subject", subject),
-                ],
+                param[str | None]("Author", author),
+                param[str | None]("Body", body),
+                param[RFC3339DateTime | None]("DateCreated", date_created),
+                param[RFC3339DateTime | None]("DateUpdated", date_updated),
+                param[str | None]("Attributes", attributes),
+                param[str | None]("Subject", subject),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceConversationServiceConversationMessage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

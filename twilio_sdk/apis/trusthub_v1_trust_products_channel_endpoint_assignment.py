@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_trust_product_channel_endpoint_assignment_response import (
     ListTrustProductChannelEndpointAssignmentResponse,
@@ -43,16 +46,19 @@ class TrusthubV1TrustProductsChannelEndpointAssignment:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             channel_endpoint_type: The type of channel endpoint. eg: phone-number
             channel_endpoint_sid: The SID of an channel endpoint
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_trust_product_channel_endpoint_assignment(
-            trust_product_sid, channel_endpoint_type, channel_endpoint_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_trust_product_channel_endpoint_assignment(
+                trust_product_sid, channel_endpoint_type, channel_endpoint_sid, request_options=request_options
+            ),
+        )
 
     def delete_trust_product_channel_endpoint_assignment(
         self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -62,16 +68,19 @@ class TrusthubV1TrustProductsChannelEndpointAssignment:
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_trust_product_channel_endpoint_assignment(
-            trust_product_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_trust_product_channel_endpoint_assignment(
+                trust_product_sid, sid, request_options=request_options
+            ),
+        )
 
     def fetch_trust_product_channel_endpoint_assignment(
         self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -81,16 +90,19 @@ class TrusthubV1TrustProductsChannelEndpointAssignment:
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_trust_product_channel_endpoint_assignment(
-            trust_product_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_trust_product_channel_endpoint_assignment(
+                trust_product_sid, sid, request_options=request_options
+            ),
+        )
 
     def list_trust_product_channel_endpoint_assignment(
         self,
@@ -112,22 +124,25 @@ class TrusthubV1TrustProductsChannelEndpointAssignment:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_trust_product_channel_endpoint_assignment(
-            trust_product_sid,
-            channel_endpoint_sid=channel_endpoint_sid,
-            channel_endpoint_sids=channel_endpoint_sids,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_trust_product_channel_endpoint_assignment(
+                trust_product_sid,
+                channel_endpoint_sid=channel_endpoint_sid,
+                channel_endpoint_sids=channel_endpoint_sids,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse:
@@ -154,18 +169,19 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             channel_endpoint_type: The type of channel endpoint. eg: phone-number
             channel_endpoint_sid: The SID of an channel endpoint
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_trust_product_channel_endpoint_assignment(
                 trust_product_sid, channel_endpoint_type, channel_endpoint_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_trust_product_channel_endpoint_assignment(
         self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -175,18 +191,19 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_trust_product_channel_endpoint_assignment(
                 trust_product_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_trust_product_channel_endpoint_assignment(
         self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -196,18 +213,19 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_trust_product_channel_endpoint_assignment(
                 trust_product_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_trust_product_channel_endpoint_assignment(
         self,
@@ -229,14 +247,15 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_trust_product_channel_endpoint_assignment(
                 trust_product_sid,
                 channel_endpoint_sid=channel_endpoint_sid,
@@ -245,8 +264,8 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse:
@@ -270,7 +289,8 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             channel_endpoint_type: The type of channel endpoint. eg: phone-number
             channel_endpoint_sid: The SID of an channel endpoint
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -280,10 +300,8 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("ChannelEndpointType", channel_endpoint_type),
-                    param[str]("ChannelEndpointSid", channel_endpoint_sid),
-                ],
+                param[str]("ChannelEndpointType", channel_endpoint_type),
+                param[str]("ChannelEndpointSid", channel_endpoint_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
@@ -299,7 +317,8 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,7 +341,8 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -356,7 +376,8 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -395,7 +416,8 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             channel_endpoint_type: The type of channel endpoint. eg: phone-number
             channel_endpoint_sid: The SID of an channel endpoint
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -405,13 +427,11 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("ChannelEndpointType", channel_endpoint_type),
-                    param[str]("ChannelEndpointSid", channel_endpoint_sid),
-                ],
+                param[str]("ChannelEndpointType", channel_endpoint_type),
+                param[str]("ChannelEndpointSid", channel_endpoint_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
+            decoder=async_json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -424,7 +444,8 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -434,7 +455,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -447,7 +468,8 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         Args:
             trust_product_sid: The unique string that we created to identify the CustomerProfile resource.
             sid: The unique string that we created to identify the resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -456,7 +478,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
+            decoder=async_json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -481,7 +503,8 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -497,7 +520,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTrustProductChannelEndpointAssignmentResponse],
+            decoder=async_json_decoder[ListTrustProductChannelEndpointAssignmentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -10,10 +10,12 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_json_decoder,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_validation_request import ApiV2010AccountValidationRequest
 from ..models.enums.status_callback_method15 import StatusCallbackMethod15OrStr
@@ -53,23 +55,26 @@ class Api20100401ValidationRequest:
                 about the verification process to your application.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``GET`` or
                 ``POST``, and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_validation_request(
-            account_sid,
-            phone_number,
-            friendly_name=friendly_name,
-            call_delay=call_delay,
-            extension=extension,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_validation_request(
+                account_sid,
+                phone_number,
+                friendly_name=friendly_name,
+                call_delay=call_delay,
+                extension=extension,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401ValidationRequestWithRawResponse:
@@ -109,14 +114,15 @@ class AsyncApi20100401ValidationRequest:
                 about the verification process to your application.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``GET`` or
                 ``POST``, and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_validation_request(
                 account_sid,
                 phone_number,
@@ -126,8 +132,8 @@ class AsyncApi20100401ValidationRequest:
                 status_callback=status_callback,
                 status_callback_method=status_callback_method,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401ValidationRequestWithRawResponse:
@@ -164,7 +170,8 @@ class Api20100401ValidationRequestWithRawResponse(SecuredRawResponse[RawClient, 
                 about the verification process to your application.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``GET`` or
                 ``POST``, and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -174,14 +181,12 @@ class Api20100401ValidationRequestWithRawResponse(SecuredRawResponse[RawClient, 
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[int | None]("CallDelay", call_delay),
-                    param[str | None]("Extension", extension),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str | None]("FriendlyName", friendly_name),
+                param[int | None]("CallDelay", call_delay),
+                param[str | None]("Extension", extension),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountValidationRequest],
@@ -220,7 +225,8 @@ class AsyncApi20100401ValidationRequestWithRawResponse(SecuredRawResponse[AsyncR
                 about the verification process to your application.
             status_callback_method: The HTTP method we should use to call ``status_callback``. Can be: ``GET`` or
                 ``POST``, and the default is ``POST``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -230,17 +236,15 @@ class AsyncApi20100401ValidationRequestWithRawResponse(SecuredRawResponse[AsyncR
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("PhoneNumber", phone_number),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[int | None]("CallDelay", call_delay),
-                    param[str | None]("Extension", extension),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
-                ],
+                param[str]("PhoneNumber", phone_number),
+                param[str | None]("FriendlyName", friendly_name),
+                param[int | None]("CallDelay", call_delay),
+                param[str | None]("Extension", extension),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountValidationRequest],
+            decoder=async_json_decoder[ApiV2010AccountValidationRequest],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

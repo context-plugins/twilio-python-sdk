@@ -16,4 +16,4 @@ class TwilioCarousel(SdkBaseModel):
 
 class TwilioCarouselDict(TypedDict):
     body: str
-    cards: list[CarouselCard | CarouselCardDict]
+    cards: list[CarouselCardDict]

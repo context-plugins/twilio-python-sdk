@@ -36,10 +36,10 @@ class FlexV1Configuration(SdkBaseModel):
     taskrouter_target_taskqueue_sid: OptionalNullable[str] = UNSET
     """The SID of the TaskRouter Target TaskQueue."""
 
-    taskrouter_taskqueues: Optional[list[Any | None]] = UNSET
+    taskrouter_taskqueues: OptionalNullable[list[Any]] = UNSET
     """The list of TaskRouter TaskQueues."""
 
-    taskrouter_skills: Optional[list[Any | None]] = UNSET
+    taskrouter_skills: OptionalNullable[list[Any]] = UNSET
     """The Skill description for TaskRouter workers."""
 
     taskrouter_worker_channels: OptionalNullable[Any] = UNSET
@@ -111,13 +111,13 @@ class FlexV1Configuration(SdkBaseModel):
     plugin_service_attributes: OptionalNullable[Any] = UNSET
     """The plugin service attributes."""
 
-    integrations: Optional[list[Any | None]] = UNSET
+    integrations: OptionalNullable[list[Any]] = UNSET
     """A list of objects that contain the configurations for the Integrations supported in this configuration."""
 
     outbound_call_flows: OptionalNullable[Any] = UNSET
     """The list of outbound call flows."""
 
-    serverless_service_sids: Optional[list[str | None]] = UNSET
+    serverless_service_sids: OptionalNullable[list[str]] = UNSET
     """The list of serverless service SIDs."""
 
     queue_stats_configuration: OptionalNullable[Any] = UNSET
@@ -141,7 +141,7 @@ class FlexV1Configuration(SdkBaseModel):
     flex_url: OptionalNullable[str] = UNSET
     """URL to redirect to in case drilldown is enabled."""
 
-    channel_configs: Optional[list[Any | None]] = UNSET
+    channel_configs: OptionalNullable[list[Any]] = UNSET
     """Settings for different limits for Flex Conversations channels attachments."""
 
     debugger_integration: OptionalNullable[Any] = UNSET
@@ -169,8 +169,8 @@ class FlexV1ConfigurationDict(TypedDict):
     taskrouter_workspace_sid: NotRequired[str | None]
     taskrouter_target_workflow_sid: NotRequired[str | None]
     taskrouter_target_taskqueue_sid: NotRequired[str | None]
-    taskrouter_taskqueues: NotRequired[list[Any | None]]
-    taskrouter_skills: NotRequired[list[Any | None]]
+    taskrouter_taskqueues: NotRequired[list[Any] | None]
+    taskrouter_skills: NotRequired[list[Any] | None]
     taskrouter_worker_channels: NotRequired[Any | None]
     taskrouter_worker_attributes: NotRequired[Any | None]
     taskrouter_offline_activity_sid: NotRequired[str | None]
@@ -194,9 +194,9 @@ class FlexV1ConfigurationDict(TypedDict):
     public_attributes: NotRequired[Any | None]
     plugin_service_enabled: NotRequired[bool | None]
     plugin_service_attributes: NotRequired[Any | None]
-    integrations: NotRequired[list[Any | None]]
+    integrations: NotRequired[list[Any] | None]
     outbound_call_flows: NotRequired[Any | None]
-    serverless_service_sids: NotRequired[list[str | None]]
+    serverless_service_sids: NotRequired[list[str] | None]
     queue_stats_configuration: NotRequired[Any | None]
     notifications: NotRequired[Any | None]
     markdown: NotRequired[Any | None]
@@ -204,7 +204,7 @@ class FlexV1ConfigurationDict(TypedDict):
     flex_insights_hr: NotRequired[Any | None]
     flex_insights_drilldown: NotRequired[bool | None]
     flex_url: NotRequired[str | None]
-    channel_configs: NotRequired[list[Any | None]]
+    channel_configs: NotRequired[list[Any] | None]
     debugger_integration: NotRequired[Any | None]
     flex_ui_status_report: NotRequired[Any | None]
     agent_conv_end_methods: NotRequired[Any | None]

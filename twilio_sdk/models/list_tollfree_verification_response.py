@@ -13,5 +13,5 @@ class ListTollfreeVerificationResponse(SdkBaseModel):
 
 
 class ListTollfreeVerificationResponseDict(TypedDict):
-    verifications: NotRequired[list[MessagingV1TollfreeVerification | MessagingV1TollfreeVerificationDict]]
-    meta: NotRequired[Meta | MetaDict]
+    verifications: NotRequired[list[MessagingV1TollfreeVerificationDict]]
+    meta: NotRequired[MetaDict]

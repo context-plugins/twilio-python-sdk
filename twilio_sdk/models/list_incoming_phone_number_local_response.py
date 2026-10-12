@@ -30,11 +30,4 @@ class ListIncomingPhoneNumberLocalResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    incoming_phone_numbers: NotRequired[
-        list[
-            (
-                ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal
-                | ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocalDict
-            )
-        ]
-    ]
+    incoming_phone_numbers: NotRequired[list[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocalDict]]

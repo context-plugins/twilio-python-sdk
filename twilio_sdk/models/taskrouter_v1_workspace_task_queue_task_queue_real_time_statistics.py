@@ -4,23 +4,23 @@ from typing import Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
+from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
 class TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the TaskQueue resource."""
 
-    activity_statistics: Optional[list[Any | None]] = UNSET
+    activity_statistics: OptionalNullable[list[Any]] = UNSET
     """The number of current Workers by Activity."""
 
-    longest_task_waiting_age: Optional[int] = UNSET
+    longest_task_waiting_age: int = 0
     """The age of the longest waiting Task."""
 
     longest_task_waiting_sid: OptionalNullable[str] = UNSET
     """The SID of the longest waiting Task."""
 
-    longest_relative_task_age_in_queue: Optional[int] = UNSET
+    longest_relative_task_age_in_queue: int = 0
     """The relative age in the TaskQueue for the longest waiting Task. Calculation is based on the time when the Task
     entered the TaskQueue."""
 
@@ -39,14 +39,14 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics(SdkBaseModel):
     """The number of Tasks by their current status. For example: ``{"pending": "1", "reserved": "3", "assigned": "2",
     "completed": "5"}``."""
 
-    total_available_workers: Optional[int] = UNSET
+    total_available_workers: int = 0
     """The total number of Workers in the TaskQueue with an ``available`` status. Workers with an ``available`` status
     may already have active interactions or may have none."""
 
-    total_eligible_workers: Optional[int] = UNSET
+    total_eligible_workers: int = 0
     """The total number of Workers eligible for Tasks in the TaskQueue, independent of their Activity state."""
 
-    total_tasks: Optional[int] = UNSET
+    total_tasks: int = 0
     """The total number of Tasks."""
 
     workspace_sid: OptionalNullable[str] = UNSET
@@ -58,7 +58,7 @@ class TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics(SdkBaseModel):
 
 class TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatisticsDict(TypedDict):
     account_sid: NotRequired[str | None]
-    activity_statistics: NotRequired[list[Any | None]]
+    activity_statistics: NotRequired[list[Any] | None]
     longest_task_waiting_age: NotRequired[int]
     longest_task_waiting_sid: NotRequired[str | None]
     longest_relative_task_age_in_queue: NotRequired[int]

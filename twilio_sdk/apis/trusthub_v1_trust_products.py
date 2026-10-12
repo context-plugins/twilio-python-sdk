@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.enums.trust_product_enum_status import TrustProductEnumStatusOrStr
 from ..models.list_trust_product_response import ListTrustProductResponse
@@ -42,30 +45,34 @@ class TrusthubV1TrustProducts:
             email: The email address that will receive updates when the Trust Product resource changes status.
             policy_sid: The unique string of a policy that is associated to the Trust Product resource.
             status_callback: The URL we call to inform your application of status changes.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_trust_product(
-            friendly_name, email, policy_sid, status_callback=status_callback, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_trust_product(
+                friendly_name, email, policy_sid, status_callback=status_callback, request_options=request_options
+            ),
+        )
 
     def delete_trust_product(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Trust Product.
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_trust_product(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_trust_product(sid, request_options=request_options))
 
     def fetch_trust_product(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -74,14 +81,15 @@ class TrusthubV1TrustProducts:
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_trust_product(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_trust_product(sid, request_options=request_options))
 
     def list_trust_product(
         self,
@@ -103,22 +111,25 @@ class TrusthubV1TrustProducts:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_trust_product(
-            status=status,
-            friendly_name=friendly_name,
-            policy_sid=policy_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_trust_product(
+                status=status,
+                friendly_name=friendly_name,
+                policy_sid=policy_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_trust_product(
         self,
@@ -138,21 +149,24 @@ class TrusthubV1TrustProducts:
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Trust Product resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_trust_product(
-            sid,
-            status=status,
-            status_callback=status_callback,
-            friendly_name=friendly_name,
-            email=email,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_trust_product(
+                sid,
+                status=status,
+                status_callback=status_callback,
+                friendly_name=friendly_name,
+                email=email,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TrusthubV1TrustProductsWithRawResponse:
@@ -179,32 +193,34 @@ class AsyncTrusthubV1TrustProducts:
             email: The email address that will receive updates when the Trust Product resource changes status.
             policy_sid: The unique string of a policy that is associated to the Trust Product resource.
             status_callback: The URL we call to inform your application of status changes.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_trust_product(
                 friendly_name, email, policy_sid, status_callback=status_callback, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_trust_product(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Delete a specific Trust Product.
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_trust_product(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_trust_product(sid, request_options=request_options))
 
     async def fetch_trust_product(
         self, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -213,14 +229,15 @@ class AsyncTrusthubV1TrustProducts:
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_trust_product(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_trust_product(sid, request_options=request_options))
 
     async def list_trust_product(
         self,
@@ -242,14 +259,15 @@ class AsyncTrusthubV1TrustProducts:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_trust_product(
                 status=status,
                 friendly_name=friendly_name,
@@ -258,8 +276,8 @@ class AsyncTrusthubV1TrustProducts:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_trust_product(
         self,
@@ -279,14 +297,15 @@ class AsyncTrusthubV1TrustProducts:
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Trust Product resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_trust_product(
                 sid,
                 status=status,
@@ -294,8 +313,8 @@ class AsyncTrusthubV1TrustProducts:
                 friendly_name=friendly_name,
                 email=email,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTrusthubV1TrustProductsWithRawResponse:
@@ -319,7 +338,8 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             email: The email address that will receive updates when the Trust Product resource changes status.
             policy_sid: The unique string of a policy that is associated to the Trust Product resource.
             status_callback: The URL we call to inform your application of status changes.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -328,12 +348,10 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             url_template=self._server.default9("/v1/TrustProducts"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Email", email),
-                    param[str]("PolicySid", policy_sid),
-                    param[str | None]("StatusCallback", status_callback),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Email", email),
+                param[str]("PolicySid", policy_sid),
+                param[str | None]("StatusCallback", status_callback),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProduct],
@@ -348,7 +366,8 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -370,7 +389,8 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -404,7 +424,8 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -443,7 +464,8 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Trust Product resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -453,12 +475,10 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[TrustProductEnumStatusOrStr | None]("Status", status),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Email", email),
-                ],
+                param[TrustProductEnumStatusOrStr | None]("Status", status),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Email", email),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProduct],
@@ -484,7 +504,8 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             email: The email address that will receive updates when the Trust Product resource changes status.
             policy_sid: The unique string of a policy that is associated to the Trust Product resource.
             status_callback: The URL we call to inform your application of status changes.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -493,15 +514,13 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default9("/v1/TrustProducts"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[str]("Email", email),
-                    param[str]("PolicySid", policy_sid),
-                    param[str | None]("StatusCallback", status_callback),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[str]("Email", email),
+                param[str]("PolicySid", policy_sid),
+                param[str | None]("StatusCallback", status_callback),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1TrustProduct],
+            decoder=async_json_decoder[TrusthubV1TrustProduct],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -513,7 +532,8 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -523,7 +543,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -535,7 +555,8 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
 
         Args:
             sid: The unique string that we created to identify the Trust Product resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -544,7 +565,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1TrustProduct],
+            decoder=async_json_decoder[TrusthubV1TrustProduct],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -569,7 +590,8 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -585,7 +607,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListTrustProductResponse],
+            decoder=async_json_decoder[ListTrustProductResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -608,7 +630,8 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             status_callback: The URL we call to inform your application of status changes.
             friendly_name: The string that you assigned to describe the resource.
             email: The email address that will receive updates when the Trust Product resource changes status.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -618,15 +641,13 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[TrustProductEnumStatusOrStr | None]("Status", status),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("Email", email),
-                ],
+                param[TrustProductEnumStatusOrStr | None]("Status", status),
+                param[str | None]("StatusCallback", status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("Email", email),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TrusthubV1TrustProduct],
+            decoder=async_json_decoder[TrusthubV1TrustProduct],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

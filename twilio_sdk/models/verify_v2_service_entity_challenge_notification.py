@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 
 
 class VerifyV2ServiceEntityChallengeNotification(SdkBaseModel):
@@ -30,7 +30,7 @@ class VerifyV2ServiceEntityChallengeNotification(SdkBaseModel):
     """The priority of the notification. For ``push`` Challenges it's always ``high`` which sends the notification
     immediately, and can wake up a sleeping device."""
 
-    ttl: Optional[int] = UNSET
+    ttl: int = 0
     """How long, in seconds, the notification is valid. Max: 5 minutes"""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET

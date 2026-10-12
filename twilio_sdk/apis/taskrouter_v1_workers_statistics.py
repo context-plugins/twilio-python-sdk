@@ -9,9 +9,11 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.taskrouter_v1_workspace_worker_worker_statistics import TaskrouterV1WorkspaceWorkerWorkerStatistics
 from ..server.server import Server
@@ -50,24 +52,27 @@ class TaskrouterV1WorkersStatistics:
             friendly_name: Only include Workers with ``friendly_name`` values that match this parameter.
             task_channel: Only calculate statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_worker_statistics(
-            workspace_sid,
-            minutes=minutes,
-            start_date=start_date,
-            end_date=end_date,
-            task_queue_sid=task_queue_sid,
-            task_queue_name=task_queue_name,
-            friendly_name=friendly_name,
-            task_channel=task_channel,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_worker_statistics(
+                workspace_sid,
+                minutes=minutes,
+                start_date=start_date,
+                end_date=end_date,
+                task_queue_sid=task_queue_sid,
+                task_queue_name=task_queue_name,
+                friendly_name=friendly_name,
+                task_channel=task_channel,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1WorkersStatisticsWithRawResponse:
@@ -107,14 +112,15 @@ class AsyncTaskrouterV1WorkersStatistics:
             friendly_name: Only include Workers with ``friendly_name`` values that match this parameter.
             task_channel: Only calculate statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_worker_statistics(
                 workspace_sid,
                 minutes=minutes,
@@ -125,8 +131,8 @@ class AsyncTaskrouterV1WorkersStatistics:
                 friendly_name=friendly_name,
                 task_channel=task_channel,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1WorkersStatisticsWithRawResponse:
@@ -163,7 +169,8 @@ class TaskrouterV1WorkersStatisticsWithRawResponse(SecuredRawResponse[RawClient,
             friendly_name: Only include Workers with ``friendly_name`` values that match this parameter.
             task_channel: Only calculate statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -217,7 +224,8 @@ class AsyncTaskrouterV1WorkersStatisticsWithRawResponse(SecuredRawResponse[Async
             friendly_name: Only include Workers with ``friendly_name`` values that match this parameter.
             task_channel: Only calculate statistics on this TaskChannel. Can be the TaskChannel's SID or its
                 ``unique_name``, such as ``voice``, ``sms``, or ``default``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -235,7 +243,7 @@ class AsyncTaskrouterV1WorkersStatisticsWithRawResponse(SecuredRawResponse[Async
                 param[str | None]("TaskChannel", task_channel),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorkerWorkerStatistics],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorkerWorkerStatistics],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

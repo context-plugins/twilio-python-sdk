@@ -30,11 +30,4 @@ class ListSipIpAddressResponseDict(TypedDict):
     previous_page_uri: NotRequired[str | None]
     start: NotRequired[int]
     uri: NotRequired[str]
-    ip_addresses: NotRequired[
-        list[
-            (
-                ApiV2010AccountSipSipIpAccessControlListSipIpAddress
-                | ApiV2010AccountSipSipIpAccessControlListSipIpAddressDict
-            )
-        ]
-    ]
+    ip_addresses: NotRequired[list[ApiV2010AccountSipSipIpAccessControlListSipIpAddressDict]]

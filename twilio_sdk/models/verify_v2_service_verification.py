@@ -43,7 +43,7 @@ class VerifyV2ServiceVerification(SdkBaseModel):
     payee: OptionalNullable[str] = UNSET
     """The payee of the associated PSD2 compliant transaction. Requires the PSD2 Service flag enabled."""
 
-    send_code_attempts: Optional[list[Any | None]] = UNSET
+    send_code_attempts: OptionalNullable[list[Any]] = UNSET
     """An array of verification attempt objects containing the channel attempted and the channel-specific transaction
     SID."""
 
@@ -74,7 +74,7 @@ class VerifyV2ServiceVerificationDict(TypedDict):
     lookup: NotRequired[Any | None]
     amount: NotRequired[str | None]
     payee: NotRequired[str | None]
-    send_code_attempts: NotRequired[list[Any | None]]
+    send_code_attempts: NotRequired[list[Any] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     sna: NotRequired[Any | None]

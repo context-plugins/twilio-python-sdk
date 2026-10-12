@@ -13,5 +13,5 @@ class ListPhoneNumberResponse(SdkBaseModel):
 
 
 class ListPhoneNumberResponseDict(TypedDict):
-    phone_numbers: NotRequired[list[MessagingV1ServicePhoneNumber | MessagingV1ServicePhoneNumberDict]]
-    meta: NotRequired[Meta | MetaDict]
+    phone_numbers: NotRequired[list[MessagingV1ServicePhoneNumberDict]]
+    meta: NotRequired[MetaDict]

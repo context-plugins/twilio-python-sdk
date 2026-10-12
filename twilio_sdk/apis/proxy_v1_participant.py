@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_participant_response1 import ListParticipantResponse1
 from ..models.proxy_v1_service_session_participant import ProxyV1ServiceSessionParticipant
@@ -47,22 +50,25 @@ class ProxyV1Participant:
             proxy_identifier: The proxy phone number to use for the Participant. If not specified, Proxy will select a
                 number from the pool.
             proxy_identifier_sid: The SID of the Proxy Identifier to assign to the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_participant2(
-            service_sid,
-            session_sid,
-            identifier,
-            friendly_name=friendly_name,
-            proxy_identifier=proxy_identifier,
-            proxy_identifier_sid=proxy_identifier_sid,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_participant2(
+                service_sid,
+                session_sid,
+                identifier,
+                friendly_name=friendly_name,
+                proxy_identifier=proxy_identifier,
+                proxy_identifier_sid=proxy_identifier_sid,
+                request_options=request_options,
+            ),
+        )
 
     def delete_participant2(
         self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -77,16 +83,17 @@ class ProxyV1Participant:
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to delete.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_participant2(
-            service_sid, session_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_participant2(service_sid, session_sid, sid, request_options=request_options)
+        )
 
     def fetch_participant3(
         self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -99,16 +106,17 @@ class ProxyV1Participant:
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_participant3(
-            service_sid, session_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_participant3(service_sid, session_sid, sid, request_options=request_options)
+        )
 
     def list_participant2(
         self,
@@ -130,21 +138,24 @@ class ProxyV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_participant2(
-            service_sid,
-            session_sid,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_participant2(
+                service_sid,
+                session_sid,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ProxyV1ParticipantWithRawResponse:
@@ -177,14 +188,15 @@ class AsyncProxyV1Participant:
             proxy_identifier: The proxy phone number to use for the Participant. If not specified, Proxy will select a
                 number from the pool.
             proxy_identifier_sid: The SID of the Proxy Identifier to assign to the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_participant2(
                 service_sid,
                 session_sid,
@@ -193,8 +205,8 @@ class AsyncProxyV1Participant:
                 proxy_identifier=proxy_identifier,
                 proxy_identifier_sid=proxy_identifier_sid,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_participant2(
         self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -209,18 +221,19 @@ class AsyncProxyV1Participant:
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to delete.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_participant2(
                 service_sid, session_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def fetch_participant3(
         self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -233,18 +246,19 @@ class AsyncProxyV1Participant:
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_participant3(
                 service_sid, session_sid, sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_participant2(
         self,
@@ -266,14 +280,15 @@ class AsyncProxyV1Participant:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_participant2(
                 service_sid,
                 session_sid,
@@ -281,8 +296,8 @@ class AsyncProxyV1Participant:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncProxyV1ParticipantWithRawResponse:
@@ -312,7 +327,8 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             proxy_identifier: The proxy phone number to use for the Participant. If not specified, Proxy will select a
                 number from the pool.
             proxy_identifier_sid: The SID of the Proxy Identifier to assign to the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -322,12 +338,10 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Identifier", identifier),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ProxyIdentifier", proxy_identifier),
-                    param[str | None]("ProxyIdentifierSid", proxy_identifier_sid),
-                ],
+                param[str]("Identifier", identifier),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ProxyIdentifier", proxy_identifier),
+                param[str | None]("ProxyIdentifierSid", proxy_identifier_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1ServiceSessionParticipant],
@@ -348,7 +362,8 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to delete.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -376,7 +391,8 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -412,7 +428,8 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -455,7 +472,8 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             proxy_identifier: The proxy phone number to use for the Participant. If not specified, Proxy will select a
                 number from the pool.
             proxy_identifier_sid: The SID of the Proxy Identifier to assign to the Participant.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -465,15 +483,13 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("Identifier", identifier),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ProxyIdentifier", proxy_identifier),
-                    param[str | None]("ProxyIdentifierSid", proxy_identifier_sid),
-                ],
+                param[str]("Identifier", identifier),
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ProxyIdentifier", proxy_identifier),
+                param[str | None]("ProxyIdentifierSid", proxy_identifier_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ProxyV1ServiceSessionParticipant],
+            decoder=async_json_decoder[ProxyV1ServiceSessionParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -491,7 +507,8 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to delete.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -503,7 +520,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -519,7 +536,8 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             session_sid: The SID of the parent `Session <https://www.twilio.com/docs/proxy/api/session>`__ of the
                 resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Participant resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -530,7 +548,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ProxyV1ServiceSessionParticipant],
+            decoder=async_json_decoder[ProxyV1ServiceSessionParticipant],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -555,7 +573,8 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -569,7 +588,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListParticipantResponse1],
+            decoder=async_json_decoder[ListParticipantResponse1],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

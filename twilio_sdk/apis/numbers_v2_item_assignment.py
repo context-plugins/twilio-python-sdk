@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.list_item_assignment_response import ListItemAssignmentResponse
 from ..models.numbers_v2_regulatory_compliance_bundle_item_assignment import (
@@ -35,16 +38,17 @@ class NumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_item_assignment(
-            bundle_sid, object_sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_item_assignment(bundle_sid, object_sid, request_options=request_options)
+        )
 
     def delete_item_assignment(
         self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -54,14 +58,15 @@ class NumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_item_assignment(bundle_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_item_assignment(bundle_sid, sid, request_options=request_options))
 
     def fetch_item_assignment(
         self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -71,14 +76,15 @@ class NumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_item_assignment(bundle_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_item_assignment(bundle_sid, sid, request_options=request_options))
 
     def list_item_assignment(
         self,
@@ -96,16 +102,19 @@ class NumbersV2ItemAssignment:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_item_assignment(
-            bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_item_assignment(
+                bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> NumbersV2ItemAssignmentWithRawResponse:
@@ -124,18 +133,19 @@ class AsyncNumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_item_assignment(
                 bundle_sid, object_sid, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_item_assignment(
         self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -145,16 +155,17 @@ class AsyncNumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_item_assignment(bundle_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_item_assignment(
         self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -164,16 +175,17 @@ class AsyncNumbersV2ItemAssignment:
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_item_assignment(bundle_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_item_assignment(
         self,
@@ -191,18 +203,19 @@ class AsyncNumbersV2ItemAssignment:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_item_assignment(
                 bundle_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncNumbersV2ItemAssignmentWithRawResponse:
@@ -218,7 +231,8 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -227,7 +241,7 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("ObjectSid", object_sid)]),
+            body=form_body(param[str]("ObjectSid", object_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
             error_mapper=raw_error_response,
@@ -242,7 +256,8 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -265,7 +280,8 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -295,7 +311,8 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -324,7 +341,8 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             object_sid: The SID of an object bag that holds information of the different items.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -333,9 +351,9 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[str]("ObjectSid", object_sid)]),
+            body=form_body(param[str]("ObjectSid", object_sid)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -348,7 +366,8 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -358,7 +377,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -371,7 +390,8 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         Args:
             bundle_sid: The unique string that we created to identify the Bundle resource.
             sid: The unique string that we created to identify the Identity resource.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -380,7 +400,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
+            decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -401,7 +421,8 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -415,7 +436,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListItemAssignmentResponse],
+            decoder=async_json_decoder[ListItemAssignmentResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

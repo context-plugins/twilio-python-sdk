@@ -18,4 +18,4 @@ class TwilioListPicker(SdkBaseModel):
 class TwilioListPickerDict(TypedDict):
     body: str
     button: str
-    items: list[ListItem | ListItemDict]
+    items: list[ListItemDict]

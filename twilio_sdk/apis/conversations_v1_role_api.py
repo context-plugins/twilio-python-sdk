@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.conversations_v1_role import ConversationsV1Role
 from ..models.conversations_v1_service_service_role import ConversationsV1ServiceServiceRole
@@ -48,16 +51,17 @@ class ConversationsV1RoleApi:
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_role(
-            friendly_name, type_, permission, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_role(friendly_name, type_, permission, request_options=request_options)
+        )
 
     def create_service_role(
         self,
@@ -81,30 +85,34 @@ class ConversationsV1RoleApi:
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_service_role(
-            chat_service_sid, friendly_name, type_, permission, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_service_role(
+                chat_service_sid, friendly_name, type_, permission, request_options=request_options
+            ),
+        )
 
     def delete_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a user role from your account's default service
 
         Args:
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_role(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_role(sid, request_options=request_options))
 
     def delete_service_role(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -115,30 +123,32 @@ class ConversationsV1RoleApi:
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to delete the Role resource from.
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_service_role(
-            chat_service_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.delete_service_role(chat_service_sid, sid, request_options=request_options)
+        )
 
     def fetch_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ConversationsV1Role:
         """Fetch a user role from your account's default service
 
         Args:
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_role(sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_role(sid, request_options=request_options))
 
     def fetch_service_role(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -149,16 +159,17 @@ class ConversationsV1RoleApi:
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the Role resource from.
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_service_role(
-            chat_service_sid, sid, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_service_role(chat_service_sid, sid, request_options=request_options)
+        )
 
     def list_role(
         self,
@@ -174,16 +185,19 @@ class ConversationsV1RoleApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_role(
-            page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_role(
+                page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def list_service_role(
         self,
@@ -202,16 +216,19 @@ class ConversationsV1RoleApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_service_role(
-            chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_service_role(
+                chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
+            ),
+        )
 
     def update_role(
         self, sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None
@@ -225,14 +242,15 @@ class ConversationsV1RoleApi:
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_role(sid, permission, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.update_role(sid, permission, request_options=request_options))
 
     def update_service_role(
         self,
@@ -253,16 +271,19 @@ class ConversationsV1RoleApi:
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_service_role(
-            chat_service_sid, sid, permission, request_options=request_options
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_service_role(
+                chat_service_sid, sid, permission, request_options=request_options
+            ),
+        )
 
     @property
     def with_raw_response(self) -> ConversationsV1RoleApiWithRawResponse:
@@ -292,16 +313,17 @@ class AsyncConversationsV1RoleApi:
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_role(friendly_name, type_, permission, request_options=request_options)
-        ).unwrap()
+        )
 
     async def create_service_role(
         self,
@@ -325,32 +347,34 @@ class AsyncConversationsV1RoleApi:
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_service_role(
                 chat_service_sid, friendly_name, type_, permission, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
         """Remove a user role from your account's default service
 
         Args:
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.delete_role(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.delete_role(sid, request_options=request_options))
 
     async def delete_service_role(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -361,30 +385,32 @@ class AsyncConversationsV1RoleApi:
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to delete the Role resource from.
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_service_role(chat_service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ConversationsV1Role:
         """Fetch a user role from your account's default service
 
         Args:
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.fetch_role(sid, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.fetch_role(sid, request_options=request_options))
 
     async def fetch_service_role(
         self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -395,16 +421,17 @@ class AsyncConversationsV1RoleApi:
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the Role resource from.
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_service_role(chat_service_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_role(
         self,
@@ -420,18 +447,19 @@ class AsyncConversationsV1RoleApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_role(
                 page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def list_service_role(
         self,
@@ -450,18 +478,19 @@ class AsyncConversationsV1RoleApi:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_service_role(
                 chat_service_sid, page_size=page_size, page=page, page_token=page_token, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_role(
         self, sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None
@@ -475,14 +504,15 @@ class AsyncConversationsV1RoleApi:
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (await self._with_raw_response.update_role(sid, permission, request_options=request_options)).unwrap()
+        return unwrap(await self._with_raw_response.update_role(sid, permission, request_options=request_options))
 
     async def update_service_role(
         self,
@@ -503,18 +533,19 @@ class AsyncConversationsV1RoleApi:
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_service_role(
                 chat_service_sid, sid, permission, request_options=request_options
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncConversationsV1RoleApiWithRawResponse:
@@ -541,7 +572,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -550,11 +582,9 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             url_template=self._server.default7("/v1/Roles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[RoleEnumRoleTypeOrStr]("Type", type_),
-                    param[list[str]]("Permission", permission),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[RoleEnumRoleTypeOrStr]("Type", type_),
+                param[list[str]]("Permission", permission),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Role],
@@ -584,7 +614,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -594,11 +625,9 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[ServiceRoleEnumRoleTypeOrStr]("Type", type_),
-                    param[list[str]]("Permission", permission),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[ServiceRoleEnumRoleTypeOrStr]("Type", type_),
+                param[list[str]]("Permission", permission),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceRole],
@@ -613,7 +642,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
 
         Args:
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -637,7 +667,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to delete the Role resource from.
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -659,7 +690,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
 
         Args:
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -682,7 +714,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the Role resource from.
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -710,7 +743,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -745,7 +779,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -776,7 +811,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -785,7 +821,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             url_template=self._server.default7("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("Permission", permission)]),
+            body=form_body(param[list[str]]("Permission", permission)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Role],
             error_mapper=raw_error_response,
@@ -811,7 +847,8 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -820,7 +857,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("Permission", permission)]),
+            body=form_body(param[list[str]]("Permission", permission)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceRole],
             error_mapper=raw_error_response,
@@ -848,7 +885,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -857,14 +895,12 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Roles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[RoleEnumRoleTypeOrStr]("Type", type_),
-                    param[list[str]]("Permission", permission),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[RoleEnumRoleTypeOrStr]("Type", type_),
+                param[list[str]]("Permission", permission),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Role],
+            decoder=async_json_decoder[ConversationsV1Role],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -891,7 +927,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             permission: A permission that you grant to the new role. Only one permission can be granted per parameter.
                 To assign more than one permission, repeat this parameter for each permission value. The values for this
                 parameter depend on the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -901,14 +938,12 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str]("FriendlyName", friendly_name),
-                    param[ServiceRoleEnumRoleTypeOrStr]("Type", type_),
-                    param[list[str]]("Permission", permission),
-                ],
+                param[str]("FriendlyName", friendly_name),
+                param[ServiceRoleEnumRoleTypeOrStr]("Type", type_),
+                param[list[str]]("Permission", permission),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceRole],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceRole],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -920,7 +955,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
 
         Args:
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -930,7 +966,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -944,7 +980,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to delete the Role resource from.
             sid: The SID of the Role resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -954,7 +991,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -966,7 +1003,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
 
         Args:
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -975,7 +1013,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Role],
+            decoder=async_json_decoder[ConversationsV1Role],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -989,7 +1027,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             chat_service_sid: The SID of the `Conversation Service
                 <https://www.twilio.com/docs/conversations/api/service-resource>`__ to fetch the Role resource from.
             sid: The SID of the Role resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -998,7 +1037,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceRole],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceRole],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1017,7 +1056,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1030,7 +1070,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRoleResponse],
+            decoder=async_json_decoder[ListRoleResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1052,7 +1092,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 50.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1066,7 +1107,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceRoleResponse],
+            decoder=async_json_decoder[ListServiceRoleResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1083,7 +1124,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1092,9 +1134,9 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("Permission", permission)]),
+            body=form_body(param[list[str]]("Permission", permission)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1Role],
+            decoder=async_json_decoder[ConversationsV1Role],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1118,7 +1160,8 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
                 action replaces all previously assigned permissions with those defined in the update action. To remove a
                 permission, do not include it in the subsequent update action. The values for this parameter depend on
                 the role's ``type``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1127,9 +1170,9 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body([param[list[str]]("Permission", permission)]),
+            body=form_body(param[list[str]]("Permission", permission)),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ConversationsV1ServiceServiceRole],
+            decoder=async_json_decoder[ConversationsV1ServiceServiceRole],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

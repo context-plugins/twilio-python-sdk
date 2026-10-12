@@ -10,11 +10,14 @@ from ..core import (
     RawError,
     RequestOptionsOrDict,
     SecuredRawResponse,
+    async_empty_response,
+    async_json_decoder,
     empty_response,
     form_body,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.api_v2010_account_application import ApiV2010AccountApplication
 from ..models.enums.sms_fallback_method7 import SmsFallbackMethod7OrStr
@@ -85,33 +88,36 @@ class Api20100401Application:
                 characters long.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.create_application(
-            account_sid,
-            api_version=api_version,
-            voice_url=voice_url,
-            voice_method=voice_method,
-            voice_fallback_url=voice_fallback_url,
-            voice_fallback_method=voice_fallback_method,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            voice_caller_id_lookup=voice_caller_id_lookup,
-            sms_url=sms_url,
-            sms_method=sms_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_fallback_method=sms_fallback_method,
-            sms_status_callback=sms_status_callback,
-            message_status_callback=message_status_callback,
-            friendly_name=friendly_name,
-            public_application_connect_enabled=public_application_connect_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.create_application(
+                account_sid,
+                api_version=api_version,
+                voice_url=voice_url,
+                voice_method=voice_method,
+                voice_fallback_url=voice_fallback_url,
+                voice_fallback_method=voice_fallback_method,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                voice_caller_id_lookup=voice_caller_id_lookup,
+                sms_url=sms_url,
+                sms_method=sms_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_fallback_method=sms_fallback_method,
+                sms_status_callback=sms_status_callback,
+                message_status_callback=message_status_callback,
+                friendly_name=friendly_name,
+                public_application_connect_enabled=public_application_connect_enabled,
+                request_options=request_options,
+            ),
+        )
 
     def delete_application(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -122,14 +128,15 @@ class Api20100401Application:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Application resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.delete_application(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.delete_application(account_sid, sid, request_options=request_options))
 
     def fetch_application(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -140,14 +147,15 @@ class Api20100401Application:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Application resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_application(account_sid, sid, request_options=request_options).unwrap()
+        return unwrap(self._with_raw_response.fetch_application(account_sid, sid, request_options=request_options))
 
     def list_application(
         self,
@@ -168,21 +176,24 @@ class Api20100401Application:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.list_application(
-            account_sid,
-            friendly_name=friendly_name,
-            page_size=page_size,
-            page=page,
-            page_token=page_token,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.list_application(
+                account_sid,
+                friendly_name=friendly_name,
+                page_size=page_size,
+                page=page,
+                page_token=page_token,
+                request_options=request_options,
+            ),
+        )
 
     def update_application(
         self,
@@ -242,34 +253,37 @@ class Api20100401Application:
                 your application.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.update_application(
-            account_sid,
-            sid,
-            friendly_name=friendly_name,
-            api_version=api_version,
-            voice_url=voice_url,
-            voice_method=voice_method,
-            voice_fallback_url=voice_fallback_url,
-            voice_fallback_method=voice_fallback_method,
-            status_callback=status_callback,
-            status_callback_method=status_callback_method,
-            voice_caller_id_lookup=voice_caller_id_lookup,
-            sms_url=sms_url,
-            sms_method=sms_method,
-            sms_fallback_url=sms_fallback_url,
-            sms_fallback_method=sms_fallback_method,
-            sms_status_callback=sms_status_callback,
-            message_status_callback=message_status_callback,
-            public_application_connect_enabled=public_application_connect_enabled,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.update_application(
+                account_sid,
+                sid,
+                friendly_name=friendly_name,
+                api_version=api_version,
+                voice_url=voice_url,
+                voice_method=voice_method,
+                voice_fallback_url=voice_fallback_url,
+                voice_fallback_method=voice_fallback_method,
+                status_callback=status_callback,
+                status_callback_method=status_callback_method,
+                voice_caller_id_lookup=voice_caller_id_lookup,
+                sms_url=sms_url,
+                sms_method=sms_method,
+                sms_fallback_url=sms_fallback_url,
+                sms_fallback_method=sms_fallback_method,
+                sms_status_callback=sms_status_callback,
+                message_status_callback=message_status_callback,
+                public_application_connect_enabled=public_application_connect_enabled,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> Api20100401ApplicationWithRawResponse:
@@ -335,14 +349,15 @@ class AsyncApi20100401Application:
                 characters long.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             Created
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.create_application(
                 account_sid,
                 api_version=api_version,
@@ -362,8 +377,8 @@ class AsyncApi20100401Application:
                 friendly_name=friendly_name,
                 public_application_connect_enabled=public_application_connect_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def delete_application(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -374,16 +389,17 @@ class AsyncApi20100401Application:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Application resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             The resource was deleted successfully.
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.delete_application(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def fetch_application(
         self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
@@ -394,16 +410,17 @@ class AsyncApi20100401Application:
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Application resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_application(account_sid, sid, request_options=request_options)
-        ).unwrap()
+        )
 
     async def list_application(
         self,
@@ -424,14 +441,15 @@ class AsyncApi20100401Application:
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.list_application(
                 account_sid,
                 friendly_name=friendly_name,
@@ -439,8 +457,8 @@ class AsyncApi20100401Application:
                 page=page,
                 page_token=page_token,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     async def update_application(
         self,
@@ -500,14 +518,15 @@ class AsyncApi20100401Application:
                 your application.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.update_application(
                 account_sid,
                 sid,
@@ -528,8 +547,8 @@ class AsyncApi20100401Application:
                 message_status_callback=message_status_callback,
                 public_application_connect_enabled=public_application_connect_enabled,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncApi20100401ApplicationWithRawResponse:
@@ -592,7 +611,8 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
                 characters long.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -602,24 +622,22 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsStatusCallback", sms_status_callback),
-                    param[str | None]("MessageStatusCallback", message_status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
-                ],
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsStatusCallback", sms_status_callback),
+                param[str | None]("MessageStatusCallback", message_status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountApplication],
@@ -636,7 +654,8 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Application resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -660,7 +679,8 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Application resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -693,7 +713,8 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -771,7 +792,8 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
                 your application.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -781,24 +803,22 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsStatusCallback", sms_status_callback),
-                    param[str | None]("MessageStatusCallback", message_status_callback),
-                    param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsStatusCallback", sms_status_callback),
+                param[str | None]("MessageStatusCallback", message_status_callback),
+                param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountApplication],
@@ -863,7 +883,8 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
                 characters long.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -873,27 +894,25 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("AccountSid", account_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsStatusCallback", sms_status_callback),
-                    param[str | None]("MessageStatusCallback", message_status_callback),
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
-                ],
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsStatusCallback", sms_status_callback),
+                param[str | None]("MessageStatusCallback", message_status_callback),
+                param[str | None]("FriendlyName", friendly_name),
+                param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountApplication],
+            decoder=async_json_decoder[ApiV2010AccountApplication],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -907,7 +926,8 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resources to delete.
             sid: The Twilio-provided string that uniquely identifies the Application resource to delete.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -917,7 +937,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=empty_response,
+            decoder=async_empty_response,
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -931,7 +951,8 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             account_sid: The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the
                 Application resource to fetch.
             sid: The Twilio-provided string that uniquely identifies the Application resource to fetch.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -940,7 +961,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Applications/{Sid}.json"),
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountApplication],
+            decoder=async_json_decoder[ApiV2010AccountApplication],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -964,7 +985,8 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             page_size: How many resources to return in each list page. The default is 50, and the maximum is 1000.
             page: The page index. This value is simply for client state.
             page_token: The page token. This is provided by the API.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -979,7 +1001,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListApplicationResponse],
+            decoder=async_json_decoder[ListApplicationResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1042,7 +1064,8 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
                 your application.
             public_application_connect_enabled: Whether to allow other Twilio accounts to dial this applicaton using
                 Dial verb. Can be: ``true`` or ``false``.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -1052,27 +1075,25 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                [
-                    param[str | None]("FriendlyName", friendly_name),
-                    param[str | None]("ApiVersion", api_version),
-                    param[str | None]("VoiceUrl", voice_url),
-                    param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
-                    param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                    param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
-                    param[str | None]("StatusCallback", status_callback),
-                    param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
-                    param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                    param[str | None]("SmsUrl", sms_url),
-                    param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
-                    param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                    param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
-                    param[str | None]("SmsStatusCallback", sms_status_callback),
-                    param[str | None]("MessageStatusCallback", message_status_callback),
-                    param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
-                ],
+                param[str | None]("FriendlyName", friendly_name),
+                param[str | None]("ApiVersion", api_version),
+                param[str | None]("VoiceUrl", voice_url),
+                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[str | None]("VoiceFallbackUrl", voice_fallback_url),
+                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[str | None]("StatusCallback", status_callback),
+                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
+                param[str | None]("SmsUrl", sms_url),
+                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[str | None]("SmsFallbackUrl", sms_fallback_url),
+                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[str | None]("SmsStatusCallback", sms_status_callback),
+                param[str | None]("MessageStatusCallback", message_status_callback),
+                param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ApiV2010AccountApplication],
+            decoder=async_json_decoder[ApiV2010AccountApplication],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

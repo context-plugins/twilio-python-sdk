@@ -13,5 +13,5 @@ class V2ControlPlaneConfigurationsResponse(SdkBaseModel):
 
 
 class V2ControlPlaneConfigurationsResponseDict(TypedDict):
-    configurations: list[ConversationsV2Configuration | ConversationsV2ConfigurationDict]
-    meta: Meta1 | Meta1Dict
+    configurations: list[ConversationsV2ConfigurationDict]
+    meta: Meta1Dict

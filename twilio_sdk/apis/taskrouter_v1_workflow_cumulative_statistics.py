@@ -9,9 +9,11 @@ from ..core import (
     RequestOptionsOrDict,
     RFC3339DateTime,
     SecuredRawResponse,
+    async_json_decoder,
     json_decoder,
     param,
     raw_error_response,
+    unwrap,
 )
 from ..models.taskrouter_v1_workspace_workflow_workflow_cumulative_statistics import (
     TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics,
@@ -56,23 +58,26 @@ class TaskrouterV1WorkflowCumulativeStatistics:
                 splits of Tasks that were canceled or accepted before and after 5 seconds and before and after 30
                 seconds. This can be used to show short abandoned Tasks or Tasks that failed to meet an SLA. TaskRouter
                 will calculate statistics on up to 10,000 Tasks for any given threshold.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return self._with_raw_response.fetch_workflow_cumulative_statistics(
-            workspace_sid,
-            workflow_sid,
-            end_date=end_date,
-            minutes=minutes,
-            start_date=start_date,
-            task_channel=task_channel,
-            split_by_wait_time=split_by_wait_time,
-            request_options=request_options,
-        ).unwrap()
+        return unwrap(
+            self._with_raw_response.fetch_workflow_cumulative_statistics(
+                workspace_sid,
+                workflow_sid,
+                end_date=end_date,
+                minutes=minutes,
+                start_date=start_date,
+                task_channel=task_channel,
+                split_by_wait_time=split_by_wait_time,
+                request_options=request_options,
+            ),
+        )
 
     @property
     def with_raw_response(self) -> TaskrouterV1WorkflowCumulativeStatisticsWithRawResponse:
@@ -116,14 +121,15 @@ class AsyncTaskrouterV1WorkflowCumulativeStatistics:
                 splits of Tasks that were canceled or accepted before and after 5 seconds and before and after 30
                 seconds. This can be used to show short abandoned Tasks or Tasks that failed to meet an SLA. TaskRouter
                 will calculate statistics on up to 10,000 Tasks for any given threshold.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             OK
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return (
+        return unwrap(
             await self._with_raw_response.fetch_workflow_cumulative_statistics(
                 workspace_sid,
                 workflow_sid,
@@ -133,8 +139,8 @@ class AsyncTaskrouterV1WorkflowCumulativeStatistics:
                 task_channel=task_channel,
                 split_by_wait_time=split_by_wait_time,
                 request_options=request_options,
-            )
-        ).unwrap()
+            ),
+        )
 
     @property
     def with_raw_response(self) -> AsyncTaskrouterV1WorkflowCumulativeStatisticsWithRawResponse:
@@ -175,7 +181,8 @@ class TaskrouterV1WorkflowCumulativeStatisticsWithRawResponse(SecuredRawResponse
                 splits of Tasks that were canceled or accepted before and after 5 seconds and before and after 30
                 seconds. This can be used to show short abandoned Tasks or Tasks that failed to meet an SLA. TaskRouter
                 will calculate statistics on up to 10,000 Tasks for any given threshold.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -235,7 +242,8 @@ class AsyncTaskrouterV1WorkflowCumulativeStatisticsWithRawResponse(
                 splits of Tasks that were canceled or accepted before and after 5 seconds and before and after 30
                 seconds. This can be used to show short abandoned Tasks or Tasks that failed to meet an SLA. TaskRouter
                 will calculate statistics on up to 10,000 Tasks for any given threshold.
-            request_options: Per-call overrides for this one request, such as a timeout or extra headers.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
 
         Returns:
             An ``ApiResult`` holding the deserialized response or the error body."""
@@ -253,7 +261,7 @@ class AsyncTaskrouterV1WorkflowCumulativeStatisticsWithRawResponse(
                 param[str | None]("SplitByWaitTime", split_by_wait_time),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics],
+            decoder=async_json_decoder[TaskrouterV1WorkspaceWorkflowWorkflowCumulativeStatistics],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

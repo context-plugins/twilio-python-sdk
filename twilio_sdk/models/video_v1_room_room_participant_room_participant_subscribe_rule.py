@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
+from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .rule import Rule, RuleDict
 
 
@@ -13,7 +13,7 @@ class VideoV1RoomRoomParticipantRoomParticipantSubscribeRule(SdkBaseModel):
     room_sid: OptionalNullable[str] = UNSET
     """The SID of the Room resource for the Subscribe Rules"""
 
-    rules: Optional[list[Rule | None]] = UNSET
+    rules: OptionalNullable[list[Rule]] = UNSET
     """A collection of Subscribe Rules that describe how to include or exclude matching tracks. See the `Specifying
     Subscribe Rules <https://www.twilio.com/docs/video/api/track-subscriptions#specifying-sr>`__ section for further
     information."""
@@ -30,6 +30,6 @@ class VideoV1RoomRoomParticipantRoomParticipantSubscribeRule(SdkBaseModel):
 class VideoV1RoomRoomParticipantRoomParticipantSubscribeRuleDict(TypedDict):
     participant_sid: NotRequired[str | None]
     room_sid: NotRequired[str | None]
-    rules: NotRequired[list[Rule | RuleDict | None]]
+    rules: NotRequired[list[RuleDict] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]

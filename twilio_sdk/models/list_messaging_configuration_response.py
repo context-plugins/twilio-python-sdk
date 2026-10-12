@@ -16,7 +16,5 @@ class ListMessagingConfigurationResponse(SdkBaseModel):
 
 
 class ListMessagingConfigurationResponseDict(TypedDict):
-    messaging_configurations: NotRequired[
-        list[VerifyV2ServiceMessagingConfiguration | VerifyV2ServiceMessagingConfigurationDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    messaging_configurations: NotRequired[list[VerifyV2ServiceMessagingConfigurationDict]]
+    meta: NotRequired[MetaDict]

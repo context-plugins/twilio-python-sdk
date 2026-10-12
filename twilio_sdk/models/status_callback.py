@@ -2,15 +2,15 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-from ..core import UNSET, Optional, SdkBaseModel
-from .enums.method11 import Method11OrStr
+from ..core import SdkBaseModel
+from .enums.method11 import Method11, Method11OrStr
 
 
 class StatusCallback(SdkBaseModel):
     url: str
     """The destination URL for webhooks."""
 
-    method: Optional[Method11OrStr] = UNSET
+    method: Method11OrStr = Method11.POST
     """The HTTP method used to invoke the webhook URL."""
 
 

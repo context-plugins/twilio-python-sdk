@@ -16,7 +16,5 @@ class ListSupportingDocumentTypeResponse1(SdkBaseModel):
 
 
 class ListSupportingDocumentTypeResponse1Dict(TypedDict):
-    supporting_document_types: NotRequired[
-        list[NumbersV2RegulatoryComplianceEndUserType | NumbersV2RegulatoryComplianceEndUserTypeDict]
-    ]
-    meta: NotRequired[Meta | MetaDict]
+    supporting_document_types: NotRequired[list[NumbersV2RegulatoryComplianceEndUserTypeDict]]
+    meta: NotRequired[MetaDict]

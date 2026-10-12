@@ -25,4 +25,4 @@ class MessagingV2RcsComplianceCountryResponseDict(TypedDict):
     country: str
     registration_sid: NotRequired[str]
     status: NotRequired[MessagingV2RcsCountryStatusOrStr]
-    carriers: NotRequired[list[MessagingV2RcsCarrier | MessagingV2RcsCarrierDict]]
+    carriers: NotRequired[list[MessagingV2RcsCarrierDict]]

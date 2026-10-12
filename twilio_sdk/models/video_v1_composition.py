@@ -42,13 +42,13 @@ class VideoV1Composition(SdkBaseModel):
     """The SID of the Group Room that generated the audio and video tracks used in the composition. All media sources
     included in a composition must belong to the same Group Room."""
 
-    audio_sources: Optional[list[str | None]] = UNSET
+    audio_sources: OptionalNullable[list[str]] = UNSET
     """The array of track names to include in the composition. The composition includes all audio sources specified in
     ``audio_sources`` except those specified in ``audio_sources_excluded``. The track names in this property can include
     an asterisk as a wild card character, which matches zero or more characters in a track name. For example,
     ``student*`` includes tracks named ``student`` as well as ``studentTeam``."""
 
-    audio_sources_excluded: Optional[list[str | None]] = UNSET
+    audio_sources_excluded: OptionalNullable[list[str]] = UNSET
     """The array of track names to exclude from the composition. The composition includes all audio sources specified in
     ``audio_sources`` except for those specified in ``audio_sources_excluded``. The track names in this property can
     include an asterisk as a wild card character, which matches zero or more characters in a track name. For example,
@@ -73,13 +73,13 @@ class VideoV1Composition(SdkBaseModel):
     Composition resource. See `POST Parameters
     <https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters>`__ for more information."""
 
-    bitrate: Optional[int] = UNSET
+    bitrate: int = 0
     """The average bit rate of the composition's media."""
 
     size: OptionalNullable[int] = UNSET
     """The size of the composed media file in bytes."""
 
-    duration: Optional[int] = UNSET
+    duration: int = 0
     """The duration of the composition's media file in seconds."""
 
     media_external_location: OptionalNullable[str] = UNSET
@@ -107,8 +107,8 @@ class VideoV1CompositionDict(TypedDict):
     date_deleted: NotRequired[RFC3339DateTime | None]
     sid: NotRequired[str | None]
     room_sid: NotRequired[str | None]
-    audio_sources: NotRequired[list[str | None]]
-    audio_sources_excluded: NotRequired[list[str | None]]
+    audio_sources: NotRequired[list[str] | None]
+    audio_sources_excluded: NotRequired[list[str] | None]
     video_layout: NotRequired[Any | None]
     resolution: NotRequired[str | None]
     trim: NotRequired[bool | None]

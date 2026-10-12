@@ -13,5 +13,5 @@ class ListAuthorizationDocumentResponse(SdkBaseModel):
 
 
 class ListAuthorizationDocumentResponseDict(TypedDict):
-    items: NotRequired[list[NumbersV2AuthorizationDocument | NumbersV2AuthorizationDocumentDict]]
-    meta: NotRequired[Meta | MetaDict]
+    items: NotRequired[list[NumbersV2AuthorizationDocumentDict]]
+    meta: NotRequired[MetaDict]

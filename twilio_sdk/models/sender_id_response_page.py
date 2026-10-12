@@ -15,5 +15,5 @@ class SenderIdResponsePage(SdkBaseModel):
 
 
 class SenderIdResponsePageDict(TypedDict):
-    results: NotRequired[list[SenderId | SenderIdDict]]
-    meta: NotRequired[PaginationMeta | PaginationMetaDict]
+    results: NotRequired[list[SenderIdDict]]
+    meta: NotRequired[PaginationMetaDict]

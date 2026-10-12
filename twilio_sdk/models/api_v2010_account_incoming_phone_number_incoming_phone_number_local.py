@@ -143,7 +143,7 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocalDict(TypedDict):
     address_requirements: NotRequired[IncomingPhoneNumberLocalEnumAddressRequirementOrStr]
     api_version: NotRequired[str | None]
     beta: NotRequired[bool | None]
-    capabilities: NotRequired[Capabilities7 | Capabilities7Dict | None]
+    capabilities: NotRequired[Capabilities7Dict | None]
     date_created: NotRequired[str | None]
     date_updated: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
