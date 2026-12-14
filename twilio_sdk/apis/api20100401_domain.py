@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,10 +21,10 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_sip_sip_domain import ApiV2010AccountSipSipDomain
-from ..models.enums.voice_fallback_method7 import VoiceFallbackMethod7OrStr
-from ..models.enums.voice_method7 import VoiceMethod7OrStr
-from ..models.enums.voice_method15 import VoiceMethod15OrStr
-from ..models.enums.voice_status_callback_method1 import VoiceStatusCallbackMethod1OrStr
+from ..models.enums.voice_fallback_method_variant_ssuqwc import VoiceFallbackMethodVariantSsuqwcOrStr
+from ..models.enums.voice_method_update_sip_domain import VoiceMethodUpdateSipDomainOrStr
+from ..models.enums.voice_method_variant_vtdubx import VoiceMethodVariantVtdubxOrStr
+from ..models.enums.voice_status_callback_method_variant_qqkszq import VoiceStatusCallbackMethodVariantQqkszqOrStr
 from ..models.list_sip_domain_response import ListSipDomainResponse
 from ..server.server import Server
 
@@ -39,11 +40,11 @@ class Api20100401Domain:
         *,
         friendly_name: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_status_callback_url: str | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         sip_registration: bool | None = None,
         emergency_calling_enabled: bool | None = None,
         secure: bool | None = None,
@@ -184,10 +185,10 @@ class Api20100401Domain:
         sid: str,
         *,
         friendly_name: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod15OrStr | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_method: VoiceMethodUpdateSipDomainOrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         voice_status_callback_url: str | None = None,
         voice_url: str | None = None,
         sip_registration: bool | None = None,
@@ -274,17 +275,17 @@ class AsyncApi20100401Domain:
         *,
         friendly_name: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_status_callback_url: str | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         sip_registration: bool | None = None,
         emergency_calling_enabled: bool | None = None,
         secure: bool | None = None,
         byoc_trunk_sid: str | None = None,
         emergency_caller_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipDomain:
         """Create a new Domain
 
@@ -345,7 +346,7 @@ class AsyncApi20100401Domain:
         )
 
     async def delete_sip_domain(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete an instance of a Domain
 
@@ -366,7 +367,7 @@ class AsyncApi20100401Domain:
         )
 
     async def fetch_sip_domain(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipDomain:
         """Fetch an instance of a Domain
 
@@ -391,7 +392,7 @@ class AsyncApi20100401Domain:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipDomainResponse:
         """Retrieve a list of domains belonging to the account used to make the request
 
@@ -421,10 +422,10 @@ class AsyncApi20100401Domain:
         sid: str,
         *,
         friendly_name: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod15OrStr | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_method: VoiceMethodUpdateSipDomainOrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         voice_status_callback_url: str | None = None,
         voice_url: str | None = None,
         sip_registration: bool | None = None,
@@ -433,7 +434,7 @@ class AsyncApi20100401Domain:
         secure: bool | None = None,
         byoc_trunk_sid: str | None = None,
         emergency_caller_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipDomain:
         """Update the attributes of a domain
 
@@ -508,11 +509,11 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         *,
         friendly_name: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_status_callback_url: str | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         sip_registration: bool | None = None,
         emergency_calling_enabled: bool | None = None,
         secure: bool | None = None,
@@ -564,11 +565,11 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 param[str]("DomainName", domain_name),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                param[VoiceStatusCallbackMethod1OrStr | None](
+                param[VoiceStatusCallbackMethodVariantQqkszqOrStr | None](
                     "VoiceStatusCallbackMethod", voice_status_callback_method
                 ),
                 param[bool | None]("SipRegistration", sip_registration),
@@ -675,10 +676,10 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         sid: str,
         *,
         friendly_name: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod15OrStr | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_method: VoiceMethodUpdateSipDomainOrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         voice_status_callback_url: str | None = None,
         voice_url: str | None = None,
         sip_registration: bool | None = None,
@@ -732,10 +733,10 @@ class Api20100401DomainWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
-                param[VoiceStatusCallbackMethod1OrStr | None](
+                param[VoiceMethodUpdateSipDomainOrStr | None]("VoiceMethod", voice_method),
+                param[VoiceStatusCallbackMethodVariantQqkszqOrStr | None](
                     "VoiceStatusCallbackMethod", voice_status_callback_method
                 ),
                 param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
@@ -762,17 +763,17 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         *,
         friendly_name: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_status_callback_url: str | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         sip_registration: bool | None = None,
         emergency_calling_enabled: bool | None = None,
         secure: bool | None = None,
         byoc_trunk_sid: str | None = None,
         emergency_caller_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]:
         """Create a new Domain
 
@@ -818,11 +819,11 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str]("DomainName", domain_name),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),
-                param[VoiceStatusCallbackMethod1OrStr | None](
+                param[VoiceStatusCallbackMethodVariantQqkszqOrStr | None](
                     "VoiceStatusCallbackMethod", voice_status_callback_method
                 ),
                 param[bool | None]("SipRegistration", sip_registration),
@@ -838,7 +839,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_sip_domain(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete an instance of a Domain
 
@@ -863,7 +864,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_sip_domain(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]:
         """Fetch an instance of a Domain
 
@@ -893,7 +894,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipDomainResponse, RawError]:
         """Retrieve a list of domains belonging to the account used to make the request
 
@@ -929,10 +930,10 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         sid: str,
         *,
         friendly_name: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod15OrStr | None = None,
-        voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None,
+        voice_method: VoiceMethodUpdateSipDomainOrStr | None = None,
+        voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None,
         voice_status_callback_url: str | None = None,
         voice_url: str | None = None,
         sip_registration: bool | None = None,
@@ -941,7 +942,7 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         secure: bool | None = None,
         byoc_trunk_sid: str | None = None,
         emergency_caller_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]:
         """Update the attributes of a domain
 
@@ -986,10 +987,10 @@ class AsyncApi20100401DomainWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod15OrStr | None]("VoiceMethod", voice_method),
-                param[VoiceStatusCallbackMethod1OrStr | None](
+                param[VoiceMethodUpdateSipDomainOrStr | None]("VoiceMethod", voice_method),
+                param[VoiceStatusCallbackMethodVariantQqkszqOrStr | None](
                     "VoiceStatusCallbackMethod", voice_status_callback_method
                 ),
                 param[str | None]("VoiceStatusCallbackUrl", voice_status_callback_url),

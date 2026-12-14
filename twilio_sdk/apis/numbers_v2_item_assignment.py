@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -126,7 +127,7 @@ class AsyncNumbersV2ItemAssignment:
         self._with_raw_response = AsyncNumbersV2ItemAssignmentWithRawResponse(client, server, auth)
 
     async def create_item_assignment(
-        self, bundle_sid: str, object_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, object_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundleItemAssignment:
         """Create a new Assigned Item.
 
@@ -148,7 +149,7 @@ class AsyncNumbersV2ItemAssignment:
         )
 
     async def delete_item_assignment(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove an Assignment Item Instance.
 
@@ -168,7 +169,7 @@ class AsyncNumbersV2ItemAssignment:
         )
 
     async def fetch_item_assignment(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundleItemAssignment:
         """Fetch specific Assigned Item Instance.
 
@@ -194,7 +195,7 @@ class AsyncNumbersV2ItemAssignment:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListItemAssignmentResponse:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -238,7 +239,9 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ObjectSid", object_sid)),
@@ -263,7 +266,9 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -287,7 +292,9 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
@@ -318,7 +325,9 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -334,7 +343,7 @@ class NumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_item_assignment(
-        self, bundle_sid: str, object_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, object_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleItemAssignment, RawError]:
         """Create a new Assigned Item.
 
@@ -348,7 +357,9 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ObjectSid", object_sid)),
@@ -359,7 +370,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def delete_item_assignment(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove an Assignment Item Instance.
 
@@ -373,7 +384,9 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -383,7 +396,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def fetch_item_assignment(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleItemAssignment, RawError]:
         """Fetch specific Assigned Item Instance.
 
@@ -397,7 +410,9 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundleItemAssignment],
@@ -412,7 +427,7 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListItemAssignmentResponse, RawError]:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -428,7 +443,9 @@ class AsyncNumbersV2ItemAssignmentWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ItemAssignments"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

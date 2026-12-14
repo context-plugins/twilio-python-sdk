@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -59,7 +60,8 @@ class ConversationsV2ActionApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.create_conversation_action(conversation_id, body, request_options=request_options)
         )
@@ -80,7 +82,8 @@ class ConversationsV2ActionApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.fetch_conversation_action(
                 conversation_id, action_id, request_options=request_options
@@ -101,7 +104,7 @@ class AsyncConversationsV2ActionApi:
         conversation_id: str,
         body: ConversationsV2SendMessageActionRequest | ConversationsV2SendMessageActionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2Action:
         """Creates an Action within a Conversation. Currently supports SEND_MESSAGE, which sends a message to recipients
         via the configured channel.
@@ -120,7 +123,8 @@ class AsyncConversationsV2ActionApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.create_conversation_action(
                 conversation_id, body, request_options=request_options
@@ -128,7 +132,7 @@ class AsyncConversationsV2ActionApi:
         )
 
     async def fetch_conversation_action(
-        self, conversation_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_id: str, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV2Action:
         """Retrieve the current status of an Action.
 
@@ -143,7 +147,8 @@ class AsyncConversationsV2ActionApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.fetch_conversation_action(
                 conversation_id, action_id, request_options=request_options
@@ -179,7 +184,7 @@ class ConversationsV2ActionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationId}/Actions"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationId}/Actions"),
             path_params=[param[str]("ConversationId", conversation_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ConversationsV2SendMessageActionRequest | ConversationsV2SendMessageActionRequestDict](body),
@@ -204,7 +209,9 @@ class ConversationsV2ActionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationId}/Actions/{ActionId}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationId}/Actions/{ActionId}"
+            ),
             path_params=[param[str]("ConversationId", conversation_id), param[str]("ActionId", action_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2Action],
@@ -219,7 +226,7 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         conversation_id: str,
         body: ConversationsV2SendMessageActionRequest | ConversationsV2SendMessageActionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2Action, CreateConversationActionErrorBody]:
         """Creates an Action within a Conversation. Currently supports SEND_MESSAGE, which sends a message to recipients
         via the configured channel.
@@ -237,7 +244,7 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationId}/Actions"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationId}/Actions"),
             path_params=[param[str]("ConversationId", conversation_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ConversationsV2SendMessageActionRequest | ConversationsV2SendMessageActionRequestDict](body),
@@ -248,7 +255,7 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_conversation_action(
-        self, conversation_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_id: str, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV2Action, FetchConversationActionErrorBody]:
         """Retrieve the current status of an Action.
 
@@ -262,7 +269,9 @@ class AsyncConversationsV2ActionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationId}/Actions/{ActionId}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationId}/Actions/{ActionId}"
+            ),
             path_params=[param[str]("ConversationId", conversation_id), param[str]("ActionId", action_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2Action],

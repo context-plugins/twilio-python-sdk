@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -65,7 +66,7 @@ class AsyncContentv1ContentAndApprovalsApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListContentAndApprovalsResponse:
         """Retrieve a list of Contents with approval statuses belonging to the account used to make the request
 
@@ -114,7 +115,7 @@ class Contentv1ContentAndApprovalsApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/ContentAndApprovals"),
+            url_template=self._server.default_twilio_content("/v1/ContentAndApprovals"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -134,7 +135,7 @@ class AsyncContentv1ContentAndApprovalsApiWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListContentAndApprovalsResponse, RawError]:
         """Retrieve a list of Contents with approval statuses belonging to the account used to make the request
 
@@ -149,7 +150,7 @@ class AsyncContentv1ContentAndApprovalsApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/ContentAndApprovals"),
+            url_template=self._server.default_twilio_content("/v1/ContentAndApprovals"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

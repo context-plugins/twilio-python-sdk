@@ -114,7 +114,7 @@ class ApiV2010AccountCall(SdkBaseModel):
     uri: OptionalNullable[str] = UNSET
     """The URI of this resource, relative to ``https://api.twilio.com``."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of subresources available to this call, identified by their URIs relative to
     ``https://api.twilio.com``."""
 
@@ -145,4 +145,4 @@ class ApiV2010AccountCallDict(TypedDict):
     queue_time: NotRequired[str | None]
     trunk_sid: NotRequired[str | None]
     uri: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]

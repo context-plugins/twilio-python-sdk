@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -103,7 +104,7 @@ class AsyncFlexV1ConfiguredPlugin:
         plugin_sid: str,
         *,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1PluginConfigurationConfiguredPlugin:
         """Send a ``GET`` request.
 
@@ -133,7 +134,7 @@ class AsyncFlexV1ConfiguredPlugin:
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConfiguredPluginResponse:
         """Send a ``GET`` request.
 
@@ -189,7 +190,7 @@ class FlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins/{PluginSid}"
             ),
             path_params=[param[str]("ConfigurationSid", configuration_sid), param[str]("PluginSid", plugin_sid)],
@@ -225,7 +226,9 @@ class FlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Configurations/{ConfigurationSid}/Plugins"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins"
+            ),
             path_params=[param[str]("ConfigurationSid", configuration_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -247,7 +250,7 @@ class AsyncFlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[AsyncRawClie
         plugin_sid: str,
         *,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1PluginConfigurationConfiguredPlugin, RawError]:
         """Send a ``GET`` request.
 
@@ -262,7 +265,7 @@ class AsyncFlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins/{PluginSid}"
             ),
             path_params=[param[str]("ConfigurationSid", configuration_sid), param[str]("PluginSid", plugin_sid)],
@@ -281,7 +284,7 @@ class AsyncFlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[AsyncRawClie
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConfiguredPluginResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -298,7 +301,9 @@ class AsyncFlexV1ConfiguredPluginWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Configurations/{ConfigurationSid}/Plugins"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/PluginService/Configurations/{ConfigurationSid}/Plugins"
+            ),
             path_params=[param[str]("ConfigurationSid", configuration_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

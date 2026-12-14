@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -239,7 +240,7 @@ class AsyncConversationsV1AddressConfiguration:
         auto_creation_studio_flow_sid: str | None = None,
         auto_creation_studio_retry_count: int | None = None,
         address_country: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ConfigurationAddress:
         """Create a new address configuration
 
@@ -288,7 +289,7 @@ class AsyncConversationsV1AddressConfiguration:
         )
 
     async def delete_configuration_address(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove an existing address configuration
 
@@ -306,7 +307,7 @@ class AsyncConversationsV1AddressConfiguration:
         return unwrap(await self._with_raw_response.delete_configuration_address(sid, request_options=request_options))
 
     async def fetch_configuration_address(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ConfigurationAddress:
         """Fetch an address configuration
 
@@ -330,7 +331,7 @@ class AsyncConversationsV1AddressConfiguration:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConfigurationAddressResponse:
         """Retrieve a list of address configurations for an account
 
@@ -366,7 +367,7 @@ class AsyncConversationsV1AddressConfiguration:
         auto_creation_webhook_filters: list[str] | None = None,
         auto_creation_studio_flow_sid: str | None = None,
         auto_creation_studio_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ConfigurationAddress:
         """Update an existing address configuration
 
@@ -460,7 +461,7 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration/Addresses"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
@@ -499,7 +500,7 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -523,7 +524,7 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ConfigurationAddress],
@@ -554,7 +555,7 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration/Addresses"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses"),
             query_params=[
                 param[str | None]("Type", type_),
                 param[int | None]("PageSize", page_size),
@@ -607,7 +608,7 @@ class ConversationsV1AddressConfigurationWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -648,7 +649,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         auto_creation_studio_flow_sid: str | None = None,
         auto_creation_studio_retry_count: int | None = None,
         address_country: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ConfigurationAddress, RawError]:
         """Create a new address configuration
 
@@ -677,7 +678,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration/Addresses"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[ConfigurationAddressEnumTypeOrStr]("Type", type_),
@@ -702,7 +703,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         )
 
     async def delete_configuration_address(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove an existing address configuration
 
@@ -716,7 +717,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -726,7 +727,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         )
 
     async def fetch_configuration_address(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ConfigurationAddress, RawError]:
         """Fetch an address configuration
 
@@ -740,7 +741,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ConfigurationAddress],
@@ -755,7 +756,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConfigurationAddressResponse, RawError]:
         """Retrieve a list of address configurations for an account
 
@@ -771,7 +772,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration/Addresses"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses"),
             query_params=[
                 param[str | None]("Type", type_),
                 param[int | None]("PageSize", page_size),
@@ -797,7 +798,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
         auto_creation_webhook_filters: list[str] | None = None,
         auto_creation_studio_flow_sid: str | None = None,
         auto_creation_studio_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ConfigurationAddress, RawError]:
         """Update an existing address configuration
 
@@ -824,7 +825,7 @@ class AsyncConversationsV1AddressConfigurationWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration/Addresses/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration/Addresses/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -88,7 +89,7 @@ class AsyncVerifyV2VerificationAttemptsSummaryApi:
         country: str | None = None,
         channel: VerificationAttemptsSummaryEnumChannelsOrStr | None = None,
         destination_prefix: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2VerificationAttemptsSummary:
         """Get a summary of how many attempts were made and how many were converted.
 
@@ -164,7 +165,7 @@ class VerifyV2VerificationAttemptsSummaryApiWithRawResponse(SecuredRawResponse[R
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts/Summary"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts/Summary"),
             query_params=[
                 param[str | None]("VerifyServiceSid", verify_service_sid),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
@@ -192,7 +193,7 @@ class AsyncVerifyV2VerificationAttemptsSummaryApiWithRawResponse(
         country: str | None = None,
         channel: VerificationAttemptsSummaryEnumChannelsOrStr | None = None,
         destination_prefix: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2VerificationAttemptsSummary, RawError]:
         """Get a summary of how many attempts were made and how many were converted.
 
@@ -216,7 +217,7 @@ class AsyncVerifyV2VerificationAttemptsSummaryApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts/Summary"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts/Summary"),
             query_params=[
                 param[str | None]("VerifyServiceSid", verify_service_sid),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),

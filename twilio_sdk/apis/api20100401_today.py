@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -97,7 +98,7 @@ class AsyncApi20100401Today:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListUsageRecordTodayResponse:
         """Usage records for today
 
@@ -215,7 +216,7 @@ class AsyncApi20100401TodayWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListUsageRecordTodayResponse, RawError]:
         """Usage records for today
 

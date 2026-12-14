@@ -4,17 +4,28 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
+from ..models.v1_sender_id_registrations400_error_create_sender_id_registration import (
+    V1SenderIdRegistrations400ErrorCreateSenderIdRegistration,
+)
+from ..models.v1_sender_id_registrations500_error_create_sender_id_registration import (
+    V1SenderIdRegistrations500ErrorCreateSenderIdRegistration,
+)
 
-CreateSenderIdRegistrationErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
+CreateSenderIdRegistrationErrorBody: TypeAlias = (
+    V1SenderIdRegistrations400ErrorCreateSenderIdRegistration
+    | V1SenderIdRegistrations500ErrorCreateSenderIdRegistration
+    | RawError
+)
 
 
 @dataclass(frozen=True, slots=True)
 class _CreateSenderIdRegistrationError:
     def map(self, status_code: int, content: bytes) -> CreateSenderIdRegistrationErrorBody:
         match status_code:
-            case 400 | 500:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
+            case 400:
+                return decode_json[V1SenderIdRegistrations400ErrorCreateSenderIdRegistration](content)
+            case 500:
+                return decode_json[V1SenderIdRegistrations500ErrorCreateSenderIdRegistration](content)
             case _:
                 return RawError(status_code, content)
 

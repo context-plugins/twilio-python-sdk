@@ -58,7 +58,7 @@ class ConversationsV1User(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this user."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class ConversationsV1UserDict(TypedDict):
@@ -74,4 +74,4 @@ class ConversationsV1UserDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

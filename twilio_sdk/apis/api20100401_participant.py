@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,12 +22,14 @@ from ..core import (
 )
 from ..models.api_v2010_account_conference_participant import ApiV2010AccountConferenceParticipant
 from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from ..models.enums.announce_method1 import AnnounceMethod1OrStr
+from ..models.enums.announce_method_update_participant import AnnounceMethodUpdateParticipantOrStr
 from ..models.enums.conference_recording_status_callback_method import ConferenceRecordingStatusCallbackMethodOrStr
 from ..models.enums.conference_status_callback_method import ConferenceStatusCallbackMethodOrStr
 from ..models.enums.hold_method import HoldMethodOrStr
-from ..models.enums.recording_status_callback_method2 import RecordingStatusCallbackMethod2OrStr
-from ..models.enums.status_callback_method16 import StatusCallbackMethod16OrStr
+from ..models.enums.recording_status_callback_method_create_participant import (
+    RecordingStatusCallbackMethodCreateParticipantOrStr,
+)
+from ..models.enums.status_callback_method_create_participant import StatusCallbackMethodCreateParticipantOrStr
 from ..models.enums.wait_method import WaitMethodOrStr
 from ..models.list_participant_response import ListParticipantResponse
 from ..server.server import Server
@@ -44,7 +47,7 @@ class Api20100401Participant:
         to: str,
         *,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod16OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateParticipantOrStr | None = None,
         status_callback_event: list[str] | None = None,
         label: str | None = None,
         timeout: int | None = None,
@@ -64,7 +67,7 @@ class Api20100401Participant:
         conference_status_callback_event: list[str] | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod2OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
         region: str | None = None,
@@ -428,7 +431,7 @@ class Api20100401Participant:
         hold_url: str | None = None,
         hold_method: HoldMethodOrStr | None = None,
         announce_url: str | None = None,
-        announce_method: AnnounceMethod1OrStr | None = None,
+        announce_method: AnnounceMethodUpdateParticipantOrStr | None = None,
         wait_url: str | None = None,
         wait_method: WaitMethodOrStr | None = None,
         beep_on_exit: bool | None = None,
@@ -524,7 +527,7 @@ class AsyncApi20100401Participant:
         to: str,
         *,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod16OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateParticipantOrStr | None = None,
         status_callback_event: list[str] | None = None,
         label: str | None = None,
         timeout: int | None = None,
@@ -544,7 +547,7 @@ class AsyncApi20100401Participant:
         conference_status_callback_event: list[str] | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod2OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
         region: str | None = None,
@@ -572,7 +575,7 @@ class AsyncApi20100401Participant:
         call_token: str | None = None,
         client_notification_url: str | None = None,
         caller_display_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConferenceParticipant:
         """Conference participants
 
@@ -794,7 +797,7 @@ class AsyncApi20100401Participant:
         conference_sid: str,
         call_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Kick a participant from a given conference
 
@@ -825,7 +828,7 @@ class AsyncApi20100401Participant:
         conference_sid: str,
         call_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConferenceParticipant:
         """Fetch an instance of a participant
 
@@ -861,7 +864,7 @@ class AsyncApi20100401Participant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListParticipantResponse:
         """Retrieve a list of participants belonging to the account used to make the request
 
@@ -908,14 +911,14 @@ class AsyncApi20100401Participant:
         hold_url: str | None = None,
         hold_method: HoldMethodOrStr | None = None,
         announce_url: str | None = None,
-        announce_method: AnnounceMethod1OrStr | None = None,
+        announce_method: AnnounceMethodUpdateParticipantOrStr | None = None,
         wait_url: str | None = None,
         wait_method: WaitMethodOrStr | None = None,
         beep_on_exit: bool | None = None,
         end_conference_on_exit: bool | None = None,
         coaching: bool | None = None,
         call_sid_to_coach: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConferenceParticipant:
         """Update the properties of the participant
 
@@ -1001,7 +1004,7 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
         to: str,
         *,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod16OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateParticipantOrStr | None = None,
         status_callback_event: list[str] | None = None,
         label: str | None = None,
         timeout: int | None = None,
@@ -1021,7 +1024,7 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
         conference_status_callback_event: list[str] | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod2OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
         region: str | None = None,
@@ -1214,7 +1217,9 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[str]("From", from_),
                 param[str]("To", to),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateParticipantOrStr | None](
+                    "StatusCallbackMethod", status_callback_method
+                ),
                 param[list[str] | None]("StatusCallbackEvent", status_callback_event),
                 param[str | None]("Label", label),
                 param[int | None]("Timeout", timeout),
@@ -1236,7 +1241,7 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
                 param[str | None]("RecordingChannels", recording_channels),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[RecordingStatusCallbackMethod2OrStr | None](
+                param[RecordingStatusCallbackMethodCreateParticipantOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("SipAuthUsername", sip_auth_username),
@@ -1415,7 +1420,7 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
         hold_url: str | None = None,
         hold_method: HoldMethodOrStr | None = None,
         announce_url: str | None = None,
-        announce_method: AnnounceMethod1OrStr | None = None,
+        announce_method: AnnounceMethodUpdateParticipantOrStr | None = None,
         wait_url: str | None = None,
         wait_method: WaitMethodOrStr | None = None,
         beep_on_exit: bool | None = None,
@@ -1487,7 +1492,7 @@ class Api20100401ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[str | None]("HoldUrl", hold_url),
                 param[HoldMethodOrStr | None]("HoldMethod", hold_method),
                 param[str | None]("AnnounceUrl", announce_url),
-                param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
+                param[AnnounceMethodUpdateParticipantOrStr | None]("AnnounceMethod", announce_method),
                 param[str | None]("WaitUrl", wait_url),
                 param[WaitMethodOrStr | None]("WaitMethod", wait_method),
                 param[bool | None]("BeepOnExit", beep_on_exit),
@@ -1511,7 +1516,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         to: str,
         *,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod16OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateParticipantOrStr | None = None,
         status_callback_event: list[str] | None = None,
         label: str | None = None,
         timeout: int | None = None,
@@ -1531,7 +1536,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         conference_status_callback_event: list[str] | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod2OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
         region: str | None = None,
@@ -1559,7 +1564,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         call_token: str | None = None,
         client_notification_url: str | None = None,
         caller_display_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]:
         """Conference participants
 
@@ -1724,7 +1729,9 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str]("From", from_),
                 param[str]("To", to),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod16OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateParticipantOrStr | None](
+                    "StatusCallbackMethod", status_callback_method
+                ),
                 param[list[str] | None]("StatusCallbackEvent", status_callback_event),
                 param[str | None]("Label", label),
                 param[int | None]("Timeout", timeout),
@@ -1746,7 +1753,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[list[str] | None]("ConferenceStatusCallbackEvent", conference_status_callback_event),
                 param[str | None]("RecordingChannels", recording_channels),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[RecordingStatusCallbackMethod2OrStr | None](
+                param[RecordingStatusCallbackMethodCreateParticipantOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("SipAuthUsername", sip_auth_username),
@@ -1793,7 +1800,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         conference_sid: str,
         call_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Kick a participant from a given conference
 
@@ -1832,7 +1839,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         conference_sid: str,
         call_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]:
         """Fetch an instance of a participant
 
@@ -1875,7 +1882,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListParticipantResponse, RawError]:
         """Retrieve a list of participants belonging to the account used to make the request
 
@@ -1925,14 +1932,14 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
         hold_url: str | None = None,
         hold_method: HoldMethodOrStr | None = None,
         announce_url: str | None = None,
-        announce_method: AnnounceMethod1OrStr | None = None,
+        announce_method: AnnounceMethodUpdateParticipantOrStr | None = None,
         wait_url: str | None = None,
         wait_method: WaitMethodOrStr | None = None,
         beep_on_exit: bool | None = None,
         end_conference_on_exit: bool | None = None,
         coaching: bool | None = None,
         call_sid_to_coach: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]:
         """Update the properties of the participant
 
@@ -1997,7 +2004,7 @@ class AsyncApi20100401ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("HoldUrl", hold_url),
                 param[HoldMethodOrStr | None]("HoldMethod", hold_method),
                 param[str | None]("AnnounceUrl", announce_url),
-                param[AnnounceMethod1OrStr | None]("AnnounceMethod", announce_method),
+                param[AnnounceMethodUpdateParticipantOrStr | None]("AnnounceMethod", announce_method),
                 param[str | None]("WaitUrl", wait_url),
                 param[WaitMethodOrStr | None]("WaitMethod", wait_method),
                 param[bool | None]("BeepOnExit", beep_on_exit),

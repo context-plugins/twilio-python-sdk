@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -22,7 +23,9 @@ from ..core import (
 from ..models.api_v2010_account_call_user_defined_message_subscription import (
     ApiV2010AccountCallUserDefinedMessageSubscription,
 )
-from ..models.enums.method3 import Method3OrStr
+from ..models.enums.method_create_user_defined_message_subscription import (
+    MethodCreateUserDefinedMessageSubscriptionOrStr,
+)
 from ..server.server import Server
 
 
@@ -37,7 +40,7 @@ class Api20100401UserDefinedMessageSubscription:
         callback: str,
         *,
         idempotency_key: str | None = None,
-        method: Method3OrStr | None = None,
+        method: MethodCreateUserDefinedMessageSubscriptionOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallUserDefinedMessageSubscription:
         """Subscribe to User Defined Messages for a given Call SID.
@@ -115,8 +118,8 @@ class AsyncApi20100401UserDefinedMessageSubscription:
         callback: str,
         *,
         idempotency_key: str | None = None,
-        method: Method3OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        method: MethodCreateUserDefinedMessageSubscriptionOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallUserDefinedMessageSubscription:
         """Subscribe to User Defined Messages for a given Call SID.
 
@@ -152,7 +155,7 @@ class AsyncApi20100401UserDefinedMessageSubscription:
         )
 
     async def delete_user_defined_message_subscription(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific User Defined Message Subscription.
 
@@ -190,7 +193,7 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
         callback: str,
         *,
         idempotency_key: str | None = None,
-        method: Method3OrStr | None = None,
+        method: MethodCreateUserDefinedMessageSubscriptionOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallUserDefinedMessageSubscription, RawError]:
         """Subscribe to User Defined Messages for a given Call SID.
@@ -222,7 +225,7 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
             body=form_body(
                 param[str]("Callback", callback),
                 param[str | None]("IdempotencyKey", idempotency_key),
-                param[Method3OrStr | None]("Method", method),
+                param[MethodCreateUserDefinedMessageSubscriptionOrStr | None]("Method", method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallUserDefinedMessageSubscription],
@@ -253,7 +256,9 @@ class Api20100401UserDefinedMessageSubscriptionWithRawResponse(SecuredRawRespons
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/UserDefinedMessageSubscriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -273,8 +278,8 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
         callback: str,
         *,
         idempotency_key: str | None = None,
-        method: Method3OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        method: MethodCreateUserDefinedMessageSubscriptionOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallUserDefinedMessageSubscription, RawError]:
         """Subscribe to User Defined Messages for a given Call SID.
 
@@ -305,7 +310,7 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
             body=form_body(
                 param[str]("Callback", callback),
                 param[str | None]("IdempotencyKey", idempotency_key),
-                param[Method3OrStr | None]("Method", method),
+                param[MethodCreateUserDefinedMessageSubscriptionOrStr | None]("Method", method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountCallUserDefinedMessageSubscription],
@@ -314,7 +319,7 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
         )
 
     async def delete_user_defined_message_subscription(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific User Defined Message Subscription.
 
@@ -336,7 +341,9 @@ class AsyncApi20100401UserDefinedMessageSubscriptionWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/UserDefinedMessageSubscriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

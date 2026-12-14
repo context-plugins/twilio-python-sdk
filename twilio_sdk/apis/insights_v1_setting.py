@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -87,7 +88,7 @@ class AsyncInsightsV1Setting:
         self._with_raw_response = AsyncInsightsV1SettingWithRawResponse(client, server, auth)
 
     async def fetch_account_settings(
-        self, *, subaccount_sid: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, subaccount_sid: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV1AccountSettings:
         """Get the Voice Insights Settings.
 
@@ -113,7 +114,7 @@ class AsyncInsightsV1Setting:
         advanced_features: bool | None = None,
         voice_trace: bool | None = None,
         subaccount_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV1AccountSettings:
         """Update a specific Voice Insights Setting.
 
@@ -158,7 +159,7 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/Settings"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Settings"),
             query_params=[param[str | None]("SubaccountSid", subaccount_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1AccountSettings],
@@ -187,7 +188,7 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v1/Voice/Settings"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Settings"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[bool | None]("AdvancedFeatures", advanced_features),
@@ -203,7 +204,7 @@ class InsightsV1SettingWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
 class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_account_settings(
-        self, *, subaccount_sid: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, subaccount_sid: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1AccountSettings, RawError]:
         """Get the Voice Insights Settings.
 
@@ -216,7 +217,7 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/Settings"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Settings"),
             query_params=[param[str | None]("SubaccountSid", subaccount_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1AccountSettings],
@@ -230,7 +231,7 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         advanced_features: bool | None = None,
         voice_trace: bool | None = None,
         subaccount_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV1AccountSettings, RawError]:
         """Update a specific Voice Insights Setting.
 
@@ -245,7 +246,7 @@ class AsyncInsightsV1SettingWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v1/Voice/Settings"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Settings"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[bool | None]("AdvancedFeatures", advanced_features),

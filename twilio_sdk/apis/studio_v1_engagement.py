@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -147,7 +148,7 @@ class AsyncStudioV1Engagement:
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV1FlowEngagement:
         """Triggers a new Engagement for the Flow
 
@@ -177,7 +178,7 @@ class AsyncStudioV1Engagement:
         )
 
     async def delete_engagement(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete this Engagement and all Steps relating to it.
 
@@ -195,7 +196,7 @@ class AsyncStudioV1Engagement:
         return unwrap(await self._with_raw_response.delete_engagement(flow_sid, sid, request_options=request_options))
 
     async def fetch_engagement(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV1FlowEngagement:
         """Retrieve an Engagement
 
@@ -219,7 +220,7 @@ class AsyncStudioV1Engagement:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEngagementResponse:
         """Retrieve a list of all Engagements for the Flow.
 
@@ -277,7 +278,7 @@ class StudioV1EngagementWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -304,7 +305,7 @@ class StudioV1EngagementWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -328,7 +329,7 @@ class StudioV1EngagementWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowEngagement],
@@ -359,7 +360,7 @@ class StudioV1EngagementWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -381,7 +382,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV1FlowEngagement, RawError]:
         """Triggers a new Engagement for the Flow
 
@@ -403,7 +404,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -416,7 +417,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_engagement(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete this Engagement and all Steps relating to it.
 
@@ -430,7 +431,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -440,7 +441,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_engagement(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1FlowEngagement, RawError]:
         """Retrieve an Engagement
 
@@ -454,7 +455,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1FlowEngagement],
@@ -469,7 +470,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEngagementResponse, RawError]:
         """Retrieve a list of all Engagements for the Flow.
 
@@ -485,7 +486,7 @@ class AsyncStudioV1EngagementWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

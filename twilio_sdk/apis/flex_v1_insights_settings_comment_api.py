@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -53,7 +54,7 @@ class AsyncFlexV1InsightsSettingsCommentApi:
         self._with_raw_response = AsyncFlexV1InsightsSettingsCommentApiWithRawResponse(client, server, auth)
 
     async def fetch_insights_settings_comment(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1InsightsSettingsComment:
         """To get the Comment Settings for an Account
 
@@ -93,7 +94,7 @@ class FlexV1InsightsSettingsCommentApiWithRawResponse(SecuredRawResponse[RawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Settings/CommentTags"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Settings/CommentTags"),
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsSettingsComment],
@@ -106,7 +107,7 @@ class AsyncFlexV1InsightsSettingsCommentApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def fetch_insights_settings_comment(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1InsightsSettingsComment, RawError]:
         """To get the Comment Settings for an Account
 
@@ -119,7 +120,7 @@ class AsyncFlexV1InsightsSettingsCommentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Settings/CommentTags"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Settings/CommentTags"),
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InsightsSettingsComment],

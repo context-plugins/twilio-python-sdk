@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -18,7 +19,9 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_validation_request import ApiV2010AccountValidationRequest
-from ..models.enums.status_callback_method15 import StatusCallbackMethod15OrStr
+from ..models.enums.status_callback_method_create_validation_request import (
+    StatusCallbackMethodCreateValidationRequestOrStr,
+)
 from ..server.server import Server
 
 
@@ -35,7 +38,7 @@ class Api20100401ValidationRequest:
         call_delay: int | None = None,
         extension: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod15OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateValidationRequestOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountValidationRequest:
         """An OutgoingCallerId resource represents a single verified number that may be used as a caller ID when making
@@ -94,8 +97,8 @@ class AsyncApi20100401ValidationRequest:
         call_delay: int | None = None,
         extension: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod15OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status_callback_method: StatusCallbackMethodCreateValidationRequestOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountValidationRequest:
         """An OutgoingCallerId resource represents a single verified number that may be used as a caller ID when making
         outgoing calls via the REST API and within the TwiML ``<Dial>`` verb.
@@ -150,7 +153,7 @@ class Api20100401ValidationRequestWithRawResponse(SecuredRawResponse[RawClient, 
         call_delay: int | None = None,
         extension: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod15OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateValidationRequestOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountValidationRequest, RawError]:
         """An OutgoingCallerId resource represents a single verified number that may be used as a caller ID when making
@@ -186,7 +189,9 @@ class Api20100401ValidationRequestWithRawResponse(SecuredRawResponse[RawClient, 
                 param[int | None]("CallDelay", call_delay),
                 param[str | None]("Extension", extension),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateValidationRequestOrStr | None](
+                    "StatusCallbackMethod", status_callback_method
+                ),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountValidationRequest],
@@ -205,8 +210,8 @@ class AsyncApi20100401ValidationRequestWithRawResponse(SecuredRawResponse[AsyncR
         call_delay: int | None = None,
         extension: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod15OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        status_callback_method: StatusCallbackMethodCreateValidationRequestOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountValidationRequest, RawError]:
         """An OutgoingCallerId resource represents a single verified number that may be used as a caller ID when making
         outgoing calls via the REST API and within the TwiML ``<Dial>`` verb.
@@ -241,7 +246,9 @@ class AsyncApi20100401ValidationRequestWithRawResponse(SecuredRawResponse[AsyncR
                 param[int | None]("CallDelay", call_delay),
                 param[str | None]("Extension", extension),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod15OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateValidationRequestOrStr | None](
+                    "StatusCallbackMethod", status_callback_method
+                ),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountValidationRequest],

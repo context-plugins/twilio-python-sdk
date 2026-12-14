@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -116,7 +117,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
         self._with_raw_response = AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(client, server, auth)
 
     async def create_customer_profile_evaluation(
-        self, customer_profile_sid: str, policy_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, policy_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1CustomerProfileCustomerProfileEvaluation:
         """Create a new Evaluation
 
@@ -138,7 +139,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
         )
 
     async def fetch_customer_profile_evaluation(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1CustomerProfileCustomerProfileEvaluation:
         """Fetch specific Evaluation Instance.
 
@@ -166,7 +167,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluations:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerProfileEvaluationResponse:
         """Retrieve a list of Evaluations associated to the customer_profile resource.
 
@@ -214,7 +215,7 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PolicySid", policy_sid)),
@@ -239,7 +240,9 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
@@ -270,7 +273,7 @@ class TrusthubV1CustomerProfilesEvaluationsWithRawResponse(SecuredRawResponse[Ra
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -288,7 +291,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_customer_profile_evaluation(
-        self, customer_profile_sid: str, policy_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, policy_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1CustomerProfileCustomerProfileEvaluation, RawError]:
         """Create a new Evaluation
 
@@ -302,7 +305,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PolicySid", policy_sid)),
@@ -313,7 +316,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
         )
 
     async def fetch_customer_profile_evaluation(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1CustomerProfileCustomerProfileEvaluation, RawError]:
         """Fetch specific Evaluation Instance.
 
@@ -327,7 +330,9 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEvaluation],
@@ -342,7 +347,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerProfileEvaluationResponse, RawError]:
         """Retrieve a list of Evaluations associated to the customer_profile resource.
 
@@ -358,7 +363,7 @@ class AsyncTrusthubV1CustomerProfilesEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/CustomerProfiles/{CustomerProfileSid}/Evaluations"),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

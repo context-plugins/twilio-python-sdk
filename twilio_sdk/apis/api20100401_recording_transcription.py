@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -126,7 +127,12 @@ class AsyncApi20100401RecordingTranscription:
         self._with_raw_response = AsyncApi20100401RecordingTranscriptionWithRawResponse(client, server, auth)
 
     async def delete_recording_transcription(
-        self, account_sid: str, recording_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        recording_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """References to text transcriptions of call recordings
 
@@ -151,7 +157,12 @@ class AsyncApi20100401RecordingTranscription:
         )
 
     async def fetch_recording_transcription(
-        self, account_sid: str, recording_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        recording_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountRecordingRecordingTranscription:
         """References to text transcriptions of call recordings
 
@@ -183,7 +194,7 @@ class AsyncApi20100401RecordingTranscription:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRecordingTranscriptionResponse:
         """References to text transcriptions of call recordings
 
@@ -242,7 +253,9 @@ class Api20100401RecordingTranscriptionWithRawResponse(SecuredRawResponse[RawCli
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("RecordingSid", recording_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("RecordingSid", recording_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -273,7 +286,9 @@ class Api20100401RecordingTranscriptionWithRawResponse(SecuredRawResponse[RawCli
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("RecordingSid", recording_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("RecordingSid", recording_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountRecordingRecordingTranscription],
@@ -328,7 +343,12 @@ class AsyncApi20100401RecordingTranscriptionWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def delete_recording_transcription(
-        self, account_sid: str, recording_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        recording_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """References to text transcriptions of call recordings
 
@@ -349,7 +369,9 @@ class AsyncApi20100401RecordingTranscriptionWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("RecordingSid", recording_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("RecordingSid", recording_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -359,7 +381,12 @@ class AsyncApi20100401RecordingTranscriptionWithRawResponse(
         )
 
     async def fetch_recording_transcription(
-        self, account_sid: str, recording_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        recording_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountRecordingRecordingTranscription, RawError]:
         """References to text transcriptions of call recordings
 
@@ -380,7 +407,9 @@ class AsyncApi20100401RecordingTranscriptionWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{RecordingSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("RecordingSid", recording_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("RecordingSid", recording_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountRecordingRecordingTranscription],
@@ -396,7 +425,7 @@ class AsyncApi20100401RecordingTranscriptionWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRecordingTranscriptionResponse, RawError]:
         """References to text transcriptions of call recordings
 

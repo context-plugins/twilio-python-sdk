@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -81,7 +82,11 @@ class AsyncNumbersV1PortingPortInPhoneNumberApi:
         self._with_raw_response = AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(client, server, auth)
 
     async def delete_porting_port_in_phone_number(
-        self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        port_in_request_sid: str,
+        phone_number_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Allows to cancel a port in request phone number by SID
 
@@ -104,7 +109,11 @@ class AsyncNumbersV1PortingPortInPhoneNumberApi:
         )
 
     async def fetch_porting_port_in_phone_number(
-        self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        port_in_request_sid: str,
+        phone_number_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV1PortingPortInPhoneNumber:
         """Fetch a phone number by port in request SID and phone number SID
 
@@ -147,9 +156,12 @@ class NumbersV1PortingPortInPhoneNumberApiWithRawResponse(SecuredRawResponse[Raw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"
+            ),
             path_params=[
-                param[str]("PortInRequestSid", port_in_request_sid), param[str]("PhoneNumberSid", phone_number_sid)
+                param[str]("PortInRequestSid", port_in_request_sid),
+                param[str]("PhoneNumberSid", phone_number_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -173,9 +185,12 @@ class NumbersV1PortingPortInPhoneNumberApiWithRawResponse(SecuredRawResponse[Raw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"
+            ),
             path_params=[
-                param[str]("PortInRequestSid", port_in_request_sid), param[str]("PhoneNumberSid", phone_number_sid)
+                param[str]("PortInRequestSid", port_in_request_sid),
+                param[str]("PhoneNumberSid", phone_number_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1PortingPortInPhoneNumber],
@@ -188,7 +203,11 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def delete_porting_port_in_phone_number(
-        self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        port_in_request_sid: str,
+        phone_number_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Allows to cancel a port in request phone number by SID
 
@@ -203,9 +222,12 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"
+            ),
             path_params=[
-                param[str]("PortInRequestSid", port_in_request_sid), param[str]("PhoneNumberSid", phone_number_sid)
+                param[str]("PortInRequestSid", port_in_request_sid),
+                param[str]("PhoneNumberSid", phone_number_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -215,7 +237,11 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
         )
 
     async def fetch_porting_port_in_phone_number(
-        self, port_in_request_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        port_in_request_sid: str,
+        phone_number_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV1PortingPortInPhoneNumber, RawError]:
         """Fetch a phone number by port in request SID and phone number SID
 
@@ -229,9 +255,12 @@ class AsyncNumbersV1PortingPortInPhoneNumberApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v1/Porting/PortIn/{PortInRequestSid}/PhoneNumber/{PhoneNumberSid}"
+            ),
             path_params=[
-                param[str]("PortInRequestSid", port_in_request_sid), param[str]("PhoneNumberSid", phone_number_sid)
+                param[str]("PortInRequestSid", port_in_request_sid),
+                param[str]("PhoneNumberSid", phone_number_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1PortingPortInPhoneNumber],

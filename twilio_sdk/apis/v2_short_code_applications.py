@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -124,7 +125,7 @@ class AsyncV2ShortCodeApplications:
         self,
         body: CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateShortCodeApplicationResponse:
         """Create a new short code application for an account
 
@@ -143,7 +144,7 @@ class AsyncV2ShortCodeApplications:
         )
 
     async def fetch_short_code_application(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ShortCodeApplication:
         """Fetch a specific Short Code Application instance.
 
@@ -169,7 +170,7 @@ class AsyncV2ShortCodeApplications:
         sid: str | None = None,
         page_size: int | None = None,
         page: int | None = 0,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ShortCodeApplicationResponsePage:
         """list of all short code applications for an account
 
@@ -225,7 +226,7 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/ShortCodes/Applications"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -248,7 +249,7 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/ShortCodes/Applications/{sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications/{sid}"),
             path_params=[param[str]("sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ShortCodeApplication],
@@ -285,7 +286,7 @@ class V2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/ShortCodes/Applications"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications"),
             query_params=[
                 param[str | None]("AccountSid", account_sid),
                 param[str | None]("IsoCountry", iso_country),
@@ -307,7 +308,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
         self,
         body: CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateShortCodeApplicationResponse, RawError]:
         """Create a new short code application for an account
 
@@ -320,7 +321,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/ShortCodes/Applications"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -330,7 +331,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def fetch_short_code_application(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ShortCodeApplication, RawError]:
         """Fetch a specific Short Code Application instance.
 
@@ -343,7 +344,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/ShortCodes/Applications/{sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications/{sid}"),
             path_params=[param[str]("sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ShortCodeApplication],
@@ -361,7 +362,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
         sid: str | None = None,
         page_size: int | None = None,
         page: int | None = 0,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ShortCodeApplicationResponsePage, RawError]:
         """list of all short code applications for an account
 
@@ -380,7 +381,7 @@ class AsyncV2ShortCodeApplicationsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/ShortCodes/Applications"),
+            url_template=self._server.default_twilio_numbers("/v2/ShortCodes/Applications"),
             query_params=[
                 param[str | None]("AccountSid", account_sid),
                 param[str | None]("IsoCountry", iso_country),

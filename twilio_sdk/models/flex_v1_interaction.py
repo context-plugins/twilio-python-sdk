@@ -28,7 +28,7 @@ class FlexV1Interaction(SdkBaseModel):
         <https://www.twilio.com/docs/flex/developer/conversations/interactions-api#task-attributes>`__."""
 
     url: OptionalNullable[str] = UNSET
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     interaction_context_sid: OptionalNullable[str] = UNSET
     webhook_ttid: OptionalNullable[str] = UNSET
 
@@ -38,6 +38,6 @@ class FlexV1InteractionDict(TypedDict):
     channel: NotRequired[Any | None]
     routing: NotRequired[Any | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     interaction_context_sid: NotRequired[str | None]
     webhook_ttid: NotRequired[str | None]

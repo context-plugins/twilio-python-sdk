@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -49,7 +50,7 @@ class AsyncNumbersV1PortingWebhookConfigurationFetchApi:
         self._with_raw_response = AsyncNumbersV1PortingWebhookConfigurationFetchApiWithRawResponse(client, server, auth)
 
     async def fetch_porting_webhook_configuration_fetch(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1PortingWebhookConfigurationFetch:
         """Allows to fetch the webhook configuration
 
@@ -85,7 +86,7 @@ class NumbersV1PortingWebhookConfigurationFetchApiWithRawResponse(SecuredRawResp
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/Configuration/Webhook"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Configuration/Webhook"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1PortingWebhookConfigurationFetch],
             error_mapper=raw_error_response,
@@ -97,7 +98,7 @@ class AsyncNumbersV1PortingWebhookConfigurationFetchApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def fetch_porting_webhook_configuration_fetch(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1PortingWebhookConfigurationFetch, RawError]:
         """Allows to fetch the webhook configuration
 
@@ -109,7 +110,7 @@ class AsyncNumbersV1PortingWebhookConfigurationFetchApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/Configuration/Webhook"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Configuration/Webhook"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1PortingWebhookConfigurationFetch],
             error_mapper=raw_error_response,

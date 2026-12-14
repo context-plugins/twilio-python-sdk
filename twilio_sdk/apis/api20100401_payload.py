@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -153,7 +154,7 @@ class AsyncApi20100401Payload:
         add_on_result_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a payload from the result along with all associated Data
 
@@ -186,7 +187,7 @@ class AsyncApi20100401Payload:
         add_on_result_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload:
         """Fetch an instance of a result payload
 
@@ -221,7 +222,7 @@ class AsyncApi20100401Payload:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRecordingAddOnResultPayloadResponse:
         """Retrieve a list of payloads belonging to the AddOnResult
 
@@ -400,7 +401,7 @@ class AsyncApi20100401PayloadWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         add_on_result_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a payload from the result along with all associated Data
 
@@ -442,7 +443,7 @@ class AsyncApi20100401PayloadWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         add_on_result_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountRecordingRecordingAddOnResultRecordingAddOnResultPayload, RawError]:
         """Fetch an instance of a result payload
 
@@ -485,7 +486,7 @@ class AsyncApi20100401PayloadWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRecordingAddOnResultPayloadResponse, RawError]:
         """Retrieve a list of payloads belonging to the AddOnResult
 

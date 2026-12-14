@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_end_user_response1 import ListEndUserResponse1
+from ..models.list_end_user_response_twilio_trusthub import ListEndUserResponseTwilioTrusthub
 from ..models.trusthub_v1_end_user import TrusthubV1EndUser
 from ..server.server import Server
 
@@ -95,7 +96,7 @@ class TrusthubV1EndUserApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListEndUserResponse1:
+    ) -> ListEndUserResponseTwilioTrusthub:
         """Retrieve a list of all End User for an account.
 
         Args:
@@ -160,7 +161,7 @@ class AsyncTrusthubV1EndUserApi:
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1EndUser:
         """Create a new End User.
 
@@ -183,7 +184,7 @@ class AsyncTrusthubV1EndUserApi:
             ),
         )
 
-    async def delete_end_user2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_end_user2(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific End User.
 
         Args:
@@ -199,7 +200,7 @@ class AsyncTrusthubV1EndUserApi:
         return unwrap(await self._with_raw_response.delete_end_user2(sid, request_options=request_options))
 
     async def fetch_end_user2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1EndUser:
         """Fetch specific End User Instance.
 
@@ -221,8 +222,8 @@ class AsyncTrusthubV1EndUserApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListEndUserResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListEndUserResponseTwilioTrusthub:
         """Retrieve a list of all End User for an account.
 
         Args:
@@ -249,7 +250,7 @@ class AsyncTrusthubV1EndUserApi:
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1EndUser:
         """Update an existing End User.
 
@@ -300,7 +301,7 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/EndUsers"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -327,7 +328,7 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -350,7 +351,7 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1EndUser],
@@ -365,7 +366,7 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListEndUserResponse1, RawError]:
+    ) -> ApiResult[ListEndUserResponseTwilioTrusthub, RawError]:
         """Retrieve a list of all End User for an account.
 
         Args:
@@ -379,14 +380,14 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/EndUsers"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListEndUserResponse1],
+            decoder=json_decoder[ListEndUserResponseTwilioTrusthub],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -413,7 +414,7 @@ class TrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -433,7 +434,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1EndUser, RawError]:
         """Create a new End User.
 
@@ -449,7 +450,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/EndUsers"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -463,7 +464,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def delete_end_user2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific End User.
 
@@ -476,7 +477,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -486,7 +487,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_end_user2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1EndUser, RawError]:
         """Fetch specific End User Instance.
 
@@ -499,7 +500,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1EndUser],
@@ -513,8 +514,8 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListEndUserResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListEndUserResponseTwilioTrusthub, RawError]:
         """Retrieve a list of all End User for an account.
 
         Args:
@@ -528,14 +529,14 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/EndUsers"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListEndUserResponse1],
+            decoder=async_json_decoder[ListEndUserResponseTwilioTrusthub],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -546,7 +547,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1EndUser, RawError]:
         """Update an existing End User.
 
@@ -562,7 +563,7 @@ class AsyncTrusthubV1EndUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

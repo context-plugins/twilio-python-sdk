@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -166,7 +167,12 @@ class AsyncSyncV1DocumentPermission:
         self._with_raw_response = AsyncSyncV1DocumentPermissionWithRawResponse(client, server, auth)
 
     async def delete_document_permission(
-        self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        document_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a specific Sync Document Permission.
 
@@ -192,7 +198,12 @@ class AsyncSyncV1DocumentPermission:
         )
 
     async def fetch_document_permission(
-        self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        document_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceDocumentDocumentPermission:
         """Fetch a specific Sync Document Permission.
 
@@ -225,7 +236,7 @@ class AsyncSyncV1DocumentPermission:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDocumentPermissionResponse:
         """Retrieve a list of all Permissions applying to a Sync Document.
 
@@ -265,7 +276,7 @@ class AsyncSyncV1DocumentPermission:
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceDocumentDocumentPermission:
         """Update an identity's access to a specific Sync Document.
 
@@ -318,7 +329,7 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[
@@ -352,7 +363,7 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[
@@ -393,7 +404,9 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("DocumentSid", document_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -436,7 +449,7 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[
@@ -455,7 +468,12 @@ class SyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_document_permission(
-        self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        document_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a specific Sync Document Permission.
 
@@ -473,7 +491,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[
@@ -489,7 +507,12 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_document_permission(
-        self, service_sid: str, document_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        document_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceDocumentDocumentPermission, RawError]:
         """Fetch a specific Sync Document Permission.
 
@@ -507,7 +530,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[
@@ -529,7 +552,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDocumentPermissionResponse, RawError]:
         """Retrieve a list of all Permissions applying to a Sync Document.
 
@@ -548,7 +571,9 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("DocumentSid", document_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -570,7 +595,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceDocumentDocumentPermission, RawError]:
         """Update an identity's access to a specific Sync Document.
 
@@ -591,7 +616,7 @@ class AsyncSyncV1DocumentPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12(
+            url_template=self._server.default_twilio_sync(
                 "/v1/Services/{ServiceSid}/Documents/{DocumentSid}/Permissions/{Identity}"
             ),
             path_params=[

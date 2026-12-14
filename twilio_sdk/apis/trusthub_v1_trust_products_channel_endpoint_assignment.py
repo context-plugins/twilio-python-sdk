@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -161,7 +162,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         channel_endpoint_type: str,
         channel_endpoint_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1TrustProductTrustProductChannelEndpointAssignment:
         """Create a new Assigned Item.
 
@@ -184,7 +185,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         )
 
     async def delete_trust_product_channel_endpoint_assignment(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove an Assignment Item Instance.
 
@@ -206,7 +207,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         )
 
     async def fetch_trust_product_channel_endpoint_assignment(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1TrustProductTrustProductChannelEndpointAssignment:
         """Fetch specific Assigned Item Instance.
 
@@ -236,7 +237,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignment:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTrustProductChannelEndpointAssignmentResponse:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -296,7 +297,9 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -324,7 +327,9 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -348,7 +353,9 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
@@ -383,7 +390,9 @@ class TrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             query_params=[
                 param[str | None]("ChannelEndpointSid", channel_endpoint_sid),
@@ -408,7 +417,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         channel_endpoint_type: str,
         channel_endpoint_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1TrustProductTrustProductChannelEndpointAssignment, RawError]:
         """Create a new Assigned Item.
 
@@ -423,7 +432,9 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -437,7 +448,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         )
 
     async def delete_trust_product_channel_endpoint_assignment(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove an Assignment Item Instance.
 
@@ -451,7 +462,9 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -461,7 +474,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         )
 
     async def fetch_trust_product_channel_endpoint_assignment(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1TrustProductTrustProductChannelEndpointAssignment, RawError]:
         """Fetch specific Assigned Item Instance.
 
@@ -475,7 +488,9 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments/{Sid}"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1TrustProductTrustProductChannelEndpointAssignment],
@@ -492,7 +507,7 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTrustProductChannelEndpointAssignmentResponse, RawError]:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -510,7 +525,9 @@ class AsyncTrusthubV1TrustProductsChannelEndpointAssignmentWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/TrustProducts/{TrustProductSid}/ChannelEndpointAssignments"
+            ),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             query_params=[
                 param[str | None]("ChannelEndpointSid", channel_endpoint_sid),

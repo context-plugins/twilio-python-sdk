@@ -4,17 +4,48 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
+from ..models.v1_sender_id_registrations_embedded_sessions400_error_create_sender_id_registration_embedded_session import (
+    V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession,
+)
+from ..models.v1_sender_id_registrations_embedded_sessions404_error_create_sender_id_registration_embedded_session import (
+    V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession,
+)
+from ..models.v1_sender_id_registrations_embedded_sessions409_error_create_sender_id_registration_embedded_session import (
+    V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession,
+)
+from ..models.v1_sender_id_registrations_embedded_sessions500_error_create_sender_id_registration_embedded_session import (
+    V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession,
+)
 
-CreateSenderIdRegistrationEmbeddedSessionErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
+CreateSenderIdRegistrationEmbeddedSessionErrorBody: TypeAlias = (
+    V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession
+    | V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession
+    | V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession
+    | V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession
+    | RawError
+)
 
 
 @dataclass(frozen=True, slots=True)
 class _CreateSenderIdRegistrationEmbeddedSessionError:
     def map(self, status_code: int, content: bytes) -> CreateSenderIdRegistrationEmbeddedSessionErrorBody:
         match status_code:
-            case 400 | 404 | 409 | 500:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
+            case 400:
+                return decode_json[
+                    V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession
+                ](content)
+            case 404:
+                return decode_json[
+                    V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession
+                ](content)
+            case 409:
+                return decode_json[
+                    V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession
+                ](content)
+            case 500:
+                return decode_json[
+                    V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession
+                ](content)
             case _:
                 return RawError(status_code, content)
 

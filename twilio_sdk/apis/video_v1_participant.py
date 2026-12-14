@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -135,7 +136,7 @@ class AsyncVideoV1Participant:
         self._with_raw_response = AsyncVideoV1ParticipantWithRawResponse(client, server, auth)
 
     async def fetch_room_participant(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomParticipant:
         """Participants in video rooms
 
@@ -165,7 +166,7 @@ class AsyncVideoV1Participant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoomParticipantResponse:
         """Participants in video rooms
 
@@ -211,7 +212,7 @@ class AsyncVideoV1Participant:
         sid: str,
         *,
         status: RoomParticipantEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1RoomRoomParticipant:
         """Participants in video rooms
 
@@ -254,7 +255,7 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomParticipant],
@@ -298,7 +299,7 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[RoomParticipantEnumStatusOrStr | None]("Status", status),
@@ -336,7 +337,7 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[RoomParticipantEnumStatusOrStr | None]("Status", status)),
@@ -349,7 +350,7 @@ class VideoV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
 class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_room_participant(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomParticipant, RawError]:
         """Participants in video rooms
 
@@ -363,7 +364,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomParticipant],
@@ -382,7 +383,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoomParticipantResponse, RawError]:
         """Participants in video rooms
 
@@ -407,7 +408,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[RoomParticipantEnumStatusOrStr | None]("Status", status),
@@ -430,7 +431,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         sid: str,
         *,
         status: RoomParticipantEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RoomRoomParticipant, RawError]:
         """Participants in video rooms
 
@@ -445,7 +446,7 @@ class AsyncVideoV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[RoomParticipantEnumStatusOrStr | None]("Status", status)),

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -130,7 +131,7 @@ class AsyncMessagingV1AlphaSender:
         self._with_raw_response = AsyncMessagingV1AlphaSenderWithRawResponse(client, server, auth)
 
     async def create_alpha_sender(
-        self, service_sid: str, alpha_sender: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, alpha_sender: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceAlphaSender:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -155,7 +156,7 @@ class AsyncMessagingV1AlphaSender:
         )
 
     async def delete_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -176,7 +177,7 @@ class AsyncMessagingV1AlphaSender:
         )
 
     async def fetch_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceAlphaSender:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -203,7 +204,7 @@ class AsyncMessagingV1AlphaSender:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAlphaSenderResponse:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -251,7 +252,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("AlphaSender", alpha_sender)),
@@ -277,7 +278,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -302,7 +303,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceAlphaSender],
@@ -334,7 +335,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -350,7 +351,7 @@ class MessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_alpha_sender(
-        self, service_sid: str, alpha_sender: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, alpha_sender: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceAlphaSender, RawError]:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -367,7 +368,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("AlphaSender", alpha_sender)),
@@ -378,7 +379,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def delete_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -393,7 +394,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -403,7 +404,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceAlphaSender, RawError]:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -418,7 +419,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1ServiceAlphaSender],
@@ -433,7 +434,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAlphaSenderResponse, RawError]:
         """A Messaging Service resource to add, fetch or remove an Alpha Sender ID from a Messaging Service.
 
@@ -450,7 +451,7 @@ class AsyncMessagingV1AlphaSenderWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/AlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/AlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

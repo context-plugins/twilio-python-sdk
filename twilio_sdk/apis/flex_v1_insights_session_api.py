@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -55,7 +56,7 @@ class AsyncFlexV1InsightsSessionApi:
         self._with_raw_response = AsyncFlexV1InsightsSessionApiWithRawResponse(client, server, auth)
 
     async def create_insights_session(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1InsightsSession:
         """To obtain session details for fetching reports and dashboards
 
@@ -95,7 +96,7 @@ class FlexV1InsightsSessionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/Session"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Session"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsSession],
@@ -106,7 +107,7 @@ class FlexV1InsightsSessionApiWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncFlexV1InsightsSessionApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_insights_session(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1InsightsSession, RawError]:
         """To obtain session details for fetching reports and dashboards
 
@@ -119,7 +120,7 @@ class AsyncFlexV1InsightsSessionApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/Session"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Session"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InsightsSession],

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -52,7 +53,11 @@ class NumbersV1SenderIdRegistrationEmbeddedSession:
 
         Raises:
             ApiError: Bad Request Not Found Conflict - Registration not in editable state Internal Server Error
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession
+                | V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession |
+                V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession |
+                V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession |
+                RawError``."""
         return unwrap(
             self._with_raw_response.create_sender_id_registration_embedded_session(
                 bundle_sid, body, request_options=request_options
@@ -73,7 +78,7 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSession:
         bundle_sid: str,
         body: NumbersV1CreateEmbeddedSessionRequest | NumbersV1CreateEmbeddedSessionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV1CreateEmbeddedSessionResponse:
         """Creates a new embedded Persona inquiry session for an existing registration in DRAFT or TWILIO_REJECTED
         status. Use this to resume an incomplete registration or resubmit a rejected one.
@@ -89,7 +94,11 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSession:
 
         Raises:
             ApiError: Bad Request Not Found Conflict - Registration not in editable state Internal Server Error
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession
+                | V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession |
+                V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession |
+                V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.create_sender_id_registration_embedded_session(
                 bundle_sid, body, request_options=request_options
@@ -122,7 +131,7 @@ class NumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(SecuredRawResp
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions"),
+            url_template=self._server.default_twilio_numbers("/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[NumbersV1CreateEmbeddedSessionRequest | NumbersV1CreateEmbeddedSessionRequestDict](body),
@@ -141,7 +150,7 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(
         bundle_sid: str,
         body: NumbersV1CreateEmbeddedSessionRequest | NumbersV1CreateEmbeddedSessionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV1CreateEmbeddedSessionResponse, CreateSenderIdRegistrationEmbeddedSessionErrorBody]:
         """Creates a new embedded Persona inquiry session for an existing registration in DRAFT or TWILIO_REJECTED
         status. Use this to resume an incomplete registration or resubmit a rejected one.
@@ -156,7 +165,7 @@ class AsyncNumbersV1SenderIdRegistrationEmbeddedSessionWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions"),
+            url_template=self._server.default_twilio_numbers("/v1/SenderIdRegistrations/{BundleSid}/EmbeddedSessions"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[NumbersV1CreateEmbeddedSessionRequest | NumbersV1CreateEmbeddedSessionRequestDict](body),

@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .configuration import Configuration, ConfigurationDict
 from .conversations_v2_participant import ConversationsV2Participant, ConversationsV2ParticipantDict
-from .enums.status3 import Status3OrStr
+from .enums.status_conversation_orchestrator import StatusConversationOrchestratorOrStr
 
 
 class ConversationsV2Conversation(SdkBaseModel):
@@ -19,7 +19,7 @@ class ConversationsV2Conversation(SdkBaseModel):
     configuration_id: str = Field(alias="configurationId")
     """Configuration ID."""
 
-    status: Optional[Status3OrStr] = UNSET
+    status: Optional[StatusConversationOrchestratorOrStr] = UNSET
     """Conversation status."""
 
     name: OptionalNullable[str] = UNSET
@@ -42,7 +42,7 @@ class ConversationsV2ConversationDict(TypedDict):
     id: str
     account_id: str
     configuration_id: str
-    status: NotRequired[Status3OrStr]
+    status: NotRequired[StatusConversationOrchestratorOrStr]
     name: NotRequired[str | None]
     created_at: NotRequired[RFC3339DateTime]
     updated_at: NotRequired[RFC3339DateTime]

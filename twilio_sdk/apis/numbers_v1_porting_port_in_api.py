@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -134,7 +135,7 @@ class AsyncNumbersV1PortingPortInApi:
         self._with_raw_response = AsyncNumbersV1PortingPortInApiWithRawResponse(client, server, auth)
 
     async def create_porting_port_in(
-        self, body: PortInRequest | PortInRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: PortInRequest | PortInRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1PortingPortIn:
         """Allows to create a new port in request
 
@@ -151,7 +152,7 @@ class AsyncNumbersV1PortingPortInApi:
         return unwrap(await self._with_raw_response.create_porting_port_in(body, request_options=request_options))
 
     async def delete_porting_port_in(
-        self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, port_in_request_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Allows to cancel a port in request by SID
 
@@ -170,7 +171,7 @@ class AsyncNumbersV1PortingPortInApi:
         )
 
     async def fetch_porting_port_in(
-        self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, port_in_request_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1PortingPortIn:
         """Fetch a port in request by SID
 
@@ -197,7 +198,7 @@ class AsyncNumbersV1PortingPortInApi:
         port_in_request_status: str | None = None,
         created_before: str | None = None,
         created_after: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPortInRequestsResponse:
         """Retrieve a list of all PortInRequests for a user
 
@@ -248,7 +249,7 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/Porting/PortIn"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PortInRequest | PortInRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -271,7 +272,7 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/{PortInRequestSid}"),
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -294,7 +295,7 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/{PortInRequestSid}"),
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1PortingPortIn],
@@ -329,7 +330,7 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/PortInRequests"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/PortInRequests"),
             query_params=[
                 param[str | None]("Token", token),
                 param[int | None]("Size", size),
@@ -347,7 +348,7 @@ class NumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
 class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_porting_port_in(
-        self, body: PortInRequest | PortInRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: PortInRequest | PortInRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1PortingPortIn, RawError]:
         """Allows to create a new port in request
 
@@ -360,7 +361,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/Porting/PortIn"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PortInRequest | PortInRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -370,7 +371,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def delete_porting_port_in(
-        self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, port_in_request_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Allows to cancel a port in request by SID
 
@@ -383,7 +384,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/{PortInRequestSid}"),
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -393,7 +394,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def fetch_porting_port_in(
-        self, port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, port_in_request_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1PortingPortIn, RawError]:
         """Fetch a port in request by SID
 
@@ -406,7 +407,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/{PortInRequestSid}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/{PortInRequestSid}"),
             path_params=[param[str]("PortInRequestSid", port_in_request_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1PortingPortIn],
@@ -423,7 +424,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
         port_in_request_status: str | None = None,
         created_before: str | None = None,
         created_after: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPortInRequestsResponse, RawError]:
         """Retrieve a list of all PortInRequests for a user
 
@@ -441,7 +442,7 @@ class AsyncNumbersV1PortingPortInApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/PortIn/PortInRequests"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/PortIn/PortInRequests"),
             query_params=[
                 param[str | None]("Token", token),
                 param[int | None]("Size", size),

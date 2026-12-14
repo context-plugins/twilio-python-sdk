@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -29,7 +30,11 @@ class TaskrouterV1TaskQueueBulkRealTimeStatistics:
         self._with_raw_response = TaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(client, server, auth)
 
     def create_task_queue_bulk_real_time_statistics(
-        self, workspace_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        workspace_sid: str,
+        *,
+        body: dict[str, Any] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics:
         """Fetch a Task Queue Real Time Statistics in bulk for the array of TaskQueue SIDs, support upto 50 in a
         request.
@@ -61,7 +66,11 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatistics:
         self._with_raw_response = AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(client, server, auth)
 
     async def create_task_queue_bulk_real_time_statistics(
-        self, workspace_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        workspace_sid: str,
+        *,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics:
         """Fetch a Task Queue Real Time Statistics in bulk for the array of TaskQueue SIDs, support upto 50 in a
         request.
@@ -90,7 +99,11 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatistics:
 
 class TaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_task_queue_bulk_real_time_statistics(
-        self, workspace_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        workspace_sid: str,
+        *,
+        body: dict[str, Any] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics, RawError]:
         """Fetch a Task Queue Real Time Statistics in bulk for the array of TaskQueue SIDs, support upto 50 in a
         request.
@@ -105,10 +118,12 @@ class TaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(SecuredRawRespo
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics],
             error_mapper=raw_error_response,
@@ -120,7 +135,11 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_task_queue_bulk_real_time_statistics(
-        self, workspace_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        workspace_sid: str,
+        *,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics, RawError]:
         """Fetch a Task Queue Real Time Statistics in bulk for the array of TaskQueue SIDs, support upto 50 in a
         request.
@@ -135,10 +154,12 @@ class AsyncTaskrouterV1TaskQueueBulkRealTimeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/TaskQueues/RealTimeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics],
             error_mapper=raw_error_response,

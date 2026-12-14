@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -123,7 +124,12 @@ class AsyncApi20100401AddOnResult:
         self._with_raw_response = AsyncApi20100401AddOnResultWithRawResponse(client, server, auth)
 
     async def delete_recording_add_on_result(
-        self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        reference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a result and purge all associated Payloads
 
@@ -147,7 +153,12 @@ class AsyncApi20100401AddOnResult:
         )
 
     async def fetch_recording_add_on_result(
-        self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        reference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountRecordingRecordingAddOnResult:
         """Fetch an instance of an AddOnResult
 
@@ -178,7 +189,7 @@ class AsyncApi20100401AddOnResult:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRecordingAddOnResultResponse:
         """Retrieve a list of results belonging to the recording
 
@@ -235,7 +246,9 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{ReferenceSid}/AddOnResults/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ReferenceSid", reference_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ReferenceSid", reference_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -265,7 +278,9 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{ReferenceSid}/AddOnResults/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ReferenceSid", reference_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ReferenceSid", reference_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountRecordingRecordingAddOnResult],
@@ -317,7 +332,12 @@ class Api20100401AddOnResultWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_recording_add_on_result(
-        self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        reference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a result and purge all associated Payloads
 
@@ -337,7 +357,9 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{ReferenceSid}/AddOnResults/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ReferenceSid", reference_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ReferenceSid", reference_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -347,7 +369,12 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_recording_add_on_result(
-        self, account_sid: str, reference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        reference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountRecordingRecordingAddOnResult, RawError]:
         """Fetch an instance of an AddOnResult
 
@@ -367,7 +394,9 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
                 "/2010-04-01/Accounts/{AccountSid}/Recordings/{ReferenceSid}/AddOnResults/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ReferenceSid", reference_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ReferenceSid", reference_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountRecordingRecordingAddOnResult],
@@ -383,7 +412,7 @@ class AsyncApi20100401AddOnResultWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRecordingAddOnResultResponse, RawError]:
         """Retrieve a list of results belonging to the recording
 

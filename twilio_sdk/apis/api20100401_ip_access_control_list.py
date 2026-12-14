@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -159,7 +160,7 @@ class AsyncApi20100401IpAccessControlList:
         self._with_raw_response = AsyncApi20100401IpAccessControlListWithRawResponse(client, server, auth)
 
     async def create_sip_ip_access_control_list(
-        self, account_sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipIpAccessControlList:
         """Create a new IpAccessControlList resource
 
@@ -183,7 +184,7 @@ class AsyncApi20100401IpAccessControlList:
         )
 
     async def delete_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete an IpAccessControlList from the requested account
 
@@ -206,7 +207,7 @@ class AsyncApi20100401IpAccessControlList:
         )
 
     async def fetch_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipIpAccessControlList:
         """Fetch a specific instance of an IpAccessControlList
 
@@ -235,7 +236,7 @@ class AsyncApi20100401IpAccessControlList:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipIpAccessControlListResponse:
         """Retrieve a list of IpAccessControlLists that belong to the account used to make the request
 
@@ -260,7 +261,12 @@ class AsyncApi20100401IpAccessControlList:
         )
 
     async def update_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        sid: str,
+        friendly_name: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipIpAccessControlList:
         """Rename an IpAccessControlList
 
@@ -432,7 +438,7 @@ class Api20100401IpAccessControlListWithRawResponse(SecuredRawResponse[RawClient
 
 class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_sip_ip_access_control_list(
-        self, account_sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlList, RawError]:
         """Create a new IpAccessControlList resource
 
@@ -459,7 +465,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def delete_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete an IpAccessControlList from the requested account
 
@@ -484,7 +490,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlList, RawError]:
         """Fetch a specific instance of an IpAccessControlList
 
@@ -514,7 +520,7 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipIpAccessControlListResponse, RawError]:
         """Retrieve a list of IpAccessControlLists that belong to the account used to make the request
 
@@ -545,7 +551,12 @@ class AsyncApi20100401IpAccessControlListWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def update_sip_ip_access_control_list(
-        self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        sid: str,
+        friendly_name: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlList, RawError]:
         """Rename an IpAccessControlList
 

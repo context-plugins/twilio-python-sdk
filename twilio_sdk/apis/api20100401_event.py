@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -76,7 +77,7 @@ class AsyncApi20100401Event:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCallEventResponse:
         """Retrieve a list of all events for a call.
 
@@ -159,7 +160,7 @@ class AsyncApi20100401EventWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCallEventResponse, RawError]:
         """Retrieve a list of all events for a call.
 

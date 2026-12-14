@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -18,7 +19,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.flow_enum_status import FlowEnumStatusOrStr
+from ..models.enums.flow_validate_enum_status import FlowValidateEnumStatusOrStr
 from ..models.studio_v2_flow_validate import StudioV2FlowValidate
 from ..server.server import Server
 
@@ -30,7 +31,7 @@ class StudioV2FlowValidateApi:
     def update_flow_validate(
         self,
         friendly_name: str,
-        status: FlowEnumStatusOrStr,
+        status: FlowValidateEnumStatusOrStr,
         definition: Any,
         *,
         commit_message: str | None = None,
@@ -69,11 +70,11 @@ class AsyncStudioV2FlowValidateApi:
     async def update_flow_validate(
         self,
         friendly_name: str,
-        status: FlowEnumStatusOrStr,
+        status: FlowValidateEnumStatusOrStr,
         definition: Any,
         *,
         commit_message: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV2FlowValidate:
         """Validate flow JSON definition
 
@@ -105,7 +106,7 @@ class StudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[RawClient, Serve
     def update_flow_validate(
         self,
         friendly_name: str,
-        status: FlowEnumStatusOrStr,
+        status: FlowValidateEnumStatusOrStr,
         definition: Any,
         *,
         commit_message: str | None = None,
@@ -125,11 +126,11 @@ class StudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/Validate"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/Validate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
-                param[FlowEnumStatusOrStr]("Status", status),
+                param[FlowValidateEnumStatusOrStr]("Status", status),
                 param[Any]("Definition", definition),
                 param[str | None]("CommitMessage", commit_message),
             ),
@@ -144,11 +145,11 @@ class AsyncStudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[AsyncRawCli
     async def update_flow_validate(
         self,
         friendly_name: str,
-        status: FlowEnumStatusOrStr,
+        status: FlowValidateEnumStatusOrStr,
         definition: Any,
         *,
         commit_message: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2FlowValidate, RawError]:
         """Validate flow JSON definition
 
@@ -164,11 +165,11 @@ class AsyncStudioV2FlowValidateApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/Validate"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/Validate"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
-                param[FlowEnumStatusOrStr]("Status", status),
+                param[FlowValidateEnumStatusOrStr]("Status", status),
                 param[Any]("Definition", definition),
                 param[str | None]("CommitMessage", commit_message),
             ),

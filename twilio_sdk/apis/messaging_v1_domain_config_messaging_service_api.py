@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -54,7 +55,7 @@ class AsyncMessagingV1DomainConfigMessagingServiceApi:
         self._with_raw_response = AsyncMessagingV1DomainConfigMessagingServiceApiWithRawResponse(client, server, auth)
 
     async def fetch_domain_config_messaging_service(
-        self, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1DomainConfigMessagingService:
         """Send a ``GET`` request.
 
@@ -96,7 +97,7 @@ class MessagingV1DomainConfigMessagingServiceApiWithRawResponse(SecuredRawRespon
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/MessagingService/{MessagingServiceSid}/DomainConfig"
             ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
@@ -111,7 +112,7 @@ class AsyncMessagingV1DomainConfigMessagingServiceApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def fetch_domain_config_messaging_service(
-        self, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1DomainConfigMessagingService, RawError]:
         """Send a ``GET`` request.
 
@@ -125,7 +126,7 @@ class AsyncMessagingV1DomainConfigMessagingServiceApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/MessagingService/{MessagingServiceSid}/DomainConfig"
             ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],

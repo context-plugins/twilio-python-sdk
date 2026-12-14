@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -201,7 +202,7 @@ class AsyncVerifyV2Webhook:
         *,
         status: WebhookEnumStatusOrStr | None = None,
         version: WebhookEnumVersionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceWebhook:
         """Create a new Webhook for the Service
 
@@ -235,7 +236,7 @@ class AsyncVerifyV2Webhook:
         )
 
     async def delete_webhook(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Webhook.
 
@@ -253,7 +254,7 @@ class AsyncVerifyV2Webhook:
         return unwrap(await self._with_raw_response.delete_webhook(service_sid, sid, request_options=request_options))
 
     async def fetch_webhook(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceWebhook:
         """Fetch a specific Webhook.
 
@@ -277,7 +278,7 @@ class AsyncVerifyV2Webhook:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWebhookResponse:
         """Retrieve a list of all Webhooks for a Service.
 
@@ -310,7 +311,7 @@ class AsyncVerifyV2Webhook:
         webhook_url: str | None = None,
         status: WebhookEnumStatusOrStr | None = None,
         version: WebhookEnumVersionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceWebhook:
         """Send a ``POST`` request.
 
@@ -380,7 +381,7 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -411,7 +412,7 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -435,7 +436,7 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceWebhook],
@@ -466,7 +467,7 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -510,7 +511,7 @@ class VerifyV2WebhookWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -537,7 +538,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         *,
         status: WebhookEnumStatusOrStr | None = None,
         version: WebhookEnumVersionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceWebhook, RawError]:
         """Create a new Webhook for the Service
 
@@ -557,7 +558,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -574,7 +575,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def delete_webhook(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Webhook.
 
@@ -588,7 +589,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -598,7 +599,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_webhook(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceWebhook, RawError]:
         """Fetch a specific Webhook.
 
@@ -612,7 +613,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceWebhook],
@@ -627,7 +628,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWebhookResponse, RawError]:
         """Retrieve a list of all Webhooks for a Service.
 
@@ -643,7 +644,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -666,7 +667,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         webhook_url: str | None = None,
         status: WebhookEnumStatusOrStr | None = None,
         version: WebhookEnumVersionOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceWebhook, RawError]:
         """Send a ``POST`` request.
 
@@ -687,7 +688,7 @@ class AsyncVerifyV2WebhookWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Webhooks/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

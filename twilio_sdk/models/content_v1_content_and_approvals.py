@@ -28,15 +28,15 @@ class ContentV1ContentAndApprovals(SdkBaseModel):
     language: OptionalNullable[str] = UNSET
     """Two-letter (ISO 639-1) language code (e.g., en) identifying the language the Content resource is in."""
 
-    variables: OptionalNullable[Any] = UNSET
+    variables: OptionalNullable[dict[str, Any]] = UNSET
     """Defines the default placeholder values for variables included in the Content resource. e.g. {"1":
     "Customer_Name"}."""
 
-    types: OptionalNullable[Any] = UNSET
+    types: OptionalNullable[dict[str, Any]] = UNSET
     """The `Content types <https://www.twilio.com/docs/content-api/content-types-overview>`__ (e.g. twilio/text) for
     this Content resource."""
 
-    approval_requests: OptionalNullable[Any] = UNSET
+    approval_requests: OptionalNullable[dict[str, Any]] = UNSET
     """The submitted information and approval request status of the Content resource."""
 
 
@@ -47,6 +47,6 @@ class ContentV1ContentAndApprovalsDict(TypedDict):
     account_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     language: NotRequired[str | None]
-    variables: NotRequired[Any | None]
-    types: NotRequired[Any | None]
-    approval_requests: NotRequired[Any | None]
+    variables: NotRequired[dict[str, Any] | None]
+    types: NotRequired[dict[str, Any] | None]
+    approval_requests: NotRequired[dict[str, Any] | None]

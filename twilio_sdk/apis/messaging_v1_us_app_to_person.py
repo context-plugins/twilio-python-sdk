@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -317,7 +318,7 @@ class AsyncMessagingV1UsAppToPerson:
         direct_lending: bool | None = None,
         privacy_policy_url: str | None = None,
         terms_and_conditions_url: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ServiceUsAppToPersonResponse:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -401,7 +402,7 @@ class AsyncMessagingV1UsAppToPerson:
         )
 
     async def delete_us_app_to_person(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -429,7 +430,7 @@ class AsyncMessagingV1UsAppToPerson:
         sid: str,
         *,
         x_twilio_api_version: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ServiceUsAppToPersonResponse:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -460,7 +461,7 @@ class AsyncMessagingV1UsAppToPerson:
         page: int | None = None,
         page_token: str | None = None,
         x_twilio_api_version: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListUsAppToPersonResponse:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -505,7 +506,7 @@ class AsyncMessagingV1UsAppToPerson:
         x_twilio_api_version: str | None = None,
         privacy_policy_url: str | None = None,
         terms_and_conditions_url: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ServiceUsAppToPersonResponse:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -638,10 +639,11 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             headers=[
-                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
+                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version),
+                param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
                 param[str]("BrandRegistrationSid", brand_registration_sid),
@@ -685,7 +687,9 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -716,7 +720,9 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("X-Twilio-Api-Version", x_twilio_api_version)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -751,7 +757,7 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -809,10 +815,13 @@ class MessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
+                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version),
+                param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
                 param[bool]("HasEmbeddedLinks", has_embedded_links),
@@ -856,7 +865,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
         direct_lending: bool | None = None,
         privacy_policy_url: str | None = None,
         terms_and_conditions_url: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ServiceUsAppToPersonResponse, RawError]:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -912,10 +921,11 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             headers=[
-                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
+                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version),
+                param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
                 param[str]("BrandRegistrationSid", brand_registration_sid),
@@ -944,7 +954,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_us_app_to_person(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -959,7 +969,9 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -974,7 +986,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
         sid: str,
         *,
         x_twilio_api_version: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ServiceUsAppToPersonResponse, RawError]:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -990,7 +1002,9 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("X-Twilio-Api-Version", x_twilio_api_version)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1007,7 +1021,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
         page: int | None = None,
         page_token: str | None = None,
         x_twilio_api_version: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListUsAppToPersonResponse, RawError]:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -1025,7 +1039,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -1054,7 +1068,7 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
         x_twilio_api_version: str | None = None,
         privacy_policy_url: str | None = None,
         terms_and_conditions_url: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ServiceUsAppToPersonResponse, RawError]:
         """A service for (fetch/create/delete) A2P Campaign for a Messaging Service
 
@@ -1083,10 +1097,13 @@ class AsyncMessagingV1UsAppToPersonWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version), param[UUID]("Idempotency-Key", uuid4())
+                param[str | None]("X-Twilio-Api-Version", x_twilio_api_version),
+                param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
                 param[bool]("HasEmbeddedLinks", has_embedded_links),

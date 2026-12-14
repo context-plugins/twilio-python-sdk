@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 from uuid import UUID, uuid4
@@ -287,10 +288,10 @@ from .apis.trusthub_v1_customer_profiles_channel_endpoint_assignment import (
 from .apis.trusthub_v1_customer_profiles_entity_assignments import TrusthubV1CustomerProfilesEntityAssignments
 from .apis.trusthub_v1_customer_profiles_evaluations import TrusthubV1CustomerProfilesEvaluations
 from .apis.trusthub_v1_end_user_api import TrusthubV1EndUserApi
-from .apis.trusthub_v1_end_user_type import TrusthubV1EndUserType
+from .apis.trusthub_v1_end_user_type_api import TrusthubV1EndUserTypeApi
 from .apis.trusthub_v1_policies_api import TrusthubV1PoliciesApi
 from .apis.trusthub_v1_supporting_document_api import TrusthubV1SupportingDocumentApi
-from .apis.trusthub_v1_supporting_document_type import TrusthubV1SupportingDocumentType
+from .apis.trusthub_v1_supporting_document_type_api import TrusthubV1SupportingDocumentTypeApi
 from .apis.trusthub_v1_trust_products import TrusthubV1TrustProducts
 from .apis.trusthub_v1_trust_products_channel_endpoint_assignment import (
     TrusthubV1TrustProductsChannelEndpointAssignment,
@@ -343,15 +344,18 @@ from .core import (
     BasicAuthScheme,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
     RetryOptionsOrDict,
+    SdkHook,
+    SdkHooksDict,
     SecuredRawResponse,
+    UnconfiguredAuthScheme,
     empty_response,
     json_body,
     json_decoder,
-    no_auth,
     param,
     raw_error_response,
     unwrap,
@@ -384,7 +388,7 @@ from .models.approve_passkeys_challenge_request import (
     ApprovePasskeysChallengeRequestDict,
 )
 from .models.lookup_request import LookupRequest, LookupRequestDict
-from .models.lookup_response1 import LookupResponse1
+from .models.lookup_response_create_bulk_lookup import LookupResponseCreateBulkLookup
 from .models.overrides_request import OverridesRequest, OverridesRequestDict
 from .models.overrides_response import OverridesResponse
 from .models.rate_limit_list_response import RateLimitListResponse
@@ -404,13 +408,19 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
         server_config: ServerConfigOrDict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        account_sid_auth_token: BasicAuthCredentialsOrDict | None = None,
+        account_sid_auth_token: BasicAuthCredentialsOrDict | Callable[[], BasicAuthCredentials] | None = None,
     ) -> None:
-        super().__init__(server_config=server_config, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "TwilioSdkClient/1.0.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -420,11 +430,16 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if account_sid_auth_token is None:
+            account_sid_auth_token = BasicAuthCredentials.from_environment(
+                username_env="TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_USERNAME",
+                password_env="TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_PASSWORD",
+            )
         self._auth = AuthSchemes(
             account_sid_auth_token=(
-                BasicAuthScheme(BasicAuthCredentials.coerce(account_sid_auth_token))
+                BasicAuthScheme(account_sid_auth_token)
                 if account_sid_auth_token is not None
-                else no_auth
+                else UnconfiguredAuthScheme("account_sid_auth_token")
             ),
         )
 
@@ -1535,8 +1550,8 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
         return TrusthubV1EndUserApi(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def trusthub_v1_end_user_type(self) -> TrusthubV1EndUserType:
-        return TrusthubV1EndUserType(self._raw_client, self._server, self._auth)
+    def trusthub_v1_end_user_type_api(self) -> TrusthubV1EndUserTypeApi:
+        return TrusthubV1EndUserTypeApi(self._raw_client, self._server, self._auth)
 
     @cached_property
     def trusthub_v1_policies_api(self) -> TrusthubV1PoliciesApi:
@@ -1547,8 +1562,8 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
         return TrusthubV1SupportingDocumentApi(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def trusthub_v1_supporting_document_type(self) -> TrusthubV1SupportingDocumentType:
-        return TrusthubV1SupportingDocumentType(self._raw_client, self._server, self._auth)
+    def trusthub_v1_supporting_document_type_api(self) -> TrusthubV1SupportingDocumentTypeApi:
+        return TrusthubV1SupportingDocumentTypeApi(self._raw_client, self._server, self._auth)
 
     @cached_property
     def trusthub_v1_trust_products(self) -> TrusthubV1TrustProducts:
@@ -1717,7 +1732,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
         *,
         body: LookupRequest | LookupRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> LookupResponse1:
+    ) -> LookupResponseCreateBulkLookup:
         """Discussions made regarding how to help the customer to correlation request and response objects:
         - Respecting the natural order (requests vs. response)
         - Using phone numbers as unique key
@@ -1756,7 +1771,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             Created
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2PhoneNumbersOverrides400ErrorModel | RawError``."""
         return unwrap(
             self.with_raw_response.create_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
@@ -1778,7 +1793,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             No Content
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2PhoneNumbersOverrides400ErrorModel | RawError``."""
         return unwrap(
             self.with_raw_response.delete_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
@@ -1800,7 +1815,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             No Content
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel | RawError``."""
         return unwrap(self.with_raw_response.delete_lookup_rate_limit(field, bucket, request_options=request_options))
 
     def fetch_lookup_account_rate_limits(
@@ -1817,7 +1832,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimits400ErrorFetchLookupAccountRateLimits | RawError``."""
         return unwrap(
             self.with_raw_response.fetch_lookup_account_rate_limits(fields=fields, request_options=request_options)
         )
@@ -1837,8 +1852,8 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2PhoneNumbersOverrides400ErrorModel |
+                V2PhoneNumbersOverrides404ErrorModel | RawError``."""
         return unwrap(
             self.with_raw_response.fetch_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
@@ -1860,8 +1875,8 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel |
+                V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit | RawError``."""
         return unwrap(self.with_raw_response.fetch_lookup_rate_limit(field, bucket, request_options=request_options))
 
     def update_challenge_passkeys(
@@ -1909,8 +1924,8 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2PhoneNumbersOverrides400ErrorModel |
+                V2PhoneNumbersOverrides404ErrorModel | RawError``."""
         return unwrap(
             self.with_raw_response.update_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
@@ -1938,7 +1953,7 @@ class TwilioSdkClient(BaseTwilioSdkClient[RawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel | RawError``."""
         return unwrap(
             self.with_raw_response.update_lookup_rate_limit(field, bucket, body=body, request_options=request_options)
         )
@@ -1983,7 +1998,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: LookupRequest | LookupRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[LookupResponse1, RawError]:
+    ) -> ApiResult[LookupResponseCreateBulkLookup, RawError]:
         """Discussions made regarding how to help the customer to correlation request and response objects:
         - Respecting the natural order (requests vs. response)
         - Using phone numbers as unique key
@@ -1998,11 +2013,11 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default4("/v2/batch/query"),
+            url_template=self._server.default_twilio_lookups("/v2/batch/query"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[LookupRequest | LookupRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[LookupResponse1],
+            decoder=json_decoder[LookupResponseCreateBulkLookup],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2028,7 +2043,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
@@ -2053,7 +2068,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -2077,7 +2092,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -2100,7 +2115,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/RateLimits"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits"),
             query_params=[param[list[str] | None]("Fields", fields)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[RateLimitListResponse],
@@ -2123,7 +2138,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[OverridesResponse],
@@ -2146,7 +2161,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[RateLimitResponse],
@@ -2173,7 +2188,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApprovePasskeysChallengeRequest | ApprovePasskeysChallengeRequestDict](body),
@@ -2204,7 +2219,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
@@ -2235,7 +2250,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[RateLimitRequest | RateLimitRequestDict | None](body),
@@ -2264,7 +2279,7 @@ class ApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[VerifyPasskeysFactorRequest | VerifyPasskeysFactorRequestDict](body),

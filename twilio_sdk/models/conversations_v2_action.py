@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.status11 import Status11OrStr
+from .enums.status_conversations_v2_action import StatusConversationsV2ActionOrStr
 
 
 class ConversationsV2Action(SdkBaseModel):
@@ -14,7 +14,7 @@ class ConversationsV2Action(SdkBaseModel):
     type_: str = Field(alias="type")
     """The type of action. Accepted values: SEND_MESSAGE."""
 
-    status: Status11OrStr
+    status: StatusConversationsV2ActionOrStr
     """Current status of the Action.
     - PENDING: Action accepted, awaiting downstream confirmation
     - COMPLETED: Downstream backend confirmed the action
@@ -41,7 +41,7 @@ class ConversationsV2Action(SdkBaseModel):
 class ConversationsV2ActionDict(TypedDict):
     id: str
     type_: str
-    status: Status11OrStr
+    status: StatusConversationsV2ActionOrStr
     conversation_id: str
     related: NotRequired[dict[str, str]]
     created_at: RFC3339DateTime

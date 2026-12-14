@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -60,7 +61,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceDomainAssociationApi:
         )
 
     async def fetch_linkshortening_messaging_service_domain_association(
-        self, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1LinkshorteningMessagingServiceDomainAssociation:
         """Send a ``GET`` request.
 
@@ -104,7 +105,9 @@ class MessagingV1LinkshorteningMessagingServiceDomainAssociationApiWithRawRespon
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1LinkshorteningMessagingServiceDomainAssociation],
@@ -117,7 +120,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceDomainAssociationApiWithRawR
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def fetch_linkshortening_messaging_service_domain_association(
-        self, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1LinkshorteningMessagingServiceDomainAssociation, RawError]:
         """Send a ``GET`` request.
 
@@ -131,7 +134,9 @@ class AsyncMessagingV1LinkshorteningMessagingServiceDomainAssociationApiWithRawR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/LinkShortening/MessagingServices/{MessagingServiceSid}/Domain"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1LinkshorteningMessagingServiceDomainAssociation],

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -18,7 +19,7 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_queue_member import ApiV2010AccountQueueMember
-from ..models.enums.method2 import Method2OrStr
+from ..models.enums.method_update_member import MethodUpdateMemberOrStr
 from ..models.list_member_response import ListMemberResponse
 from ..server.server import Server
 
@@ -95,7 +96,7 @@ class Api20100401Member:
         call_sid: str,
         url: str,
         *,
-        method: Method2OrStr | None = None,
+        method: MethodUpdateMemberOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountQueueMember:
         """Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
@@ -133,7 +134,12 @@ class AsyncApi20100401Member:
         self._with_raw_response = AsyncApi20100401MemberWithRawResponse(client, server, auth)
 
     async def fetch_member(
-        self, account_sid: str, queue_sid: str, call_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        queue_sid: str,
+        call_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountQueueMember:
         """Fetch a specific member from the queue
 
@@ -165,7 +171,7 @@ class AsyncApi20100401Member:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMemberResponse:
         """Retrieve the members of the queue
 
@@ -202,8 +208,8 @@ class AsyncApi20100401Member:
         call_sid: str,
         url: str,
         *,
-        method: Method2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        method: MethodUpdateMemberOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountQueueMember:
         """Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
 
@@ -314,7 +320,7 @@ class Api20100401MemberWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         call_sid: str,
         url: str,
         *,
-        method: Method2OrStr | None = None,
+        method: MethodUpdateMemberOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountQueueMember, RawError]:
         """Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
@@ -344,7 +350,7 @@ class Api20100401MemberWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 param[str]("CallSid", call_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[str]("Url", url), param[Method2OrStr | None]("Method", method)),
+            body=form_body(param[str]("Url", url), param[MethodUpdateMemberOrStr | None]("Method", method)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountQueueMember],
             error_mapper=raw_error_response,
@@ -354,7 +360,12 @@ class Api20100401MemberWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
 class AsyncApi20100401MemberWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_member(
-        self, account_sid: str, queue_sid: str, call_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        queue_sid: str,
+        call_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountQueueMember, RawError]:
         """Fetch a specific member from the queue
 
@@ -393,7 +404,7 @@ class AsyncApi20100401MemberWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMemberResponse, RawError]:
         """Retrieve the members of the queue
 
@@ -431,8 +442,8 @@ class AsyncApi20100401MemberWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         call_sid: str,
         url: str,
         *,
-        method: Method2OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        method: MethodUpdateMemberOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountQueueMember, RawError]:
         """Dequeue a member from a queue and have the member's call begin executing the TwiML document at that URL
 
@@ -461,7 +472,7 @@ class AsyncApi20100401MemberWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str]("CallSid", call_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[str]("Url", url), param[Method2OrStr | None]("Method", method)),
+            body=form_body(param[str]("Url", url), param[MethodUpdateMemberOrStr | None]("Method", method)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountQueueMember],
             error_mapper=raw_error_response,

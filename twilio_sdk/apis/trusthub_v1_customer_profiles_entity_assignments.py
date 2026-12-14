@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -144,7 +145,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         self._with_raw_response = AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(client, server, auth)
 
     async def create_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, object_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, object_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1CustomerProfileCustomerProfileEntityAssignment:
         """Create a new Assigned Item.
 
@@ -166,7 +167,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         )
 
     async def delete_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove an Assignment Item Instance.
 
@@ -188,7 +189,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         )
 
     async def fetch_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1CustomerProfileCustomerProfileEntityAssignment:
         """Fetch specific Assigned Item Instance.
 
@@ -217,7 +218,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignments:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerProfileEntityAssignmentResponse:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -268,7 +269,9 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ObjectSid", object_sid)),
@@ -293,7 +296,9 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -317,7 +322,9 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
@@ -351,7 +358,9 @@ class TrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(SecuredRawRespo
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             query_params=[
                 param[str | None]("ObjectType", object_type),
@@ -370,7 +379,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, object_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, object_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1CustomerProfileCustomerProfileEntityAssignment, RawError]:
         """Create a new Assigned Item.
 
@@ -384,7 +393,9 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ObjectSid", object_sid)),
@@ -395,7 +406,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         )
 
     async def delete_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove an Assignment Item Instance.
 
@@ -409,7 +420,9 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -419,7 +432,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         )
 
     async def fetch_customer_profile_entity_assignment(
-        self, customer_profile_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_profile_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1CustomerProfileCustomerProfileEntityAssignment, RawError]:
         """Fetch specific Assigned Item Instance.
 
@@ -433,7 +446,9 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments/{Sid}"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1CustomerProfileCustomerProfileEntityAssignment],
@@ -449,7 +464,7 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerProfileEntityAssignmentResponse, RawError]:
         """Retrieve a list of all Assigned Items for an account.
 
@@ -467,7 +482,9 @@ class AsyncTrusthubV1CustomerProfilesEntityAssignmentsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/CustomerProfiles/{CustomerProfileSid}/EntityAssignments"
+            ),
             path_params=[param[str]("CustomerProfileSid", customer_profile_sid)],
             query_params=[
                 param[str | None]("ObjectType", object_type),

@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -109,7 +110,7 @@ class AsyncFlexV1InteractionChannelInvite:
         channel_sid: str,
         routing: Any,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionChannelInvite:
         """Invite an Agent or a TaskQueue to a Channel.
 
@@ -139,7 +140,7 @@ class AsyncFlexV1InteractionChannelInvite:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInteractionChannelInviteResponse:
         """List all Invites for a Channel.
 
@@ -195,7 +196,9 @@ class FlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any]("Routing", routing)),
@@ -230,7 +233,9 @@ class FlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -251,7 +256,7 @@ class AsyncFlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[Asyn
         channel_sid: str,
         routing: Any,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionChannelInvite, RawError]:
         """Invite an Agent or a TaskQueue to a Channel.
 
@@ -266,7 +271,9 @@ class AsyncFlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any]("Routing", routing)),
@@ -284,7 +291,7 @@ class AsyncFlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInteractionChannelInviteResponse, RawError]:
         """List all Invites for a Channel.
 
@@ -301,7 +308,9 @@ class AsyncFlexV1InteractionChannelInviteWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Invites"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

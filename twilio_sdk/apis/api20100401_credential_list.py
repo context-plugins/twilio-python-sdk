@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -154,7 +155,7 @@ class AsyncApi20100401CredentialList:
         self._with_raw_response = AsyncApi20100401CredentialListWithRawResponse(client, server, auth)
 
     async def create_sip_credential_list(
-        self, account_sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipCredentialList:
         """Create a Credential List
 
@@ -177,7 +178,7 @@ class AsyncApi20100401CredentialList:
         )
 
     async def delete_sip_credential_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a Credential List
 
@@ -197,7 +198,7 @@ class AsyncApi20100401CredentialList:
         )
 
     async def fetch_sip_credential_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipCredentialList:
         """Get a Credential List
 
@@ -223,7 +224,7 @@ class AsyncApi20100401CredentialList:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipCredentialListResponse:
         """Get All Credential Lists
 
@@ -247,7 +248,12 @@ class AsyncApi20100401CredentialList:
         )
 
     async def update_sip_credential_list(
-        self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        sid: str,
+        friendly_name: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipCredentialList:
         """Update a Credential List
 
@@ -413,7 +419,7 @@ class Api20100401CredentialListWithRawResponse(SecuredRawResponse[RawClient, Ser
 
 class AsyncApi20100401CredentialListWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_sip_credential_list(
-        self, account_sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipCredentialList, RawError]:
         """Create a Credential List
 
@@ -439,7 +445,7 @@ class AsyncApi20100401CredentialListWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def delete_sip_credential_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a Credential List
 
@@ -463,7 +469,7 @@ class AsyncApi20100401CredentialListWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def fetch_sip_credential_list(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipCredentialList, RawError]:
         """Get a Credential List
 
@@ -492,7 +498,7 @@ class AsyncApi20100401CredentialListWithRawResponse(SecuredRawResponse[AsyncRawC
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipCredentialListResponse, RawError]:
         """Get All Credential Lists
 
@@ -522,7 +528,12 @@ class AsyncApi20100401CredentialListWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def update_sip_credential_list(
-        self, account_sid: str, sid: str, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        sid: str,
+        friendly_name: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipCredentialList, RawError]:
         """Update a Credential List
 

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -46,7 +47,9 @@ class AsyncInsightsV1CallApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncInsightsV1CallApiWithRawResponse(client, server, auth)
 
-    async def fetch_call2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> InsightsV1Call:
+    async def fetch_call2(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> InsightsV1Call:
         """Send a ``GET`` request.
 
         Args:
@@ -81,7 +84,7 @@ class InsightsV1CallApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{Sid}"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1Call],
@@ -92,7 +95,7 @@ class InsightsV1CallApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
 class AsyncInsightsV1CallApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_call2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1Call, RawError]:
         """Send a ``GET`` request.
 
@@ -105,7 +108,7 @@ class AsyncInsightsV1CallApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{Sid}"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1Call],

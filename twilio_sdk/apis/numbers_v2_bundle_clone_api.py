@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -77,7 +78,7 @@ class AsyncNumbersV2BundleCloneApi:
         *,
         move_to_draft: bool | None = None,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2BundleClone:
         """Creates a new clone of the Bundle in target Account. It will internally create clones of all the bundle items
         (identities and documents) of the original bundle
@@ -137,7 +138,7 @@ class NumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -160,7 +161,7 @@ class AsyncNumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[AsyncRawCli
         *,
         move_to_draft: bool | None = None,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2BundleClone, RawError]:
         """Creates a new clone of the Bundle in target Account. It will internally create clones of all the bundle items
         (identities and documents) of the original bundle
@@ -178,7 +179,7 @@ class AsyncNumbersV2BundleCloneApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Clones"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

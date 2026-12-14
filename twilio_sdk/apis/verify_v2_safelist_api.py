@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -89,7 +90,7 @@ class AsyncVerifyV2SafelistApi:
         self._with_raw_response = AsyncVerifyV2SafelistApiWithRawResponse(client, server, auth)
 
     async def create_safelist(
-        self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2Safelist:
         """Add a new phone number to SafeList.
 
@@ -106,7 +107,9 @@ class AsyncVerifyV2SafelistApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.create_safelist(phone_number, request_options=request_options))
 
-    async def delete_safelist(self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_safelist(
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> None:
         """Remove a phone number from SafeList.
 
         Args:
@@ -123,7 +126,7 @@ class AsyncVerifyV2SafelistApi:
         return unwrap(await self._with_raw_response.delete_safelist(phone_number, request_options=request_options))
 
     async def fetch_safelist(
-        self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2Safelist:
         """Check if a phone number exists in SafeList.
 
@@ -161,7 +164,7 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/SafeList/Numbers"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PhoneNumber", phone_number)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -185,7 +188,7 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -209,7 +212,7 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2Safelist],
@@ -220,7 +223,7 @@ class VerifyV2SafelistApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_safelist(
-        self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2Safelist, RawError]:
         """Add a new phone number to SafeList.
 
@@ -234,7 +237,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/SafeList/Numbers"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PhoneNumber", phone_number)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -244,7 +247,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def delete_safelist(
-        self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a phone number from SafeList.
 
@@ -258,7 +261,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -268,7 +271,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_safelist(
-        self, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2Safelist, RawError]:
         """Check if a phone number exists in SafeList.
 
@@ -282,7 +285,7 @@ class AsyncVerifyV2SafelistApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/SafeList/Numbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_verify("/v2/SafeList/Numbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2Safelist],

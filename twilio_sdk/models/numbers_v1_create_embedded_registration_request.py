@@ -30,7 +30,7 @@ class NumbersV1CreateEmbeddedRegistrationRequest(SdkBaseModel):
     theme_set_id: Optional[str] = Field(default=UNSET, alias="themeSetId")
     """Theme ID for the Compliance Embeddable UI."""
 
-    data: Any
+    data: dict[str, Any]
     """Registration data organized by section (alphanumericSender, business, useCase, authorizedRepresentative, officer,
     businessAddress)."""
 
@@ -43,4 +43,4 @@ class NumbersV1CreateEmbeddedRegistrationRequestDict(TypedDict):
     status_callback_url: NotRequired[str | None]
     comments: NotRequired[str]
     theme_set_id: NotRequired[str]
-    data: Any
+    data: dict[str, Any]

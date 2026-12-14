@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -123,7 +124,7 @@ class AsyncVideoV1RoomRecording:
         self._with_raw_response = AsyncVideoV1RoomRecordingWithRawResponse(client, server, auth)
 
     async def delete_room_recording(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Single-track, single-media room recordings
 
@@ -143,7 +144,7 @@ class AsyncVideoV1RoomRecording:
         )
 
     async def fetch_room_recording(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomRecording:
         """Single-track, single-media room recordings
 
@@ -173,7 +174,7 @@ class AsyncVideoV1RoomRecording:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoomRecordingResponse:
         """Single-track, single-media room recordings
 
@@ -231,7 +232,7 @@ class VideoV1RoomRecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -255,7 +256,7 @@ class VideoV1RoomRecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomRecording],
@@ -296,7 +297,7 @@ class VideoV1RoomRecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[RoomRecordingEnumStatusOrStr | None]("Status", status),
@@ -316,7 +317,7 @@ class VideoV1RoomRecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_room_recording(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Single-track, single-media room recordings
 
@@ -330,7 +331,7 @@ class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -340,7 +341,7 @@ class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_room_recording(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomRecording, RawError]:
         """Single-track, single-media room recordings
 
@@ -354,7 +355,7 @@ class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings/{Sid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomRecording],
@@ -373,7 +374,7 @@ class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoomRecordingResponse, RawError]:
         """Single-track, single-media room recordings
 
@@ -395,7 +396,7 @@ class AsyncVideoV1RoomRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Recordings"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Recordings"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[RoomRecordingEnumStatusOrStr | None]("Status", status),

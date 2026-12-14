@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -109,7 +110,7 @@ class AsyncInsightsV1Annotation:
         self._with_raw_response = AsyncInsightsV1AnnotationWithRawResponse(client, server, auth)
 
     async def fetch_annotation(
-        self, call_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, call_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV1CallAnnotation:
         """Get the Annotation for a specific Call.
 
@@ -136,7 +137,7 @@ class AsyncInsightsV1Annotation:
         call_score: int | None = None,
         comment: str | None = None,
         incident: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV1CallAnnotation:
         """Update an Annotation for a specific Call.
 
@@ -200,7 +201,7 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Annotation"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Annotation"),
             path_params=[param[str]("CallSid", call_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1CallAnnotation],
@@ -248,7 +249,7 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Annotation"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Annotation"),
             path_params=[param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -269,7 +270,7 @@ class InsightsV1AnnotationWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_annotation(
-        self, call_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, call_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1CallAnnotation, RawError]:
         """Get the Annotation for a specific Call.
 
@@ -282,7 +283,7 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Annotation"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Annotation"),
             path_params=[param[str]("CallSid", call_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1CallAnnotation],
@@ -301,7 +302,7 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
         call_score: int | None = None,
         comment: str | None = None,
         incident: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV1CallAnnotation, RawError]:
         """Update an Annotation for a specific Call.
 
@@ -330,7 +331,7 @@ class AsyncInsightsV1AnnotationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Annotation"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Annotation"),
             path_params=[param[str]("CallSid", call_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

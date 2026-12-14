@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,9 +20,9 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.recording_enum_status1 import RecordingEnumStatus1OrStr
+from ..models.enums.recording_enum_status_twilio_video import RecordingEnumStatusTwilioVideoOrStr
 from ..models.enums.recording_enum_type import RecordingEnumTypeOrStr
-from ..models.list_recording_response1 import ListRecordingResponse1
+from ..models.list_recording_response_twilio_video import ListRecordingResponseTwilioVideo
 from ..models.video_v1_recording import VideoV1Recording
 from ..server.server import Server
 
@@ -63,7 +64,7 @@ class VideoV1RecordingApi:
     def list_recording2(
         self,
         *,
-        status: RecordingEnumStatus1OrStr | None = None,
+        status: RecordingEnumStatusTwilioVideoOrStr | None = None,
         source_sid: str | None = None,
         grouping_sid: list[str] | None = None,
         date_created_after: RFC3339DateTime | None = None,
@@ -73,7 +74,7 @@ class VideoV1RecordingApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListRecordingResponse1:
+    ) -> ListRecordingResponseTwilioVideo:
         """List of all Track recordings.
 
         Args:
@@ -123,7 +124,7 @@ class AsyncVideoV1RecordingApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncVideoV1RecordingApiWithRawResponse(client, server, auth)
 
-    async def delete_recording2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_recording2(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a Recording resource identified by a Recording SID.
 
         Args:
@@ -139,7 +140,7 @@ class AsyncVideoV1RecordingApi:
         return unwrap(await self._with_raw_response.delete_recording2(sid, request_options=request_options))
 
     async def fetch_recording2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1Recording:
         """Returns a single Recording resource identified by a Recording SID.
 
@@ -158,7 +159,7 @@ class AsyncVideoV1RecordingApi:
     async def list_recording2(
         self,
         *,
-        status: RecordingEnumStatus1OrStr | None = None,
+        status: RecordingEnumStatusTwilioVideoOrStr | None = None,
         source_sid: str | None = None,
         grouping_sid: list[str] | None = None,
         date_created_after: RFC3339DateTime | None = None,
@@ -167,8 +168,8 @@ class AsyncVideoV1RecordingApi:
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListRecordingResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListRecordingResponseTwilioVideo:
         """List of all Track recordings.
 
         Args:
@@ -229,7 +230,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Recordings/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -252,7 +253,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Recordings/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Recording],
@@ -263,7 +264,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
     def list_recording2(
         self,
         *,
-        status: RecordingEnumStatus1OrStr | None = None,
+        status: RecordingEnumStatusTwilioVideoOrStr | None = None,
         source_sid: str | None = None,
         grouping_sid: list[str] | None = None,
         date_created_after: RFC3339DateTime | None = None,
@@ -273,7 +274,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListRecordingResponse1, RawError]:
+    ) -> ApiResult[ListRecordingResponseTwilioVideo, RawError]:
         """List of all Track recordings.
 
         Args:
@@ -298,9 +299,9 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Recordings"),
+            url_template=self._server.default_twilio_video("/v1/Recordings"),
             query_params=[
-                param[RecordingEnumStatus1OrStr | None]("Status", status),
+                param[RecordingEnumStatusTwilioVideoOrStr | None]("Status", status),
                 param[str | None]("SourceSid", source_sid),
                 param[list[str] | None]("GroupingSid", grouping_sid),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
@@ -311,7 +312,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListRecordingResponse1],
+            decoder=json_decoder[ListRecordingResponseTwilioVideo],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -319,7 +320,7 @@ class VideoV1RecordingApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_recording2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a Recording resource identified by a Recording SID.
 
@@ -332,7 +333,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Recordings/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -342,7 +343,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_recording2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1Recording, RawError]:
         """Returns a single Recording resource identified by a Recording SID.
 
@@ -355,7 +356,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Recordings/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Recordings/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1Recording],
@@ -366,7 +367,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
     async def list_recording2(
         self,
         *,
-        status: RecordingEnumStatus1OrStr | None = None,
+        status: RecordingEnumStatusTwilioVideoOrStr | None = None,
         source_sid: str | None = None,
         grouping_sid: list[str] | None = None,
         date_created_after: RFC3339DateTime | None = None,
@@ -375,8 +376,8 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListRecordingResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListRecordingResponseTwilioVideo, RawError]:
         """List of all Track recordings.
 
         Args:
@@ -401,9 +402,9 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Recordings"),
+            url_template=self._server.default_twilio_video("/v1/Recordings"),
             query_params=[
-                param[RecordingEnumStatus1OrStr | None]("Status", status),
+                param[RecordingEnumStatusTwilioVideoOrStr | None]("Status", status),
                 param[str | None]("SourceSid", source_sid),
                 param[list[str] | None]("GroupingSid", grouping_sid),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
@@ -414,7 +415,7 @@ class AsyncVideoV1RecordingApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListRecordingResponse1],
+            decoder=async_json_decoder[ListRecordingResponseTwilioVideo],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

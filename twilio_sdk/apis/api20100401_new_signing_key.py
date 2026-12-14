@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -59,7 +60,11 @@ class AsyncApi20100401NewSigningKey:
         self._with_raw_response = AsyncApi20100401NewSigningKeyWithRawResponse(client, server, auth)
 
     async def create_new_signing_key(
-        self, account_sid: str, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        *,
+        friendly_name: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountNewSigningKey:
         """Create a new Signing Key for the account making the request.
 
@@ -118,7 +123,11 @@ class Api20100401NewSigningKeyWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncApi20100401NewSigningKeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_new_signing_key(
-        self, account_sid: str, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        *,
+        friendly_name: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountNewSigningKey, RawError]:
         """Create a new Signing Key for the account making the request.
 

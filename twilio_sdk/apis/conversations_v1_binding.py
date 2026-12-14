@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -127,7 +128,7 @@ class AsyncConversationsV1Binding:
         self._with_raw_response = AsyncConversationsV1BindingWithRawResponse(client, server, auth)
 
     async def delete_service_binding(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove a push notification binding from the conversation service
 
@@ -148,7 +149,7 @@ class AsyncConversationsV1Binding:
         )
 
     async def fetch_service_binding(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ServiceServiceBinding:
         """Fetch a push notification binding from the conversation service
 
@@ -178,7 +179,7 @@ class AsyncConversationsV1Binding:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceBindingResponse:
         """Retrieve a list of all push notification bindings in the conversation service
 
@@ -237,7 +238,7 @@ class ConversationsV1BindingWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -263,7 +264,7 @@ class ConversationsV1BindingWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceBinding],
@@ -304,7 +305,7 @@ class ConversationsV1BindingWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[list[ServiceBindingEnumBindingTypeOrStr] | None]("BindingType", binding_type),
@@ -322,7 +323,7 @@ class ConversationsV1BindingWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_service_binding(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a push notification binding from the conversation service
 
@@ -337,7 +338,7 @@ class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -347,7 +348,7 @@ class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_service_binding(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ServiceServiceBinding, RawError]:
         """Fetch a push notification binding from the conversation service
 
@@ -363,7 +364,7 @@ class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ServiceServiceBinding],
@@ -380,7 +381,7 @@ class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceBindingResponse, RawError]:
         """Retrieve a list of all push notification bindings in the conversation service
 
@@ -404,7 +405,7 @@ class AsyncConversationsV1BindingWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Bindings"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Bindings"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[list[ServiceBindingEnumBindingTypeOrStr] | None]("BindingType", binding_type),

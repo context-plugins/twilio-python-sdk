@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.channel4 import Channel4OrStr
+from .enums.channel_conversations_v2_communication_endpoint import ChannelConversationsV2CommunicationEndpointOrStr
 
 
 class ConversationsV2CommunicationEndpoint(SdkBaseModel):
@@ -25,11 +25,11 @@ class ConversationsV2CommunicationEndpoint(SdkBaseModel):
     - RCS: Sender ID or phone number with rcs prefix (such as "rcs:brand_acme_agent" or "rcs:+18005550100")
     - CHAT: Customer-defined string identifier"""
 
-    channel: Optional[Channel4OrStr] = UNSET
+    channel: Optional[ChannelConversationsV2CommunicationEndpointOrStr] = UNSET
     """Channel type. Required when participantId has multiple addresses or when using explicit address."""
 
 
 class ConversationsV2CommunicationEndpointDict(TypedDict):
     participant_id: NotRequired[str]
     address: NotRequired[str]
-    channel: NotRequired[Channel4OrStr]
+    channel: NotRequired[ChannelConversationsV2CommunicationEndpointOrStr]

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,8 +20,10 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from ..models.enums.dependent_order_enum_status import DependentOrderEnumStatusOrStr
+from ..models.enums.hosted_number_order_enum_status_twilio_numbers import HostedNumberOrderEnumStatusTwilioNumbersOrStr
+from ..models.enums.sms_fallback_method_twilio_numbers import SmsFallbackMethodTwilioNumbersOrStr
+from ..models.enums.sms_method_twilio_numbers import SmsMethodTwilioNumbersOrStr
+from ..models.enums.status_callback_method_twilio_numbers import StatusCallbackMethodTwilioNumbersOrStr
 from ..models.list_hosted_number_order_response import ListHostedNumberOrderResponse
 from ..models.numbers_v2_hosted_number_order import NumbersV2HostedNumberOrder
 from ..server.server import Server
@@ -41,12 +44,12 @@ class NumbersV2HostedNumberOrderApi:
         friendly_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
         sms_capability: bool | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         contact_title: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -144,7 +147,7 @@ class NumbersV2HostedNumberOrderApi:
     def list_hosted_number_order(
         self,
         *,
-        status: DependentOrderEnumStatusOrStr | None = None,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr | None = None,
         sms_capability: bool | None = None,
         phone_number: str | None = None,
         incoming_phone_number_sid: str | None = None,
@@ -192,7 +195,7 @@ class NumbersV2HostedNumberOrderApi:
     def update_hosted_number_order(
         self,
         sid: str,
-        status: DependentOrderEnumStatusOrStr,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr,
         *,
         verification_call_delay: int | None = None,
         verification_call_extension: str | None = None,
@@ -248,15 +251,15 @@ class AsyncNumbersV2HostedNumberOrderApi:
         friendly_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
         sms_capability: bool | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         contact_title: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2HostedNumberOrder:
         """Host a phone number's capability on Twilio's platform.
 
@@ -317,7 +320,7 @@ class AsyncNumbersV2HostedNumberOrderApi:
         )
 
     async def delete_hosted_number_order(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Cancel the HostedNumberOrder (only available when the status is in ``received``).
 
@@ -334,7 +337,7 @@ class AsyncNumbersV2HostedNumberOrderApi:
         return unwrap(await self._with_raw_response.delete_hosted_number_order(sid, request_options=request_options))
 
     async def fetch_hosted_number_order(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2HostedNumberOrder:
         """Fetch a specific HostedNumberOrder.
 
@@ -353,7 +356,7 @@ class AsyncNumbersV2HostedNumberOrderApi:
     async def list_hosted_number_order(
         self,
         *,
-        status: DependentOrderEnumStatusOrStr | None = None,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr | None = None,
         sms_capability: bool | None = None,
         phone_number: str | None = None,
         incoming_phone_number_sid: str | None = None,
@@ -361,7 +364,7 @@ class AsyncNumbersV2HostedNumberOrderApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListHostedNumberOrderResponse:
         """Retrieve a list of HostedNumberOrders belonging to the account initiating the request.
 
@@ -401,11 +404,11 @@ class AsyncNumbersV2HostedNumberOrderApi:
     async def update_hosted_number_order(
         self,
         sid: str,
-        status: DependentOrderEnumStatusOrStr,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr,
         *,
         verification_call_delay: int | None = None,
         verification_call_extension: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2HostedNumberOrder:
         """Updates a specific HostedNumberOrder.
 
@@ -454,12 +457,12 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
         friendly_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
         sms_capability: bool | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         contact_title: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -499,7 +502,7 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("PhoneNumber", phone_number),
@@ -510,12 +513,12 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
                 param[str | None]("FriendlyName", friendly_name),
                 param[list[str] | None]("CcEmails", cc_emails),
                 param[str | None]("SmsUrl", sms_url),
-                param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodTwilioNumbersOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
                 param[bool | None]("SmsCapability", sms_capability),
-                param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodTwilioNumbersOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("StatusCallbackUrl", status_callback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodTwilioNumbersOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
                 param[str | None]("ContactTitle", contact_title),
             ),
@@ -539,7 +542,7 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -562,7 +565,7 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2HostedNumberOrder],
@@ -573,7 +576,7 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
     def list_hosted_number_order(
         self,
         *,
-        status: DependentOrderEnumStatusOrStr | None = None,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr | None = None,
         sms_capability: bool | None = None,
         phone_number: str | None = None,
         incoming_phone_number_sid: str | None = None,
@@ -603,9 +606,9 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders"),
             query_params=[
-                param[DependentOrderEnumStatusOrStr | None]("Status", status),
+                param[HostedNumberOrderEnumStatusTwilioNumbersOrStr | None]("Status", status),
                 param[bool | None]("SmsCapability", sms_capability),
                 param[str | None]("PhoneNumber", phone_number),
                 param[str | None]("IncomingPhoneNumberSid", incoming_phone_number_sid),
@@ -623,7 +626,7 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
     def update_hosted_number_order(
         self,
         sid: str,
-        status: DependentOrderEnumStatusOrStr,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr,
         *,
         verification_call_delay: int | None = None,
         verification_call_extension: str | None = None,
@@ -648,11 +651,11 @@ class NumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[DependentOrderEnumStatusOrStr]("Status", status),
+                param[HostedNumberOrderEnumStatusTwilioNumbersOrStr]("Status", status),
                 param[int | None]("VerificationCallDelay", verification_call_delay),
                 param[str | None]("VerificationCallExtension", verification_call_extension),
             ),
@@ -675,15 +678,15 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
         friendly_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
         sms_capability: bool | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         contact_title: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2HostedNumberOrder, RawError]:
         """Host a phone number's capability on Twilio's platform.
 
@@ -720,7 +723,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("PhoneNumber", phone_number),
@@ -731,12 +734,12 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
                 param[str | None]("FriendlyName", friendly_name),
                 param[list[str] | None]("CcEmails", cc_emails),
                 param[str | None]("SmsUrl", sms_url),
-                param[AmdStatusCallbackMethodOrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodTwilioNumbersOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
                 param[bool | None]("SmsCapability", sms_capability),
-                param[AmdStatusCallbackMethodOrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodTwilioNumbersOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("StatusCallbackUrl", status_callback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodTwilioNumbersOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
                 param[str | None]("ContactTitle", contact_title),
             ),
@@ -747,7 +750,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
         )
 
     async def delete_hosted_number_order(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Cancel the HostedNumberOrder (only available when the status is in ``received``).
 
@@ -760,7 +763,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -770,7 +773,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
         )
 
     async def fetch_hosted_number_order(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2HostedNumberOrder, RawError]:
         """Fetch a specific HostedNumberOrder.
 
@@ -783,7 +786,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2HostedNumberOrder],
@@ -794,7 +797,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
     async def list_hosted_number_order(
         self,
         *,
-        status: DependentOrderEnumStatusOrStr | None = None,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr | None = None,
         sms_capability: bool | None = None,
         phone_number: str | None = None,
         incoming_phone_number_sid: str | None = None,
@@ -802,7 +805,7 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListHostedNumberOrderResponse, RawError]:
         """Retrieve a list of HostedNumberOrders belonging to the account initiating the request.
 
@@ -824,9 +827,9 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders"),
             query_params=[
-                param[DependentOrderEnumStatusOrStr | None]("Status", status),
+                param[HostedNumberOrderEnumStatusTwilioNumbersOrStr | None]("Status", status),
                 param[bool | None]("SmsCapability", sms_capability),
                 param[str | None]("PhoneNumber", phone_number),
                 param[str | None]("IncomingPhoneNumberSid", incoming_phone_number_sid),
@@ -844,11 +847,11 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
     async def update_hosted_number_order(
         self,
         sid: str,
-        status: DependentOrderEnumStatusOrStr,
+        status: HostedNumberOrderEnumStatusTwilioNumbersOrStr,
         *,
         verification_call_delay: int | None = None,
         verification_call_extension: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2HostedNumberOrder, RawError]:
         """Updates a specific HostedNumberOrder.
 
@@ -869,11 +872,11 @@ class AsyncNumbersV2HostedNumberOrderApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[DependentOrderEnumStatusOrStr]("Status", status),
+                param[HostedNumberOrderEnumStatusTwilioNumbersOrStr]("Status", status),
                 param[int | None]("VerificationCallDelay", verification_call_delay),
                 param[str | None]("VerificationCallExtension", verification_call_extension),
             ),

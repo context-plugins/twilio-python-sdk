@@ -4,8 +4,12 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from .enums.dependent_order_enum_verification_type import DependentOrderEnumVerificationTypeOrStr
+from .enums.hosted_number_order_enum_verification_type_twilio_numbers_phonebill import (
+    HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr,
+)
+from .enums.sms_fallback_method_twilio_numbers import SmsFallbackMethodTwilioNumbersOrStr
+from .enums.sms_method_twilio_numbers import SmsMethodTwilioNumbersOrStr
+from .enums.status_callback_method_twilio_numbers import StatusCallbackMethodTwilioNumbersOrStr
 
 
 class CreateHostedNumbersHostedNumberOrderRequest(SdkBaseModel):
@@ -33,7 +37,7 @@ class CreateHostedNumbersHostedNumberOrderRequest(SdkBaseModel):
     """The URL that Twilio should request when somebody sends an SMS to the phone number. This will be copied onto the
     IncomingPhoneNumber resource."""
 
-    sms_method: Optional[AmdStatusCallbackMethodOrStr] = Field(default=UNSET, alias="smsMethod")
+    sms_method: Optional[SmsMethodTwilioNumbersOrStr] = Field(default=UNSET, alias="smsMethod")
     """The HTTP method that should be used to request the SmsUrl. Must be either ``GET`` or ``POST``. This will be
     copied onto the IncomingPhoneNumber resource."""
 
@@ -41,14 +45,16 @@ class CreateHostedNumbersHostedNumberOrderRequest(SdkBaseModel):
     """A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by SmsUrl. This will
     be copied onto the IncomingPhoneNumber resource."""
 
-    sms_fallback_method: Optional[AmdStatusCallbackMethodOrStr] = Field(default=UNSET, alias="smsFallbackMethod")
+    sms_fallback_method: Optional[SmsFallbackMethodTwilioNumbersOrStr] = Field(default=UNSET, alias="smsFallbackMethod")
     """The HTTP method that should be used to request the SmsFallbackUrl. Must be either ``GET`` or ``POST``. This will
     be copied onto the IncomingPhoneNumber resource."""
 
     status_callback_url: Optional[str] = Field(default=UNSET, alias="statusCallbackUrl")
     """Optional. The Status Callback URL attached to the IncomingPhoneNumber resource."""
 
-    status_callback_method: Optional[AmdStatusCallbackMethodOrStr] = Field(default=UNSET, alias="statusCallbackMethod")
+    status_callback_method: Optional[StatusCallbackMethodTwilioNumbersOrStr] = Field(
+        default=UNSET, alias="statusCallbackMethod"
+    )
     """Optional. The Status Callback Method attached to the IncomingPhoneNumber resource."""
 
     sms_application_sid: Optional[str] = Field(default=UNSET, alias="smsApplicationSid")
@@ -63,7 +69,7 @@ class CreateHostedNumbersHostedNumberOrderRequest(SdkBaseModel):
     email: Optional[str] = UNSET
     """Optional. Email of the owner of this phone number that is being hosted."""
 
-    verification_type: Optional[DependentOrderEnumVerificationTypeOrStr] = Field(
+    verification_type: Optional[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr] = Field(
         default=UNSET, alias="verificationType"
     )
     verification_document_sid: Optional[str] = Field(default=UNSET, alias="verificationDocumentSid")
@@ -79,13 +85,13 @@ class CreateHostedNumbersHostedNumberOrderRequestDict(TypedDict):
     unique_name: NotRequired[str]
     cc_emails: NotRequired[list[str]]
     sms_url: NotRequired[str]
-    sms_method: NotRequired[AmdStatusCallbackMethodOrStr]
+    sms_method: NotRequired[SmsMethodTwilioNumbersOrStr]
     sms_fallback_url: NotRequired[str]
-    sms_fallback_method: NotRequired[AmdStatusCallbackMethodOrStr]
+    sms_fallback_method: NotRequired[SmsFallbackMethodTwilioNumbersOrStr]
     status_callback_url: NotRequired[str]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr]
+    status_callback_method: NotRequired[StatusCallbackMethodTwilioNumbersOrStr]
     sms_application_sid: NotRequired[str]
     address_sid: NotRequired[str]
     email: NotRequired[str]
-    verification_type: NotRequired[DependentOrderEnumVerificationTypeOrStr]
+    verification_type: NotRequired[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr]
     verification_document_sid: NotRequired[str]

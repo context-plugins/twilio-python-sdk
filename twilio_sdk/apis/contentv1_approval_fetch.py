@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -50,7 +51,7 @@ class AsyncContentv1ApprovalFetch:
         self._with_raw_response = AsyncContentv1ApprovalFetchWithRawResponse(client, server, auth)
 
     async def fetch_approval_fetch(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ContentV1ContentApprovalFetch:
         """Fetch a Content resource's approval status by its unique Content Sid
 
@@ -88,7 +89,7 @@ class Contentv1ApprovalFetchWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content/{Sid}/ApprovalRequests"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}/ApprovalRequests"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ContentV1ContentApprovalFetch],
@@ -99,7 +100,7 @@ class Contentv1ApprovalFetchWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncContentv1ApprovalFetchWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_approval_fetch(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ContentV1ContentApprovalFetch, RawError]:
         """Fetch a Content resource's approval status by its unique Content Sid
 
@@ -113,7 +114,7 @@ class AsyncContentv1ApprovalFetchWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content/{Sid}/ApprovalRequests"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}/ApprovalRequests"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ContentV1ContentApprovalFetch],

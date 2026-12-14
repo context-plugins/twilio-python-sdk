@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -91,7 +92,7 @@ class AsyncStudioV1ExecutionStep:
         self._with_raw_response = AsyncStudioV1ExecutionStepWithRawResponse(client, server, auth)
 
     async def fetch_execution_step(
-        self, flow_sid: str, execution_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, execution_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV1FlowExecutionExecutionStep:
         """Retrieve a Step.
 
@@ -121,7 +122,7 @@ class AsyncStudioV1ExecutionStep:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListExecutionStepResponse:
         """Retrieve a list of all Steps for an Execution.
 
@@ -172,9 +173,13 @@ class StudioV1ExecutionStepWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}"),
+            url_template=self._server.default_twilio_studio(
+                "/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}"
+            ),
             path_params=[
-                param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid), param[str]("Sid", sid)
+                param[str]("FlowSid", flow_sid),
+                param[str]("ExecutionSid", execution_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowExecutionExecutionStep],
@@ -207,7 +212,7 @@ class StudioV1ExecutionStepWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -223,7 +228,7 @@ class StudioV1ExecutionStepWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncStudioV1ExecutionStepWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_execution_step(
-        self, flow_sid: str, execution_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, execution_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1FlowExecutionExecutionStep, RawError]:
         """Retrieve a Step.
 
@@ -238,9 +243,13 @@ class AsyncStudioV1ExecutionStepWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}"),
+            url_template=self._server.default_twilio_studio(
+                "/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{Sid}"
+            ),
             path_params=[
-                param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid), param[str]("Sid", sid)
+                param[str]("FlowSid", flow_sid),
+                param[str]("ExecutionSid", execution_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1FlowExecutionExecutionStep],
@@ -256,7 +265,7 @@ class AsyncStudioV1ExecutionStepWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListExecutionStepResponse, RawError]:
         """Retrieve a list of all Steps for an Execution.
 
@@ -273,7 +282,7 @@ class AsyncStudioV1ExecutionStepWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

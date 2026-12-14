@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -183,7 +184,7 @@ class AsyncStudioV1Execution:
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV1FlowExecution:
         """Triggers a new Execution for the Flow
 
@@ -213,7 +214,7 @@ class AsyncStudioV1Execution:
         )
 
     async def delete_execution(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete the Execution and all Steps relating to it.
 
@@ -231,7 +232,7 @@ class AsyncStudioV1Execution:
         return unwrap(await self._with_raw_response.delete_execution(flow_sid, sid, request_options=request_options))
 
     async def fetch_execution(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV1FlowExecution:
         """Retrieve an Execution
 
@@ -257,7 +258,7 @@ class AsyncStudioV1Execution:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListExecutionResponse:
         """Retrieve a list of all Executions for the Flow.
 
@@ -296,7 +297,7 @@ class AsyncStudioV1Execution:
         sid: str,
         status: ExecutionEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV1FlowExecution:
         """Update the status of an Execution to ``ended``.
 
@@ -351,7 +352,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -378,7 +379,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -402,7 +403,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowExecution],
@@ -439,7 +440,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("DateCreatedFrom", date_created_from),
@@ -475,7 +476,7 @@ class StudioV1ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),
@@ -494,7 +495,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV1FlowExecution, RawError]:
         """Triggers a new Execution for the Flow
 
@@ -516,7 +517,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -529,7 +530,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_execution(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete the Execution and all Steps relating to it.
 
@@ -543,7 +544,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -553,7 +554,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_execution(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1FlowExecution, RawError]:
         """Retrieve an Execution
 
@@ -567,7 +568,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1FlowExecution],
@@ -584,7 +585,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListExecutionResponse, RawError]:
         """Retrieve a list of all Executions for the Flow.
 
@@ -604,7 +605,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("DateCreatedFrom", date_created_from),
@@ -625,7 +626,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         sid: str,
         status: ExecutionEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV1FlowExecution, RawError]:
         """Update the status of an Execution to ``ended``.
 
@@ -640,7 +641,7 @@ class AsyncStudioV1ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),

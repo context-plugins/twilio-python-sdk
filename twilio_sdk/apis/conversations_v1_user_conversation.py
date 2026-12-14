@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -332,7 +333,7 @@ class AsyncConversationsV1UserConversation:
         user_sid: str,
         conversation_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a specific User Conversation.
 
@@ -361,7 +362,7 @@ class AsyncConversationsV1UserConversation:
         )
 
     async def delete_user_conversation(
-        self, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, user_sid: str, conversation_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific User Conversation.
 
@@ -392,7 +393,7 @@ class AsyncConversationsV1UserConversation:
         user_sid: str,
         conversation_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceUserServiceUserConversation:
         """Fetch a specific User Conversation.
 
@@ -421,7 +422,7 @@ class AsyncConversationsV1UserConversation:
         )
 
     async def fetch_user_conversation(
-        self, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, user_sid: str, conversation_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1UserUserConversation:
         """Fetch a specific User Conversation.
 
@@ -454,7 +455,7 @@ class AsyncConversationsV1UserConversation:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceUserConversationResponse:
         """Retrieve a list of all User Conversations for the User.
 
@@ -494,7 +495,7 @@ class AsyncConversationsV1UserConversation:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListUserConversationResponse:
         """Retrieve a list of all User Conversations for the User.
 
@@ -528,7 +529,7 @@ class AsyncConversationsV1UserConversation:
         notification_level: ServiceUserConversationEnumNotificationLevelOrStr | None = None,
         last_read_timestamp: RFC3339DateTime | None = None,
         last_read_message_index: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceUserServiceUserConversation:
         """Update a specific User Conversation.
 
@@ -574,7 +575,7 @@ class AsyncConversationsV1UserConversation:
         notification_level: UserConversationEnumNotificationLevelOrStr | None = None,
         last_read_timestamp: RFC3339DateTime | None = None,
         last_read_message_index: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1UserUserConversation:
         """Update a specific User Conversation.
 
@@ -641,7 +642,7 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -675,7 +676,9 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -711,7 +714,7 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -744,7 +747,9 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1UserUserConversation],
@@ -781,7 +786,9 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("UserSid", user_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -819,7 +826,7 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Users/{UserSid}/Conversations"),
             path_params=[param[str]("UserSid", user_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -866,7 +873,7 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -918,7 +925,9 @@ class ConversationsV1UserConversationWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -940,7 +949,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         user_sid: str,
         conversation_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a specific User Conversation.
 
@@ -961,7 +970,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -977,7 +986,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def delete_user_conversation(
-        self, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, user_sid: str, conversation_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific User Conversation.
 
@@ -995,7 +1004,9 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1010,7 +1021,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         user_sid: str,
         conversation_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceUserServiceUserConversation, RawError]:
         """Fetch a specific User Conversation.
 
@@ -1031,7 +1042,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -1046,7 +1057,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def fetch_user_conversation(
-        self, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, user_sid: str, conversation_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1UserUserConversation, RawError]:
         """Fetch a specific User Conversation.
 
@@ -1064,7 +1075,9 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1UserUserConversation],
@@ -1080,7 +1093,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceUserConversationResponse, RawError]:
         """Retrieve a list of all User Conversations for the User.
 
@@ -1101,7 +1114,9 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("UserSid", user_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -1121,7 +1136,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListUserConversationResponse, RawError]:
         """Retrieve a list of all User Conversations for the User.
 
@@ -1139,7 +1154,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Users/{UserSid}/Conversations"),
             path_params=[param[str]("UserSid", user_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -1161,7 +1176,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         notification_level: ServiceUserConversationEnumNotificationLevelOrStr | None = None,
         last_read_timestamp: RFC3339DateTime | None = None,
         last_read_message_index: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceUserServiceUserConversation, RawError]:
         """Update a specific User Conversation.
 
@@ -1186,7 +1201,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}"
             ),
             path_params=[
@@ -1216,7 +1231,7 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
         notification_level: UserConversationEnumNotificationLevelOrStr | None = None,
         last_read_timestamp: RFC3339DateTime | None = None,
         last_read_message_index: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1UserUserConversation, RawError]:
         """Update a specific User Conversation.
 
@@ -1238,7 +1253,9 @@ class AsyncConversationsV1UserConversationWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Users/{UserSid}/Conversations/{ConversationSid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Users/{UserSid}/Conversations/{ConversationSid}"
+            ),
             path_params=[param[str]("UserSid", user_sid), param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

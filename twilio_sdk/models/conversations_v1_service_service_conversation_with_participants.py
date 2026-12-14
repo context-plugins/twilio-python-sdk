@@ -48,7 +48,7 @@ class ConversationsV1ServiceServiceConversationWithParticipants(SdkBaseModel):
     timers: OptionalNullable[Any] = UNSET
     """Timer date values representing state update for this conversation."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains absolute URLs to access the `participants
     <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__, `messages
     <https://www.twilio.com/docs/conversations/api/conversation-message-resource>`__ and `webhooks
@@ -71,6 +71,6 @@ class ConversationsV1ServiceServiceConversationWithParticipantsDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     timers: NotRequired[Any | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     bindings: NotRequired[Any | None]
     url: NotRequired[str | None]

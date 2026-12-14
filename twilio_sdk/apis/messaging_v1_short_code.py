@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_short_code_response1 import ListShortCodeResponse1
+from ..models.list_short_code_response_twilio_messaging import ListShortCodeResponseTwilioMessaging
 from ..models.messaging_v1_service_short_code import MessagingV1ServiceShortCode
 from ..server.server import Server
 
@@ -95,7 +96,7 @@ class MessagingV1ShortCode:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListShortCodeResponse1:
+    ) -> ListShortCodeResponseTwilioMessaging:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
         Args:
@@ -128,7 +129,7 @@ class AsyncMessagingV1ShortCode:
         self._with_raw_response = AsyncMessagingV1ShortCodeWithRawResponse(client, server, auth)
 
     async def create_short_code(
-        self, service_sid: str, short_code_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, short_code_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceShortCode:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -151,7 +152,7 @@ class AsyncMessagingV1ShortCode:
         )
 
     async def delete_short_code(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -172,7 +173,7 @@ class AsyncMessagingV1ShortCode:
         )
 
     async def fetch_short_code2(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceShortCode:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -199,8 +200,8 @@ class AsyncMessagingV1ShortCode:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListShortCodeResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListShortCodeResponseTwilioMessaging:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
         Args:
@@ -245,7 +246,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ShortCodeSid", short_code_sid)),
@@ -271,7 +272,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -296,7 +297,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceShortCode],
@@ -312,7 +313,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListShortCodeResponse1, RawError]:
+    ) -> ApiResult[ListShortCodeResponseTwilioMessaging, RawError]:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
         Args:
@@ -328,7 +329,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -336,7 +337,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListShortCodeResponse1],
+            decoder=json_decoder[ListShortCodeResponseTwilioMessaging],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -344,7 +345,7 @@ class MessagingV1ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_short_code(
-        self, service_sid: str, short_code_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, short_code_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceShortCode, RawError]:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -359,7 +360,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ShortCodeSid", short_code_sid)),
@@ -370,7 +371,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def delete_short_code(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -385,7 +386,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -395,7 +396,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_short_code2(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceShortCode, RawError]:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
@@ -410,7 +411,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1ServiceShortCode],
@@ -425,8 +426,8 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListShortCodeResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListShortCodeResponseTwilioMessaging, RawError]:
         """A Messaging Service resource to add, fetch or remove short code numbers from a Messaging Service.
 
         Args:
@@ -442,7 +443,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/ShortCodes"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/ShortCodes"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -450,7 +451,7 @@ class AsyncMessagingV1ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListShortCodeResponse1],
+            decoder=async_json_decoder[ListShortCodeResponseTwilioMessaging],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

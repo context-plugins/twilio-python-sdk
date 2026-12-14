@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from .enums.status_callback_method_twilio_insights import StatusCallbackMethodTwilioInsightsOrStr
 from .enums.video_room_summary_enum_codec import VideoRoomSummaryEnumCodecOrStr
 from .enums.video_room_summary_enum_created_method import VideoRoomSummaryEnumCreatedMethodOrStr
 from .enums.video_room_summary_enum_edge_location import VideoRoomSummaryEnumEdgeLocationOrStr
@@ -37,7 +37,7 @@ class InsightsV1VideoRoomSummary(SdkBaseModel):
     status_callback: OptionalNullable[str] = UNSET
     """Webhook provided for status callbacks."""
 
-    status_callback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    status_callback_method: OptionalNullable[StatusCallbackMethodTwilioInsightsOrStr] = UNSET
     """HTTP method provided for status callback URL."""
 
     created_method: Optional[VideoRoomSummaryEnumCreatedMethodOrStr] = UNSET
@@ -78,7 +78,7 @@ class InsightsV1VideoRoomSummary(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """URL for the room resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Room subresources."""
 
 
@@ -91,7 +91,7 @@ class InsightsV1VideoRoomSummaryDict(TypedDict):
     room_type: NotRequired[VideoRoomSummaryEnumRoomTypeOrStr]
     room_status: NotRequired[VideoRoomSummaryEnumRoomStatusOrStr]
     status_callback: NotRequired[str | None]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    status_callback_method: NotRequired[StatusCallbackMethodTwilioInsightsOrStr | None]
     created_method: NotRequired[VideoRoomSummaryEnumCreatedMethodOrStr]
     end_reason: NotRequired[VideoRoomSummaryEnumEndReasonOrStr]
     max_participants: NotRequired[int | None]
@@ -108,4 +108,4 @@ class InsightsV1VideoRoomSummaryDict(TypedDict):
     recording_enabled: NotRequired[bool | None]
     edge_location: NotRequired[VideoRoomSummaryEnumEdgeLocationOrStr]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

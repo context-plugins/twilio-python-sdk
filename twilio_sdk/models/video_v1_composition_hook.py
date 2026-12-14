@@ -5,8 +5,8 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from .enums.composition_hook_enum_format import CompositionHookEnumFormatOrStr
+from .enums.status_callback_method_video_v1_composition_hook import StatusCallbackMethodVideoV1CompositionHookOrStr
 
 
 class VideoV1CompositionHook(SdkBaseModel):
@@ -73,7 +73,7 @@ class VideoV1CompositionHook(SdkBaseModel):
     status_callback: OptionalNullable[str] = UNSET
     """The URL we call using the ``status_callback_method`` to send status information to your application."""
 
-    status_callback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    status_callback_method: OptionalNullable[StatusCallbackMethodVideoV1CompositionHookOrStr] = UNSET
     """The HTTP method we should use to call ``status_callback``. Can be ``POST`` or ``GET`` and defaults to
     ``POST``."""
 
@@ -95,5 +95,5 @@ class VideoV1CompositionHookDict(TypedDict):
     trim: NotRequired[bool | None]
     format: NotRequired[CompositionHookEnumFormatOrStr]
     status_callback: NotRequired[str | None]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    status_callback_method: NotRequired[StatusCallbackMethodVideoV1CompositionHookOrStr | None]
     url: NotRequired[str | None]

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -57,7 +58,7 @@ class AsyncMessagingV1BrandRegistrationOtp:
         self._with_raw_response = AsyncMessagingV1BrandRegistrationOtpWithRawResponse(client, server, auth)
 
     async def create_brand_registration_otp(
-        self, brand_registration_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, brand_registration_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1BrandRegistrationsBrandRegistrationOtp:
         """A Messaging Service resource to retry OTP verification for Sole Proprietor Brand Registrations.
 
@@ -97,7 +98,9 @@ class MessagingV1BrandRegistrationOtpWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp"
+            ),
             path_params=[param[str]("BrandRegistrationSid", brand_registration_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -109,7 +112,7 @@ class MessagingV1BrandRegistrationOtpWithRawResponse(SecuredRawResponse[RawClien
 
 class AsyncMessagingV1BrandRegistrationOtpWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_brand_registration_otp(
-        self, brand_registration_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, brand_registration_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1BrandRegistrationsBrandRegistrationOtp, RawError]:
         """A Messaging Service resource to retry OTP verification for Sole Proprietor Brand Registrations.
 
@@ -122,7 +125,9 @@ class AsyncMessagingV1BrandRegistrationOtpWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/a2p/BrandRegistrations/{BrandRegistrationSid}/SmsOtp"
+            ),
             path_params=[param[str]("BrandRegistrationSid", brand_registration_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

@@ -3,9 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .capabilities import Capabilities, CapabilitiesDict
-from .enums.dependent_order_enum_status import DependentOrderEnumStatusOrStr
-from .enums.hosted_number_order_enum_verification_type1 import HostedNumberOrderEnumVerificationType1OrStr
+from .capabilities_numbers_v2_hosted_number_order import (
+    CapabilitiesNumbersV2HostedNumberOrder,
+    CapabilitiesNumbersV2HostedNumberOrderDict,
+)
+from .enums.hosted_number_order_enum_status_twilio_numbers import HostedNumberOrderEnumStatusTwilioNumbersOrStr
+from .enums.hosted_number_order_enum_verification_type_twilio_numbers import (
+    HostedNumberOrderEnumVerificationTypeTwilioNumbersOrStr,
+)
 
 
 class NumbersV2HostedNumberOrder(SdkBaseModel):
@@ -33,13 +38,13 @@ class NumbersV2HostedNumberOrder(SdkBaseModel):
     """Phone number to be hosted. This must be in `E.164 <https://en.wikipedia.org/wiki/E.164>`__ format, e.g.,
     +16175551212"""
 
-    capabilities: OptionalNullable[Capabilities] = UNSET
+    capabilities: OptionalNullable[CapabilitiesNumbersV2HostedNumberOrder] = UNSET
     """Set of booleans describing the capabilities hosted on Twilio's platform. SMS is currently only supported."""
 
     friendly_name: OptionalNullable[str] = UNSET
     """A 128 character string that is a human-readable text that describes this resource."""
 
-    status: Optional[DependentOrderEnumStatusOrStr] = UNSET
+    status: Optional[HostedNumberOrderEnumStatusTwilioNumbersOrStr] = UNSET
     """Status of this resource. It can hold one of the values: 1. Twilio Processing 2. Received, 3. Pending LOA, 4.
     Carrier Processing, 5. Completed, 6. Action Required, 7. Failed. See the `HostedNumberOrders Status Values
     <https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values>`__
@@ -94,7 +99,7 @@ class NumbersV2HostedNumberOrder(SdkBaseModel):
     verification_code: OptionalNullable[str] = UNSET
     """The digits the user must pass in the ownership verification call."""
 
-    verification_type: Optional[HostedNumberOrderEnumVerificationType1OrStr] = UNSET
+    verification_type: Optional[HostedNumberOrderEnumVerificationTypeTwilioNumbersOrStr] = UNSET
     """The method used to verify ownership of the number to be hosted. Can be: ``phone-call`` or ``phone-bill`` and the
     default is ``phone-call``."""
 
@@ -106,9 +111,9 @@ class NumbersV2HostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesNumbersV2HostedNumberOrderDict | None]
     friendly_name: NotRequired[str | None]
-    status: NotRequired[DependentOrderEnumStatusOrStr]
+    status: NotRequired[HostedNumberOrderEnumStatusTwilioNumbersOrStr]
     failure_reason: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
@@ -124,4 +129,4 @@ class NumbersV2HostedNumberOrderDict(TypedDict):
     verification_call_delay: NotRequired[int]
     verification_call_extension: NotRequired[str | None]
     verification_code: NotRequired[str | None]
-    verification_type: NotRequired[HostedNumberOrderEnumVerificationType1OrStr]
+    verification_type: NotRequired[HostedNumberOrderEnumVerificationTypeTwilioNumbersOrStr]

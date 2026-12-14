@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -111,7 +112,7 @@ class AsyncFlexV1InteractionApi:
         routing: Any | None = None,
         interaction_context_sid: str | None = None,
         webhook_ttid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1Interaction:
         """Create a new Interaction.
 
@@ -139,7 +140,7 @@ class AsyncFlexV1InteractionApi:
         )
 
     async def fetch_interaction2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1Interaction:
         """Send a ``GET`` request.
 
@@ -156,7 +157,7 @@ class AsyncFlexV1InteractionApi:
         return unwrap(await self._with_raw_response.fetch_interaction2(sid, request_options=request_options))
 
     async def update_interaction(
-        self, sid: str, *, webhook_ttid: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, webhook_ttid: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1Interaction:
         """Updates an interaction.
 
@@ -206,7 +207,7 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[Any]("Channel", channel),
@@ -234,7 +235,7 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1Interaction],
@@ -257,7 +258,7 @@ class FlexV1InteractionApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("WebhookTtid", webhook_ttid)),
@@ -276,7 +277,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         routing: Any | None = None,
         interaction_context_sid: str | None = None,
         webhook_ttid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1Interaction, RawError]:
         """Create a new Interaction.
 
@@ -292,7 +293,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[Any]("Channel", channel),
@@ -307,7 +308,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_interaction2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1Interaction, RawError]:
         """Send a ``GET`` request.
 
@@ -320,7 +321,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1Interaction],
@@ -329,7 +330,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def update_interaction(
-        self, sid: str, *, webhook_ttid: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, webhook_ttid: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1Interaction, RawError]:
         """Updates an interaction.
 
@@ -343,7 +344,7 @@ class AsyncFlexV1InteractionApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("WebhookTtid", webhook_ttid)),

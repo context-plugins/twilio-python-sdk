@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -96,7 +97,7 @@ class AsyncVideoV1SubscribedTrack:
         self._with_raw_response = AsyncVideoV1SubscribedTrackWithRawResponse(client, server, auth)
 
     async def fetch_room_participant_subscribed_track(
-        self, room_sid: str, participant_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, participant_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack:
         """Returns a single Track resource represented by ``track_sid``. Note: This is one resource with the Video API
         that requires a SID, be Track Name on the subscriber side is not guaranteed to be unique.
@@ -127,7 +128,7 @@ class AsyncVideoV1SubscribedTrack:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoomParticipantSubscribedTrackResponse:
         """Returns a list of tracks that are subscribed for the participant.
 
@@ -179,11 +180,13 @@ class VideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6(
+            url_template=self._server.default_twilio_video(
                 "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks/{Sid}"
             ),
             path_params=[
-                param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid), param[str]("Sid", sid)
+                param[str]("RoomSid", room_sid),
+                param[str]("ParticipantSid", participant_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack],
@@ -216,7 +219,9 @@ class VideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks"),
+            url_template=self._server.default_twilio_video(
+                "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks"
+            ),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -232,7 +237,7 @@ class VideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncVideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_room_participant_subscribed_track(
-        self, room_sid: str, participant_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, participant_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack, RawError]:
         """Returns a single Track resource represented by ``track_sid``. Note: This is one resource with the Video API
         that requires a SID, be Track Name on the subscriber side is not guaranteed to be unique.
@@ -248,11 +253,13 @@ class AsyncVideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6(
+            url_template=self._server.default_twilio_video(
                 "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks/{Sid}"
             ),
             path_params=[
-                param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid), param[str]("Sid", sid)
+                param[str]("RoomSid", room_sid),
+                param[str]("ParticipantSid", participant_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomParticipantRoomParticipantSubscribedTrack],
@@ -268,7 +275,7 @@ class AsyncVideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoomParticipantSubscribedTrackResponse, RawError]:
         """Returns a list of tracks that are subscribed for the participant.
 
@@ -285,7 +292,9 @@ class AsyncVideoV1SubscribedTrackWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks"),
+            url_template=self._server.default_twilio_video(
+                "/v1/Rooms/{RoomSid}/Participants/{ParticipantSid}/SubscribedTracks"
+            ),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

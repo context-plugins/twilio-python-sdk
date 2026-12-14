@@ -46,7 +46,7 @@ class ApiV2010AccountUsageUsageRecordUsageRecordThisMonth(SdkBaseModel):
     """The first date for which usage is included in this UsageRecord. The date is specified in GMT and formatted as
     ``YYYY-MM-DD``."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their URIs. For more information, see `List Subresources
     <https://www.twilio.com/docs/usage/api/usage-record#list-subresources>`__."""
 
@@ -72,7 +72,7 @@ class ApiV2010AccountUsageUsageRecordUsageRecordThisMonthDict(TypedDict):
     price: NotRequired[float | None]
     price_unit: NotRequired[str | None]
     start_date: NotRequired[Date | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     uri: NotRequired[str | None]
     usage: NotRequired[str | None]
     usage_unit: NotRequired[str | None]

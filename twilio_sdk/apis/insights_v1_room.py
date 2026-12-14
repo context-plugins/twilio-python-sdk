@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -99,7 +100,7 @@ class AsyncInsightsV1Room:
         self._with_raw_response = AsyncInsightsV1RoomWithRawResponse(client, server, auth)
 
     async def fetch_video_room_summary(
-        self, room_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV1VideoRoomSummary:
         """Get Video Log Analyzer data for a Room.
 
@@ -126,7 +127,7 @@ class AsyncInsightsV1Room:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListVideoRoomSummaryResponse:
         """Get a list of Programmable Video Rooms.
 
@@ -181,7 +182,7 @@ class InsightsV1RoomWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms/{RoomSid}"),
             path_params=[param[str]("RoomSid", room_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1VideoRoomSummary],
@@ -220,7 +221,7 @@ class InsightsV1RoomWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms"),
             query_params=[
                 param[list[VideoRoomSummaryEnumRoomTypeOrStr] | None]("RoomType", room_type),
                 param[list[VideoRoomSummaryEnumCodecOrStr] | None]("Codec", codec),
@@ -240,7 +241,7 @@ class InsightsV1RoomWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncInsightsV1RoomWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_video_room_summary(
-        self, room_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1VideoRoomSummary, RawError]:
         """Get Video Log Analyzer data for a Room.
 
@@ -253,7 +254,7 @@ class AsyncInsightsV1RoomWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms/{RoomSid}"),
             path_params=[param[str]("RoomSid", room_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1VideoRoomSummary],
@@ -272,7 +273,7 @@ class AsyncInsightsV1RoomWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListVideoRoomSummaryResponse, RawError]:
         """Get a list of Programmable Video Rooms.
 
@@ -292,7 +293,7 @@ class AsyncInsightsV1RoomWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms"),
             query_params=[
                 param[list[VideoRoomSummaryEnumRoomTypeOrStr] | None]("RoomType", room_type),
                 param[list[VideoRoomSummaryEnumCodecOrStr] | None]("Codec", codec),

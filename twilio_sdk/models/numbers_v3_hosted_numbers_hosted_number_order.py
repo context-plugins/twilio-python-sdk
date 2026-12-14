@@ -4,9 +4,16 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .capabilities2 import Capabilities2, Capabilities2Dict
-from .enums.dependent_order_enum_status import DependentOrderEnumStatusOrStr
-from .enums.dependent_order_enum_verification_type import DependentOrderEnumVerificationTypeOrStr
+from .capabilities_twilio_numbers_without_restricted_voice_without_fax import (
+    CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFax,
+    CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFaxDict,
+)
+from .enums.hosted_number_order_enum_status_twilio_numbers_variant_ymbswd import (
+    HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdOrStr,
+)
+from .enums.hosted_number_order_enum_verification_type_twilio_numbers_phonebill import (
+    HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr,
+)
 
 
 class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
@@ -34,7 +41,7 @@ class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
     """Phone number to be hosted. This must be in `E.164 <https://en.wikipedia.org/wiki/E.164>`__ format, e.g.,
     +16175551212"""
 
-    capabilities: OptionalNullable[Capabilities2] = UNSET
+    capabilities: OptionalNullable[CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFax] = UNSET
     """Set of booleans describing the capabilities hosted on Twilio's platform. SMS is currently only supported."""
 
     friendly_name: OptionalNullable[str] = Field(default=UNSET, alias="friendlyName")
@@ -44,7 +51,7 @@ class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
     """Provides a unique and addressable name to be assigned to this HostedNumberOrder, assigned by the developer, to be
     optionally used in addition to SID."""
 
-    status: Optional[DependentOrderEnumStatusOrStr] = UNSET
+    status: Optional[HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdOrStr] = UNSET
     failure_reason: OptionalNullable[str] = Field(default=UNSET, alias="failureReason")
     """A message that explains why a hosted_number_order went to status "action-required"
     """
@@ -68,7 +75,7 @@ class NumbersV3HostedNumbersHostedNumberOrder(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this HostedNumberOrder."""
 
-    verification_type: Optional[DependentOrderEnumVerificationTypeOrStr] = Field(
+    verification_type: Optional[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr] = Field(
         default=UNSET, alias="verificationType"
     )
     verification_document_sid: OptionalNullable[str] = Field(default=UNSET, alias="verificationDocumentSid")
@@ -96,10 +103,10 @@ class NumbersV3HostedNumbersHostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[Capabilities2Dict | None]
+    capabilities: NotRequired[CapabilitiesTwilioNumbersWithoutRestrictedVoiceWithoutFaxDict | None]
     friendly_name: NotRequired[str | None]
     unique_name: NotRequired[str | None]
-    status: NotRequired[DependentOrderEnumStatusOrStr]
+    status: NotRequired[HostedNumberOrderEnumStatusTwilioNumbersVariantYmbswdOrStr]
     failure_reason: NotRequired[str | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
@@ -107,7 +114,7 @@ class NumbersV3HostedNumbersHostedNumberOrderDict(TypedDict):
     email: NotRequired[str | None]
     cc_emails: NotRequired[list[str] | None]
     url: NotRequired[str | None]
-    verification_type: NotRequired[DependentOrderEnumVerificationTypeOrStr]
+    verification_type: NotRequired[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr]
     verification_document_sid: NotRequired[str | None]
     extension: NotRequired[str | None]
     call_delay: NotRequired[int]

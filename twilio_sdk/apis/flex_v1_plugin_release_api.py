@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -122,7 +123,7 @@ class AsyncFlexV1PluginReleaseApi:
         configuration_id: str,
         *,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1PluginRelease:
         """Send a ``POST`` request.
 
@@ -144,7 +145,7 @@ class AsyncFlexV1PluginReleaseApi:
         )
 
     async def fetch_plugin_release(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1PluginRelease:
         """Send a ``GET`` request.
 
@@ -172,7 +173,7 @@ class AsyncFlexV1PluginReleaseApi:
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPluginReleaseResponse:
         """Send a ``GET`` request.
 
@@ -224,7 +225,7 @@ class FlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Releases"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ConfigurationId", configuration_id)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -248,7 +249,7 @@ class FlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Releases/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -280,7 +281,7 @@ class FlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Releases"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -300,7 +301,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         configuration_id: str,
         *,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1PluginRelease, RawError]:
         """Send a ``POST`` request.
 
@@ -314,7 +315,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Releases"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("ConfigurationId", configuration_id)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -324,7 +325,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_plugin_release(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1PluginRelease, RawError]:
         """Send a ``GET`` request.
 
@@ -338,7 +339,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Releases/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -354,7 +355,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPluginReleaseResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -370,7 +371,7 @@ class AsyncFlexV1PluginReleaseApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Releases"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Releases"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

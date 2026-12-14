@@ -96,7 +96,7 @@ class ApiV2010AccountMessage(SdkBaseModel):
     api_version: OptionalNullable[str] = UNSET
     """The API version used to process the Message"""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their URIs relative to ``https://api.twilio.com``"""
 
 
@@ -120,4 +120,4 @@ class ApiV2010AccountMessageDict(TypedDict):
     error_code: NotRequired[int | None]
     price_unit: NotRequired[str | None]
     api_version: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]

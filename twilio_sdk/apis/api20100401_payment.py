@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -232,7 +233,7 @@ class AsyncApi20100401Payment:
         valid_card_types: str | None = None,
         require_matching_inputs: str | None = None,
         confirmation: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallPayments:
         """create an instance of payments. This will start a new payments session
 
@@ -332,7 +333,7 @@ class AsyncApi20100401Payment:
         *,
         capture: PaymentsEnumCaptureOrStr | None = None,
         status: PaymentsEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallPayments:
         """update an instance of payments with different phases of payment flows.
 
@@ -541,7 +542,9 @@ class Api20100401PaymentWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -581,7 +584,7 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         valid_card_types: str | None = None,
         require_matching_inputs: str | None = None,
         confirmation: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallPayments, RawError]:
         """create an instance of payments. This will start a new payments session
 
@@ -683,7 +686,7 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         *,
         capture: PaymentsEnumCaptureOrStr | None = None,
         status: PaymentsEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallPayments, RawError]:
         """update an instance of payments with different phases of payment flows.
 
@@ -716,7 +719,9 @@ class AsyncApi20100401PaymentWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Payments/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

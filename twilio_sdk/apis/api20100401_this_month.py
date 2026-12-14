@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -97,7 +98,7 @@ class AsyncApi20100401ThisMonth:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListUsageRecordThisMonthResponse:
         """Usage records for this month
 
@@ -215,7 +216,7 @@ class AsyncApi20100401ThisMonthWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListUsageRecordThisMonthResponse, RawError]:
         """Usage records for this month
 

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -204,7 +205,7 @@ class AsyncApi20100401Credential:
         username: str,
         password: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipCredentialListSipCredential:
         """Create a new credential resource.
 
@@ -235,7 +236,7 @@ class AsyncApi20100401Credential:
         credential_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a credential resource.
 
@@ -264,7 +265,7 @@ class AsyncApi20100401Credential:
         credential_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipCredentialListSipCredential:
         """Fetch a single credential.
 
@@ -294,7 +295,7 @@ class AsyncApi20100401Credential:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipCredentialResponse:
         """Retrieve a list of credentials.
 
@@ -331,7 +332,7 @@ class AsyncApi20100401Credential:
         sid: str,
         *,
         password: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipCredentialListSipCredential:
         """Update a credential resource.
 
@@ -560,7 +561,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
         username: str,
         password: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipCredentialListSipCredential, RawError]:
         """Create a new credential resource.
 
@@ -596,7 +597,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
         credential_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a credential resource.
 
@@ -633,7 +634,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
         credential_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipCredentialListSipCredential, RawError]:
         """Fetch a single credential.
 
@@ -670,7 +671,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipCredentialResponse, RawError]:
         """Retrieve a list of credentials.
 
@@ -710,7 +711,7 @@ class AsyncApi20100401CredentialWithRawResponse(SecuredRawResponse[AsyncRawClien
         sid: str,
         *,
         password: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipCredentialListSipCredential, RawError]:
         """Update a credential resource.
 

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -31,7 +32,7 @@ class LookupsV1PhoneNumberApi:
         country_code: str | None = None,
         type_: list[str] | None = None,
         add_ons: list[str] | None = None,
-        add_ons_data: Any | None = None,
+        add_ons_data: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> LookupsV1PhoneNumber:
         """Detailed information on phone numbers
@@ -86,8 +87,8 @@ class AsyncLookupsV1PhoneNumberApi:
         country_code: str | None = None,
         type_: list[str] | None = None,
         add_ons: list[str] | None = None,
-        add_ons_data: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        add_ons_data: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> LookupsV1PhoneNumber:
         """Detailed information on phone numbers
 
@@ -138,7 +139,7 @@ class LookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[RawClient, Serve
         country_code: str | None = None,
         type_: list[str] | None = None,
         add_ons: list[str] | None = None,
-        add_ons_data: Any | None = None,
+        add_ons_data: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[LookupsV1PhoneNumber, RawError]:
         """Detailed information on phone numbers
@@ -165,13 +166,13 @@ class LookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v1/PhoneNumbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_lookups("/v1/PhoneNumbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
                 param[str | None]("CountryCode", country_code),
                 param[list[str] | None]("Type", type_),
                 param[list[str] | None]("AddOns", add_ons),
-                param[Any | None]("AddOnsData", add_ons_data),
+                param[dict[str, Any] | None]("AddOnsData", add_ons_data),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[LookupsV1PhoneNumber],
@@ -188,8 +189,8 @@ class AsyncLookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[AsyncRawCli
         country_code: str | None = None,
         type_: list[str] | None = None,
         add_ons: list[str] | None = None,
-        add_ons_data: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        add_ons_data: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[LookupsV1PhoneNumber, RawError]:
         """Detailed information on phone numbers
 
@@ -215,13 +216,13 @@ class AsyncLookupsV1PhoneNumberApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v1/PhoneNumbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_lookups("/v1/PhoneNumbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
                 param[str | None]("CountryCode", country_code),
                 param[list[str] | None]("Type", type_),
                 param[list[str] | None]("AddOns", add_ons),
-                param[Any | None]("AddOnsData", add_ons_data),
+                param[dict[str, Any] | None]("AddOnsData", add_ons_data),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[LookupsV1PhoneNumber],

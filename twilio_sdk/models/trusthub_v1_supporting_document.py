@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.supporting_document_enum_status1 import SupportingDocumentEnumStatus1OrStr
+from .enums.supporting_document_enum_status_twilio_trusthub import SupportingDocumentEnumStatusTwilioTrusthubOrStr
 
 
 class TrusthubV1SupportingDocument(SdkBaseModel):
@@ -22,7 +22,7 @@ class TrusthubV1SupportingDocument(SdkBaseModel):
     mime_type: OptionalNullable[str] = UNSET
     """The image type uploaded in the Supporting Document container."""
 
-    status: Optional[SupportingDocumentEnumStatus1OrStr] = UNSET
+    status: Optional[SupportingDocumentEnumStatusTwilioTrusthubOrStr] = UNSET
     """The verification status of the Supporting Document resource."""
 
     type_: OptionalNullable[str] = Field(default=UNSET, alias="type")
@@ -49,7 +49,7 @@ class TrusthubV1SupportingDocumentDict(TypedDict):
     account_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     mime_type: NotRequired[str | None]
-    status: NotRequired[SupportingDocumentEnumStatus1OrStr]
+    status: NotRequired[SupportingDocumentEnumStatusTwilioTrusthubOrStr]
     type_: NotRequired[str | None]
     attributes: NotRequired[Any | None]
     date_created: NotRequired[RFC3339DateTime | None]

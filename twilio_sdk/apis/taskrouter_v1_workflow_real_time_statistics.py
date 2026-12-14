@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -69,7 +70,7 @@ class AsyncTaskrouterV1WorkflowRealTimeStatistics:
         workflow_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics:
         """Send a ``GET`` request.
 
@@ -122,7 +123,7 @@ class TaskrouterV1WorkflowRealTimeStatisticsWithRawResponse(SecuredRawResponse[R
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/Workflows/{WorkflowSid}/RealTimeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkflowSid", workflow_sid)],
@@ -143,7 +144,7 @@ class AsyncTaskrouterV1WorkflowRealTimeStatisticsWithRawResponse(
         workflow_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkflowWorkflowRealTimeStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -160,7 +161,7 @@ class AsyncTaskrouterV1WorkflowRealTimeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/Workflows/{WorkflowSid}/RealTimeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkflowSid", workflow_sid)],

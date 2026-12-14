@@ -33,7 +33,7 @@ class FlexV1InteractionInteractionChannel(SdkBaseModel):
     """The error message for a failed channel."""
 
     url: OptionalNullable[str] = UNSET
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class FlexV1InteractionInteractionChannelDict(TypedDict):
@@ -44,4 +44,4 @@ class FlexV1InteractionInteractionChannelDict(TypedDict):
     error_code: NotRequired[int | None]
     error_message: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

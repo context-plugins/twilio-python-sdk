@@ -73,7 +73,7 @@ class ApiV2010AccountRecording(SdkBaseModel):
     """How to decrypt the recording if it was encrypted using `Call Recording Encryption
     <https://www.twilio.com/docs/voice/tutorials/voice-recording-encryption>`__ feature."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their relative URIs."""
 
     media_url: OptionalNullable[str] = UNSET
@@ -99,5 +99,5 @@ class ApiV2010AccountRecordingDict(TypedDict):
     error_code: NotRequired[int | None]
     uri: NotRequired[str | None]
     encryption_details: NotRequired[Any | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     media_url: NotRequired[str | None]

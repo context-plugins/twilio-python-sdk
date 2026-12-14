@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -28,7 +29,7 @@ class NumbersV1SigningRequestConfigurationApi:
         self._with_raw_response = NumbersV1SigningRequestConfigurationApiWithRawResponse(client, server, auth)
 
     def create_signing_request_configuration(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> NumbersV1SigningRequestConfiguration:
         """Synchronous operation to insert or update a configuration for the customer.
 
@@ -94,7 +95,7 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
         self._with_raw_response = AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(client, server, auth)
 
     async def create_signing_request_configuration(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1SigningRequestConfiguration:
         """Synchronous operation to insert or update a configuration for the customer.
 
@@ -122,7 +123,7 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSigningRequestConfigurationResponse:
         """Synchronous operation to retrieve configurations for the customer.
 
@@ -159,7 +160,7 @@ class AsyncNumbersV1SigningRequestConfigurationApi:
 
 class NumbersV1SigningRequestConfigurationApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_signing_request_configuration(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1SigningRequestConfiguration, RawError]:
         """Synchronous operation to insert or update a configuration for the customer.
 
@@ -172,9 +173,9 @@ class NumbersV1SigningRequestConfigurationApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SigningRequest/Configuration"),
+            url_template=self._server.default_twilio_numbers("/v1/SigningRequest/Configuration"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1SigningRequestConfiguration],
             error_mapper=raw_error_response,
@@ -207,7 +208,7 @@ class NumbersV1SigningRequestConfigurationApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/SigningRequest/Configuration"),
+            url_template=self._server.default_twilio_numbers("/v1/SigningRequest/Configuration"),
             query_params=[
                 param[str | None]("Country", country),
                 param[str | None]("Product", product),
@@ -226,7 +227,7 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_signing_request_configuration(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1SigningRequestConfiguration, RawError]:
         """Synchronous operation to insert or update a configuration for the customer.
 
@@ -239,9 +240,9 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SigningRequest/Configuration"),
+            url_template=self._server.default_twilio_numbers("/v1/SigningRequest/Configuration"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1SigningRequestConfiguration],
             error_mapper=raw_error_response,
@@ -256,7 +257,7 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSigningRequestConfigurationResponse, RawError]:
         """Synchronous operation to retrieve configurations for the customer.
 
@@ -274,7 +275,7 @@ class AsyncNumbersV1SigningRequestConfigurationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/SigningRequest/Configuration"),
+            url_template=self._server.default_twilio_numbers("/v1/SigningRequest/Configuration"),
             query_params=[
                 param[str | None]("Country", country),
                 param[str | None]("Product", product),

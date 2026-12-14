@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -134,7 +135,7 @@ class AsyncConversationsV1Notification:
         self._with_raw_response = AsyncConversationsV1NotificationWithRawResponse(client, server, auth)
 
     async def fetch_service_notification(
-        self, chat_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ServiceServiceConfigurationServiceNotification:
         """Fetch push notification service settings
 
@@ -170,7 +171,7 @@ class AsyncConversationsV1Notification:
         removed_from_conversation_sound: str | None = None,
         new_message_with_media_enabled: bool | None = None,
         new_message_with_media_template: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceConfigurationServiceNotification:
         """Update push notification service settings
 
@@ -251,7 +252,9 @@ class ConversationsV1NotificationWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Configuration/Notifications"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConfigurationServiceNotification],
@@ -315,7 +318,9 @@ class ConversationsV1NotificationWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Configuration/Notifications"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -342,7 +347,7 @@ class ConversationsV1NotificationWithRawResponse(SecuredRawResponse[RawClient, S
 
 class AsyncConversationsV1NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_service_notification(
-        self, chat_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ServiceServiceConfigurationServiceNotification, RawError]:
         """Fetch push notification service settings
 
@@ -356,7 +361,9 @@ class AsyncConversationsV1NotificationWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Configuration/Notifications"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ServiceServiceConfigurationServiceNotification],
@@ -381,7 +388,7 @@ class AsyncConversationsV1NotificationWithRawResponse(SecuredRawResponse[AsyncRa
         removed_from_conversation_sound: str | None = None,
         new_message_with_media_enabled: bool | None = None,
         new_message_with_media_template: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceConfigurationServiceNotification, RawError]:
         """Update push notification service settings
 
@@ -420,7 +427,9 @@ class AsyncConversationsV1NotificationWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration/Notifications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/Configuration/Notifications"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

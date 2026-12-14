@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -58,7 +59,7 @@ class AsyncMessagingV2TypingIndicator:
         self._with_raw_response = AsyncMessagingV2TypingIndicatorWithRawResponse(client, server, auth)
 
     async def create_typing_indicator(
-        self, channel: ChannelOrStr, message_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, channel: ChannelOrStr, message_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> V2IndicatorsTypingJsonResponse:
         """Send a typing indicator to notify the recipient that you are composing a message. Currently supported for
         whatsapp channel only. For WhatsApp, ``messageId`` is required.
@@ -102,7 +103,7 @@ class MessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Indicators/Typing.json"),
+            url_template=self._server.default_twilio_messaging("/v2/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -114,7 +115,7 @@ class MessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncMessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_typing_indicator(
-        self, channel: ChannelOrStr, message_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, channel: ChannelOrStr, message_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[V2IndicatorsTypingJsonResponse, RawError]:
         """Send a typing indicator to notify the recipient that you are composing a message. Currently supported for
         whatsapp channel only. For WhatsApp, ``messageId`` is required.
@@ -130,7 +131,7 @@ class AsyncMessagingV2TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Indicators/Typing.json"),
+            url_template=self._server.default_twilio_messaging("/v2/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[ChannelOrStr]("channel", channel), param[str]("messageId", message_id)),
             auth_scheme=self._auth.account_sid_auth_token,

@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.channel2 import Channel2OrStr
+from .enums.channel_conversations_v2_send_address import ChannelConversationsV2SendAddressOrStr
 
 
 class ConversationsV2SendAddress(SdkBaseModel):
@@ -15,7 +15,7 @@ class ConversationsV2SendAddress(SdkBaseModel):
     - RCS: Sender ID or phone number with rcs prefix (such as "rcs:brand_acme_agent" or "rcs:+18005550100")
     - CHAT: Customer-defined string identifier"""
 
-    channel: Channel2OrStr
+    channel: ChannelConversationsV2SendAddressOrStr
     """Channel type for sending communications. Note: VOICE is receive-only and not supported for send operations."""
 
     participant_id: Optional[str] = Field(default=UNSET, alias="participantId")
@@ -25,5 +25,5 @@ class ConversationsV2SendAddress(SdkBaseModel):
 
 class ConversationsV2SendAddressDict(TypedDict):
     address: str
-    channel: Channel2OrStr
+    channel: ChannelConversationsV2SendAddressOrStr
     participant_id: NotRequired[str]

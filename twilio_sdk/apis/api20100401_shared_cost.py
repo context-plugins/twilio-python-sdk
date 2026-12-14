@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -175,7 +176,7 @@ class AsyncApi20100401SharedCost:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAvailablePhoneNumberSharedCostResponse:
         """Available shared cost numbers
 
@@ -422,7 +423,7 @@ class AsyncApi20100401SharedCostWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAvailablePhoneNumberSharedCostResponse, RawError]:
         """Available shared cost numbers
 

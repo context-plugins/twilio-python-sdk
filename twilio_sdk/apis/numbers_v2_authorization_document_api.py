@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,9 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.authorization_document_enum_status import AuthorizationDocumentEnumStatusOrStr
+from ..models.enums.authorization_document_enum_status_twilio_numbers import (
+    AuthorizationDocumentEnumStatusTwilioNumbersOrStr,
+)
 from ..models.list_authorization_document_response import ListAuthorizationDocumentResponse
 from ..models.numbers_v2_authorization_document import NumbersV2AuthorizationDocument
 from ..server.server import Server
@@ -108,7 +111,7 @@ class NumbersV2AuthorizationDocumentApi:
         self,
         *,
         email: str | None = None,
-        status: AuthorizationDocumentEnumStatusOrStr | None = None,
+        status: AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
@@ -162,7 +165,7 @@ class AsyncNumbersV2AuthorizationDocumentApi:
         *,
         contact_title: str | None = None,
         cc_emails: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2AuthorizationDocument:
         """Create an AuthorizationDocument for authorizing the hosting of phone number capabilities on Twilio's
         platform.
@@ -197,7 +200,7 @@ class AsyncNumbersV2AuthorizationDocumentApi:
         )
 
     async def delete_authorization_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Cancel the AuthorizationDocument request.
 
@@ -214,7 +217,7 @@ class AsyncNumbersV2AuthorizationDocumentApi:
         return unwrap(await self._with_raw_response.delete_authorization_document(sid, request_options=request_options))
 
     async def fetch_authorization_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2AuthorizationDocument:
         """Fetch a specific AuthorizationDocument.
 
@@ -234,11 +237,11 @@ class AsyncNumbersV2AuthorizationDocumentApi:
         self,
         *,
         email: str | None = None,
-        status: AuthorizationDocumentEnumStatusOrStr | None = None,
+        status: AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAuthorizationDocumentResponse:
         """Retrieve a list of AuthorizationDocuments belonging to the account initiating the request.
 
@@ -306,7 +309,7 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("AddressSid", address_sid),
@@ -336,7 +339,7 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -359,7 +362,7 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2AuthorizationDocument],
@@ -371,7 +374,7 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
         self,
         *,
         email: str | None = None,
-        status: AuthorizationDocumentEnumStatusOrStr | None = None,
+        status: AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
@@ -395,10 +398,10 @@ class NumbersV2AuthorizationDocumentApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments"),
             query_params=[
                 param[str | None]("Email", email),
-                param[AuthorizationDocumentEnumStatusOrStr | None]("Status", status),
+                param[AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None]("Status", status),
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
@@ -422,7 +425,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
         *,
         contact_title: str | None = None,
         cc_emails: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2AuthorizationDocument, RawError]:
         """Create an AuthorizationDocument for authorizing the hosting of phone number capabilities on Twilio's
         platform.
@@ -443,7 +446,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("AddressSid", address_sid),
@@ -460,7 +463,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
         )
 
     async def delete_authorization_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Cancel the AuthorizationDocument request.
 
@@ -473,7 +476,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -483,7 +486,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
         )
 
     async def fetch_authorization_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2AuthorizationDocument, RawError]:
         """Fetch a specific AuthorizationDocument.
 
@@ -496,7 +499,7 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2AuthorizationDocument],
@@ -508,11 +511,11 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
         self,
         *,
         email: str | None = None,
-        status: AuthorizationDocumentEnumStatusOrStr | None = None,
+        status: AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAuthorizationDocumentResponse, RawError]:
         """Retrieve a list of AuthorizationDocuments belonging to the account initiating the request.
 
@@ -532,10 +535,10 @@ class AsyncNumbersV2AuthorizationDocumentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/AuthorizationDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/AuthorizationDocuments"),
             query_params=[
                 param[str | None]("Email", email),
-                param[AuthorizationDocumentEnumStatusOrStr | None]("Status", status),
+                param[AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None]("Status", status),
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),

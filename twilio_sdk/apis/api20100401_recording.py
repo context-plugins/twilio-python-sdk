@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -153,7 +154,7 @@ class AsyncApi20100401Recording:
         self._with_raw_response = AsyncApi20100401RecordingWithRawResponse(client, server, auth)
 
     async def delete_recording(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a recording from your account
 
@@ -177,7 +178,7 @@ class AsyncApi20100401Recording:
         sid: str,
         *,
         include_soft_deleted: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountRecording:
         """Fetch an instance of a recording
 
@@ -214,7 +215,7 @@ class AsyncApi20100401Recording:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRecordingResponse:
         """Retrieve a list of recordings belonging to the account used to make the request
 
@@ -401,7 +402,7 @@ class Api20100401RecordingWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_recording(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a recording from your account
 
@@ -431,7 +432,7 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
         sid: str,
         *,
         include_soft_deleted: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountRecording, RawError]:
         """Fetch an instance of a recording
 
@@ -470,7 +471,7 @@ class AsyncApi20100401RecordingWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRecordingResponse, RawError]:
         """Retrieve a list of recordings belonging to the account used to make the request
 

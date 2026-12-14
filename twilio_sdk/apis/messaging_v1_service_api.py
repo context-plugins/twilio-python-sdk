@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,8 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from ..models.enums.fallback_method_variant_opplbm import FallbackMethodVariantOpplbmOrStr
+from ..models.enums.inbound_method_variant_zzbjka import InboundMethodVariantZzbjkaOrStr
 from ..models.enums.service_enum_scan_message_content import ServiceEnumScanMessageContentOrStr
 from ..models.list_service_response import ListServiceResponse
 from ..models.messaging_v1_service import MessagingV1Service
@@ -35,9 +37,9 @@ class MessagingV1ServiceApi:
         friendly_name: str,
         *,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -186,9 +188,9 @@ class MessagingV1ServiceApi:
         *,
         friendly_name: str | None = None,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -289,9 +291,9 @@ class AsyncMessagingV1ServiceApi:
         friendly_name: str,
         *,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -303,7 +305,7 @@ class AsyncMessagingV1ServiceApi:
         synchronous_validation: bool | None = None,
         usecase: str | None = None,
         use_inbound_webhook_on_number: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1Service:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -376,7 +378,7 @@ class AsyncMessagingV1ServiceApi:
             ),
         )
 
-    async def delete_service(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_service(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
         Args:
@@ -392,7 +394,7 @@ class AsyncMessagingV1ServiceApi:
         return unwrap(await self._with_raw_response.delete_service(sid, request_options=request_options))
 
     async def fetch_service(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1Service:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -414,7 +416,7 @@ class AsyncMessagingV1ServiceApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceResponse:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -442,9 +444,9 @@ class AsyncMessagingV1ServiceApi:
         *,
         friendly_name: str | None = None,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -456,7 +458,7 @@ class AsyncMessagingV1ServiceApi:
         synchronous_validation: bool | None = None,
         usecase: str | None = None,
         use_inbound_webhook_on_number: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1Service:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -542,9 +544,9 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
         friendly_name: str,
         *,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -606,14 +608,14 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services"),
+            url_template=self._server.default_twilio_messaging("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
                 param[str | None]("InboundRequestUrl", inbound_request_url),
-                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[InboundMethodVariantZzbjkaOrStr | None]("InboundMethod", inbound_method),
                 param[str | None]("FallbackUrl", fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[FallbackMethodVariantOpplbmOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[bool | None]("StickySender", sticky_sender),
                 param[bool | None]("MmsConverter", mms_converter),
@@ -646,7 +648,7 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -669,7 +671,7 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1Service],
@@ -698,7 +700,7 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services"),
+            url_template=self._server.default_twilio_messaging("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -716,9 +718,9 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
         *,
         friendly_name: str | None = None,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -781,15 +783,15 @@ class MessagingV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("InboundRequestUrl", inbound_request_url),
-                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[InboundMethodVariantZzbjkaOrStr | None]("InboundMethod", inbound_method),
                 param[str | None]("FallbackUrl", fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[FallbackMethodVariantOpplbmOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[bool | None]("StickySender", sticky_sender),
                 param[bool | None]("MmsConverter", mms_converter),
@@ -815,9 +817,9 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         friendly_name: str,
         *,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -829,7 +831,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         synchronous_validation: bool | None = None,
         usecase: str | None = None,
         use_inbound_webhook_on_number: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1Service, RawError]:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -879,14 +881,14 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services"),
+            url_template=self._server.default_twilio_messaging("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
                 param[str | None]("InboundRequestUrl", inbound_request_url),
-                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[InboundMethodVariantZzbjkaOrStr | None]("InboundMethod", inbound_method),
                 param[str | None]("FallbackUrl", fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[FallbackMethodVariantOpplbmOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[bool | None]("StickySender", sticky_sender),
                 param[bool | None]("MmsConverter", mms_converter),
@@ -906,7 +908,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def delete_service(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -919,7 +921,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -929,7 +931,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def fetch_service(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1Service, RawError]:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -942,7 +944,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1Service],
@@ -956,7 +958,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceResponse, RawError]:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -971,7 +973,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services"),
+            url_template=self._server.default_twilio_messaging("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -989,9 +991,9 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         *,
         friendly_name: str | None = None,
         inbound_request_url: str | None = None,
-        inbound_method: AmdStatusCallbackMethodOrStr | None = None,
+        inbound_method: InboundMethodVariantZzbjkaOrStr | None = None,
         fallback_url: str | None = None,
-        fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        fallback_method: FallbackMethodVariantOpplbmOrStr | None = None,
         status_callback: str | None = None,
         sticky_sender: bool | None = None,
         mms_converter: bool | None = None,
@@ -1003,7 +1005,7 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         synchronous_validation: bool | None = None,
         usecase: str | None = None,
         use_inbound_webhook_on_number: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1Service, RawError]:
         """A Messaging Service resource to create, fetch, update, delete or add/remove senders from Messaging Services.
 
@@ -1054,15 +1056,15 @@ class AsyncMessagingV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("InboundRequestUrl", inbound_request_url),
-                param[AmdStatusCallbackMethodOrStr | None]("InboundMethod", inbound_method),
+                param[InboundMethodVariantZzbjkaOrStr | None]("InboundMethod", inbound_method),
                 param[str | None]("FallbackUrl", fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("FallbackMethod", fallback_method),
+                param[FallbackMethodVariantOpplbmOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[bool | None]("StickySender", sticky_sender),
                 param[bool | None]("MmsConverter", mms_converter),

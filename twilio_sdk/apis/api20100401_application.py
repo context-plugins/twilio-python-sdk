@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,11 +21,11 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_application import ApiV2010AccountApplication
-from ..models.enums.sms_fallback_method7 import SmsFallbackMethod7OrStr
-from ..models.enums.sms_method7 import SmsMethod7OrStr
-from ..models.enums.status_callback_method6 import StatusCallbackMethod6OrStr
-from ..models.enums.voice_fallback_method7 import VoiceFallbackMethod7OrStr
-from ..models.enums.voice_method7 import VoiceMethod7OrStr
+from ..models.enums.sms_fallback_method_variant_nwcssz import SmsFallbackMethodVariantNwcsszOrStr
+from ..models.enums.sms_method_variant_hmqdym import SmsMethodVariantHmqdymOrStr
+from ..models.enums.status_callback_method_variant_hhlcbj import StatusCallbackMethodVariantHhlcbjOrStr
+from ..models.enums.voice_fallback_method_variant_ssuqwc import VoiceFallbackMethodVariantSsuqwcOrStr
+from ..models.enums.voice_method_variant_vtdubx import VoiceMethodVariantVtdubxOrStr
 from ..models.list_application_response import ListApplicationResponse
 from ..server.server import Server
 
@@ -39,16 +40,16 @@ class Api20100401Application:
         *,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         friendly_name: str | None = None,
@@ -203,16 +204,16 @@ class Api20100401Application:
         friendly_name: str | None = None,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         public_application_connect_enabled: bool | None = None,
@@ -300,21 +301,21 @@ class AsyncApi20100401Application:
         *,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         friendly_name: str | None = None,
         public_application_connect_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountApplication:
         """Create a new application within your account
 
@@ -381,7 +382,7 @@ class AsyncApi20100401Application:
         )
 
     async def delete_application(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete the application by the specified application sid
 
@@ -402,7 +403,7 @@ class AsyncApi20100401Application:
         )
 
     async def fetch_application(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountApplication:
         """Fetch the application specified by the provided sid
 
@@ -430,7 +431,7 @@ class AsyncApi20100401Application:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListApplicationResponse:
         """Retrieve a list of applications representing an application within the requesting account
 
@@ -468,20 +469,20 @@ class AsyncApi20100401Application:
         friendly_name: str | None = None,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         public_application_connect_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountApplication:
         """Updates the application's properties
 
@@ -562,16 +563,16 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
         *,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         friendly_name: str | None = None,
@@ -624,16 +625,16 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
             body=form_body(
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantHhlcbjOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantHmqdymOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantNwcsszOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsStatusCallback", sms_status_callback),
                 param[str | None]("MessageStatusCallback", message_status_callback),
                 param[str | None]("FriendlyName", friendly_name),
@@ -742,16 +743,16 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
         friendly_name: str | None = None,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         public_application_connect_enabled: bool | None = None,
@@ -806,16 +807,16 @@ class Api20100401ApplicationWithRawResponse(SecuredRawResponse[RawClient, Server
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantHhlcbjOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantHmqdymOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantNwcsszOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsStatusCallback", sms_status_callback),
                 param[str | None]("MessageStatusCallback", message_status_callback),
                 param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),
@@ -834,21 +835,21 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
         *,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         friendly_name: str | None = None,
         public_application_connect_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountApplication, RawError]:
         """Create a new application within your account
 
@@ -896,16 +897,16 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
             body=form_body(
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantHhlcbjOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantHmqdymOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantNwcsszOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsStatusCallback", sms_status_callback),
                 param[str | None]("MessageStatusCallback", message_status_callback),
                 param[str | None]("FriendlyName", friendly_name),
@@ -918,7 +919,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def delete_application(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete the application by the specified application sid
 
@@ -943,7 +944,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_application(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountApplication, RawError]:
         """Fetch the application specified by the provided sid
 
@@ -974,7 +975,7 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListApplicationResponse, RawError]:
         """Retrieve a list of applications representing an application within the requesting account
 
@@ -1014,20 +1015,20 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
         friendly_name: str | None = None,
         api_version: str | None = None,
         voice_url: str | None = None,
-        voice_method: VoiceMethod7OrStr | None = None,
+        voice_method: VoiceMethodVariantVtdubxOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_fallback_method: VoiceFallbackMethod7OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod6OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None,
         voice_caller_id_lookup: bool | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod7OrStr | None = None,
+        sms_method: SmsMethodVariantHmqdymOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod7OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None,
         sms_status_callback: str | None = None,
         message_status_callback: str | None = None,
         public_application_connect_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountApplication, RawError]:
         """Updates the application's properties
 
@@ -1078,16 +1079,16 @@ class AsyncApi20100401ApplicationWithRawResponse(SecuredRawResponse[AsyncRawClie
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("VoiceUrl", voice_url),
-                param[VoiceMethod7OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantVtdubxOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceFallbackMethod7OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantSsuqwcOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod6OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantHhlcbjOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod7OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantHmqdymOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod7OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantNwcsszOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsStatusCallback", sms_status_callback),
                 param[str | None]("MessageStatusCallback", message_status_callback),
                 param[bool | None]("PublicApplicationConnectEnabled", public_application_connect_enabled),

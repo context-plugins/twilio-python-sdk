@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -50,7 +51,7 @@ class AsyncVerifyV2FormApi:
         self._with_raw_response = AsyncVerifyV2FormApiWithRawResponse(client, server, auth)
 
     async def fetch_form(
-        self, form_type: FormEnumFormTypesOrStr, *, request_options: RequestOptionsOrDict | None = None
+        self, form_type: FormEnumFormTypesOrStr, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2Form:
         """Fetch the forms for a specific Form Type.
 
@@ -86,7 +87,7 @@ class VerifyV2FormApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Forms/{FormType}"),
+            url_template=self._server.default_twilio_verify("/v2/Forms/{FormType}"),
             path_params=[param[FormEnumFormTypesOrStr]("FormType", form_type)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2Form],
@@ -97,7 +98,7 @@ class VerifyV2FormApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
 class AsyncVerifyV2FormApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_form(
-        self, form_type: FormEnumFormTypesOrStr, *, request_options: RequestOptionsOrDict | None = None
+        self, form_type: FormEnumFormTypesOrStr, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2Form, RawError]:
         """Fetch the forms for a specific Form Type.
 
@@ -110,7 +111,7 @@ class AsyncVerifyV2FormApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Forms/{FormType}"),
+            url_template=self._server.default_twilio_verify("/v2/Forms/{FormType}"),
             path_params=[param[FormEnumFormTypesOrStr]("FormType", form_type)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2Form],

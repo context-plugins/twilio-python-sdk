@@ -4,13 +4,13 @@
 
 Accessor: `client.v2_short_code_applications` · Source: `twilio_sdk/apis/v2_short_code_applications.py` · 3 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.v2_short_code_applications.create_short_code_application
 
 - **Route**: `POST /v2/ShortCodes/Applications`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def create_short_code_application(body: CreateShortCodeApplicationRequest | CreateShortCodeApplicationRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v2/ShortCodes/Applications/{sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def fetch_short_code_application(sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`
 - **Params**: `sid` — path
@@ -44,7 +44,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v2/ShortCodes/Applications`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def list_short_code_applications(*, account_sid: str | None = None, iso_country: str | None = None, status: str | None = None, friendly_name: str | None = None, sid: str | None = None, page_size: int | None = None, page: int | None = 0, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `account_sid` — query `AccountSid` · `iso_country` — query `IsoCountry` · `status` — query `Status` · `friendly_name` — query `FriendlyName` · `sid` — query `Sid` · `page_size` — query `PageSize` · `page` — query `Page`
 - **Returns (parsed)**: `ShortCodeApplicationResponsePage`

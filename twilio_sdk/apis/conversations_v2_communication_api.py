@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -57,7 +58,8 @@ class ConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.create_communication_in_conversation(
                 conversation_sid, body=body, request_options=request_options
@@ -80,7 +82,8 @@ class ConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.fetch_communication(conversation_sid, sid, request_options=request_options)
         )
@@ -109,7 +112,8 @@ class ConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.list_communication_by_conversation(
                 conversation_sid,
@@ -134,7 +138,7 @@ class AsyncConversationsV2CommunicationApi:
         conversation_sid: str,
         *,
         body: V2ConversationsCommunicationsRequest | V2ConversationsCommunicationsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2Communication:
         """Create a Communication.
 
@@ -149,7 +153,8 @@ class AsyncConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.create_communication_in_conversation(
                 conversation_sid, body=body, request_options=request_options
@@ -157,7 +162,7 @@ class AsyncConversationsV2CommunicationApi:
         )
 
     async def fetch_communication(
-        self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV2Communication:
         """Retrieve a Communication.
 
@@ -172,7 +177,8 @@ class AsyncConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.fetch_communication(conversation_sid, sid, request_options=request_options)
         )
@@ -184,7 +190,7 @@ class AsyncConversationsV2CommunicationApi:
         channel_id: str | None = None,
         page_size: int | None = 50,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ConversationsCommunicationsResponse:
         """Retrieve a list of Communications in a Conversation.
 
@@ -201,7 +207,8 @@ class AsyncConversationsV2CommunicationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.list_communication_by_conversation(
                 conversation_sid,
@@ -237,7 +244,9 @@ class ConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsCommunicationsRequest | V2ConversationsCommunicationsRequestDict | None](
@@ -264,7 +273,9 @@ class ConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2Communication],
@@ -295,7 +306,9 @@ class ConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             query_params=[
                 param[str | None]("channelId", channel_id),
@@ -315,7 +328,7 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
         conversation_sid: str,
         *,
         body: V2ConversationsCommunicationsRequest | V2ConversationsCommunicationsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2Communication, CreateCommunicationInConversationErrorBody]:
         """Create a Communication.
 
@@ -329,7 +342,9 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsCommunicationsRequest | V2ConversationsCommunicationsRequestDict | None](
@@ -342,7 +357,7 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def fetch_communication(
-        self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV2Communication, FetchCommunicationErrorBody]:
         """Retrieve a Communication.
 
@@ -356,7 +371,9 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2Communication],
@@ -371,7 +388,7 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
         channel_id: str | None = None,
         page_size: int | None = 50,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ConversationsCommunicationsResponse, ListCommunicationByConversationErrorBody]:
         """Retrieve a list of Communications in a Conversation.
 
@@ -387,7 +404,9 @@ class AsyncConversationsV2CommunicationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Communications"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Communications"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             query_params=[
                 param[str | None]("channelId", channel_id),

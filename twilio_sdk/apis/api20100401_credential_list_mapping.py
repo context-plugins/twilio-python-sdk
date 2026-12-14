@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -165,7 +166,7 @@ class AsyncApi20100401CredentialListMapping:
         domain_sid: str,
         credential_list_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipDomainSipCredentialListMapping:
         """Create a CredentialListMapping resource for an account.
 
@@ -191,7 +192,7 @@ class AsyncApi20100401CredentialListMapping:
         )
 
     async def delete_sip_credential_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a CredentialListMapping resource from an account.
 
@@ -216,7 +217,7 @@ class AsyncApi20100401CredentialListMapping:
         )
 
     async def fetch_sip_credential_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSipSipDomainSipCredentialListMapping:
         """Fetch a single CredentialListMapping resource from an account.
 
@@ -248,7 +249,7 @@ class AsyncApi20100401CredentialListMapping:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipCredentialListMappingResponse:
         """Read multiple CredentialListMapping resources from an account.
 
@@ -343,7 +344,9 @@ class Api20100401CredentialListMappingWithRawResponse(SecuredRawResponse[RawClie
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -374,7 +377,9 @@ class Api20100401CredentialListMappingWithRawResponse(SecuredRawResponse[RawClie
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountSipSipDomainSipCredentialListMapping],
@@ -434,7 +439,7 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
         domain_sid: str,
         credential_list_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipDomainSipCredentialListMapping, RawError]:
         """Create a CredentialListMapping resource for an account.
 
@@ -465,7 +470,7 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
         )
 
     async def delete_sip_credential_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a CredentialListMapping resource from an account.
 
@@ -486,7 +491,9 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -496,7 +503,7 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
         )
 
     async def fetch_sip_credential_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSipSipDomainSipCredentialListMapping, RawError]:
         """Fetch a single CredentialListMapping resource from an account.
 
@@ -517,7 +524,9 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/CredentialListMappings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountSipSipDomainSipCredentialListMapping],
@@ -533,7 +542,7 @@ class AsyncApi20100401CredentialListMappingWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipCredentialListMappingResponse, RawError]:
         """Read multiple CredentialListMapping resources from an account.
 

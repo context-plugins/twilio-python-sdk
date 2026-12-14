@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .capabilities import Capabilities, CapabilitiesDict
+from .capabilities_twilio_proxy import CapabilitiesTwilioProxy, CapabilitiesTwilioProxyDict
 
 
 class ProxyV1ServicePhoneNumber(SdkBaseModel):
@@ -35,7 +35,7 @@ class ProxyV1ServicePhoneNumber(SdkBaseModel):
     iso_country: OptionalNullable[str] = UNSET
     """The ISO Country Code for the phone number."""
 
-    capabilities: OptionalNullable[Capabilities] = UNSET
+    capabilities: OptionalNullable[CapabilitiesTwilioProxy] = UNSET
     """The capabilities of the phone number."""
 
     url: OptionalNullable[str] = UNSET
@@ -59,7 +59,7 @@ class ProxyV1ServicePhoneNumberDict(TypedDict):
     phone_number: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     iso_country: NotRequired[str | None]
-    capabilities: NotRequired[CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesTwilioProxyDict | None]
     url: NotRequired[str | None]
     is_reserved: NotRequired[bool | None]
     in_use: NotRequired[int]

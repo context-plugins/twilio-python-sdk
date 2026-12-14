@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -64,7 +65,7 @@ class AsyncInsightsV1CreateInboundPhoneNumbersReport:
         self,
         *,
         body: InsightsV2CreatePhoneNumbersReportRequest | InsightsV2CreatePhoneNumbersReportRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV2CreateReportResponse:
         """Create Inbound specific Phone Numbers Report for a specific account with given time range.
 
@@ -107,7 +108,7 @@ class InsightsV1CreateInboundPhoneNumbersReportWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v2/Voice/Reports/PhoneNumbers/Inbound"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/PhoneNumbers/Inbound"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[
                 InsightsV2CreatePhoneNumbersReportRequest | InsightsV2CreatePhoneNumbersReportRequestDict | None
@@ -126,7 +127,7 @@ class AsyncInsightsV1CreateInboundPhoneNumbersReportWithRawResponse(
         self,
         *,
         body: InsightsV2CreatePhoneNumbersReportRequest | InsightsV2CreatePhoneNumbersReportRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV2CreateReportResponse, RawError]:
         """Create Inbound specific Phone Numbers Report for a specific account with given time range.
 
@@ -139,7 +140,7 @@ class AsyncInsightsV1CreateInboundPhoneNumbersReportWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v2/Voice/Reports/PhoneNumbers/Inbound"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/PhoneNumbers/Inbound"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[
                 InsightsV2CreatePhoneNumbersReportRequest | InsightsV2CreatePhoneNumbersReportRequestDict | None

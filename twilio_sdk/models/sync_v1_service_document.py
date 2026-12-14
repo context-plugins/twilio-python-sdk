@@ -25,7 +25,7 @@ class SyncV1ServiceDocument(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Document resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of resources related to the Sync Document."""
 
     revision: OptionalNullable[str] = UNSET
@@ -60,7 +60,7 @@ class SyncV1ServiceDocumentDict(TypedDict):
     account_sid: NotRequired[str | None]
     service_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     revision: NotRequired[str | None]
     data: NotRequired[Any | None]
     date_expires: NotRequired[RFC3339DateTime | None]

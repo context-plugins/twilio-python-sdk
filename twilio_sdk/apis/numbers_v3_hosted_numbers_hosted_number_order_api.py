@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -17,8 +18,12 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from ..models.enums.dependent_order_enum_verification_type import DependentOrderEnumVerificationTypeOrStr
+from ..models.enums.hosted_number_order_enum_verification_type_twilio_numbers_phonebill import (
+    HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr,
+)
+from ..models.enums.sms_fallback_method_twilio_numbers import SmsFallbackMethodTwilioNumbersOrStr
+from ..models.enums.sms_method_twilio_numbers import SmsMethodTwilioNumbersOrStr
+from ..models.enums.status_callback_method_twilio_numbers import StatusCallbackMethodTwilioNumbersOrStr
 from ..models.numbers_v3_hosted_numbers_hosted_number_order import NumbersV3HostedNumbersHostedNumberOrder
 from ..server.server import Server
 
@@ -37,15 +42,15 @@ class NumbersV3HostedNumbersHostedNumberOrderApi:
         unique_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         address_sid: str | None = None,
         email: str | None = None,
-        verification_type: DependentOrderEnumVerificationTypeOrStr | None = None,
+        verification_type: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None = None,
         verification_document_sid: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> NumbersV3HostedNumbersHostedNumberOrder:
@@ -131,17 +136,17 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApi:
         unique_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         address_sid: str | None = None,
         email: str | None = None,
-        verification_type: DependentOrderEnumVerificationTypeOrStr | None = None,
+        verification_type: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None = None,
         verification_document_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV3HostedNumbersHostedNumberOrder:
         """Host a phone number's capability on Twilio's platform.
 
@@ -222,15 +227,15 @@ class NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(SecuredRawRespon
         unique_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         address_sid: str | None = None,
         email: str | None = None,
-        verification_type: DependentOrderEnumVerificationTypeOrStr | None = None,
+        verification_type: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None = None,
         verification_document_sid: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV3HostedNumbersHostedNumberOrder, RawError]:
@@ -273,7 +278,7 @@ class NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(SecuredRawRespon
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v3/HostedNumbers/HostedNumberOrders"),
+            url_template=self._server.default_twilio_numbers("/v3/HostedNumbers/HostedNumberOrders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("phoneNumber", phone_number),
@@ -283,15 +288,17 @@ class NumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(SecuredRawRespon
                 param[str | None]("uniqueName", unique_name),
                 param[list[str] | None]("ccEmails", cc_emails),
                 param[str | None]("smsUrl", sms_url),
-                param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
+                param[SmsMethodTwilioNumbersOrStr | None]("smsMethod", sms_method),
                 param[str | None]("smsFallbackUrl", sms_fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodTwilioNumbersOrStr | None]("smsFallbackMethod", sms_fallback_method),
                 param[str | None]("statusCallbackUrl", status_callback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodTwilioNumbersOrStr | None]("statusCallbackMethod", status_callback_method),
                 param[str | None]("smsApplicationSid", sms_application_sid),
                 param[str | None]("addressSid", address_sid),
                 param[str | None]("email", email),
-                param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
+                param[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None](
+                    "verificationType", verification_type
+                ),
                 param[str | None]("verificationDocumentSid", verification_document_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -314,17 +321,17 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(
         unique_name: str | None = None,
         cc_emails: list[str] | None = None,
         sms_url: str | None = None,
-        sms_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_method: SmsMethodTwilioNumbersOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None,
         sms_application_sid: str | None = None,
         address_sid: str | None = None,
         email: str | None = None,
-        verification_type: DependentOrderEnumVerificationTypeOrStr | None = None,
+        verification_type: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None = None,
         verification_document_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV3HostedNumbersHostedNumberOrder, RawError]:
         """Host a phone number's capability on Twilio's platform.
 
@@ -365,7 +372,7 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v3/HostedNumbers/HostedNumberOrders"),
+            url_template=self._server.default_twilio_numbers("/v3/HostedNumbers/HostedNumberOrders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("phoneNumber", phone_number),
@@ -375,15 +382,17 @@ class AsyncNumbersV3HostedNumbersHostedNumberOrderApiWithRawResponse(
                 param[str | None]("uniqueName", unique_name),
                 param[list[str] | None]("ccEmails", cc_emails),
                 param[str | None]("smsUrl", sms_url),
-                param[AmdStatusCallbackMethodOrStr | None]("smsMethod", sms_method),
+                param[SmsMethodTwilioNumbersOrStr | None]("smsMethod", sms_method),
                 param[str | None]("smsFallbackUrl", sms_fallback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("smsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodTwilioNumbersOrStr | None]("smsFallbackMethod", sms_fallback_method),
                 param[str | None]("statusCallbackUrl", status_callback_url),
-                param[AmdStatusCallbackMethodOrStr | None]("statusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodTwilioNumbersOrStr | None]("statusCallbackMethod", status_callback_method),
                 param[str | None]("smsApplicationSid", sms_application_sid),
                 param[str | None]("addressSid", address_sid),
                 param[str | None]("email", email),
-                param[DependentOrderEnumVerificationTypeOrStr | None]("verificationType", verification_type),
+                param[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None](
+                    "verificationType", verification_type
+                ),
                 param[str | None]("verificationDocumentSid", verification_document_sid),
             ),
             auth_scheme=self._auth.account_sid_auth_token,

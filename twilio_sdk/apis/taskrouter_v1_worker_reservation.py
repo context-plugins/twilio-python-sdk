@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -17,8 +18,14 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from ..models.enums.call_enum_event import CallEnumEventOrStr
+from ..models.enums.conference_recording_status_callback_method import ConferenceRecordingStatusCallbackMethodOrStr
+from ..models.enums.conference_status_callback_method import ConferenceStatusCallbackMethodOrStr
+from ..models.enums.recording_status_callback_method_create_participant import (
+    RecordingStatusCallbackMethodCreateParticipantOrStr,
+)
+from ..models.enums.status_callback_method_variant_xpqrof import StatusCallbackMethodVariantXpqrofOrStr
+from ..models.enums.wait_method import WaitMethodOrStr
+from ..models.enums.worker_reservation_enum_call_status import WorkerReservationEnumCallStatusOrStr
 from ..models.enums.worker_reservation_enum_conference_event import WorkerReservationEnumConferenceEventOrStr
 from ..models.enums.worker_reservation_enum_status import WorkerReservationEnumStatusOrStr
 from ..models.list_worker_reservation_response import ListWorkerReservationResponse
@@ -123,8 +130,8 @@ class TaskrouterV1WorkerReservation:
         to: str | None = None,
         from_: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
-        status_callback_event: list[CallEnumEventOrStr] | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
+        status_callback_event: list[WorkerReservationEnumCallStatusOrStr] | None = None,
         timeout: int | None = None,
         record: bool | None = None,
         muted: bool | None = None,
@@ -132,19 +139,19 @@ class TaskrouterV1WorkerReservation:
         start_conference_on_enter: bool | None = None,
         end_conference_on_exit: bool | None = None,
         wait_url: str | None = None,
-        wait_method: AmdStatusCallbackMethodOrStr | None = None,
+        wait_method: WaitMethodOrStr | None = None,
         early_media: bool | None = None,
         max_participants: int | None = None,
         conference_status_callback: str | None = None,
-        conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None,
         conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None,
         conference_record: str | None = None,
         conference_trim: str | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         conference_recording_status_callback: str | None = None,
-        conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None,
         region: str | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
@@ -338,7 +345,7 @@ class AsyncTaskrouterV1WorkerReservation:
         self._with_raw_response = AsyncTaskrouterV1WorkerReservationWithRawResponse(client, server, auth)
 
     async def fetch_worker_reservation(
-        self, workspace_sid: str, worker_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, worker_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TaskrouterV1WorkspaceWorkerWorkerReservation:
         """Current and past reservations for a worker
 
@@ -369,7 +376,7 @@ class AsyncTaskrouterV1WorkerReservation:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWorkerReservationResponse:
         """Current and past reservations for a worker
 
@@ -430,8 +437,8 @@ class AsyncTaskrouterV1WorkerReservation:
         to: str | None = None,
         from_: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
-        status_callback_event: list[CallEnumEventOrStr] | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
+        status_callback_event: list[WorkerReservationEnumCallStatusOrStr] | None = None,
         timeout: int | None = None,
         record: bool | None = None,
         muted: bool | None = None,
@@ -439,19 +446,19 @@ class AsyncTaskrouterV1WorkerReservation:
         start_conference_on_enter: bool | None = None,
         end_conference_on_exit: bool | None = None,
         wait_url: str | None = None,
-        wait_method: AmdStatusCallbackMethodOrStr | None = None,
+        wait_method: WaitMethodOrStr | None = None,
         early_media: bool | None = None,
         max_participants: int | None = None,
         conference_status_callback: str | None = None,
-        conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None,
         conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None,
         conference_record: str | None = None,
         conference_trim: str | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         conference_recording_status_callback: str | None = None,
-        conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None,
         region: str | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
@@ -460,7 +467,7 @@ class AsyncTaskrouterV1WorkerReservation:
         end_conference_on_customer_exit: bool | None = None,
         beep_on_customer_entrance: bool | None = None,
         jitter_buffer_size: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkerWorkerReservation:
         """Current and past reservations for a worker
 
@@ -657,9 +664,13 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"
+            ),
             path_params=[
-                param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid), param[str]("Sid", sid)
+                param[str]("WorkspaceSid", workspace_sid),
+                param[str]("WorkerSid", worker_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceWorkerWorkerReservation],
@@ -695,7 +706,9 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid)],
             query_params=[
                 param[WorkerReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
@@ -738,8 +751,8 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
         to: str | None = None,
         from_: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
-        status_callback_event: list[CallEnumEventOrStr] | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
+        status_callback_event: list[WorkerReservationEnumCallStatusOrStr] | None = None,
         timeout: int | None = None,
         record: bool | None = None,
         muted: bool | None = None,
@@ -747,19 +760,19 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
         start_conference_on_enter: bool | None = None,
         end_conference_on_exit: bool | None = None,
         wait_url: str | None = None,
-        wait_method: AmdStatusCallbackMethodOrStr | None = None,
+        wait_method: WaitMethodOrStr | None = None,
         early_media: bool | None = None,
         max_participants: int | None = None,
         conference_status_callback: str | None = None,
-        conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None,
         conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None,
         conference_record: str | None = None,
         conference_trim: str | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         conference_recording_status_callback: str | None = None,
-        conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None,
         region: str | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
@@ -880,9 +893,13 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"
+            ),
             path_params=[
-                param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid), param[str]("Sid", sid)
+                param[str]("WorkspaceSid", workspace_sid),
+                param[str]("WorkerSid", worker_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -908,8 +925,8 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
                 param[str | None]("To", to),
                 param[str | None]("From", from_),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
+                param[StatusCallbackMethodVariantXpqrofOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[WorkerReservationEnumCallStatusOrStr] | None]("StatusCallbackEvent", status_callback_event),
                 param[int | None]("Timeout", timeout),
                 param[bool | None]("Record", record),
                 param[bool | None]("Muted", muted),
@@ -917,11 +934,11 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
                 param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
                 param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
                 param[str | None]("WaitUrl", wait_url),
-                param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
                 param[bool | None]("EarlyMedia", early_media),
                 param[int | None]("MaxParticipants", max_participants),
                 param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[ConferenceStatusCallbackMethodOrStr | None](
                     "ConferenceStatusCallbackMethod", conference_status_callback_method
                 ),
                 param[list[WorkerReservationEnumConferenceEventOrStr] | None](
@@ -931,11 +948,11 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
                 param[str | None]("ConferenceTrim", conference_trim),
                 param[str | None]("RecordingChannels", recording_channels),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[RecordingStatusCallbackMethodCreateParticipantOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[ConferenceRecordingStatusCallbackMethodOrStr | None](
                     "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
                 ),
                 param[str | None]("Region", region),
@@ -956,7 +973,7 @@ class TaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[RawClient,
 
 class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_worker_reservation(
-        self, workspace_sid: str, worker_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, worker_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkerReservation, RawError]:
         """Current and past reservations for a worker
 
@@ -971,9 +988,13 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"
+            ),
             path_params=[
-                param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid), param[str]("Sid", sid)
+                param[str]("WorkspaceSid", workspace_sid),
+                param[str]("WorkerSid", worker_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TaskrouterV1WorkspaceWorkerWorkerReservation],
@@ -990,7 +1011,7 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWorkerReservationResponse, RawError]:
         """Current and past reservations for a worker
 
@@ -1009,7 +1030,9 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid)],
             query_params=[
                 param[WorkerReservationEnumStatusOrStr | None]("ReservationStatus", reservation_status),
@@ -1052,8 +1075,8 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
         to: str | None = None,
         from_: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
-        status_callback_event: list[CallEnumEventOrStr] | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
+        status_callback_event: list[WorkerReservationEnumCallStatusOrStr] | None = None,
         timeout: int | None = None,
         record: bool | None = None,
         muted: bool | None = None,
@@ -1061,19 +1084,19 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
         start_conference_on_enter: bool | None = None,
         end_conference_on_exit: bool | None = None,
         wait_url: str | None = None,
-        wait_method: AmdStatusCallbackMethodOrStr | None = None,
+        wait_method: WaitMethodOrStr | None = None,
         early_media: bool | None = None,
         max_participants: int | None = None,
         conference_status_callback: str | None = None,
-        conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None,
         conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None,
         conference_record: str | None = None,
         conference_trim: str | None = None,
         recording_channels: str | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None,
         conference_recording_status_callback: str | None = None,
-        conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None,
         region: str | None = None,
         sip_auth_username: str | None = None,
         sip_auth_password: str | None = None,
@@ -1082,7 +1105,7 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
         end_conference_on_customer_exit: bool | None = None,
         beep_on_customer_entrance: bool | None = None,
         jitter_buffer_size: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkerReservation, RawError]:
         """Current and past reservations for a worker
 
@@ -1194,9 +1217,13 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Reservations/{Sid}"
+            ),
             path_params=[
-                param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid), param[str]("Sid", sid)
+                param[str]("WorkspaceSid", workspace_sid),
+                param[str]("WorkerSid", worker_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -1222,8 +1249,8 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
                 param[str | None]("To", to),
                 param[str | None]("From", from_),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
-                param[list[CallEnumEventOrStr] | None]("StatusCallbackEvent", status_callback_event),
+                param[StatusCallbackMethodVariantXpqrofOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[list[WorkerReservationEnumCallStatusOrStr] | None]("StatusCallbackEvent", status_callback_event),
                 param[int | None]("Timeout", timeout),
                 param[bool | None]("Record", record),
                 param[bool | None]("Muted", muted),
@@ -1231,11 +1258,11 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
                 param[bool | None]("StartConferenceOnEnter", start_conference_on_enter),
                 param[bool | None]("EndConferenceOnExit", end_conference_on_exit),
                 param[str | None]("WaitUrl", wait_url),
-                param[AmdStatusCallbackMethodOrStr | None]("WaitMethod", wait_method),
+                param[WaitMethodOrStr | None]("WaitMethod", wait_method),
                 param[bool | None]("EarlyMedia", early_media),
                 param[int | None]("MaxParticipants", max_participants),
                 param[str | None]("ConferenceStatusCallback", conference_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[ConferenceStatusCallbackMethodOrStr | None](
                     "ConferenceStatusCallbackMethod", conference_status_callback_method
                 ),
                 param[list[WorkerReservationEnumConferenceEventOrStr] | None](
@@ -1245,11 +1272,11 @@ class AsyncTaskrouterV1WorkerReservationWithRawResponse(SecuredRawResponse[Async
                 param[str | None]("ConferenceTrim", conference_trim),
                 param[str | None]("RecordingChannels", recording_channels),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[RecordingStatusCallbackMethodCreateParticipantOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("ConferenceRecordingStatusCallback", conference_recording_status_callback),
-                param[AmdStatusCallbackMethodOrStr | None](
+                param[ConferenceRecordingStatusCallbackMethodOrStr | None](
                     "ConferenceRecordingStatusCallbackMethod", conference_recording_status_callback_method
                 ),
                 param[str | None]("Region", region),

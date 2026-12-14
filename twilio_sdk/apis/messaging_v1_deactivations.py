@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -47,7 +48,7 @@ class AsyncMessagingV1Deactivations:
         self._with_raw_response = AsyncMessagingV1DeactivationsWithRawResponse(client, server, auth)
 
     async def fetch_deactivation(
-        self, *, date: Date | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, date: Date | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Fetch a list of all United States numbers that have been deactivated on a specific date.
 
@@ -82,7 +83,7 @@ class MessagingV1DeactivationsWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Deactivations"),
+            url_template=self._server.default_twilio_messaging("/v1/Deactivations"),
             query_params=[param[Date | None]("Date", date)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=empty_response,
@@ -93,7 +94,7 @@ class MessagingV1DeactivationsWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncMessagingV1DeactivationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_deactivation(
-        self, *, date: Date | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, date: Date | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Fetch a list of all United States numbers that have been deactivated on a specific date.
 
@@ -107,7 +108,7 @@ class AsyncMessagingV1DeactivationsWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Deactivations"),
+            url_template=self._server.default_twilio_messaging("/v1/Deactivations"),
             query_params=[param[Date | None]("Date", date)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_empty_response,

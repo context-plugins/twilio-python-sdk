@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -161,7 +162,7 @@ class AsyncProxyV1MessageInteraction:
         *,
         body: str | None = None,
         media_url: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServiceSessionParticipantMessageInteraction:
         """Create a new message Interaction to send directly from your system to one `Participant
         <https://www.twilio.com/docs/proxy/api/participant>`__. The ``inbound`` properties for the Interaction will
@@ -200,7 +201,7 @@ class AsyncProxyV1MessageInteraction:
         participant_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServiceSessionParticipantMessageInteraction:
         """Send a ``GET`` request.
 
@@ -235,7 +236,7 @@ class AsyncProxyV1MessageInteraction:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMessageInteractionResponse:
         """Send a ``GET`` request.
 
@@ -303,7 +304,7 @@ class ProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions"
             ),
             path_params=[
@@ -345,7 +346,7 @@ class ProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions/{Sid}",
             ),
             path_params=[
@@ -390,7 +391,7 @@ class ProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions"
             ),
             path_params=[
@@ -419,7 +420,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
         *,
         body: str | None = None,
         media_url: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServiceSessionParticipantMessageInteraction, RawError]:
         """Create a new message Interaction to send directly from your system to one `Participant
         <https://www.twilio.com/docs/proxy/api/participant>`__. The ``inbound`` properties for the Interaction will
@@ -439,7 +440,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions"
             ),
             path_params=[
@@ -462,7 +463,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
         participant_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServiceSessionParticipantMessageInteraction, RawError]:
         """Send a ``GET`` request.
 
@@ -481,7 +482,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions/{Sid}",
             ),
             path_params=[
@@ -505,7 +506,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMessageInteractionResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -526,7 +527,7 @@ class AsyncProxyV1MessageInteractionWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10(
+            url_template=self._server.default_twilio_proxy(
                 "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{ParticipantSid}/MessageInteractions"
             ),
             path_params=[

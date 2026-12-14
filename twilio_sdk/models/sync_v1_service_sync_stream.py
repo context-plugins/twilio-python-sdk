@@ -26,7 +26,7 @@ class SyncV1ServiceSyncStream(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Message Stream resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of the Stream's nested resources."""
 
     date_expires: OptionalNullable[RFC3339DateTime] = UNSET
@@ -53,7 +53,7 @@ class SyncV1ServiceSyncStreamDict(TypedDict):
     account_sid: NotRequired[str | None]
     service_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     date_expires: NotRequired[RFC3339DateTime | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]

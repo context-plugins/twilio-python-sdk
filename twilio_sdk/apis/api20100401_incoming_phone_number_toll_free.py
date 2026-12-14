@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -26,11 +27,11 @@ from ..models.enums.incoming_phone_number_toll_free_enum_emergency_status import
 from ..models.enums.incoming_phone_number_toll_free_enum_voice_receive_mode import (
     IncomingPhoneNumberTollFreeEnumVoiceReceiveModeOrStr,
 )
-from ..models.enums.sms_fallback_method9 import SmsFallbackMethod9OrStr
-from ..models.enums.sms_method9 import SmsMethod9OrStr
-from ..models.enums.status_callback_method10 import StatusCallbackMethod10OrStr
-from ..models.enums.voice_fallback_method9 import VoiceFallbackMethod9OrStr
-from ..models.enums.voice_method9 import VoiceMethod9OrStr
+from ..models.enums.sms_fallback_method_variant_ufzvvc import SmsFallbackMethodVariantUfzvvcOrStr
+from ..models.enums.sms_method_variant_eemfnw import SmsMethodVariantEemfnwOrStr
+from ..models.enums.status_callback_method_variant_ssrqoe import StatusCallbackMethodVariantSsrqoeOrStr
+from ..models.enums.voice_fallback_method_variant_vdnibm import VoiceFallbackMethodVariantVdnibmOrStr
+from ..models.enums.voice_method_variant_uymmjm import VoiceMethodVariantUymmjmOrStr
 from ..models.list_incoming_phone_number_toll_free_response import ListIncomingPhoneNumberTollFreeResponse
 from ..server.server import Server
 
@@ -47,17 +48,17 @@ class Api20100401IncomingPhoneNumberTollFree:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         identity_sid: str | None = None,
         address_sid: str | None = None,
@@ -227,17 +228,17 @@ class AsyncApi20100401IncomingPhoneNumberTollFree:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         identity_sid: str | None = None,
         address_sid: str | None = None,
@@ -246,7 +247,7 @@ class AsyncApi20100401IncomingPhoneNumberTollFree:
         trunk_sid: str | None = None,
         voice_receive_mode: IncomingPhoneNumberTollFreeEnumVoiceReceiveModeOrStr | None = None,
         bundle_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree:
         """Incoming toll free phone numbers on a Twilio account/project
 
@@ -351,7 +352,7 @@ class AsyncApi20100401IncomingPhoneNumberTollFree:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListIncomingPhoneNumberTollFreeResponse:
         """Incoming toll free phone numbers on a Twilio account/project
 
@@ -404,17 +405,17 @@ class Api20100401IncomingPhoneNumberTollFreeWithRawResponse(SecuredRawResponse[R
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         identity_sid: str | None = None,
         address_sid: str | None = None,
@@ -494,17 +495,17 @@ class Api20100401IncomingPhoneNumberTollFreeWithRawResponse(SecuredRawResponse[R
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[str | None]("IdentitySid", identity_sid),
                 param[str | None]("AddressSid", address_sid),
@@ -586,17 +587,17 @@ class AsyncApi20100401IncomingPhoneNumberTollFreeWithRawResponse(
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         identity_sid: str | None = None,
         address_sid: str | None = None,
@@ -605,7 +606,7 @@ class AsyncApi20100401IncomingPhoneNumberTollFreeWithRawResponse(
         trunk_sid: str | None = None,
         voice_receive_mode: IncomingPhoneNumberTollFreeEnumVoiceReceiveModeOrStr | None = None,
         bundle_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree, RawError]:
         """Incoming toll free phone numbers on a Twilio account/project
 
@@ -676,17 +677,17 @@ class AsyncApi20100401IncomingPhoneNumberTollFreeWithRawResponse(
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[str | None]("IdentitySid", identity_sid),
                 param[str | None]("AddressSid", address_sid),
@@ -715,7 +716,7 @@ class AsyncApi20100401IncomingPhoneNumberTollFreeWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListIncomingPhoneNumberTollFreeResponse, RawError]:
         """Incoming toll free phone numbers on a Twilio account/project
 

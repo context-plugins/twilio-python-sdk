@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -165,7 +166,7 @@ class AsyncMessagingV1DestinationAlphaSender:
         alpha_sender: str,
         *,
         iso_country_code: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ServiceDestinationAlphaSender:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -195,7 +196,7 @@ class AsyncMessagingV1DestinationAlphaSender:
         )
 
     async def delete_destination_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -220,7 +221,7 @@ class AsyncMessagingV1DestinationAlphaSender:
         )
 
     async def fetch_destination_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceDestinationAlphaSender:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -252,7 +253,7 @@ class AsyncMessagingV1DestinationAlphaSender:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDestinationAlphaSenderResponse:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -319,7 +320,7 @@ class MessagingV1DestinationAlphaSenderWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -349,7 +350,9 @@ class MessagingV1DestinationAlphaSenderWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -376,7 +379,9 @@ class MessagingV1DestinationAlphaSenderWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceDestinationAlphaSender],
@@ -413,7 +418,7 @@ class MessagingV1DestinationAlphaSenderWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[str | None]("IsoCountryCode", iso_country_code),
@@ -437,7 +442,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
         alpha_sender: str,
         *,
         iso_country_code: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ServiceDestinationAlphaSender, RawError]:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -459,7 +464,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -472,7 +477,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
         )
 
     async def delete_destination_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -489,7 +494,9 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -499,7 +506,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
         )
 
     async def fetch_destination_alpha_sender(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceDestinationAlphaSender, RawError]:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -516,7 +523,9 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{ServiceSid}/DestinationAlphaSenders/{Sid}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1ServiceDestinationAlphaSender],
@@ -532,7 +541,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDestinationAlphaSenderResponse, RawError]:
         """A Messaging Service resource to add, fetch or remove Destination and Default Alpha Sender IDs from a
         Messaging Service. Destination Alpha Sender can send to a particular ISO country code. Default Alpha Senders can
@@ -553,7 +562,7 @@ class AsyncMessagingV1DestinationAlphaSenderWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/DestinationAlphaSenders"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[str | None]("IsoCountryCode", iso_country_code),

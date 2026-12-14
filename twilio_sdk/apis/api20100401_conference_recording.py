@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -184,7 +185,12 @@ class AsyncApi20100401ConferenceRecording:
         self._with_raw_response = AsyncApi20100401ConferenceRecordingWithRawResponse(client, server, auth)
 
     async def delete_conference_recording(
-        self, account_sid: str, conference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        conference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a recording from your account
 
@@ -208,7 +214,12 @@ class AsyncApi20100401ConferenceRecording:
         )
 
     async def fetch_conference_recording(
-        self, account_sid: str, conference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        conference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConferenceConferenceRecording:
         """Fetch an instance of a recording for a call
 
@@ -242,7 +253,7 @@ class AsyncApi20100401ConferenceRecording:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConferenceRecordingResponse:
         """Retrieve a list of recordings belonging to the call used to make the request
 
@@ -295,7 +306,7 @@ class AsyncApi20100401ConferenceRecording:
         status: ConferenceRecordingEnumStatusOrStr,
         *,
         pause_behavior: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConferenceConferenceRecording:
         """Changes the status of the recording to paused, stopped, or in-progress. Note: To use ``Twilio.CURRENT``, pass
         it as recording sid.
@@ -510,7 +521,12 @@ class Api20100401ConferenceRecordingWithRawResponse(SecuredRawResponse[RawClient
 
 class AsyncApi20100401ConferenceRecordingWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_conference_recording(
-        self, account_sid: str, conference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        conference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a recording from your account
 
@@ -542,7 +558,12 @@ class AsyncApi20100401ConferenceRecordingWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_conference_recording(
-        self, account_sid: str, conference_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        account_sid: str,
+        conference_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConferenceConferenceRecording, RawError]:
         """Fetch an instance of a recording for a call
 
@@ -583,7 +604,7 @@ class AsyncApi20100401ConferenceRecordingWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConferenceRecordingResponse, RawError]:
         """Retrieve a list of recordings belonging to the call used to make the request
 
@@ -639,7 +660,7 @@ class AsyncApi20100401ConferenceRecordingWithRawResponse(SecuredRawResponse[Asyn
         status: ConferenceRecordingEnumStatusOrStr,
         *,
         pause_behavior: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConferenceConferenceRecording, RawError]:
         """Changes the status of the recording to paused, stopped, or in-progress. Note: To use ``Twilio.CURRENT``, pass
         it as recording sid.

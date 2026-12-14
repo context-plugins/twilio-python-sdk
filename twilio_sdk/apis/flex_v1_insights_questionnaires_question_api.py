@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -192,7 +193,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
         *,
         authorization: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InsightsQuestionnairesQuestion:
         """To create a question for a Category
 
@@ -228,7 +229,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
         question_sid: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -257,7 +258,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInsightsQuestionnairesQuestionResponse:
         """To get all the question for the given categories
 
@@ -296,7 +297,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApi:
         question: str | None = None,
         description: str | None = None,
         answer_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InsightsQuestionnairesQuestion:
         """To update the question
 
@@ -362,7 +363,7 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategorySid", category_sid),
@@ -396,7 +397,7 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -430,7 +431,7 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions"),
             query_params=[
                 param[list[str] | None]("CategorySid", category_sid),
                 param[int | None]("PageSize", page_size),
@@ -473,7 +474,7 @@ class FlexV1InsightsQuestionnairesQuestionApiWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -502,7 +503,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
         *,
         authorization: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InsightsQuestionnairesQuestion, RawError]:
         """To create a question for a Category
 
@@ -520,7 +521,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategorySid", category_sid),
@@ -540,7 +541,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
         question_sid: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -554,7 +555,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -571,7 +572,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInsightsQuestionnairesQuestionResponse, RawError]:
         """To get all the question for the given categories
 
@@ -588,7 +589,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions"),
             query_params=[
                 param[list[str] | None]("CategorySid", category_sid),
                 param[int | None]("PageSize", page_size),
@@ -612,7 +613,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
         question: str | None = None,
         description: str | None = None,
         answer_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InsightsQuestionnairesQuestion, RawError]:
         """To update the question
 
@@ -631,7 +632,7 @@ class AsyncFlexV1InsightsQuestionnairesQuestionApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Questions/{QuestionSid}"),
             path_params=[param[str]("QuestionSid", question_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

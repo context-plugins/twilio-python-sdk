@@ -41,7 +41,7 @@ class ApiV2010AccountRecordingRecordingAddOnResult(SdkBaseModel):
     reference_sid: OptionalNullable[str] = UNSET
     """The SID of the recording to which the AddOnResult resource belongs."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their relative URIs."""
 
 
@@ -55,4 +55,4 @@ class ApiV2010AccountRecordingRecordingAddOnResultDict(TypedDict):
     date_updated: NotRequired[str | None]
     date_completed: NotRequired[str | None]
     reference_sid: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]

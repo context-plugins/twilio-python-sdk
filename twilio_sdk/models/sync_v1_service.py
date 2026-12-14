@@ -59,7 +59,7 @@ class SyncV1Service(SdkBaseModel):
     offline. A reconnection from the same identity by any endpoint during this interval prevents the reachability event
     from occurring."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -77,4 +77,4 @@ class SyncV1ServiceDict(TypedDict):
     acl_enabled: NotRequired[bool | None]
     reachability_debouncing_enabled: NotRequired[bool | None]
     reachability_debouncing_window: NotRequired[int]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

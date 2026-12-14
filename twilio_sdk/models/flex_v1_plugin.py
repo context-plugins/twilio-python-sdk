@@ -38,7 +38,7 @@ class FlexV1Plugin(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Flex Plugin resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class FlexV1PluginDict(TypedDict):
@@ -51,4 +51,4 @@ class FlexV1PluginDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

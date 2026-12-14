@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -218,7 +219,7 @@ class AsyncTaskrouterV1Workflow:
         assignment_callback_url: str | None = None,
         fallback_assignment_callback_url: str | None = None,
         task_reservation_timeout: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkflow:
         """Send a ``POST`` request.
 
@@ -256,7 +257,7 @@ class AsyncTaskrouterV1Workflow:
         )
 
     async def delete_workflow(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -276,7 +277,7 @@ class AsyncTaskrouterV1Workflow:
         )
 
     async def fetch_workflow(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TaskrouterV1WorkspaceWorkflow:
         """Send a ``GET`` request.
 
@@ -301,7 +302,7 @@ class AsyncTaskrouterV1Workflow:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWorkflowResponse:
         """Send a ``GET`` request.
 
@@ -341,7 +342,7 @@ class AsyncTaskrouterV1Workflow:
         configuration: str | None = None,
         task_reservation_timeout: int | None = None,
         re_evaluate_tasks: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkflow:
         """Send a ``POST`` request.
 
@@ -422,7 +423,7 @@ class TaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -453,7 +454,7 @@ class TaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -477,7 +478,7 @@ class TaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceWorkflow],
@@ -510,7 +511,7 @@ class TaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
@@ -562,7 +563,7 @@ class TaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -590,7 +591,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
         assignment_callback_url: str | None = None,
         fallback_assignment_callback_url: str | None = None,
         task_reservation_timeout: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkflow, RawError]:
         """Send a ``POST`` request.
 
@@ -614,7 +615,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -631,7 +632,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def delete_workflow(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -645,7 +646,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -655,7 +656,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_workflow(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TaskrouterV1WorkspaceWorkflow, RawError]:
         """Send a ``GET`` request.
 
@@ -669,7 +670,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TaskrouterV1WorkspaceWorkflow],
@@ -685,7 +686,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWorkflowResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -702,7 +703,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
@@ -727,7 +728,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
         configuration: str | None = None,
         task_reservation_timeout: int | None = None,
         re_evaluate_tasks: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkflow, RawError]:
         """Send a ``POST`` request.
 
@@ -754,7 +755,7 @@ class AsyncTaskrouterV1WorkflowWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Workflows/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

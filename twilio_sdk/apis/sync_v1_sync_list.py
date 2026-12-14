@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -186,7 +187,7 @@ class AsyncSyncV1SyncList:
         unique_name: str | None = None,
         ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncList:
         """Sync list objects
 
@@ -218,7 +219,7 @@ class AsyncSyncV1SyncList:
         )
 
     async def delete_sync_list(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Sync list objects
 
@@ -238,7 +239,7 @@ class AsyncSyncV1SyncList:
         return unwrap(await self._with_raw_response.delete_sync_list(service_sid, sid, request_options=request_options))
 
     async def fetch_sync_list(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncList:
         """Sync list objects
 
@@ -264,7 +265,7 @@ class AsyncSyncV1SyncList:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncListResponse:
         """Sync list objects
 
@@ -295,7 +296,7 @@ class AsyncSyncV1SyncList:
         *,
         ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncList:
         """Sync list objects
 
@@ -354,7 +355,7 @@ class SyncV1SyncListWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -385,7 +386,7 @@ class SyncV1SyncListWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -411,7 +412,7 @@ class SyncV1SyncListWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncList],
@@ -443,7 +444,7 @@ class SyncV1SyncListWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -482,7 +483,7 @@ class SyncV1SyncListWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int | None]("Ttl", ttl), param[int | None]("CollectionTtl", collection_ttl)),
@@ -501,7 +502,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         unique_name: str | None = None,
         ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncList, RawError]:
         """Sync list objects
 
@@ -521,7 +522,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -536,7 +537,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_sync_list(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Sync list objects
 
@@ -552,7 +553,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -562,7 +563,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_sync_list(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncList, RawError]:
         """Sync list objects
 
@@ -578,7 +579,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncList],
@@ -593,7 +594,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncListResponse, RawError]:
         """Sync list objects
 
@@ -610,7 +611,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -630,7 +631,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         *,
         ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncList, RawError]:
         """Sync list objects
 
@@ -649,7 +650,7 @@ class AsyncSyncV1SyncListWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int | None]("Ttl", ttl), param[int | None]("CollectionTtl", collection_ttl)),

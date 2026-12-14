@@ -75,7 +75,7 @@ class TaskrouterV1WorkspaceTask(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Task resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
     virtual_start_time: OptionalNullable[RFC3339DateTime] = UNSET
@@ -114,7 +114,7 @@ class TaskrouterV1WorkspaceTaskDict(TypedDict):
     workflow_friendly_name: NotRequired[str | None]
     workspace_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     virtual_start_time: NotRequired[RFC3339DateTime | None]
     ignore_capacity: NotRequired[bool | None]
     routing_target: NotRequired[str | None]

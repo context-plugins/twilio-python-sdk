@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -80,7 +81,7 @@ class AsyncApi20100401MediaInstance:
         self._with_raw_response = AsyncApi20100401MediaInstanceWithRawResponse(client, server, auth)
 
     async def delete_media(
-        self, account_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, message_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete the Media resource.
 
@@ -102,7 +103,7 @@ class AsyncApi20100401MediaInstance:
         )
 
     async def fetch_media(
-        self, account_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, message_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountMessageMedia:
         """Fetch a single Media resource associated with a specific Message resource
 
@@ -150,7 +151,9 @@ class Api20100401MediaInstanceWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("MessageSid", message_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("MessageSid", message_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -180,7 +183,9 @@ class Api20100401MediaInstanceWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("MessageSid", message_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("MessageSid", message_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountMessageMedia],
@@ -191,7 +196,7 @@ class Api20100401MediaInstanceWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncApi20100401MediaInstanceWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_media(
-        self, account_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, message_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete the Media resource.
 
@@ -211,7 +216,9 @@ class AsyncApi20100401MediaInstanceWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("MessageSid", message_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("MessageSid", message_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -221,7 +228,7 @@ class AsyncApi20100401MediaInstanceWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_media(
-        self, account_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, message_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountMessageMedia, RawError]:
         """Fetch a single Media resource associated with a specific Message resource
 
@@ -241,7 +248,9 @@ class AsyncApi20100401MediaInstanceWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}/Media/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("MessageSid", message_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("MessageSid", message_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountMessageMedia],

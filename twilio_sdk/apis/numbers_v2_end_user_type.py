@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -78,7 +79,7 @@ class AsyncNumbersV2EndUserType:
         self._with_raw_response = AsyncNumbersV2EndUserTypeWithRawResponse(client, server, auth)
 
     async def fetch_end_user_type(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceEndUserType:
         """Fetch a specific End-User Type Instance.
 
@@ -100,7 +101,7 @@ class AsyncNumbersV2EndUserType:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEndUserTypeResponse:
         """Retrieve a list of all End-User Types.
 
@@ -142,7 +143,7 @@ class NumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceEndUserType],
@@ -171,7 +172,7 @@ class NumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUserTypes"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUserTypes"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -186,7 +187,7 @@ class NumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncNumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_end_user_type(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceEndUserType, RawError]:
         """Fetch a specific End-User Type Instance.
 
@@ -199,7 +200,7 @@ class AsyncNumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUserTypes/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceEndUserType],
@@ -213,7 +214,7 @@ class AsyncNumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEndUserTypeResponse, RawError]:
         """Retrieve a list of all End-User Types.
 
@@ -228,7 +229,7 @@ class AsyncNumbersV2EndUserTypeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUserTypes"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUserTypes"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

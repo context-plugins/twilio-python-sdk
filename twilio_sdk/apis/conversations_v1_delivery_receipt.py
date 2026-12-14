@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -183,7 +184,12 @@ class AsyncConversationsV1DeliveryReceipt:
         self._with_raw_response = AsyncConversationsV1DeliveryReceiptWithRawResponse(client, server, auth)
 
     async def fetch_conversation_message_receipt(
-        self, conversation_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        conversation_sid: str,
+        message_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ConversationConversationMessageConversationMessageReceipt:
         """Fetch the delivery and read receipts of the conversation message
 
@@ -215,7 +221,7 @@ class AsyncConversationsV1DeliveryReceipt:
         message_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ServiceConversationMessageReceipt:
         """Fetch the delivery and read receipts of the conversation message
 
@@ -251,7 +257,7 @@ class AsyncConversationsV1DeliveryReceipt:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConversationMessageReceiptResponse:
         """Retrieve a list of all delivery and read receipts of the conversation message
 
@@ -292,7 +298,7 @@ class AsyncConversationsV1DeliveryReceipt:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceConversationMessageReceiptResponse:
         """Retrieve a list of all delivery and read receipts of the conversation message
 
@@ -353,7 +359,7 @@ class ConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}"
             ),
             path_params=[
@@ -395,7 +401,7 @@ class ConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}"
             ),
             path_params=[
@@ -438,7 +444,9 @@ class ConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("MessageSid", message_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -483,7 +491,7 @@ class ConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"
             ),
             path_params=[
@@ -505,7 +513,12 @@ class ConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[RawClient
 
 class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_conversation_message_receipt(
-        self, conversation_sid: str, message_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        conversation_sid: str,
+        message_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ConversationConversationMessageConversationMessageReceipt, RawError]:
         """Fetch the delivery and read receipts of the conversation message
 
@@ -523,7 +536,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}"
             ),
             path_params=[
@@ -544,7 +557,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
         message_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ServiceConversationMessageReceipt, RawError]:
         """Fetch the delivery and read receipts of the conversation message
 
@@ -565,7 +578,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts/{Sid}"
             ),
             path_params=[
@@ -588,7 +601,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConversationMessageReceiptResponse, RawError]:
         """Retrieve a list of all delivery and read receipts of the conversation message
 
@@ -608,7 +621,9 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("MessageSid", message_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -630,7 +645,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceConversationMessageReceiptResponse, RawError]:
         """Retrieve a list of all delivery and read receipts of the conversation message
 
@@ -653,7 +668,7 @@ class AsyncConversationsV1DeliveryReceiptWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7(
+            url_template=self._server.default_twilio_conversations(
                 "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts"
             ),
             path_params=[

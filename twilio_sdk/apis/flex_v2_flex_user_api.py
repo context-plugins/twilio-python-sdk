@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -92,7 +93,7 @@ class AsyncFlexV2FlexUserApi:
         self._with_raw_response = AsyncFlexV2FlexUserApiWithRawResponse(client, server, auth)
 
     async def fetch_flex_user(
-        self, instance_sid: str, flex_user_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, instance_sid: str, flex_user_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV2FlexUser:
         """Fetch flex user for the given flex user sid
 
@@ -119,7 +120,7 @@ class AsyncFlexV2FlexUserApi:
         email: str | None = None,
         user_sid: str | None = None,
         locale: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV2FlexUser:
         """Update flex user for the given flex user sid
 
@@ -169,7 +170,7 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+            url_template=self._server.default_twilio_flex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV2FlexUser],
@@ -202,7 +203,7 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+            url_template=self._server.default_twilio_flex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -219,7 +220,7 @@ class FlexV2FlexUserApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
 class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_flex_user(
-        self, instance_sid: str, flex_user_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, instance_sid: str, flex_user_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV2FlexUser, RawError]:
         """Fetch flex user for the given flex user sid
 
@@ -233,7 +234,7 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+            url_template=self._server.default_twilio_flex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV2FlexUser],
@@ -249,7 +250,7 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         email: str | None = None,
         user_sid: str | None = None,
         locale: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV2FlexUser, RawError]:
         """Update flex user for the given flex user sid
 
@@ -266,7 +267,7 @@ class AsyncFlexV2FlexUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
+            url_template=self._server.default_twilio_flex("/v2/Instances/{InstanceSid}/Users/{FlexUserSid}"),
             path_params=[param[str]("InstanceSid", instance_sid), param[str]("FlexUserSid", flex_user_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

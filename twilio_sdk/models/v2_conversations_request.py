@@ -4,7 +4,10 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .configuration3 import Configuration3, Configuration3Dict
+from .configuration_v2_conversations_request import (
+    ConfigurationV2ConversationsRequest,
+    ConfigurationV2ConversationsRequestDict,
+)
 from .participant import Participant, ParticipantDict
 
 
@@ -15,7 +18,7 @@ class V2ConversationsRequest(SdkBaseModel):
     name: Optional[str] = UNSET
     """The name of the conversation."""
 
-    configuration: Optional[Configuration3] = UNSET
+    configuration: Optional[ConfigurationV2ConversationsRequest] = UNSET
     """Conversation configuration settings."""
 
     participants: Optional[list[Participant]] = UNSET
@@ -25,5 +28,5 @@ class V2ConversationsRequest(SdkBaseModel):
 class V2ConversationsRequestDict(TypedDict):
     configuration_id: str
     name: NotRequired[str]
-    configuration: NotRequired[Configuration3Dict]
+    configuration: NotRequired[ConfigurationV2ConversationsRequestDict]
     participants: NotRequired[list[ParticipantDict]]

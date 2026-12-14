@@ -4,13 +4,13 @@
 
 Accessor: `client.conversations_v1_user_conversation` · Source: `twilio_sdk/apis/conversations_v1_user_conversation.py` · 8 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
 
 ### client.conversations_v1_user_conversation.delete_service_user_conversation
 
 - **Route**: `DELETE /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def delete_service_user_conversation(chat_service_sid: str, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `user_sid`, `conversation_sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid`
@@ -22,7 +22,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def delete_user_conversation(user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_sid`, `conversation_sid`
 - **Params**: `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid`
@@ -34,7 +34,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def fetch_service_user_conversation(chat_service_sid: str, user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `user_sid`, `conversation_sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid`
@@ -50,7 +50,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def fetch_user_conversation(user_sid: str, conversation_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_sid`, `conversation_sid`
 - **Params**: `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid`
@@ -66,7 +66,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def list_service_user_conversation(chat_service_sid: str, user_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `user_sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `user_sid` — path `UserSid` · `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
@@ -82,7 +82,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Users/{UserSid}/Conversations`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def list_user_conversation(user_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_sid`
 - **Params**: `user_sid` — path `UserSid` · `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
@@ -98,7 +98,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def update_service_user_conversation(chat_service_sid: str, user_sid: str, conversation_sid: str, *, notification_level: ServiceUserConversationEnumNotificationLevelOrStr | None = None, last_read_timestamp: RFC3339DateTime | None = None, last_read_message_index: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `user_sid`, `conversation_sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid` · `notification_level` — form field `NotificationLevel` · `last_read_timestamp` — form field `LastReadTimestamp` · `last_read_message_index` — form field `LastReadMessageIndex`
@@ -115,7 +115,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Users/{UserSid}/Conversations/{ConversationSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def update_user_conversation(user_sid: str, conversation_sid: str, *, notification_level: UserConversationEnumNotificationLevelOrStr | None = None, last_read_timestamp: RFC3339DateTime | None = None, last_read_message_index: int | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_sid`, `conversation_sid`
 - **Params**: `user_sid` — path `UserSid` · `conversation_sid` — path `ConversationSid` · `notification_level` — form field `NotificationLevel` · `last_read_timestamp` — form field `LastReadTimestamp` · `last_read_message_index` — form field `LastReadMessageIndex`

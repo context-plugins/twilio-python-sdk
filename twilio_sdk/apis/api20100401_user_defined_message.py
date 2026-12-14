@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -74,7 +75,7 @@ class AsyncApi20100401UserDefinedMessage:
         content: str,
         *,
         idempotency_key: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallUserDefinedMessage:
         """Create a new User Defined Message for the given Call SID.
 
@@ -153,7 +154,7 @@ class AsyncApi20100401UserDefinedMessageWithRawResponse(SecuredRawResponse[Async
         content: str,
         *,
         idempotency_key: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallUserDefinedMessage, RawError]:
         """Create a new User Defined Message for the given Call SID.
 

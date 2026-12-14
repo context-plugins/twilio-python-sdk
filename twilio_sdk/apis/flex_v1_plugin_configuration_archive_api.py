@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -56,7 +57,7 @@ class AsyncFlexV1PluginConfigurationArchiveApi:
         self._with_raw_response = AsyncFlexV1PluginConfigurationArchiveApiWithRawResponse(client, server, auth)
 
     async def update_plugin_configuration_archive(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1PluginConfigurationArchive:
         """Send a ``POST`` request.
 
@@ -98,7 +99,7 @@ class FlexV1PluginConfigurationArchiveApiWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Configurations/{Sid}/Archive"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Configurations/{Sid}/Archive"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -112,7 +113,7 @@ class AsyncFlexV1PluginConfigurationArchiveApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def update_plugin_configuration_archive(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1PluginConfigurationArchive, RawError]:
         """Send a ``POST`` request.
 
@@ -126,7 +127,7 @@ class AsyncFlexV1PluginConfigurationArchiveApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Configurations/{Sid}/Archive"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Configurations/{Sid}/Archive"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

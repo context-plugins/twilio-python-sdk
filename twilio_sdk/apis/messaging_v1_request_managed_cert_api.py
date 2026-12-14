@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -51,7 +52,7 @@ class AsyncMessagingV1RequestManagedCertApi:
         self._with_raw_response = AsyncMessagingV1RequestManagedCertApiWithRawResponse(client, server, auth)
 
     async def update_request_managed_cert(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1RequestManagedCert:
         """Send a ``POST`` request.
 
@@ -89,7 +90,9 @@ class MessagingV1RequestManagedCertApiWithRawResponse(SecuredRawResponse[RawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/RequestManagedCert"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/LinkShortening/Domains/{DomainSid}/RequestManagedCert"
+            ),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -103,7 +106,7 @@ class AsyncMessagingV1RequestManagedCertApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def update_request_managed_cert(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1RequestManagedCert, RawError]:
         """Send a ``POST`` request.
 
@@ -116,7 +119,9 @@ class AsyncMessagingV1RequestManagedCertApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/RequestManagedCert"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/LinkShortening/Domains/{DomainSid}/RequestManagedCert"
+            ),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

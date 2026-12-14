@@ -3,8 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .answering_machine_detection1 import AnsweringMachineDetection1, AnsweringMachineDetection1Dict
-from .call_state_percentage1 import CallStatePercentage1, CallStatePercentage1Dict
+from .answering_machine_detection_insights_v2_outbound_phone_number_report import (
+    AnsweringMachineDetectionInsightsV2OutboundPhoneNumberReport,
+    AnsweringMachineDetectionInsightsV2OutboundPhoneNumberReportDict,
+)
+from .call_state_percentage_insights_v2_outbound_phone_number_report import (
+    CallStatePercentageInsightsV2OutboundPhoneNumberReport,
+    CallStatePercentageInsightsV2OutboundPhoneNumberReportDict,
+)
 from .county_carrier_value import CountyCarrierValue, CountyCarrierValueDict
 
 
@@ -25,7 +31,7 @@ class InsightsV2OutboundPhoneNumberReport(SdkBaseModel):
     answer_rate_device_type: Optional[dict[str, float]] = UNSET
     """Answer rate for each device type. ``voip``, ``mobile``, ``landline``, ``unknown``"""
 
-    call_state_percentage: Optional[CallStatePercentage1] = UNSET
+    call_state_percentage: Optional[CallStatePercentageInsightsV2OutboundPhoneNumberReport] = UNSET
     """Percentage of calls made in each state."""
 
     blocked_calls_by_carrier: Optional[list[CountyCarrierValue]] = UNSET
@@ -45,7 +51,7 @@ class InsightsV2OutboundPhoneNumberReport(SdkBaseModel):
     potential_robocalls_percentage: Optional[float] = UNSET
     """Percentage of completed outbound calls to unassigned or unallocated phone numbers."""
 
-    answering_machine_detection: Optional[AnsweringMachineDetection1] = UNSET
+    answering_machine_detection: Optional[AnsweringMachineDetectionInsightsV2OutboundPhoneNumberReport] = UNSET
     """Number of calls made in answering machine detection (AMD) enabled."""
 
 
@@ -55,10 +61,10 @@ class InsightsV2OutboundPhoneNumberReportDict(TypedDict):
     call_answer_score: NotRequired[float]
     calls_by_device_type: NotRequired[dict[str, int]]
     answer_rate_device_type: NotRequired[dict[str, float]]
-    call_state_percentage: NotRequired[CallStatePercentage1Dict]
+    call_state_percentage: NotRequired[CallStatePercentageInsightsV2OutboundPhoneNumberReportDict]
     blocked_calls_by_carrier: NotRequired[list[CountyCarrierValueDict]]
     silent_calls_percentage: NotRequired[float]
     short_duration_calls_percentage: NotRequired[float]
     long_duration_calls_percentage: NotRequired[float]
     potential_robocalls_percentage: NotRequired[float]
-    answering_machine_detection: NotRequired[AnsweringMachineDetection1Dict]
+    answering_machine_detection: NotRequired[AnsweringMachineDetectionInsightsV2OutboundPhoneNumberReportDict]

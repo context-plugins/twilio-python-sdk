@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
 from ..models.api_v2010_account_call_siprec import ApiV2010AccountCallSiprec
 from ..models.enums.siprec_enum_track import SiprecEnumTrackOrStr
 from ..models.enums.siprec_enum_update_status import SiprecEnumUpdateStatusOrStr
-from ..models.enums.status_callback_method17 import StatusCallbackMethod17OrStr
+from ..models.enums.status_callback_method_variant_bxqwwo import StatusCallbackMethodVariantBxqwwoOrStr
 from ..server.server import Server
 
 
@@ -37,7 +38,7 @@ class Api20100401Siprec:
         connector_name: str | None = None,
         track: SiprecEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -716,7 +717,7 @@ class AsyncApi20100401Siprec:
         connector_name: str | None = None,
         track: SiprecEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -915,7 +916,7 @@ class AsyncApi20100401Siprec:
         parameter98_value: str | None = None,
         parameter99_name: str | None = None,
         parameter99_value: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallSiprec:
         """Create a Siprec
 
@@ -1354,7 +1355,7 @@ class AsyncApi20100401Siprec:
         sid: str,
         status: SiprecEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallSiprec:
         """Stop a Siprec using either the SID of the Siprec resource or the ``name`` used when creating the resource
 
@@ -1394,7 +1395,7 @@ class Api20100401SiprecWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         connector_name: str | None = None,
         track: SiprecEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -1821,7 +1822,7 @@ class Api20100401SiprecWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 param[str | None]("ConnectorName", connector_name),
                 param[SiprecEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantBxqwwoOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Parameter1.Name", parameter1_name),
                 param[str | None]("Parameter1.Value", parameter1_value),
                 param[str | None]("Parameter2.Name", parameter2_name),
@@ -2054,7 +2055,9 @@ class Api20100401SiprecWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[SiprecEnumUpdateStatusOrStr]("Status", status)),
@@ -2075,7 +2078,7 @@ class AsyncApi20100401SiprecWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         connector_name: str | None = None,
         track: SiprecEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -2274,7 +2277,7 @@ class AsyncApi20100401SiprecWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         parameter98_value: str | None = None,
         parameter99_name: str | None = None,
         parameter99_value: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallSiprec, RawError]:
         """Create a Siprec
 
@@ -2502,7 +2505,7 @@ class AsyncApi20100401SiprecWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("ConnectorName", connector_name),
                 param[SiprecEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantBxqwwoOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Parameter1.Name", parameter1_name),
                 param[str | None]("Parameter1.Value", parameter1_value),
                 param[str | None]("Parameter2.Name", parameter2_name),
@@ -2715,7 +2718,7 @@ class AsyncApi20100401SiprecWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         sid: str,
         status: SiprecEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallSiprec, RawError]:
         """Stop a Siprec using either the SID of the Siprec resource or the ``name`` used when creating the resource
 
@@ -2735,7 +2738,9 @@ class AsyncApi20100401SiprecWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Siprec/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[SiprecEnumUpdateStatusOrStr]("Status", status)),

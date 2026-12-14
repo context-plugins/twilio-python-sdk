@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -128,7 +129,7 @@ class AsyncMessagingV1PhoneNumber:
         self._with_raw_response = AsyncMessagingV1PhoneNumberWithRawResponse(client, server, auth)
 
     async def create_phone_number(
-        self, service_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, phone_number_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServicePhoneNumber:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -151,7 +152,7 @@ class AsyncMessagingV1PhoneNumber:
         )
 
     async def delete_phone_number(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -172,7 +173,7 @@ class AsyncMessagingV1PhoneNumber:
         )
 
     async def fetch_phone_number(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServicePhoneNumber:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -199,7 +200,7 @@ class AsyncMessagingV1PhoneNumber:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPhoneNumberResponse:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -245,7 +246,7 @@ class MessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PhoneNumberSid", phone_number_sid)),
@@ -271,7 +272,7 @@ class MessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -296,7 +297,7 @@ class MessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServicePhoneNumber],
@@ -328,7 +329,7 @@ class MessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -344,7 +345,7 @@ class MessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_phone_number(
-        self, service_sid: str, phone_number_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, phone_number_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServicePhoneNumber, RawError]:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -359,7 +360,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PhoneNumberSid", phone_number_sid)),
@@ -370,7 +371,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def delete_phone_number(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -385,7 +386,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -395,7 +396,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_phone_number(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServicePhoneNumber, RawError]:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -410,7 +411,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1ServicePhoneNumber],
@@ -425,7 +426,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPhoneNumberResponse, RawError]:
         """A Messaging Service resource to add, fetch or remove phone numbers from a Messaging Service.
 
@@ -442,7 +443,7 @@ class AsyncMessagingV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

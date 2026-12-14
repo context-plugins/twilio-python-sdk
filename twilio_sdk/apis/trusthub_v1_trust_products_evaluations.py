@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -114,7 +115,7 @@ class AsyncTrusthubV1TrustProductsEvaluations:
         self._with_raw_response = AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(client, server, auth)
 
     async def create_trust_product_evaluation(
-        self, trust_product_sid: str, policy_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, policy_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1TrustProductTrustProductEvaluation:
         """Create a new Evaluation
 
@@ -136,7 +137,7 @@ class AsyncTrusthubV1TrustProductsEvaluations:
         )
 
     async def fetch_trust_product_evaluation(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1TrustProductTrustProductEvaluation:
         """Fetch specific Evaluation Instance.
 
@@ -164,7 +165,7 @@ class AsyncTrusthubV1TrustProductsEvaluations:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTrustProductEvaluationResponse:
         """Retrieve a list of Evaluations associated to the trust_product resource.
 
@@ -212,7 +213,7 @@ class TrusthubV1TrustProductsEvaluationsWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PolicySid", policy_sid)),
@@ -237,7 +238,7 @@ class TrusthubV1TrustProductsEvaluationsWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations/{Sid}"),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProductTrustProductEvaluation],
@@ -268,7 +269,7 @@ class TrusthubV1TrustProductsEvaluationsWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -286,7 +287,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_trust_product_evaluation(
-        self, trust_product_sid: str, policy_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, policy_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1TrustProductTrustProductEvaluation, RawError]:
         """Create a new Evaluation
 
@@ -300,7 +301,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("PolicySid", policy_sid)),
@@ -311,7 +312,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
         )
 
     async def fetch_trust_product_evaluation(
-        self, trust_product_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, trust_product_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1TrustProductTrustProductEvaluation, RawError]:
         """Fetch specific Evaluation Instance.
 
@@ -325,7 +326,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations/{Sid}"),
             path_params=[param[str]("TrustProductSid", trust_product_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1TrustProductTrustProductEvaluation],
@@ -340,7 +341,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTrustProductEvaluationResponse, RawError]:
         """Retrieve a list of Evaluations associated to the trust_product resource.
 
@@ -356,7 +357,7 @@ class AsyncTrusthubV1TrustProductsEvaluationsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{TrustProductSid}/Evaluations"),
             path_params=[param[str]("TrustProductSid", trust_product_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -247,7 +248,7 @@ class AsyncInsightsV1CallSummariesApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCallSummariesResponse:
         """Get a list of Call Summaries.
 
@@ -507,7 +508,7 @@ class InsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/Summaries"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Summaries"),
             query_params=[
                 param[str | None]("From", from_),
                 param[str | None]("To", to),
@@ -599,7 +600,7 @@ class AsyncInsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[AsyncRaw
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCallSummariesResponse, RawError]:
         """Get a list of Call Summaries.
 
@@ -682,7 +683,7 @@ class AsyncInsightsV1CallSummariesApiWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/Summaries"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/Summaries"),
             query_params=[
                 param[str | None]("From", from_),
                 param[str | None]("To", to),

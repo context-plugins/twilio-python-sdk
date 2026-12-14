@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -106,7 +107,7 @@ class AsyncApi20100401Transcription:
         self._with_raw_response = AsyncApi20100401TranscriptionWithRawResponse(client, server, auth)
 
     async def delete_transcription(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a transcription from the account used to make the request
 
@@ -127,7 +128,7 @@ class AsyncApi20100401Transcription:
         )
 
     async def fetch_transcription(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountTranscription:
         """Fetch an instance of a Transcription
 
@@ -154,7 +155,7 @@ class AsyncApi20100401Transcription:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTranscriptionResponse:
         """Retrieve a list of transcriptions belonging to the account used to make the request
 
@@ -273,7 +274,7 @@ class Api20100401TranscriptionWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_transcription(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a transcription from the account used to make the request
 
@@ -298,7 +299,7 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_transcription(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountTranscription, RawError]:
         """Fetch an instance of a Transcription
 
@@ -328,7 +329,7 @@ class AsyncApi20100401TranscriptionWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTranscriptionResponse, RawError]:
         """Retrieve a list of transcriptions belonging to the account used to make the request
 

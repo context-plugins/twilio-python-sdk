@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -177,7 +178,7 @@ class AsyncVerifyV2NewFactor:
         config_code_length: int | None = None,
         config_alg: NewFactorEnumTotpAlgorithmsOrStr | None = None,
         metadata: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceEntityNewFactor:
         """Create a new Factor for the Entity
 
@@ -253,7 +254,7 @@ class AsyncVerifyV2NewFactor:
         service_sid: str,
         body: CreateNewPasskeysFactorRequest | CreateNewPasskeysFactorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ServicesPasskeysFactorsResponse:
         """Create a new Passkeys Factor for the Entity
 
@@ -345,7 +346,7 @@ class VerifyV2NewFactorWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -391,7 +392,7 @@ class VerifyV2NewFactorWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/Factors"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/Factors"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateNewPasskeysFactorRequest | CreateNewPasskeysFactorRequestDict](body),
@@ -422,7 +423,7 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         config_code_length: int | None = None,
         config_alg: NewFactorEnumTotpAlgorithmsOrStr | None = None,
         metadata: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceEntityNewFactor, RawError]:
         """Create a new Factor for the Entity
 
@@ -470,7 +471,7 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Factors"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -502,7 +503,7 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         service_sid: str,
         body: CreateNewPasskeysFactorRequest | CreateNewPasskeysFactorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ServicesPasskeysFactorsResponse, RawError]:
         """Create a new Passkeys Factor for the Entity
 
@@ -516,7 +517,7 @@ class AsyncVerifyV2NewFactorWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/Factors"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/Factors"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateNewPasskeysFactorRequest | CreateNewPasskeysFactorRequestDict](body),

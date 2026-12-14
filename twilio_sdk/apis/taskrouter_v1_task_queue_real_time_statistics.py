@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -68,7 +69,7 @@ class AsyncTaskrouterV1TaskQueueRealTimeStatistics:
         task_queue_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics:
         """Send a ``GET`` request.
 
@@ -119,7 +120,7 @@ class TaskrouterV1TaskQueueRealTimeStatisticsWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/RealTimeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("TaskQueueSid", task_queue_sid)],
@@ -140,7 +141,7 @@ class AsyncTaskrouterV1TaskQueueRealTimeStatisticsWithRawResponse(
         task_queue_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueRealTimeStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -156,7 +157,7 @@ class AsyncTaskrouterV1TaskQueueRealTimeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/RealTimeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("TaskQueueSid", task_queue_sid)],

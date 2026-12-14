@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -115,7 +116,7 @@ class AsyncApi20100401CallNotification:
         self._with_raw_response = AsyncApi20100401CallNotificationWithRawResponse(client, server, auth)
 
     async def fetch_call_notification(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountCallCallNotificationInstance:
         """Error notifications for calls
 
@@ -151,7 +152,7 @@ class AsyncApi20100401CallNotification:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCallNotificationResponse:
         """Error notifications for calls
 
@@ -225,7 +226,9 @@ class Api20100401CallNotificationWithRawResponse(SecuredRawResponse[RawClient, S
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Notifications/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallCallNotificationInstance],
@@ -295,7 +298,7 @@ class Api20100401CallNotificationWithRawResponse(SecuredRawResponse[RawClient, S
 
 class AsyncApi20100401CallNotificationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_call_notification(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountCallCallNotificationInstance, RawError]:
         """Error notifications for calls
 
@@ -316,7 +319,9 @@ class AsyncApi20100401CallNotificationWithRawResponse(SecuredRawResponse[AsyncRa
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Notifications/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountCallCallNotificationInstance],
@@ -336,7 +341,7 @@ class AsyncApi20100401CallNotificationWithRawResponse(SecuredRawResponse[AsyncRa
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCallNotificationResponse, RawError]:
         """Error notifications for calls
 

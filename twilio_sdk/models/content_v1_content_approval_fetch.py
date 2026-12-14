@@ -14,7 +14,7 @@ class ContentV1ContentApprovalFetch(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/usage/api/account>`__ that created Content resource."""
 
-    whatsapp: OptionalNullable[Any] = UNSET
+    whatsapp: OptionalNullable[dict[str, Any]] = UNSET
     """Contains the whatsapp approval information for the Content resource, with fields such as approval status,
     rejection reason, and category, amongst others."""
 
@@ -25,5 +25,5 @@ class ContentV1ContentApprovalFetch(SdkBaseModel):
 class ContentV1ContentApprovalFetchDict(TypedDict):
     sid: NotRequired[str | None]
     account_sid: NotRequired[str | None]
-    whatsapp: NotRequired[Any | None]
+    whatsapp: NotRequired[dict[str, Any] | None]
     url: NotRequired[str | None]

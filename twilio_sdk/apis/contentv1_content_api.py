@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -143,7 +144,7 @@ class AsyncContentv1ContentApi:
         self,
         body: ContentCreateRequest | ContentCreateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ContentV1Content:
         """Create a Content resource
 
@@ -159,7 +160,7 @@ class AsyncContentv1ContentApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.create_content(body, request_options=request_options))
 
-    async def delete_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_content(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Deletes a Content resource
 
         Args:
@@ -174,7 +175,9 @@ class AsyncContentv1ContentApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_content(sid, request_options=request_options))
 
-    async def fetch_content(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ContentV1Content:
+    async def fetch_content(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ContentV1Content:
         """Fetch a Content resource by its unique Content Sid
 
         Args:
@@ -195,7 +198,7 @@ class AsyncContentv1ContentApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListContentResponse:
         """Retrieve a list of Contents belonging to the account used to make the request
 
@@ -222,7 +225,7 @@ class AsyncContentv1ContentApi:
         sid: str,
         body: ContentUpdateRequest | ContentUpdateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ContentV1Content:
         """Update a Content resource
 
@@ -262,7 +265,7 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default2("/v1/Content"),
+            url_template=self._server.default_twilio_content("/v1/Content"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentCreateRequest | ContentCreateRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -285,7 +288,7 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -308,7 +311,7 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ContentV1Content],
@@ -337,7 +340,7 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content"),
+            url_template=self._server.default_twilio_content("/v1/Content"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -368,7 +371,7 @@ class Contentv1ContentApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentUpdateRequest | ContentUpdateRequestDict](body),
@@ -384,7 +387,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         self,
         body: ContentCreateRequest | ContentCreateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ContentV1Content, RawError]:
         """Create a Content resource
 
@@ -397,7 +400,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default2("/v1/Content"),
+            url_template=self._server.default_twilio_content("/v1/Content"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentCreateRequest | ContentCreateRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -407,7 +410,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def delete_content(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Deletes a Content resource
 
@@ -420,7 +423,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -430,7 +433,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_content(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ContentV1Content, RawError]:
         """Fetch a Content resource by its unique Content Sid
 
@@ -443,7 +446,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ContentV1Content],
@@ -457,7 +460,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListContentResponse, RawError]:
         """Retrieve a list of Contents belonging to the account used to make the request
 
@@ -472,7 +475,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v1/Content"),
+            url_template=self._server.default_twilio_content("/v1/Content"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -489,7 +492,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         sid: str,
         body: ContentUpdateRequest | ContentUpdateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ContentV1Content, RawError]:
         """Update a Content resource
 
@@ -503,7 +506,7 @@ class AsyncContentv1ContentApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default2("/v1/Content/{Sid}"),
+            url_template=self._server.default_twilio_content("/v1/Content/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentUpdateRequest | ContentUpdateRequestDict](body),

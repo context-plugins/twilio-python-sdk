@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -65,7 +66,7 @@ class AsyncTaskrouterV1WorkersRealTimeStatistics:
         workspace_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics:
         """Send a ``GET`` request.
 
@@ -113,7 +114,9 @@ class TaskrouterV1WorkersRealTimeStatisticsWithRawResponse(SecuredRawResponse[Ra
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/RealTimeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/RealTimeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[param[str | None]("TaskChannel", task_channel)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -131,7 +134,7 @@ class AsyncTaskrouterV1WorkersRealTimeStatisticsWithRawResponse(
         workspace_sid: str,
         *,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkersRealTimeStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -146,7 +149,9 @@ class AsyncTaskrouterV1WorkersRealTimeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/RealTimeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/RealTimeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[param[str | None]("TaskChannel", task_channel)],
             auth_scheme=self._auth.account_sid_auth_token,

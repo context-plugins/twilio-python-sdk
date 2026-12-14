@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -14,7 +15,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.studio_v1_flow_execution_execution_context import StudioV1FlowExecutionExecutionContext
+from ..models.studio_v2_flow_execution_execution_context import StudioV2FlowExecutionExecutionContext
 from ..server.server import Server
 
 
@@ -24,7 +25,7 @@ class StudioV2ExecutionContext:
 
     def fetch_execution_context2(
         self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> StudioV1FlowExecutionExecutionContext:
+    ) -> StudioV2FlowExecutionExecutionContext:
         """Retrieve the most recent context for an Execution.
 
         Args:
@@ -52,8 +53,8 @@ class AsyncStudioV2ExecutionContext:
         self._with_raw_response = AsyncStudioV2ExecutionContextWithRawResponse(client, server, auth)
 
     async def fetch_execution_context2(
-        self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> StudioV1FlowExecutionExecutionContext:
+        self, flow_sid: str, execution_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> StudioV2FlowExecutionExecutionContext:
         """Retrieve the most recent context for an Execution.
 
         Args:
@@ -81,7 +82,7 @@ class AsyncStudioV2ExecutionContext:
 class StudioV2ExecutionContextWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def fetch_execution_context2(
         self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[StudioV1FlowExecutionExecutionContext, RawError]:
+    ) -> ApiResult[StudioV2FlowExecutionExecutionContext, RawError]:
         """Retrieve the most recent context for an Execution.
 
         Args:
@@ -94,10 +95,10 @@ class StudioV2ExecutionContextWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[StudioV1FlowExecutionExecutionContext],
+            decoder=json_decoder[StudioV2FlowExecutionExecutionContext],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -105,8 +106,8 @@ class StudioV2ExecutionContextWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncStudioV2ExecutionContextWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_execution_context2(
-        self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[StudioV1FlowExecutionExecutionContext, RawError]:
+        self, flow_sid: str, execution_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[StudioV2FlowExecutionExecutionContext, RawError]:
         """Retrieve the most recent context for an Execution.
 
         Args:
@@ -119,10 +120,10 @@ class AsyncStudioV2ExecutionContextWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[StudioV1FlowExecutionExecutionContext],
+            decoder=async_json_decoder[StudioV2FlowExecutionExecutionContext],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

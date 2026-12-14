@@ -29,7 +29,7 @@ class ConversationsV2SendMessagePayload(SdkBaseModel):
     content: ConversationsV2SendMessageContent
     """Content for a SEND_MESSAGE action."""
 
-    channel_settings: Optional[Any] = Field(default=UNSET, alias="channelSettings")
+    channel_settings: Optional[dict[str, Any]] = Field(default=UNSET, alias="channelSettings")
     """Channel-specific parameters forwarded as-is to the downstream sending service. Allows passing backend-specific
     fields without requiring API changes."""
 
@@ -38,4 +38,4 @@ class ConversationsV2SendMessagePayloadDict(TypedDict):
     from_: ConversationsV2SendMessageParticipantDict
     to: list[ConversationsV2SendMessageParticipantDict]
     content: ConversationsV2SendMessageContentDict
-    channel_settings: NotRequired[Any]
+    channel_settings: NotRequired[dict[str, Any]]

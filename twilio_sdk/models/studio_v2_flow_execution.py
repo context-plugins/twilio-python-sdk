@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.engagement_enum_status import EngagementEnumStatusOrStr
+from .enums.execution_enum_status import ExecutionEnumStatusOrStr
 
 
 class StudioV2FlowExecution(SdkBaseModel):
@@ -33,7 +33,7 @@ class StudioV2FlowExecution(SdkBaseModel):
     """The current state of the Flow's Execution. As a flow executes, we save its state in this context. We save data
     that your widgets can access as variables in configuration fields or in text areas as variable substitution."""
 
-    status: Optional[EngagementEnumStatusOrStr] = UNSET
+    status: Optional[ExecutionEnumStatusOrStr] = UNSET
     """The status of the Execution. Can be: ``active`` or ``ended``."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -51,7 +51,7 @@ class StudioV2FlowExecution(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of nested resources."""
 
 
@@ -63,9 +63,9 @@ class StudioV2FlowExecutionDict(TypedDict):
     contact_sid: NotRequired[str | None]
     flow_version: NotRequired[int | None]
     context: NotRequired[Any | None]
-    status: NotRequired[EngagementEnumStatusOrStr]
+    status: NotRequired[ExecutionEnumStatusOrStr]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     initiated_by: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

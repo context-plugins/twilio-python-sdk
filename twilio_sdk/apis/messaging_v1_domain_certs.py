@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -91,7 +92,7 @@ class AsyncMessagingV1DomainCerts:
         self._with_raw_response = AsyncMessagingV1DomainCertsWithRawResponse(client, server, auth)
 
     async def delete_domain_cert_v4(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -108,7 +109,7 @@ class AsyncMessagingV1DomainCerts:
         return unwrap(await self._with_raw_response.delete_domain_cert_v4(domain_sid, request_options=request_options))
 
     async def fetch_domain_cert_v4(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1DomainCertV4:
         """Send a ``GET`` request.
 
@@ -125,7 +126,7 @@ class AsyncMessagingV1DomainCerts:
         return unwrap(await self._with_raw_response.fetch_domain_cert_v4(domain_sid, request_options=request_options))
 
     async def update_domain_cert_v4(
-        self, domain_sid: str, tls_cert: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, tls_cert: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1DomainCertV4:
         """Send a ``POST`` request.
 
@@ -166,7 +167,7 @@ class MessagingV1DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -189,7 +190,7 @@ class MessagingV1DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1DomainCertV4],
@@ -214,7 +215,7 @@ class MessagingV1DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("TlsCert", tls_cert)),
@@ -227,7 +228,7 @@ class MessagingV1DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_domain_cert_v4(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -240,7 +241,7 @@ class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -250,7 +251,7 @@ class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_domain_cert_v4(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1DomainCertV4, RawError]:
         """Send a ``GET`` request.
 
@@ -263,7 +264,7 @@ class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1DomainCertV4],
@@ -272,7 +273,7 @@ class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def update_domain_cert_v4(
-        self, domain_sid: str, tls_cert: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, tls_cert: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1DomainCertV4, RawError]:
         """Send a ``POST`` request.
 
@@ -288,7 +289,7 @@ class AsyncMessagingV1DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("TlsCert", tls_cert)),

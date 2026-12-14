@@ -1,5 +1,8 @@
 from .content import Content, ContentDict
-from .content2 import Content2, Content2Dict
+from .content_v2_conversations_communications_request import (
+    ContentV2ConversationsCommunicationsRequest,
+    ContentV2ConversationsCommunicationsRequestDict,
+)
 from .messaging_v1_service_us_app_to_person_response import (
     MessagingV1ServiceUsAppToPersonResponse,
     MessagingV1ServiceUsAppToPersonResponseDict,
@@ -8,9 +11,9 @@ from .typing_indicator_request import TypingIndicatorRequest, TypingIndicatorReq
 
 __all__ = [
     "Content",
-    "Content2",
-    "Content2Dict",
     "ContentDict",
+    "ContentV2ConversationsCommunicationsRequest",
+    "ContentV2ConversationsCommunicationsRequestDict",
     "MessagingV1ServiceUsAppToPersonResponse",
     "MessagingV1ServiceUsAppToPersonResponseDict",
     "TypingIndicatorRequest",

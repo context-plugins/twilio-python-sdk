@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
 from ..models.api_v2010_account_call_realtime_transcription import ApiV2010AccountCallRealtimeTranscription
 from ..models.enums.realtime_transcription_enum_track import RealtimeTranscriptionEnumTrackOrStr
 from ..models.enums.realtime_transcription_enum_update_status import RealtimeTranscriptionEnumUpdateStatusOrStr
-from ..models.enums.status_callback_method17 import StatusCallbackMethod17OrStr
+from ..models.enums.status_callback_method_variant_bxqwwo import StatusCallbackMethodVariantBxqwwoOrStr
 from ..server.server import Server
 
 
@@ -36,7 +37,7 @@ class Api20100401CallTranscription:
         name: str | None = None,
         track: RealtimeTranscriptionEnumTrackOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         inbound_track_label: str | None = None,
         outbound_track_label: str | None = None,
         partial_results: bool | None = None,
@@ -171,7 +172,7 @@ class AsyncApi20100401CallTranscription:
         name: str | None = None,
         track: RealtimeTranscriptionEnumTrackOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         inbound_track_label: str | None = None,
         outbound_track_label: str | None = None,
         partial_results: bool | None = None,
@@ -186,7 +187,7 @@ class AsyncApi20100401CallTranscription:
         conversation_id: str | None = None,
         transcription_configuration_id: str | None = None,
         enable_provider_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallRealtimeTranscription:
         """Create a Transcription
 
@@ -263,7 +264,7 @@ class AsyncApi20100401CallTranscription:
         sid: str,
         status: RealtimeTranscriptionEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallRealtimeTranscription:
         """Stop a Transcription using either the SID of the Transcription resource or the ``name`` used when creating
         the resource
@@ -303,7 +304,7 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
         name: str | None = None,
         track: RealtimeTranscriptionEnumTrackOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         inbound_track_label: str | None = None,
         outbound_track_label: str | None = None,
         partial_results: bool | None = None,
@@ -368,7 +369,7 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
                 param[str | None]("Name", name),
                 param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallbackUrl", status_callback_url),
-                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantBxqwwoOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("InboundTrackLabel", inbound_track_label),
                 param[str | None]("OutboundTrackLabel", outbound_track_label),
                 param[bool | None]("PartialResults", partial_results),
@@ -420,7 +421,9 @@ class Api20100401CallTranscriptionWithRawResponse(SecuredRawResponse[RawClient, 
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)),
@@ -440,7 +443,7 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
         name: str | None = None,
         track: RealtimeTranscriptionEnumTrackOrStr | None = None,
         status_callback_url: str | None = None,
-        status_callback_method: StatusCallbackMethod17OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None,
         inbound_track_label: str | None = None,
         outbound_track_label: str | None = None,
         partial_results: bool | None = None,
@@ -455,7 +458,7 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
         conversation_id: str | None = None,
         transcription_configuration_id: str | None = None,
         enable_provider_data: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallRealtimeTranscription, RawError]:
         """Create a Transcription
 
@@ -505,7 +508,7 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
                 param[str | None]("Name", name),
                 param[RealtimeTranscriptionEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallbackUrl", status_callback_url),
-                param[StatusCallbackMethod17OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantBxqwwoOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("InboundTrackLabel", inbound_track_label),
                 param[str | None]("OutboundTrackLabel", outbound_track_label),
                 param[bool | None]("PartialResults", partial_results),
@@ -534,7 +537,7 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
         sid: str,
         status: RealtimeTranscriptionEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallRealtimeTranscription, RawError]:
         """Stop a Transcription using either the SID of the Transcription resource or the ``name`` used when creating
         the resource
@@ -557,7 +560,9 @@ class AsyncApi20100401CallTranscriptionWithRawResponse(SecuredRawResponse[AsyncR
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Transcriptions/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[RealtimeTranscriptionEnumUpdateStatusOrStr]("Status", status)),

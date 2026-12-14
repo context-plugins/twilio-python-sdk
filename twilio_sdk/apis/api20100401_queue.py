@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -172,7 +173,7 @@ class AsyncApi20100401Queue:
         friendly_name: str,
         *,
         max_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountQueue:
         """Create a queue
 
@@ -197,7 +198,7 @@ class AsyncApi20100401Queue:
         )
 
     async def delete_queue(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove an empty queue
 
@@ -216,7 +217,7 @@ class AsyncApi20100401Queue:
         return unwrap(await self._with_raw_response.delete_queue(account_sid, sid, request_options=request_options))
 
     async def fetch_queue(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountQueue:
         """Fetch an instance of a queue identified by the QueueSid
 
@@ -241,7 +242,7 @@ class AsyncApi20100401Queue:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListQueueResponse:
         """Retrieve a list of queues belonging to the account used to make the request
 
@@ -272,7 +273,7 @@ class AsyncApi20100401Queue:
         *,
         friendly_name: str | None = None,
         max_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountQueue:
         """Update the queue with the new parameters
 
@@ -465,7 +466,7 @@ class AsyncApi20100401QueueWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         friendly_name: str,
         *,
         max_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountQueue, RawError]:
         """Create a queue
 
@@ -493,7 +494,7 @@ class AsyncApi20100401QueueWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def delete_queue(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove an empty queue
 
@@ -518,7 +519,7 @@ class AsyncApi20100401QueueWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def fetch_queue(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountQueue, RawError]:
         """Fetch an instance of a queue identified by the QueueSid
 
@@ -548,7 +549,7 @@ class AsyncApi20100401QueueWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListQueueResponse, RawError]:
         """Retrieve a list of queues belonging to the account used to make the request
 
@@ -585,7 +586,7 @@ class AsyncApi20100401QueueWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         *,
         friendly_name: str | None = None,
         max_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountQueue, RawError]:
         """Update the queue with the new parameters
 

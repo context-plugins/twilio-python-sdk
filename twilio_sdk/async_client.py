@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 from uuid import UUID, uuid4
@@ -291,10 +292,10 @@ from .apis.trusthub_v1_customer_profiles_channel_endpoint_assignment import (
 from .apis.trusthub_v1_customer_profiles_entity_assignments import AsyncTrusthubV1CustomerProfilesEntityAssignments
 from .apis.trusthub_v1_customer_profiles_evaluations import AsyncTrusthubV1CustomerProfilesEvaluations
 from .apis.trusthub_v1_end_user_api import AsyncTrusthubV1EndUserApi
-from .apis.trusthub_v1_end_user_type import AsyncTrusthubV1EndUserType
+from .apis.trusthub_v1_end_user_type_api import AsyncTrusthubV1EndUserTypeApi
 from .apis.trusthub_v1_policies_api import AsyncTrusthubV1PoliciesApi
 from .apis.trusthub_v1_supporting_document_api import AsyncTrusthubV1SupportingDocumentApi
-from .apis.trusthub_v1_supporting_document_type import AsyncTrusthubV1SupportingDocumentType
+from .apis.trusthub_v1_supporting_document_type_api import AsyncTrusthubV1SupportingDocumentTypeApi
 from .apis.trusthub_v1_trust_products import AsyncTrusthubV1TrustProducts
 from .apis.trusthub_v1_trust_products_channel_endpoint_assignment import (
     AsyncTrusthubV1TrustProductsChannelEndpointAssignment,
@@ -342,20 +343,23 @@ from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
     ApiResult,
+    AsyncBasicAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
+    AsyncSdkHook,
+    AsyncSdkHooksDict,
     BasicAuthCredentials,
     BasicAuthCredentialsOrDict,
-    BasicAuthScheme,
+    LoggingOptionsOrDict,
     RawError,
-    RequestOptionsOrDict,
     RetryOptionsOrDict,
     SecuredRawResponse,
+    UnconfiguredAuthScheme,
     async_empty_response,
     async_json_decoder,
     json_body,
-    no_auth,
     param,
     raw_error_response,
     unwrap,
@@ -388,7 +392,7 @@ from .models.approve_passkeys_challenge_request import (
     ApprovePasskeysChallengeRequestDict,
 )
 from .models.lookup_request import LookupRequest, LookupRequestDict
-from .models.lookup_response1 import LookupResponse1
+from .models.lookup_response_create_bulk_lookup import LookupResponseCreateBulkLookup
 from .models.overrides_request import OverridesRequest, OverridesRequestDict
 from .models.overrides_response import OverridesResponse
 from .models.rate_limit_list_response import RateLimitListResponse
@@ -408,15 +412,23 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         server_config: ServerConfigOrDict | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        account_sid_auth_token: BasicAuthCredentialsOrDict | None = None,
+        account_sid_auth_token: (
+            BasicAuthCredentialsOrDict | Callable[[], Awaitable[BasicAuthCredentials]] | None
+        ) = None,
     ) -> None:
-        super().__init__(server_config=server_config, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = AsyncRawClient(
             http_client=(
                 custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "TwilioSdkClient/1.0.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -426,11 +438,16 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if account_sid_auth_token is None:
+            account_sid_auth_token = BasicAuthCredentials.from_environment(
+                username_env="TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_USERNAME",
+                password_env="TWILIO_SDK_ACCOUNT_SID_AUTH_TOKEN_PASSWORD",
+            )
         self._auth = AsyncAuthSchemes(
             account_sid_auth_token=(
-                BasicAuthScheme(BasicAuthCredentials.coerce(account_sid_auth_token))
+                AsyncBasicAuthScheme(account_sid_auth_token)
                 if account_sid_auth_token is not None
-                else no_auth
+                else UnconfiguredAuthScheme("account_sid_auth_token")
             ),
         )
 
@@ -1547,8 +1564,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         return AsyncTrusthubV1EndUserApi(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def trusthub_v1_end_user_type(self) -> AsyncTrusthubV1EndUserType:
-        return AsyncTrusthubV1EndUserType(self._raw_client, self._server, self._auth)
+    def trusthub_v1_end_user_type_api(self) -> AsyncTrusthubV1EndUserTypeApi:
+        return AsyncTrusthubV1EndUserTypeApi(self._raw_client, self._server, self._auth)
 
     @cached_property
     def trusthub_v1_policies_api(self) -> AsyncTrusthubV1PoliciesApi:
@@ -1559,8 +1576,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         return AsyncTrusthubV1SupportingDocumentApi(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def trusthub_v1_supporting_document_type(self) -> AsyncTrusthubV1SupportingDocumentType:
-        return AsyncTrusthubV1SupportingDocumentType(self._raw_client, self._server, self._auth)
+    def trusthub_v1_supporting_document_type_api(self) -> AsyncTrusthubV1SupportingDocumentTypeApi:
+        return AsyncTrusthubV1SupportingDocumentTypeApi(self._raw_client, self._server, self._auth)
 
     @cached_property
     def trusthub_v1_trust_products(self) -> AsyncTrusthubV1TrustProducts:
@@ -1728,8 +1745,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         self,
         *,
         body: LookupRequest | LookupRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> LookupResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> LookupResponseCreateBulkLookup:
         """Discussions made regarding how to help the customer to correlation request and response objects:
         - Respecting the natural order (requests vs. response)
         - Using phone numbers as unique key
@@ -1753,7 +1770,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         phone_number: str,
         *,
         body: OverridesRequest | OverridesRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> OverridesResponse:
         """Create an Override for a specific package and phone number.
 
@@ -1768,7 +1785,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             Created
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2PhoneNumbersOverrides400ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.create_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
@@ -1776,7 +1793,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         )
 
     async def delete_lookup_phone_number_overrides(
-        self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete an Override for a specific package and phone number.
 
@@ -1790,7 +1807,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             No Content
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2PhoneNumbersOverrides400ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.delete_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
@@ -1798,7 +1815,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         )
 
     async def delete_lookup_rate_limit(
-        self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, bucket: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -1812,13 +1829,13 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             No Content
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.delete_lookup_rate_limit(field, bucket, request_options=request_options)
         )
 
     async def fetch_lookup_account_rate_limits(
-        self, *, fields: list[str] | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, fields: list[str] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RateLimitListResponse:
         """Retrieve the list of rate limits for all fields (if any) It returns also the twilio rate limits.
 
@@ -1831,7 +1848,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimits400ErrorFetchLookupAccountRateLimits | RawError``."""
         return unwrap(
             await self.with_raw_response.fetch_lookup_account_rate_limits(
                 fields=fields, request_options=request_options
@@ -1839,7 +1856,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         )
 
     async def fetch_lookup_phone_number_overrides(
-        self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> OverridesResponse:
         """Retrieve an Override for a specific package and phone number.
 
@@ -1853,8 +1870,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2PhoneNumbersOverrides400ErrorModel |
+                V2PhoneNumbersOverrides404ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.fetch_lookup_phone_number_overrides(
                 field, phone_number, request_options=request_options
@@ -1862,7 +1879,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         )
 
     async def fetch_lookup_rate_limit(
-        self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, bucket: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RateLimitResponse:
         """Send a ``GET`` request.
 
@@ -1876,8 +1893,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel |
+                V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit | RawError``."""
         return unwrap(
             await self.with_raw_response.fetch_lookup_rate_limit(field, bucket, request_options=request_options)
         )
@@ -1887,7 +1904,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         service_sid: str,
         body: ApprovePasskeysChallengeRequest | ApprovePasskeysChallengeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ServicesPasskeysApproveChallengeResponse:
         """Approve a Passkeys challenge
 
@@ -1912,7 +1929,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         phone_number: str,
         *,
         body: OverridesRequest | OverridesRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> OverridesResponse:
         """Update an Override for a specific package and phone number.
 
@@ -1927,8 +1944,8 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request Not Found ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Not Found ``error`` is ``V2PhoneNumbersOverrides400ErrorModel |
+                V2PhoneNumbersOverrides404ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.update_lookup_phone_number_overrides(
                 field, phone_number, body=body, request_options=request_options
@@ -1941,7 +1958,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         bucket: str,
         *,
         body: RateLimitRequest | RateLimitRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RateLimitResponse:
         """Send a ``PUT`` request.
 
@@ -1956,7 +1973,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
             OK
 
         Raises:
-            ApiError: Bad Request ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Bad Request ``error`` is ``V2RateLimitsFieldsBucket400ErrorModel | RawError``."""
         return unwrap(
             await self.with_raw_response.update_lookup_rate_limit(
                 field, bucket, body=body, request_options=request_options
@@ -1968,7 +1985,7 @@ class AsyncTwilioSdkClient(BaseTwilioSdkClient[AsyncRawClient]):
         service_sid: str,
         body: VerifyPasskeysFactorRequest | VerifyPasskeysFactorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ServicesPasskeysVerifyFactorResponse:
         """Verify a Passkeys Factor
 
@@ -2004,8 +2021,8 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         self,
         *,
         body: LookupRequest | LookupRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[LookupResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[LookupResponseCreateBulkLookup, RawError]:
         """Discussions made regarding how to help the customer to correlation request and response objects:
         - Respecting the natural order (requests vs. response)
         - Using phone numbers as unique key
@@ -2020,11 +2037,11 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default4("/v2/batch/query"),
+            url_template=self._server.default_twilio_lookups("/v2/batch/query"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[LookupRequest | LookupRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[LookupResponse1],
+            decoder=async_json_decoder[LookupResponseCreateBulkLookup],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2035,7 +2052,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         phone_number: str,
         *,
         body: OverridesRequest | OverridesRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[OverridesResponse, CreateLookupPhoneNumberOverridesErrorBody]:
         """Create an Override for a specific package and phone number.
 
@@ -2050,7 +2067,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
@@ -2061,7 +2078,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         )
 
     async def delete_lookup_phone_number_overrides(
-        self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, DeleteLookupPhoneNumberOverridesErrorBody]:
         """Delete an Override for a specific package and phone number.
 
@@ -2075,7 +2092,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -2085,7 +2102,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         )
 
     async def delete_lookup_rate_limit(
-        self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, bucket: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, DeleteLookupRateLimitErrorBody]:
         """Send a ``DELETE`` request.
 
@@ -2099,7 +2116,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -2109,7 +2126,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         )
 
     async def fetch_lookup_account_rate_limits(
-        self, *, fields: list[str] | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, fields: list[str] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RateLimitListResponse, FetchLookupAccountRateLimitsErrorBody]:
         """Retrieve the list of rate limits for all fields (if any) It returns also the twilio rate limits.
 
@@ -2122,7 +2139,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/RateLimits"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits"),
             query_params=[param[list[str] | None]("Fields", fields)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[RateLimitListResponse],
@@ -2131,7 +2148,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         )
 
     async def fetch_lookup_phone_number_overrides(
-        self, field: str, phone_number: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, phone_number: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[OverridesResponse, FetchLookupPhoneNumberOverridesErrorBody]:
         """Retrieve an Override for a specific package and phone number.
 
@@ -2145,7 +2162,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[OverridesResponse],
@@ -2154,7 +2171,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         )
 
     async def fetch_lookup_rate_limit(
-        self, field: str, bucket: str, *, request_options: RequestOptionsOrDict | None = None
+        self, field: str, bucket: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RateLimitResponse, FetchLookupRateLimitErrorBody]:
         """Send a ``GET`` request.
 
@@ -2168,7 +2185,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[RateLimitResponse],
@@ -2181,7 +2198,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         service_sid: str,
         body: ApprovePasskeysChallengeRequest | ApprovePasskeysChallengeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ServicesPasskeysApproveChallengeResponse, RawError]:
         """Approve a Passkeys challenge
 
@@ -2195,7 +2212,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/ApproveChallenge"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ApprovePasskeysChallengeRequest | ApprovePasskeysChallengeRequestDict](body),
@@ -2211,7 +2228,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         phone_number: str,
         *,
         body: OverridesRequest | OverridesRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[OverridesResponse, UpdateLookupPhoneNumberOverridesErrorBody]:
         """Update an Override for a specific package and phone number.
 
@@ -2226,7 +2243,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}/Overrides/{Field}"),
             path_params=[param[str]("Field", field), param[str]("PhoneNumber", phone_number)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[OverridesRequest | OverridesRequestDict | None](body),
@@ -2242,7 +2259,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         bucket: str,
         *,
         body: RateLimitRequest | RateLimitRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RateLimitResponse, UpdateLookupRateLimitErrorBody]:
         """Send a ``PUT`` request.
 
@@ -2257,7 +2274,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default4("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
+            url_template=self._server.default_twilio_lookups("/v2/RateLimits/Fields/{Field}/Bucket/{Bucket}"),
             path_params=[param[str]("Field", field), param[str]("Bucket", bucket)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[RateLimitRequest | RateLimitRequestDict | None](body),
@@ -2272,7 +2289,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         service_sid: str,
         body: VerifyPasskeysFactorRequest | VerifyPasskeysFactorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ServicesPasskeysVerifyFactorResponse, RawError]:
         """Verify a Passkeys Factor
 
@@ -2286,7 +2303,7 @@ class AsyncApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/VerifyFactor"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[VerifyPasskeysFactorRequest | VerifyPasskeysFactorRequestDict](body),

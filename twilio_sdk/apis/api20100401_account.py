@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -137,7 +138,7 @@ class AsyncApi20100401Account:
         self._with_raw_response = AsyncApi20100401AccountWithRawResponse(client, server, auth)
 
     async def create_account(
-        self, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, friendly_name: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010Account:
         """Create a new Twilio Subaccount from the account making the request
 
@@ -156,7 +157,9 @@ class AsyncApi20100401Account:
             await self._with_raw_response.create_account(friendly_name=friendly_name, request_options=request_options)
         )
 
-    async def fetch_account(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiV2010Account:
+    async def fetch_account(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiV2010Account:
         """Fetch the account specified by the provided Account Sid
 
         Args:
@@ -179,7 +182,7 @@ class AsyncApi20100401Account:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAccountResponse:
         """Retrieves a collection of Accounts belonging to the account used to make the request
 
@@ -214,7 +217,7 @@ class AsyncApi20100401Account:
         *,
         friendly_name: str | None = None,
         status: AccountEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010Account:
         """Modify the properties of a given Account
 
@@ -363,7 +366,7 @@ class Api20100401AccountWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
 class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_account(
-        self, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, friendly_name: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010Account, RawError]:
         """Create a new Twilio Subaccount from the account making the request
 
@@ -387,7 +390,7 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_account(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010Account, RawError]:
         """Fetch the account specified by the provided Account Sid
 
@@ -416,7 +419,7 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAccountResponse, RawError]:
         """Retrieves a collection of Accounts belonging to the account used to make the request
 
@@ -453,7 +456,7 @@ class AsyncApi20100401AccountWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         *,
         friendly_name: str | None = None,
         status: AccountEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010Account, RawError]:
         """Modify the properties of a given Account
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .capabilities7 import Capabilities7, Capabilities7Dict
+from .capabilities_variant_pbfouh import CapabilitiesVariantPbfouh, CapabilitiesVariantPbfouhDict
 from .enums.incoming_phone_number_mobile_enum_address_requirement import (
     IncomingPhoneNumberMobileEnumAddressRequirementOrStr,
 )
@@ -38,7 +38,7 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile(SdkBaseModel):
     beta: OptionalNullable[bool] = UNSET
     """Whether the phone number is new to the Twilio platform. Can be: ``true`` or ``false``."""
 
-    capabilities: OptionalNullable[Capabilities7] = UNSET
+    capabilities: OptionalNullable[CapabilitiesVariantPbfouh] = UNSET
     """The set of Boolean properties that indicate whether a phone number can receive calls or messages. Capabilities
     are ``Voice``, ``SMS``, and ``MMS`` and each capability can be: ``true`` or ``false``."""
 
@@ -145,7 +145,7 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobileDict(TypedDict)
     address_requirements: NotRequired[IncomingPhoneNumberMobileEnumAddressRequirementOrStr]
     api_version: NotRequired[str | None]
     beta: NotRequired[bool | None]
-    capabilities: NotRequired[Capabilities7Dict | None]
+    capabilities: NotRequired[CapabilitiesVariantPbfouhDict | None]
     date_created: NotRequired[str | None]
     date_updated: NotRequired[str | None]
     friendly_name: NotRequired[str | None]

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -167,7 +168,7 @@ class AsyncSyncV1SyncStream:
         *,
         unique_name: str | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncStream:
         """Create a new Stream.
 
@@ -194,7 +195,7 @@ class AsyncSyncV1SyncStream:
         )
 
     async def delete_sync_stream(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Stream.
 
@@ -215,7 +216,7 @@ class AsyncSyncV1SyncStream:
         )
 
     async def fetch_sync_stream(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncStream:
         """Fetch a specific Stream.
 
@@ -242,7 +243,7 @@ class AsyncSyncV1SyncStream:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncStreamResponse:
         """Retrieve a list of all Streams in a Service Instance.
 
@@ -267,7 +268,12 @@ class AsyncSyncV1SyncStream:
         )
 
     async def update_sync_stream(
-        self, service_sid: str, sid: str, *, ttl: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        sid: str,
+        *,
+        ttl: int | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncStream:
         """Update a specific Stream.
 
@@ -320,7 +326,7 @@ class SyncV1SyncStreamWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("UniqueName", unique_name), param[int | None]("Ttl", ttl)),
@@ -346,7 +352,7 @@ class SyncV1SyncStreamWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -371,7 +377,7 @@ class SyncV1SyncStreamWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncStream],
@@ -403,7 +409,7 @@ class SyncV1SyncStreamWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -434,7 +440,7 @@ class SyncV1SyncStreamWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int | None]("Ttl", ttl)),
@@ -452,7 +458,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         *,
         unique_name: str | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncStream, RawError]:
         """Create a new Stream.
 
@@ -471,7 +477,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("UniqueName", unique_name), param[int | None]("Ttl", ttl)),
@@ -482,7 +488,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def delete_sync_stream(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Stream.
 
@@ -497,7 +503,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -507,7 +513,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def fetch_sync_stream(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncStream, RawError]:
         """Fetch a specific Stream.
 
@@ -522,7 +528,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncStream],
@@ -537,7 +543,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncStreamResponse, RawError]:
         """Retrieve a list of all Streams in a Service Instance.
 
@@ -554,7 +560,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -568,7 +574,12 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def update_sync_stream(
-        self, service_sid: str, sid: str, *, ttl: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        sid: str,
+        *,
+        ttl: int | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncStream, RawError]:
         """Update a specific Stream.
 
@@ -585,7 +596,7 @@ class AsyncSyncV1SyncStreamWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int | None]("Ttl", ttl)),

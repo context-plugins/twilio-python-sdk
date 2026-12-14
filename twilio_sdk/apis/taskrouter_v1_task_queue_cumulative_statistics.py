@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -93,7 +94,7 @@ class AsyncTaskrouterV1TaskQueueCumulativeStatistics:
         start_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
         split_by_wait_time: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics:
         """Send a ``GET`` request.
 
@@ -173,7 +174,7 @@ class TaskrouterV1TaskQueueCumulativeStatisticsWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/CumulativeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("TaskQueueSid", task_queue_sid)],
@@ -204,7 +205,7 @@ class AsyncTaskrouterV1TaskQueueCumulativeStatisticsWithRawResponse(
         start_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
         split_by_wait_time: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueCumulativeStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -229,7 +230,7 @@ class AsyncTaskrouterV1TaskQueueCumulativeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8(
+            url_template=self._server.default_twilio_taskrouter(
                 "/v1/Workspaces/{WorkspaceSid}/TaskQueues/{TaskQueueSid}/CumulativeStatistics"
             ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("TaskQueueSid", task_queue_sid)],

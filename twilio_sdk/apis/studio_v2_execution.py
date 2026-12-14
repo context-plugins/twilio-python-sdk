@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,8 +22,8 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.engagement_enum_status import EngagementEnumStatusOrStr
-from ..models.list_execution_response1 import ListExecutionResponse1
+from ..models.enums.execution_enum_status import ExecutionEnumStatusOrStr
+from ..models.list_execution_response_twilio_studio import ListExecutionResponseTwilioStudio
 from ..models.studio_v2_flow_execution import StudioV2FlowExecution
 from ..server.server import Server
 
@@ -107,14 +108,14 @@ class StudioV2Execution:
         self,
         flow_sid: str,
         *,
-        status: EngagementEnumStatusOrStr | None = None,
+        status: ExecutionEnumStatusOrStr | None = None,
         date_created_from: RFC3339DateTime | None = None,
         date_created_to: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListExecutionResponse1:
+    ) -> ListExecutionResponseTwilioStudio:
         """Retrieve a list of all Executions for the Flow.
 
         Args:
@@ -152,7 +153,7 @@ class StudioV2Execution:
         self,
         flow_sid: str,
         sid: str,
-        status: EngagementEnumStatusOrStr,
+        status: ExecutionEnumStatusOrStr,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> StudioV2FlowExecution:
@@ -188,7 +189,7 @@ class AsyncStudioV2Execution:
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV2FlowExecution:
         """Triggers a new Execution for the Flow
 
@@ -218,7 +219,7 @@ class AsyncStudioV2Execution:
         )
 
     async def delete_execution2(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete the Execution and all Steps relating to it.
 
@@ -236,7 +237,7 @@ class AsyncStudioV2Execution:
         return unwrap(await self._with_raw_response.delete_execution2(flow_sid, sid, request_options=request_options))
 
     async def fetch_execution2(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV2FlowExecution:
         """Retrieve an Execution
 
@@ -257,14 +258,14 @@ class AsyncStudioV2Execution:
         self,
         flow_sid: str,
         *,
-        status: EngagementEnumStatusOrStr | None = None,
+        status: ExecutionEnumStatusOrStr | None = None,
         date_created_from: RFC3339DateTime | None = None,
         date_created_to: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListExecutionResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListExecutionResponseTwilioStudio:
         """Retrieve a list of all Executions for the Flow.
 
         Args:
@@ -302,9 +303,9 @@ class AsyncStudioV2Execution:
         self,
         flow_sid: str,
         sid: str,
-        status: EngagementEnumStatusOrStr,
+        status: ExecutionEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV2FlowExecution:
         """Update the status of an Execution to ``ended``.
 
@@ -359,7 +360,7 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -386,7 +387,7 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -410,7 +411,7 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowExecution],
@@ -422,14 +423,14 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         self,
         flow_sid: str,
         *,
-        status: EngagementEnumStatusOrStr | None = None,
+        status: ExecutionEnumStatusOrStr | None = None,
         date_created_from: RFC3339DateTime | None = None,
         date_created_to: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListExecutionResponse1, RawError]:
+    ) -> ApiResult[ListExecutionResponseTwilioStudio, RawError]:
         """Retrieve a list of all Executions for the Flow.
 
         Args:
@@ -449,10 +450,10 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
-                param[EngagementEnumStatusOrStr | None]("status", status),
+                param[ExecutionEnumStatusOrStr | None]("status", status),
                 param[RFC3339DateTime | None]("DateCreatedFrom", date_created_from),
                 param[RFC3339DateTime | None]("DateCreatedTo", date_created_to),
                 param[int | None]("PageSize", page_size),
@@ -460,7 +461,7 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListExecutionResponse1],
+            decoder=json_decoder[ListExecutionResponseTwilioStudio],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -469,7 +470,7 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         self,
         flow_sid: str,
         sid: str,
-        status: EngagementEnumStatusOrStr,
+        status: ExecutionEnumStatusOrStr,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2FlowExecution, RawError]:
@@ -486,10 +487,10 @@ class StudioV2ExecutionWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[EngagementEnumStatusOrStr]("Status", status)),
+            body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowExecution],
             error_mapper=raw_error_response,
@@ -505,7 +506,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         from_: str,
         *,
         parameters: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2FlowExecution, RawError]:
         """Triggers a new Execution for the Flow
 
@@ -527,7 +528,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -540,7 +541,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_execution2(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete the Execution and all Steps relating to it.
 
@@ -554,7 +555,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -564,7 +565,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_execution2(
-        self, flow_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV2FlowExecution, RawError]:
         """Retrieve an Execution
 
@@ -578,7 +579,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV2FlowExecution],
@@ -590,14 +591,14 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         self,
         flow_sid: str,
         *,
-        status: EngagementEnumStatusOrStr | None = None,
+        status: ExecutionEnumStatusOrStr | None = None,
         date_created_from: RFC3339DateTime | None = None,
         date_created_to: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListExecutionResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListExecutionResponseTwilioStudio, RawError]:
         """Retrieve a list of all Executions for the Flow.
 
         Args:
@@ -617,10 +618,10 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions"),
             path_params=[param[str]("FlowSid", flow_sid)],
             query_params=[
-                param[EngagementEnumStatusOrStr | None]("status", status),
+                param[ExecutionEnumStatusOrStr | None]("status", status),
                 param[RFC3339DateTime | None]("DateCreatedFrom", date_created_from),
                 param[RFC3339DateTime | None]("DateCreatedTo", date_created_to),
                 param[int | None]("PageSize", page_size),
@@ -628,7 +629,7 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListExecutionResponse1],
+            decoder=async_json_decoder[ListExecutionResponseTwilioStudio],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -637,9 +638,9 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         self,
         flow_sid: str,
         sid: str,
-        status: EngagementEnumStatusOrStr,
+        status: ExecutionEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2FlowExecution, RawError]:
         """Update the status of an Execution to ``ended``.
 
@@ -654,10 +655,10 @@ class AsyncStudioV2ExecutionWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{FlowSid}/Executions/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{FlowSid}/Executions/{Sid}"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[EngagementEnumStatusOrStr]("Status", status)),
+            body=form_body(param[ExecutionEnumStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV2FlowExecution],
             error_mapper=raw_error_response,

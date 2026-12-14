@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -114,7 +115,7 @@ class AsyncVerifyV2VerificationAttemptApi:
         self._with_raw_response = AsyncVerifyV2VerificationAttemptApiWithRawResponse(client, server, auth)
 
     async def fetch_verification_attempt(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2VerificationAttempt:
         """Fetch a specific verification attempt.
 
@@ -144,7 +145,7 @@ class AsyncVerifyV2VerificationAttemptApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListVerificationAttemptResponse:
         """List all the verification attempts for a given Account.
 
@@ -211,7 +212,7 @@ class VerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2VerificationAttempt],
@@ -262,7 +263,7 @@ class VerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts"),
             query_params=[
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
                 param[RFC3339DateTime | None]("DateCreatedBefore", date_created_before),
@@ -285,7 +286,7 @@ class VerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[RawClient
 
 class AsyncVerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_verification_attempt(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2VerificationAttempt, RawError]:
         """Fetch a specific verification attempt.
 
@@ -298,7 +299,7 @@ class AsyncVerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2VerificationAttempt],
@@ -320,7 +321,7 @@ class AsyncVerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListVerificationAttemptResponse, RawError]:
         """List all the verification attempts for a given Account.
 
@@ -349,7 +350,7 @@ class AsyncVerifyV2VerificationAttemptApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Attempts"),
+            url_template=self._server.default_twilio_verify("/v2/Attempts"),
             query_params=[
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
                 param[RFC3339DateTime | None]("DateCreatedBefore", date_created_before),

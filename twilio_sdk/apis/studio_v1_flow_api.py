@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -94,7 +95,7 @@ class AsyncStudioV1FlowApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncStudioV1FlowApiWithRawResponse(client, server, auth)
 
-    async def delete_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_flow(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific Flow.
 
         Args:
@@ -109,7 +110,7 @@ class AsyncStudioV1FlowApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_flow(sid, request_options=request_options))
 
-    async def fetch_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> StudioV1Flow:
+    async def fetch_flow(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> StudioV1Flow:
         """Retrieve a specific Flow.
 
         Args:
@@ -130,7 +131,7 @@ class AsyncStudioV1FlowApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListFlowResponse:
         """Retrieve a list of all Flows.
 
@@ -172,7 +173,7 @@ class StudioV1FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -195,7 +196,7 @@ class StudioV1FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1Flow],
@@ -224,7 +225,7 @@ class StudioV1FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows"),
+            url_template=self._server.default_twilio_studio("/v1/Flows"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -239,7 +240,7 @@ class StudioV1FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
 class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_flow(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Flow.
 
@@ -252,7 +253,7 @@ class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v1/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -262,7 +263,7 @@ class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_flow(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1Flow, RawError]:
         """Retrieve a specific Flow.
 
@@ -275,7 +276,7 @@ class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1Flow],
@@ -289,7 +290,7 @@ class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListFlowResponse, RawError]:
         """Retrieve a list of all Flows.
 
@@ -304,7 +305,7 @@ class AsyncStudioV1FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows"),
+            url_template=self._server.default_twilio_studio("/v1/Flows"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

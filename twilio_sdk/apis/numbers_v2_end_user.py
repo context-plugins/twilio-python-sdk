@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -163,7 +164,7 @@ class AsyncNumbersV2EndUser:
         type_: EndUserEnumTypeOrStr,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceEndUser:
         """Create a new End User.
 
@@ -186,7 +187,7 @@ class AsyncNumbersV2EndUser:
             ),
         )
 
-    async def delete_end_user(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_end_user(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific End User.
 
         Args:
@@ -202,7 +203,7 @@ class AsyncNumbersV2EndUser:
         return unwrap(await self._with_raw_response.delete_end_user(sid, request_options=request_options))
 
     async def fetch_end_user(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceEndUser:
         """Fetch specific End User Instance.
 
@@ -224,7 +225,7 @@ class AsyncNumbersV2EndUser:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEndUserResponse:
         """Retrieve a list of all End User for an account.
 
@@ -252,7 +253,7 @@ class AsyncNumbersV2EndUser:
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceEndUser:
         """Update an existing End User.
 
@@ -303,7 +304,7 @@ class NumbersV2EndUserWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -330,7 +331,7 @@ class NumbersV2EndUserWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -353,7 +354,7 @@ class NumbersV2EndUserWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceEndUser],
@@ -382,7 +383,7 @@ class NumbersV2EndUserWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -416,7 +417,7 @@ class NumbersV2EndUserWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -436,7 +437,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         type_: EndUserEnumTypeOrStr,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceEndUser, RawError]:
         """Create a new End User.
 
@@ -452,7 +453,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -466,7 +467,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def delete_end_user(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific End User.
 
@@ -479,7 +480,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -489,7 +490,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def fetch_end_user(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceEndUser, RawError]:
         """Fetch specific End User Instance.
 
@@ -502,7 +503,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceEndUser],
@@ -516,7 +517,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEndUserResponse, RawError]:
         """Retrieve a list of all End User for an account.
 
@@ -531,7 +532,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -549,7 +550,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceEndUser, RawError]:
         """Update an existing End User.
 
@@ -565,7 +566,7 @@ class AsyncNumbersV2EndUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/EndUsers/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

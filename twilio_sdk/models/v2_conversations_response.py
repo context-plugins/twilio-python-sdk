@@ -4,14 +4,14 @@ from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
 from .conversations_v2_conversation import ConversationsV2Conversation, ConversationsV2ConversationDict
-from .meta1 import Meta1, Meta1Dict
+from .meta_conversation_orchestrator import MetaConversationOrchestrator, MetaConversationOrchestratorDict
 
 
 class V2ConversationsResponse(SdkBaseModel):
     conversations: list[ConversationsV2Conversation]
-    meta: Meta1
+    meta: MetaConversationOrchestrator
 
 
 class V2ConversationsResponseDict(TypedDict):
     conversations: list[ConversationsV2ConversationDict]
-    meta: Meta1Dict
+    meta: MetaConversationOrchestratorDict

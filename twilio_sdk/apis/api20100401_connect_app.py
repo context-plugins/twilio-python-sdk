@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,7 +22,7 @@ from ..core import (
 )
 from ..models.api_v2010_account_connect_app import ApiV2010AccountConnectApp
 from ..models.enums.connect_app_enum_permission import ConnectAppEnumPermissionOrStr
-from ..models.enums.deauthorize_callback_method1 import DeauthorizeCallbackMethod1OrStr
+from ..models.enums.deauthorize_callback_method_update_connect_app import DeauthorizeCallbackMethodUpdateConnectAppOrStr
 from ..models.list_connect_app_response import ListConnectAppResponse
 from ..server.server import Server
 
@@ -106,7 +107,7 @@ class Api20100401ConnectApp:
         *,
         authorize_redirect_url: str | None = None,
         company_name: str | None = None,
-        deauthorize_callback_method: DeauthorizeCallbackMethod1OrStr | None = None,
+        deauthorize_callback_method: DeauthorizeCallbackMethodUpdateConnectAppOrStr | None = None,
         deauthorize_callback_url: str | None = None,
         description: str | None = None,
         friendly_name: str | None = None,
@@ -166,7 +167,7 @@ class AsyncApi20100401ConnectApp:
         self._with_raw_response = AsyncApi20100401ConnectAppWithRawResponse(client, server, auth)
 
     async def delete_connect_app(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete an instance of a connect-app
 
@@ -187,7 +188,7 @@ class AsyncApi20100401ConnectApp:
         )
 
     async def fetch_connect_app(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountConnectApp:
         """Fetch an instance of a connect-app
 
@@ -214,7 +215,7 @@ class AsyncApi20100401ConnectApp:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConnectAppResponse:
         """Retrieve a list of connect-apps belonging to the account used to make the request
 
@@ -245,13 +246,13 @@ class AsyncApi20100401ConnectApp:
         *,
         authorize_redirect_url: str | None = None,
         company_name: str | None = None,
-        deauthorize_callback_method: DeauthorizeCallbackMethod1OrStr | None = None,
+        deauthorize_callback_method: DeauthorizeCallbackMethodUpdateConnectAppOrStr | None = None,
         deauthorize_callback_url: str | None = None,
         description: str | None = None,
         friendly_name: str | None = None,
         homepage_url: str | None = None,
         permissions: list[ConnectAppEnumPermissionOrStr] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConnectApp:
         """Update a connect-app with the specified parameters
 
@@ -394,7 +395,7 @@ class Api20100401ConnectAppWithRawResponse(SecuredRawResponse[RawClient, Server,
         *,
         authorize_redirect_url: str | None = None,
         company_name: str | None = None,
-        deauthorize_callback_method: DeauthorizeCallbackMethod1OrStr | None = None,
+        deauthorize_callback_method: DeauthorizeCallbackMethodUpdateConnectAppOrStr | None = None,
         deauthorize_callback_url: str | None = None,
         description: str | None = None,
         friendly_name: str | None = None,
@@ -433,7 +434,9 @@ class Api20100401ConnectAppWithRawResponse(SecuredRawResponse[RawClient, Server,
             body=form_body(
                 param[str | None]("AuthorizeRedirectUrl", authorize_redirect_url),
                 param[str | None]("CompanyName", company_name),
-                param[DeauthorizeCallbackMethod1OrStr | None]("DeauthorizeCallbackMethod", deauthorize_callback_method),
+                param[DeauthorizeCallbackMethodUpdateConnectAppOrStr | None](
+                    "DeauthorizeCallbackMethod", deauthorize_callback_method
+                ),
                 param[str | None]("DeauthorizeCallbackUrl", deauthorize_callback_url),
                 param[str | None]("Description", description),
                 param[str | None]("FriendlyName", friendly_name),
@@ -449,7 +452,7 @@ class Api20100401ConnectAppWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncApi20100401ConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_connect_app(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete an instance of a connect-app
 
@@ -474,7 +477,7 @@ class AsyncApi20100401ConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def fetch_connect_app(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountConnectApp, RawError]:
         """Fetch an instance of a connect-app
 
@@ -504,7 +507,7 @@ class AsyncApi20100401ConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConnectAppResponse, RawError]:
         """Retrieve a list of connect-apps belonging to the account used to make the request
 
@@ -541,13 +544,13 @@ class AsyncApi20100401ConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClien
         *,
         authorize_redirect_url: str | None = None,
         company_name: str | None = None,
-        deauthorize_callback_method: DeauthorizeCallbackMethod1OrStr | None = None,
+        deauthorize_callback_method: DeauthorizeCallbackMethodUpdateConnectAppOrStr | None = None,
         deauthorize_callback_url: str | None = None,
         description: str | None = None,
         friendly_name: str | None = None,
         homepage_url: str | None = None,
         permissions: list[ConnectAppEnumPermissionOrStr] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConnectApp, RawError]:
         """Update a connect-app with the specified parameters
 
@@ -580,7 +583,9 @@ class AsyncApi20100401ConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClien
             body=form_body(
                 param[str | None]("AuthorizeRedirectUrl", authorize_redirect_url),
                 param[str | None]("CompanyName", company_name),
-                param[DeauthorizeCallbackMethod1OrStr | None]("DeauthorizeCallbackMethod", deauthorize_callback_method),
+                param[DeauthorizeCallbackMethodUpdateConnectAppOrStr | None](
+                    "DeauthorizeCallbackMethod", deauthorize_callback_method
+                ),
                 param[str | None]("DeauthorizeCallbackUrl", deauthorize_callback_url),
                 param[str | None]("Description", description),
                 param[str | None]("FriendlyName", friendly_name),

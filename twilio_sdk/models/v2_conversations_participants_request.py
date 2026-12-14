@@ -4,19 +4,22 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .address11 import Address11, Address11Dict
-from .enums.type3 import Type3OrStr
+from .address_v2_conversations_participants_request import (
+    AddressV2ConversationsParticipantsRequest,
+    AddressV2ConversationsParticipantsRequestDict,
+)
+from .enums.type_v2_conversations_participants_request import TypeV2ConversationsParticipantsRequestOrStr
 
 
 class V2ConversationsParticipantsRequest(SdkBaseModel):
     name: Optional[str] = UNSET
-    type_: Optional[Type3OrStr] = Field(default=UNSET, alias="type")
+    type_: Optional[TypeV2ConversationsParticipantsRequestOrStr] = Field(default=UNSET, alias="type")
     profile_id: Optional[str] = Field(default=UNSET, alias="profileId")
-    addresses: list[Address11]
+    addresses: list[AddressV2ConversationsParticipantsRequest]
 
 
 class V2ConversationsParticipantsRequestDict(TypedDict):
     name: NotRequired[str]
-    type_: NotRequired[Type3OrStr]
+    type_: NotRequired[TypeV2ConversationsParticipantsRequestOrStr]
     profile_id: NotRequired[str]
-    addresses: list[Address11Dict]
+    addresses: list[AddressV2ConversationsParticipantsRequestDict]

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -67,7 +68,7 @@ class AsyncApi20100401Data:
         add_on_result_sid: str,
         payload_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Fetch an instance of a result payload
 
@@ -146,7 +147,7 @@ class AsyncApi20100401DataWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         add_on_result_sid: str,
         payload_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Fetch an instance of a result payload
 

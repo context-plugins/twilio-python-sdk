@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -48,8 +49,8 @@ class TwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
-                V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400ErrorModel |
+                V3InsightsDomainsConversationsQuery429ErrorModel | V3InsightsDomainsConversationsQuery500ErrorModel |
                 RawError``."""
         return unwrap(
             self._with_raw_response.create_query_results(body, page_size=page_size, request_options=request_options)
@@ -67,9 +68,9 @@ class TwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400Error1 |
-                V3InsightsDomainsConversationsMetadata429Error1 | V3InsightsDomainsConversationsMetadata500Error1 |
-                RawError``."""
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata |
+                V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata |
+                V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata | RawError``."""
         return unwrap(self._with_raw_response.fetch_metadata(request_options=request_options))
 
     def fetch_query_results(
@@ -87,8 +88,8 @@ class TwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
-                V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400ErrorModel |
+                V3InsightsDomainsConversationsQuery429ErrorModel | V3InsightsDomainsConversationsQuery500ErrorModel |
                 RawError``."""
         return unwrap(self._with_raw_response.fetch_query_results(page_token, request_options=request_options))
 
@@ -106,7 +107,7 @@ class AsyncTwilioInsights:
         body: InsightsQueryRequest | InsightsQueryRequestDict,
         *,
         page_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsQueryResponse:
         """Execute a semantic query against the Conversations domain.
 
@@ -121,8 +122,8 @@ class AsyncTwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
-                V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400ErrorModel |
+                V3InsightsDomainsConversationsQuery429ErrorModel | V3InsightsDomainsConversationsQuery500ErrorModel |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.create_query_results(
@@ -130,7 +131,9 @@ class AsyncTwilioInsights:
             ),
         )
 
-    async def fetch_metadata(self, *, request_options: RequestOptionsOrDict | None = None) -> InsightsMetadataResponse:
+    async def fetch_metadata(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> InsightsMetadataResponse:
         """Fetch Metadata for the Conversations domain.
 
         Args:
@@ -142,13 +145,13 @@ class AsyncTwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400Error1 |
-                V3InsightsDomainsConversationsMetadata429Error1 | V3InsightsDomainsConversationsMetadata500Error1 |
-                RawError``."""
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata |
+                V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata |
+                V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata | RawError``."""
         return unwrap(await self._with_raw_response.fetch_metadata(request_options=request_options))
 
     async def fetch_query_results(
-        self, page_token: str, *, request_options: RequestOptionsOrDict | None = None
+        self, page_token: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsQueryResponse:
         """Send a ``GET`` request.
 
@@ -162,8 +165,8 @@ class AsyncTwilioInsights:
 
         Raises:
             ApiError: Bad request Too Many requests (rate limit exceeded for request originating from public API)
-                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400Error1 |
-                V3InsightsDomainsConversationsQuery429Error1 | V3InsightsDomainsConversationsQuery500Error1 |
+                Internal server error ``error`` is ``V3InsightsDomainsConversationsQuery400ErrorModel |
+                V3InsightsDomainsConversationsQuery429ErrorModel | V3InsightsDomainsConversationsQuery500ErrorModel |
                 RawError``."""
         return unwrap(await self._with_raw_response.fetch_query_results(page_token, request_options=request_options))
 
@@ -192,7 +195,7 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Query"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Query"),
             query_params=[param[int | None]("pageSize", page_size)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InsightsQueryRequest | InsightsQueryRequestDict](body),
@@ -215,7 +218,7 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Metadata"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Metadata"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsMetadataResponse],
             error_mapper=fetch_metadata_error_mapper,
@@ -236,7 +239,7 @@ class TwilioInsightsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Query"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Query"),
             query_params=[param[str]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsQueryResponse],
@@ -251,7 +254,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         body: InsightsQueryRequest | InsightsQueryRequestDict,
         *,
         page_size: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsQueryResponse, CreateQueryResultsErrorBody]:
         """Execute a semantic query against the Conversations domain.
 
@@ -265,7 +268,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Query"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Query"),
             query_params=[param[int | None]("pageSize", page_size)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InsightsQueryRequest | InsightsQueryRequestDict](body),
@@ -276,7 +279,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_metadata(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsMetadataResponse, FetchMetadataErrorBody]:
         """Fetch Metadata for the Conversations domain.
 
@@ -288,7 +291,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Metadata"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Metadata"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsMetadataResponse],
             error_mapper=fetch_metadata_error_mapper,
@@ -296,7 +299,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_query_results(
-        self, page_token: str, *, request_options: RequestOptionsOrDict | None = None
+        self, page_token: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsQueryResponse, FetchQueryResultsErrorBody]:
         """Send a ``GET`` request.
 
@@ -309,7 +312,7 @@ class AsyncTwilioInsightsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v3/InsightsDomains/Conversations/Query"),
+            url_template=self._server.default_twilio_insights("/v3/InsightsDomains/Conversations/Query"),
             query_params=[param[str]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsQueryResponse],

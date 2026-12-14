@@ -4,7 +4,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Date, Optional, OptionalNullable, SdkBaseModel
 from .losing_carrier_information import LosingCarrierInformation, LosingCarrierInformationDict
-from .phone_number1 import PhoneNumber1, PhoneNumber1Dict
+from .phone_number_twilio_numbers import PhoneNumberTwilioNumbers, PhoneNumberTwilioNumbersDict
 
 
 class PortInRequest(SdkBaseModel):
@@ -15,7 +15,7 @@ class PortInRequest(SdkBaseModel):
     """List of document SIDs for all phone numbers included in the port in request. At least one document SID referring
     to a document of the type Utility Bill is required."""
 
-    phone_numbers: Optional[list[PhoneNumber1]] = UNSET
+    phone_numbers: Optional[list[PhoneNumberTwilioNumbers]] = UNSET
     """List of phone numbers to be ported. Maximum of 1,000 phone numbers per request."""
 
     losing_carrier_information: LosingCarrierInformation
@@ -50,7 +50,7 @@ class PortInRequest(SdkBaseModel):
 class PortInRequestDict(TypedDict):
     account_sid: str
     documents: list[str]
-    phone_numbers: NotRequired[list[PhoneNumber1Dict]]
+    phone_numbers: NotRequired[list[PhoneNumberTwilioNumbersDict]]
     losing_carrier_information: LosingCarrierInformationDict
     notification_emails: NotRequired[list[str] | None]
     target_port_in_date: NotRequired[Date | None]

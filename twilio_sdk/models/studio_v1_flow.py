@@ -35,7 +35,7 @@ class StudioV1Flow(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of the Flow's nested resources."""
 
 
@@ -48,4 +48,4 @@ class StudioV1FlowDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

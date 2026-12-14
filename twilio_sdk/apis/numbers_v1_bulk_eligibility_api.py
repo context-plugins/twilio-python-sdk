@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -27,7 +28,7 @@ class NumbersV1BulkEligibilityApi:
         self._with_raw_response = NumbersV1BulkEligibilityApiWithRawResponse(client, server, auth)
 
     def create_bulk_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> NumbersV1BulkEligibility:
         """Create a bulk eligibility check for a set of numbers that you want to host in Twilio.
 
@@ -70,7 +71,7 @@ class AsyncNumbersV1BulkEligibilityApi:
         self._with_raw_response = AsyncNumbersV1BulkEligibilityApiWithRawResponse(client, server, auth)
 
     async def create_bulk_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1BulkEligibility:
         """Create a bulk eligibility check for a set of numbers that you want to host in Twilio.
 
@@ -87,7 +88,7 @@ class AsyncNumbersV1BulkEligibilityApi:
         return unwrap(await self._with_raw_response.create_bulk_eligibility(body=body, request_options=request_options))
 
     async def fetch_bulk_eligibility(
-        self, request_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, request_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1BulkEligibility:
         """Fetch an eligibility bulk check that you requested to host in Twilio.
 
@@ -110,7 +111,7 @@ class AsyncNumbersV1BulkEligibilityApi:
 
 class NumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_bulk_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1BulkEligibility, RawError]:
         """Create a bulk eligibility check for a set of numbers that you want to host in Twilio.
 
@@ -123,9 +124,9 @@ class NumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility/Bulk"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility/Bulk"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1BulkEligibility],
             error_mapper=raw_error_response,
@@ -146,7 +147,7 @@ class NumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
             path_params=[param[str]("RequestId", request_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1BulkEligibility],
@@ -157,7 +158,7 @@ class NumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[RawClient, S
 
 class AsyncNumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_bulk_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1BulkEligibility, RawError]:
         """Create a bulk eligibility check for a set of numbers that you want to host in Twilio.
 
@@ -170,9 +171,9 @@ class AsyncNumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility/Bulk"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility/Bulk"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1BulkEligibility],
             error_mapper=raw_error_response,
@@ -180,7 +181,7 @@ class AsyncNumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[AsyncRa
         )
 
     async def fetch_bulk_eligibility(
-        self, request_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, request_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1BulkEligibility, RawError]:
         """Fetch an eligibility bulk check that you requested to host in Twilio.
 
@@ -193,7 +194,7 @@ class AsyncNumbersV1BulkEligibilityApiWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility/Bulk/{RequestId}"),
             path_params=[param[str]("RequestId", request_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1BulkEligibility],

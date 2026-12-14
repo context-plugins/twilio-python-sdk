@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,9 +22,9 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from ..models.enums.composition_enum_format import CompositionEnumFormatOrStr
 from ..models.enums.composition_enum_status import CompositionEnumStatusOrStr
+from ..models.enums.status_callback_method_variant_xpqrof import StatusCallbackMethodVariantXpqrofOrStr
 from ..models.list_composition_response import ListCompositionResponse
 from ..models.video_v1_composition import VideoV1Composition
 from ..server.server import Server
@@ -43,7 +44,7 @@ class VideoV1CompositionApi:
         resolution: str | None = None,
         format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
         trim: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> VideoV1Composition:
@@ -205,9 +206,9 @@ class AsyncVideoV1CompositionApi:
         resolution: str | None = None,
         format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
         trim: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1Composition:
         """Recording compositions
 
@@ -273,7 +274,7 @@ class AsyncVideoV1CompositionApi:
             ),
         )
 
-    async def delete_composition(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_composition(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a Recording Composition resource identified by a Composition SID.
 
         Args:
@@ -289,7 +290,7 @@ class AsyncVideoV1CompositionApi:
         return unwrap(await self._with_raw_response.delete_composition(sid, request_options=request_options))
 
     async def fetch_composition(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1Composition:
         """Returns a single Composition resource identified by a Composition SID.
 
@@ -315,7 +316,7 @@ class AsyncVideoV1CompositionApi:
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCompositionResponse:
         """List of all Recording compositions.
 
@@ -366,7 +367,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
         resolution: str | None = None,
         format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
         trim: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1Composition, RawError]:
@@ -418,7 +419,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Compositions"),
+            url_template=self._server.default_twilio_video("/v1/Compositions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("RoomSid", room_sid),
@@ -428,7 +429,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
                 param[str | None]("Resolution", resolution),
                 param[CompositionEnumFormatOrStr | None]("Format", format_),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantXpqrofOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -451,7 +452,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Compositions/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Compositions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -474,7 +475,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Compositions/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Compositions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Composition],
@@ -513,7 +514,7 @@ class VideoV1CompositionApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Compositions"),
+            url_template=self._server.default_twilio_video("/v1/Compositions"),
             query_params=[
                 param[CompositionEnumStatusOrStr | None]("Status", status),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
@@ -541,9 +542,9 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         resolution: str | None = None,
         format_: CompositionEnumFormatOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None,
         trim: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1Composition, RawError]:
         """Recording compositions
 
@@ -593,7 +594,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Compositions"),
+            url_template=self._server.default_twilio_video("/v1/Compositions"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("RoomSid", room_sid),
@@ -603,7 +604,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
                 param[str | None]("Resolution", resolution),
                 param[CompositionEnumFormatOrStr | None]("Format", format_),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantXpqrofOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[bool | None]("Trim", trim),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -613,7 +614,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def delete_composition(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a Recording Composition resource identified by a Composition SID.
 
@@ -626,7 +627,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default6("/v1/Compositions/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Compositions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -636,7 +637,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def fetch_composition(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1Composition, RawError]:
         """Returns a single Composition resource identified by a Composition SID.
 
@@ -649,7 +650,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Compositions/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Compositions/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1Composition],
@@ -667,7 +668,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCompositionResponse, RawError]:
         """List of all Recording compositions.
 
@@ -688,7 +689,7 @@ class AsyncVideoV1CompositionApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Compositions"),
+            url_template=self._server.default_twilio_video("/v1/Compositions"),
             query_params=[
                 param[CompositionEnumStatusOrStr | None]("Status", status),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),

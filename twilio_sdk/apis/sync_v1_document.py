@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -185,7 +186,7 @@ class AsyncSyncV1Document:
         unique_name: str | None = None,
         data: Any | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceDocument:
         """Sync Document objects
 
@@ -212,7 +213,7 @@ class AsyncSyncV1Document:
         )
 
     async def delete_document(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Sync Document objects
 
@@ -232,7 +233,7 @@ class AsyncSyncV1Document:
         return unwrap(await self._with_raw_response.delete_document(service_sid, sid, request_options=request_options))
 
     async def fetch_document(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceDocument:
         """Sync Document objects
 
@@ -258,7 +259,7 @@ class AsyncSyncV1Document:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDocumentResponse:
         """Sync Document objects
 
@@ -290,7 +291,7 @@ class AsyncSyncV1Document:
         if_match: str | None = None,
         data: Any | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceDocument:
         """Sync Document objects
 
@@ -350,7 +351,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -381,7 +382,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -407,7 +408,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceDocument],
@@ -439,7 +440,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -481,7 +482,7 @@ class SyncV1DocumentWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any | None]("Data", data), param[int | None]("Ttl", ttl)),
@@ -500,7 +501,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         unique_name: str | None = None,
         data: Any | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceDocument, RawError]:
         """Sync Document objects
 
@@ -519,7 +520,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -534,7 +535,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_document(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Sync Document objects
 
@@ -550,7 +551,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -560,7 +561,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_document(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceDocument, RawError]:
         """Sync Document objects
 
@@ -576,7 +577,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceDocument],
@@ -591,7 +592,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDocumentResponse, RawError]:
         """Sync Document objects
 
@@ -608,7 +609,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -629,7 +630,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         if_match: str | None = None,
         data: Any | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceDocument, RawError]:
         """Sync Document objects
 
@@ -650,7 +651,7 @@ class AsyncSyncV1DocumentWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Documents/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Documents/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any | None]("Data", data), param[int | None]("Ttl", ttl)),

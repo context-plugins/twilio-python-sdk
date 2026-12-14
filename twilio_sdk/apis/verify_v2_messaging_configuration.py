@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -188,7 +189,7 @@ class AsyncVerifyV2MessagingConfiguration:
         country: str,
         messaging_service_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceMessagingConfiguration:
         """Create a new MessagingConfiguration for a service.
 
@@ -216,7 +217,7 @@ class AsyncVerifyV2MessagingConfiguration:
         )
 
     async def delete_messaging_configuration(
-        self, service_sid: str, country: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, country: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific MessagingConfiguration.
 
@@ -241,7 +242,7 @@ class AsyncVerifyV2MessagingConfiguration:
         )
 
     async def fetch_messaging_configuration(
-        self, service_sid: str, country: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, country: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceMessagingConfiguration:
         """Fetch a specific MessagingConfiguration.
 
@@ -272,7 +273,7 @@ class AsyncVerifyV2MessagingConfiguration:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMessagingConfigurationResponse:
         """Retrieve a list of all Messaging Configurations for a Service.
 
@@ -302,7 +303,7 @@ class AsyncVerifyV2MessagingConfiguration:
         country: str,
         messaging_service_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceMessagingConfiguration:
         """Update a specific MessagingConfiguration
 
@@ -361,7 +362,7 @@ class VerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Country", country), param[str]("MessagingServiceSid", messaging_service_sid)),
@@ -389,7 +390,9 @@ class VerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -416,7 +419,9 @@ class VerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceMessagingConfiguration],
@@ -448,7 +453,7 @@ class VerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -487,7 +492,9 @@ class VerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("MessagingServiceSid", messaging_service_sid)),
@@ -505,7 +512,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
         country: str,
         messaging_service_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceMessagingConfiguration, RawError]:
         """Create a new MessagingConfiguration for a service.
 
@@ -525,7 +532,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Country", country), param[str]("MessagingServiceSid", messaging_service_sid)),
@@ -536,7 +543,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def delete_messaging_configuration(
-        self, service_sid: str, country: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, country: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific MessagingConfiguration.
 
@@ -553,7 +560,9 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -563,7 +572,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_messaging_configuration(
-        self, service_sid: str, country: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, country: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceMessagingConfiguration, RawError]:
         """Fetch a specific MessagingConfiguration.
 
@@ -580,7 +589,9 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceMessagingConfiguration],
@@ -595,7 +606,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMessagingConfigurationResponse, RawError]:
         """Retrieve a list of all Messaging Configurations for a Service.
 
@@ -612,7 +623,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/MessagingConfigurations"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -631,7 +642,7 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
         country: str,
         messaging_service_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceMessagingConfiguration, RawError]:
         """Update a specific MessagingConfiguration
 
@@ -651,7 +662,9 @@ class AsyncVerifyV2MessagingConfigurationWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/MessagingConfigurations/{Country}"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Country", country)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("MessagingServiceSid", messaging_service_sid)),

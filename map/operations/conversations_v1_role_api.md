@@ -4,13 +4,13 @@
 
 Accessor: `client.conversations_v1_role_api` · Source: `twilio_sdk/apis/conversations_v1_role_api.py` · 10 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
 
 ### client.conversations_v1_role_api.create_role
 
 - **Route**: `POST /v1/Roles`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def create_role(friendly_name: str, type_: RoleEnumRoleTypeOrStr, permission: list[str], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `friendly_name`, `type_`, `permission`
 - **Params**: `friendly_name` — form field `FriendlyName` · `type_` — form field `Type` · `permission` — form field `Permission`
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Services/{ChatServiceSid}/Roles`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def create_service_role(chat_service_sid: str, friendly_name: str, type_: ServiceRoleEnumRoleTypeOrStr, permission: list[str], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `friendly_name`, `type_`, `permission`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `friendly_name` — form field `FriendlyName` · `type_` — form field `Type` · `permission` — form field `Permission`
@@ -44,7 +44,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def delete_role(sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`
 - **Params**: `sid` — path `Sid`
@@ -56,7 +56,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def delete_service_role(chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `sid` — path `Sid`
@@ -68,7 +68,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def fetch_role(sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`
 - **Params**: `sid` — path `Sid`
@@ -84,7 +84,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def fetch_service_role(chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `sid` — path `Sid`
@@ -100,7 +100,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Roles`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def list_role(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
 - **Returns (parsed)**: `ListRoleResponse`
@@ -115,7 +115,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Services/{ChatServiceSid}/Roles`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def list_service_role(chat_service_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
@@ -131,7 +131,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def update_role(sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`, `permission`
 - **Params**: `sid` — path `Sid` · `permission` — form field `Permission`
@@ -147,7 +147,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Services/{ChatServiceSid}/Roles/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default7`
+- **Server**: `default_twilio_conversations`
 - **Signature**: `def update_service_role(chat_service_sid: str, sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `chat_service_sid`, `sid`, `permission`
 - **Params**: `chat_service_sid` — path `ChatServiceSid` · `sid` — path `Sid` · `permission` — form field `Permission`

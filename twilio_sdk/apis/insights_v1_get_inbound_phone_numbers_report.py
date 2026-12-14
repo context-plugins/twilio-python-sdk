@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -68,7 +69,7 @@ class AsyncInsightsV1GetInboundPhoneNumbersReport:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInboundPhoneNumbersReports:
         """Get Inbound Phone Numbers Level Reports for the given Report Id.
 
@@ -120,7 +121,7 @@ class InsightsV1GetInboundPhoneNumbersReportWithRawResponse(SecuredRawResponse[R
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
             path_params=[param[str]("reportId", report_id)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -144,7 +145,7 @@ class AsyncInsightsV1GetInboundPhoneNumbersReportWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInboundPhoneNumbersReports, RawError]:
         """Get Inbound Phone Numbers Level Reports for the given Report Id.
 
@@ -160,7 +161,7 @@ class AsyncInsightsV1GetInboundPhoneNumbersReportWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/PhoneNumbers/Inbound/{reportId}"),
             path_params=[param[str]("reportId", report_id)],
             query_params=[
                 param[int | None]("PageSize", page_size),

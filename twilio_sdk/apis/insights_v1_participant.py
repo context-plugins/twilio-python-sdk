@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -87,7 +88,7 @@ class AsyncInsightsV1Participant:
         self._with_raw_response = AsyncInsightsV1ParticipantWithRawResponse(client, server, auth)
 
     async def fetch_video_participant_summary(
-        self, room_sid: str, participant_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, participant_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV1VideoRoomSummaryVideoParticipantSummary:
         """Get Video Log Analyzer data for a Room Participant.
 
@@ -115,7 +116,7 @@ class AsyncInsightsV1Participant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListVideoParticipantSummaryResponse:
         """Get a list of room participants.
 
@@ -159,7 +160,9 @@ class InsightsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"),
+            url_template=self._server.default_twilio_insights(
+                "/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"
+            ),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1VideoRoomSummaryVideoParticipantSummary],
@@ -190,7 +193,7 @@ class InsightsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}/Participants"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms/{RoomSid}/Participants"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -206,7 +209,7 @@ class InsightsV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_video_participant_summary(
-        self, room_sid: str, participant_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, participant_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1VideoRoomSummaryVideoParticipantSummary, RawError]:
         """Get Video Log Analyzer data for a Room Participant.
 
@@ -220,7 +223,9 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"),
+            url_template=self._server.default_twilio_insights(
+                "/v1/Video/Rooms/{RoomSid}/Participants/{ParticipantSid}"
+            ),
             path_params=[param[str]("RoomSid", room_sid), param[str]("ParticipantSid", participant_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1VideoRoomSummaryVideoParticipantSummary],
@@ -235,7 +240,7 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListVideoParticipantSummaryResponse, RawError]:
         """Get a list of room participants.
 
@@ -251,7 +256,7 @@ class AsyncInsightsV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Video/Rooms/{RoomSid}/Participants"),
+            url_template=self._server.default_twilio_insights("/v1/Video/Rooms/{RoomSid}/Participants"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

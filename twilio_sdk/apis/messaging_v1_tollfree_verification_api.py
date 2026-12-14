@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -449,7 +450,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         opt_in_keywords: list[str] | None = None,
         vetting_provider: TollfreeVerificationEnumVettingProviderOrStr | None = None,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1TollfreeVerification:
         """Create a tollfree verification
 
@@ -555,7 +556,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         )
 
     async def delete_tollfree_verification(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a tollfree verification
 
@@ -572,7 +573,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         return unwrap(await self._with_raw_response.delete_tollfree_verification(sid, request_options=request_options))
 
     async def fetch_tollfree_verification(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1TollfreeVerification:
         """Retrieve a tollfree verification
 
@@ -599,7 +600,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         page: int | None = None,
         page_token: str | None = None,
         trust_product_sid: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTollfreeVerificationResponse:
         """List tollfree verifications
 
@@ -673,7 +674,7 @@ class AsyncMessagingV1TollfreeVerificationApi:
         opt_in_keywords: list[str] | None = None,
         vetting_provider: TollfreeVerificationEnumVettingProviderOrStr | None = None,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1TollfreeVerification:
         """Edit a tollfree verification
 
@@ -882,7 +883,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Tollfree/Verifications"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("BusinessName", business_name),
@@ -947,7 +948,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -970,7 +971,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1TollfreeVerification],
@@ -1009,7 +1010,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Tollfree/Verifications"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications"),
             query_params=[
                 param[str | None]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
                 param[TollfreeVerificationEnumStatusOrStr | None]("Status", status),
@@ -1124,7 +1125,7 @@ class MessagingV1TollfreeVerificationApiWithRawResponse(SecuredRawResponse[RawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -1218,7 +1219,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         opt_in_keywords: list[str] | None = None,
         vetting_provider: TollfreeVerificationEnumVettingProviderOrStr | None = None,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1TollfreeVerification, RawError]:
         """Create a tollfree verification
 
@@ -1279,7 +1280,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Tollfree/Verifications"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("BusinessName", business_name),
@@ -1331,7 +1332,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         )
 
     async def delete_tollfree_verification(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a tollfree verification
 
@@ -1344,7 +1345,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1354,7 +1355,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         )
 
     async def fetch_tollfree_verification(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1TollfreeVerification, RawError]:
         """Retrieve a tollfree verification
 
@@ -1367,7 +1368,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1TollfreeVerification],
@@ -1386,7 +1387,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         page: int | None = None,
         page_token: str | None = None,
         trust_product_sid: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTollfreeVerificationResponse, RawError]:
         """List tollfree verifications
 
@@ -1406,7 +1407,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Tollfree/Verifications"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications"),
             query_params=[
                 param[str | None]("TollfreePhoneNumberSid", tollfree_phone_number_sid),
                 param[TollfreeVerificationEnumStatusOrStr | None]("Status", status),
@@ -1462,7 +1463,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
         opt_in_keywords: list[str] | None = None,
         vetting_provider: TollfreeVerificationEnumVettingProviderOrStr | None = None,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1TollfreeVerification, RawError]:
         """Edit a tollfree verification
 
@@ -1521,7 +1522,7 @@ class AsyncMessagingV1TollfreeVerificationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Tollfree/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v1/Tollfree/Verifications/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

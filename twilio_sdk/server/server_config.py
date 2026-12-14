@@ -20,7 +20,7 @@ class DefaultConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default1Config(BaseModel):
+class DefaultTwilioMessagingConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://messaging.twilio.com"
 
@@ -28,11 +28,11 @@ class Default1Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default1ConfigDict(TypedDict):
+class DefaultTwilioMessagingConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default2Config(BaseModel):
+class DefaultTwilioContentConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://content.twilio.com"
 
@@ -40,11 +40,11 @@ class Default2Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default2ConfigDict(TypedDict):
+class DefaultTwilioContentConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default3Config(BaseModel):
+class DefaultTwilioVerifyConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://verify.twilio.com"
 
@@ -52,11 +52,11 @@ class Default3Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default3ConfigDict(TypedDict):
+class DefaultTwilioVerifyConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default4Config(BaseModel):
+class DefaultTwilioLookupsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://lookups.twilio.com"
 
@@ -64,11 +64,11 @@ class Default4Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default4ConfigDict(TypedDict):
+class DefaultTwilioLookupsConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default5Config(BaseModel):
+class DefaultTwilioNumbersConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://numbers.twilio.com"
 
@@ -76,11 +76,11 @@ class Default5Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default5ConfigDict(TypedDict):
+class DefaultTwilioNumbersConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default6Config(BaseModel):
+class DefaultTwilioVideoConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://video.twilio.com"
 
@@ -88,11 +88,11 @@ class Default6Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default6ConfigDict(TypedDict):
+class DefaultTwilioVideoConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default7Config(BaseModel):
+class DefaultTwilioConversationsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://conversations.twilio.com"
 
@@ -100,11 +100,11 @@ class Default7Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default7ConfigDict(TypedDict):
+class DefaultTwilioConversationsConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default8Config(BaseModel):
+class DefaultTwilioTaskrouterConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://taskrouter.twilio.com"
 
@@ -112,11 +112,11 @@ class Default8Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default8ConfigDict(TypedDict):
+class DefaultTwilioTaskrouterConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default9Config(BaseModel):
+class DefaultTwilioTrusthubConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://trusthub.twilio.com"
 
@@ -124,11 +124,11 @@ class Default9Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default9ConfigDict(TypedDict):
+class DefaultTwilioTrusthubConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default10Config(BaseModel):
+class DefaultTwilioProxyConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://proxy.twilio.com"
 
@@ -136,11 +136,11 @@ class Default10Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default10ConfigDict(TypedDict):
+class DefaultTwilioProxyConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default11Config(BaseModel):
+class DefaultTwilioStudioConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://studio.twilio.com"
 
@@ -148,11 +148,11 @@ class Default11Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default11ConfigDict(TypedDict):
+class DefaultTwilioStudioConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default12Config(BaseModel):
+class DefaultTwilioSyncConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://sync.twilio.com"
 
@@ -160,11 +160,11 @@ class Default12Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default12ConfigDict(TypedDict):
+class DefaultTwilioSyncConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default13Config(BaseModel):
+class DefaultTwilioFlexConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://flex-api.twilio.com"
 
@@ -172,11 +172,11 @@ class Default13Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default13ConfigDict(TypedDict):
+class DefaultTwilioFlexConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default14Config(BaseModel):
+class DefaultTwilioInsightsConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     base_url: str = "https://insights.twilio.com"
 
@@ -184,27 +184,29 @@ class Default14Config(BaseModel):
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default14ConfigDict(TypedDict):
+class DefaultTwilioInsightsConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
 class ServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     default: DefaultConfig = Field(default_factory=DefaultConfig)
-    default1: Default1Config = Field(default_factory=Default1Config)
-    default2: Default2Config = Field(default_factory=Default2Config)
-    default3: Default3Config = Field(default_factory=Default3Config)
-    default4: Default4Config = Field(default_factory=Default4Config)
-    default5: Default5Config = Field(default_factory=Default5Config)
-    default6: Default6Config = Field(default_factory=Default6Config)
-    default7: Default7Config = Field(default_factory=Default7Config)
-    default8: Default8Config = Field(default_factory=Default8Config)
-    default9: Default9Config = Field(default_factory=Default9Config)
-    default10: Default10Config = Field(default_factory=Default10Config)
-    default11: Default11Config = Field(default_factory=Default11Config)
-    default12: Default12Config = Field(default_factory=Default12Config)
-    default13: Default13Config = Field(default_factory=Default13Config)
-    default14: Default14Config = Field(default_factory=Default14Config)
+    default_twilio_messaging: DefaultTwilioMessagingConfig = Field(default_factory=DefaultTwilioMessagingConfig)
+    default_twilio_content: DefaultTwilioContentConfig = Field(default_factory=DefaultTwilioContentConfig)
+    default_twilio_verify: DefaultTwilioVerifyConfig = Field(default_factory=DefaultTwilioVerifyConfig)
+    default_twilio_lookups: DefaultTwilioLookupsConfig = Field(default_factory=DefaultTwilioLookupsConfig)
+    default_twilio_numbers: DefaultTwilioNumbersConfig = Field(default_factory=DefaultTwilioNumbersConfig)
+    default_twilio_video: DefaultTwilioVideoConfig = Field(default_factory=DefaultTwilioVideoConfig)
+    default_twilio_conversations: DefaultTwilioConversationsConfig = Field(
+        default_factory=DefaultTwilioConversationsConfig
+    )
+    default_twilio_taskrouter: DefaultTwilioTaskrouterConfig = Field(default_factory=DefaultTwilioTaskrouterConfig)
+    default_twilio_trusthub: DefaultTwilioTrusthubConfig = Field(default_factory=DefaultTwilioTrusthubConfig)
+    default_twilio_proxy: DefaultTwilioProxyConfig = Field(default_factory=DefaultTwilioProxyConfig)
+    default_twilio_studio: DefaultTwilioStudioConfig = Field(default_factory=DefaultTwilioStudioConfig)
+    default_twilio_sync: DefaultTwilioSyncConfig = Field(default_factory=DefaultTwilioSyncConfig)
+    default_twilio_flex: DefaultTwilioFlexConfig = Field(default_factory=DefaultTwilioFlexConfig)
+    default_twilio_insights: DefaultTwilioInsightsConfig = Field(default_factory=DefaultTwilioInsightsConfig)
 
     @classmethod
     def coerce(cls, value: ServerConfigOrDict | None) -> ServerConfig:
@@ -215,20 +217,20 @@ class ServerConfig(BaseModel):
 
 class ServerConfigDict(TypedDict):
     default: NotRequired[DefaultConfigDict]
-    default1: NotRequired[Default1ConfigDict]
-    default2: NotRequired[Default2ConfigDict]
-    default3: NotRequired[Default3ConfigDict]
-    default4: NotRequired[Default4ConfigDict]
-    default5: NotRequired[Default5ConfigDict]
-    default6: NotRequired[Default6ConfigDict]
-    default7: NotRequired[Default7ConfigDict]
-    default8: NotRequired[Default8ConfigDict]
-    default9: NotRequired[Default9ConfigDict]
-    default10: NotRequired[Default10ConfigDict]
-    default11: NotRequired[Default11ConfigDict]
-    default12: NotRequired[Default12ConfigDict]
-    default13: NotRequired[Default13ConfigDict]
-    default14: NotRequired[Default14ConfigDict]
+    default_twilio_messaging: NotRequired[DefaultTwilioMessagingConfigDict]
+    default_twilio_content: NotRequired[DefaultTwilioContentConfigDict]
+    default_twilio_verify: NotRequired[DefaultTwilioVerifyConfigDict]
+    default_twilio_lookups: NotRequired[DefaultTwilioLookupsConfigDict]
+    default_twilio_numbers: NotRequired[DefaultTwilioNumbersConfigDict]
+    default_twilio_video: NotRequired[DefaultTwilioVideoConfigDict]
+    default_twilio_conversations: NotRequired[DefaultTwilioConversationsConfigDict]
+    default_twilio_taskrouter: NotRequired[DefaultTwilioTaskrouterConfigDict]
+    default_twilio_trusthub: NotRequired[DefaultTwilioTrusthubConfigDict]
+    default_twilio_proxy: NotRequired[DefaultTwilioProxyConfigDict]
+    default_twilio_studio: NotRequired[DefaultTwilioStudioConfigDict]
+    default_twilio_sync: NotRequired[DefaultTwilioSyncConfigDict]
+    default_twilio_flex: NotRequired[DefaultTwilioFlexConfigDict]
+    default_twilio_insights: NotRequired[DefaultTwilioInsightsConfigDict]
 
 
 ServerConfigOrDict: TypeAlias = ServerConfig | ServerConfigDict

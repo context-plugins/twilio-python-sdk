@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -101,7 +102,11 @@ class AsyncNumbersV2Regulation:
         self._with_raw_response = AsyncNumbersV2RegulationWithRawResponse(client, server, auth)
 
     async def fetch_regulation(
-        self, sid: str, *, include_constraints: bool | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        sid: str,
+        *,
+        include_constraints: bool | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceRegulation:
         """Fetch specific Regulation Instance.
 
@@ -133,7 +138,7 @@ class AsyncNumbersV2Regulation:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRegulationResponse:
         """Retrieve a list of all Regulations.
 
@@ -189,7 +194,7 @@ class NumbersV2RegulationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Regulations/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Regulations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             query_params=[param[bool | None]("IncludeConstraints", include_constraints)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -228,7 +233,7 @@ class NumbersV2RegulationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Regulations"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Regulations"),
             query_params=[
                 param[RegulationEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
                 param[str | None]("IsoCountry", iso_country),
@@ -247,7 +252,11 @@ class NumbersV2RegulationWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_regulation(
-        self, sid: str, *, include_constraints: bool | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        sid: str,
+        *,
+        include_constraints: bool | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceRegulation, RawError]:
         """Fetch specific Regulation Instance.
 
@@ -262,7 +271,7 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Regulations/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Regulations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             query_params=[param[bool | None]("IncludeConstraints", include_constraints)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -281,7 +290,7 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRegulationResponse, RawError]:
         """Retrieve a list of all Regulations.
 
@@ -301,7 +310,7 @@ class AsyncNumbersV2RegulationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Regulations"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Regulations"),
             query_params=[
                 param[RegulationEnumEndUserTypeOrStr | None]("EndUserType", end_user_type),
                 param[str | None]("IsoCountry", iso_country),

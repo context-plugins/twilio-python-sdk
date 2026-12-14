@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -84,7 +85,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApi:
         self._with_raw_response = AsyncMessagingV1LinkshorteningMessagingServiceApiWithRawResponse(client, server, auth)
 
     async def create_linkshortening_messaging_service(
-        self, domain_sid: str, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1LinkshorteningMessagingService:
         """Send a ``POST`` request.
 
@@ -108,7 +109,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApi:
         )
 
     async def delete_linkshortening_messaging_service(
-        self, domain_sid: str, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -154,7 +155,7 @@ class MessagingV1LinkshorteningMessagingServiceApiWithRawResponse(SecuredRawResp
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}"
             ),
             path_params=[param[str]("DomainSid", domain_sid), param[str]("MessagingServiceSid", messaging_service_sid)],
@@ -182,7 +183,7 @@ class MessagingV1LinkshorteningMessagingServiceApiWithRawResponse(SecuredRawResp
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}"
             ),
             path_params=[param[str]("DomainSid", domain_sid), param[str]("MessagingServiceSid", messaging_service_sid)],
@@ -198,7 +199,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_linkshortening_messaging_service(
-        self, domain_sid: str, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1LinkshorteningMessagingService, RawError]:
         """Send a ``POST`` request.
 
@@ -214,7 +215,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}"
             ),
             path_params=[param[str]("DomainSid", domain_sid), param[str]("MessagingServiceSid", messaging_service_sid)],
@@ -226,7 +227,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApiWithRawResponse(
         )
 
     async def delete_linkshortening_messaging_service(
-        self, domain_sid: str, messaging_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, messaging_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -242,7 +243,7 @@ class AsyncMessagingV1LinkshorteningMessagingServiceApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1(
+            url_template=self._server.default_twilio_messaging(
                 "/v1/LinkShortening/Domains/{DomainSid}/MessagingServices/{MessagingServiceSid}"
             ),
             path_params=[param[str]("DomainSid", domain_sid), param[str]("MessagingServiceSid", messaging_service_sid)],

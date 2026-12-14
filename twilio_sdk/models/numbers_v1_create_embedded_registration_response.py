@@ -35,7 +35,7 @@ class NumbersV1CreateEmbeddedRegistrationResponse(SdkBaseModel):
     """Additional comments."""
 
     embedded_session: NumbersV1EmbeddedSession = Field(alias="embeddedSession")
-    data: Any
+    data: dict[str, Any]
     """Registration data echoed from the request."""
 
     date_created: RFC3339DateTime = Field(alias="dateCreated")
@@ -55,6 +55,6 @@ class NumbersV1CreateEmbeddedRegistrationResponseDict(TypedDict):
     status_callback_url: NotRequired[str | None]
     comments: NotRequired[str | None]
     embedded_session: NumbersV1EmbeddedSessionDict
-    data: Any
+    data: dict[str, Any]
     date_created: RFC3339DateTime
     date_updated: RFC3339DateTime

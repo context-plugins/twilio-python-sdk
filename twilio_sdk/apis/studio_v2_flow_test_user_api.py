@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -68,7 +69,7 @@ class AsyncStudioV2FlowTestUserApi:
         self._with_raw_response = AsyncStudioV2FlowTestUserApiWithRawResponse(client, server, auth)
 
     async def fetch_test_user(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV2FlowTestUser:
         """Fetch flow test users
 
@@ -85,7 +86,7 @@ class AsyncStudioV2FlowTestUserApi:
         return unwrap(await self._with_raw_response.fetch_test_user(sid, request_options=request_options))
 
     async def update_test_user(
-        self, sid: str, test_users: list[str], *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, test_users: list[str], *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV2FlowTestUser:
         """Update flow test users
 
@@ -122,7 +123,7 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowTestUser],
@@ -145,7 +146,7 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("TestUsers", test_users)),
@@ -158,7 +159,7 @@ class StudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_test_user(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV2FlowTestUser, RawError]:
         """Fetch flow test users
 
@@ -171,7 +172,7 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV2FlowTestUser],
@@ -180,7 +181,7 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def update_test_user(
-        self, sid: str, test_users: list[str], *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, test_users: list[str], *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV2FlowTestUser, RawError]:
         """Update flow test users
 
@@ -194,7 +195,7 @@ class AsyncStudioV2FlowTestUserApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{Sid}/TestUsers"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/TestUsers"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("TestUsers", test_users)),

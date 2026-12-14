@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -50,7 +51,7 @@ class AsyncApi20100401Balance:
         self._with_raw_response = AsyncApi20100401BalanceWithRawResponse(client, server, auth)
 
     async def fetch_balance(
-        self, account_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountBalance:
         """Fetch the balance for an Account based on Account Sid. Balance changes may not be reflected immediately.
         Child accounts do not contain balance information
@@ -99,7 +100,7 @@ class Api20100401BalanceWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
 class AsyncApi20100401BalanceWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_balance(
-        self, account_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountBalance, RawError]:
         """Fetch the balance for an Account based on Account Sid. Balance changes may not be reflected immediately.
         Child accounts do not contain balance information

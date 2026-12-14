@@ -9,8 +9,7 @@ from ..core import SdkBaseModel
 
 
 class MessagingV2WhatsappTypingIndicator(SdkBaseModel):
-    """- Payload for typing indicator request, Typing indicator request for WhatsApp channel. Requires a messageId from
-        a recent inbound message."""
+    """- Payload for typing indicator request"""
 
     channel: Literal["whatsapp"] = "whatsapp"
     """Shared channel identifier"""

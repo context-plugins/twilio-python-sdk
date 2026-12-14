@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.campaign_frequency import CampaignFrequencyOrStr
 from .enums.customer_care_channel import CustomerCareChannelOrStr
-from .enums.tollfree_verification_enum_use_case_category import TollfreeVerificationEnumUseCaseCategoryOrStr
+from .enums.sc_use_case_category import ScUseCaseCategoryOrStr
 
 
 class SmsCampaignDetails(SdkBaseModel):
@@ -16,7 +16,7 @@ class SmsCampaignDetails(SdkBaseModel):
     customer_care_channel: Optional[CustomerCareChannelOrStr] = UNSET
     customer_care_value: Optional[str] = UNSET
     campaign_frequency: Optional[list[CampaignFrequencyOrStr]] = UNSET
-    sc_use_case_categories: Optional[list[TollfreeVerificationEnumUseCaseCategoryOrStr]] = UNSET
+    sc_use_case_categories: Optional[list[ScUseCaseCategoryOrStr]] = UNSET
     sms_terms_of_service_url: Optional[str] = UNSET
     sms_privacy_policy_url: Optional[str] = UNSET
     monthly_outbound_volume_expected: Optional[str] = UNSET
@@ -36,7 +36,7 @@ class SmsCampaignDetailsDict(TypedDict):
     customer_care_channel: NotRequired[CustomerCareChannelOrStr]
     customer_care_value: NotRequired[str]
     campaign_frequency: NotRequired[list[CampaignFrequencyOrStr]]
-    sc_use_case_categories: NotRequired[list[TollfreeVerificationEnumUseCaseCategoryOrStr]]
+    sc_use_case_categories: NotRequired[list[ScUseCaseCategoryOrStr]]
     sms_terms_of_service_url: NotRequired[str]
     sms_privacy_policy_url: NotRequired[str]
     monthly_outbound_volume_expected: NotRequired[str]

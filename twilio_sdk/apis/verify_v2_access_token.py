@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -99,7 +100,7 @@ class AsyncVerifyV2AccessToken:
         *,
         factor_friendly_name: str | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceAccessToken:
         """Create a new enrollment Access Token for the Entity
 
@@ -130,7 +131,7 @@ class AsyncVerifyV2AccessToken:
         )
 
     async def fetch_access_token(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceAccessToken:
         """Fetch an Access Token for the Entity
 
@@ -181,7 +182,7 @@ class VerifyV2AccessTokenWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/AccessTokens"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/AccessTokens"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -211,7 +212,7 @@ class VerifyV2AccessTokenWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceAccessToken],
@@ -229,7 +230,7 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
         *,
         factor_friendly_name: str | None = None,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceAccessToken, RawError]:
         """Create a new enrollment Access Token for the Entity
 
@@ -247,7 +248,7 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/AccessTokens"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/AccessTokens"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -263,7 +264,7 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_access_token(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceAccessToken, RawError]:
         """Fetch an Access Token for the Entity
 
@@ -277,7 +278,7 @@ class AsyncVerifyV2AccessTokenWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/AccessTokens/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceAccessToken],

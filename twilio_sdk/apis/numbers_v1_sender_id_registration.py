@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -49,8 +50,9 @@ class NumbersV1SenderIdRegistration:
             Created
 
         Raises:
-            ApiError: Bad Request Internal Server Error ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Internal Server Error ``error`` is
+                ``V1SenderIdRegistrations400ErrorCreateSenderIdRegistration |
+                V1SenderIdRegistrations500ErrorCreateSenderIdRegistration | RawError``."""
         return unwrap(self._with_raw_response.create_sender_id_registration(body, request_options=request_options))
 
     @property
@@ -66,7 +68,7 @@ class AsyncNumbersV1SenderIdRegistration:
         self,
         body: NumbersV1CreateEmbeddedRegistrationRequest | NumbersV1CreateEmbeddedRegistrationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV1CreateEmbeddedRegistrationResponse:
         """Creates a new sender ID registration and initializes an embedded Persona inquiry session. Returns
         registration details and embedded session credentials for rendering the Compliance Embeddable UI.
@@ -80,8 +82,9 @@ class AsyncNumbersV1SenderIdRegistration:
             Created
 
         Raises:
-            ApiError: Bad Request Internal Server Error ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+            ApiError: Bad Request Internal Server Error ``error`` is
+                ``V1SenderIdRegistrations400ErrorCreateSenderIdRegistration |
+                V1SenderIdRegistrations500ErrorCreateSenderIdRegistration | RawError``."""
         return unwrap(
             await self._with_raw_response.create_sender_id_registration(body, request_options=request_options)
         )
@@ -110,7 +113,7 @@ class NumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SenderIdRegistrations"),
+            url_template=self._server.default_twilio_numbers("/v1/SenderIdRegistrations"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[NumbersV1CreateEmbeddedRegistrationRequest | NumbersV1CreateEmbeddedRegistrationRequestDict](
                 body
@@ -127,7 +130,7 @@ class AsyncNumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[Async
         self,
         body: NumbersV1CreateEmbeddedRegistrationRequest | NumbersV1CreateEmbeddedRegistrationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV1CreateEmbeddedRegistrationResponse, CreateSenderIdRegistrationErrorBody]:
         """Creates a new sender ID registration and initializes an embedded Persona inquiry session. Returns
         registration details and embedded session credentials for rendering the Compliance Embeddable UI.
@@ -141,7 +144,7 @@ class AsyncNumbersV1SenderIdRegistrationWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/SenderIdRegistrations"),
+            url_template=self._server.default_twilio_numbers("/v1/SenderIdRegistrations"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[NumbersV1CreateEmbeddedRegistrationRequest | NumbersV1CreateEmbeddedRegistrationRequestDict](
                 body

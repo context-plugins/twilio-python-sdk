@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -57,7 +58,12 @@ class AsyncStudioV1ExecutionStepContext:
         self._with_raw_response = AsyncStudioV1ExecutionStepContextWithRawResponse(client, server, auth)
 
     async def fetch_execution_step_context(
-        self, flow_sid: str, execution_sid: str, step_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        flow_sid: str,
+        execution_sid: str,
+        step_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV1FlowExecutionExecutionStepExecutionStepContext:
         """Retrieve the context for an Execution Step.
 
@@ -101,7 +107,7 @@ class StudioV1ExecutionStepContextWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11(
+            url_template=self._server.default_twilio_studio(
                 "/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{StepSid}/Context"
             ),
             path_params=[
@@ -118,7 +124,12 @@ class StudioV1ExecutionStepContextWithRawResponse(SecuredRawResponse[RawClient, 
 
 class AsyncStudioV1ExecutionStepContextWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_execution_step_context(
-        self, flow_sid: str, execution_sid: str, step_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        flow_sid: str,
+        execution_sid: str,
+        step_sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV1FlowExecutionExecutionStepExecutionStepContext, RawError]:
         """Retrieve the context for an Execution Step.
 
@@ -133,7 +144,7 @@ class AsyncStudioV1ExecutionStepContextWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11(
+            url_template=self._server.default_twilio_studio(
                 "/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Steps/{StepSid}/Context"
             ),
             path_params=[

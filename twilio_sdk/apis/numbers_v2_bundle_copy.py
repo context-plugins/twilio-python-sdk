@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -89,7 +90,11 @@ class AsyncNumbersV2BundleCopy:
         self._with_raw_response = AsyncNumbersV2BundleCopyWithRawResponse(client, server, auth)
 
     async def create_bundle_copy(
-        self, bundle_sid: str, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        bundle_sid: str,
+        *,
+        friendly_name: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceBundleBundleCopy:
         """Creates a new copy of a Bundle. It will internally create copies of all the bundle items (identities and
         documents) of the original bundle
@@ -118,7 +123,7 @@ class AsyncNumbersV2BundleCopy:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBundleCopyResponse:
         """Retrieve a list of all Bundles Copies for a Bundle.
 
@@ -163,7 +168,7 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("FriendlyName", friendly_name)),
@@ -196,7 +201,7 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -212,7 +217,11 @@ class NumbersV2BundleCopyWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_bundle_copy(
-        self, bundle_sid: str, *, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        bundle_sid: str,
+        *,
+        friendly_name: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleBundleCopy, RawError]:
         """Creates a new copy of a Bundle. It will internally create copies of all the bundle items (identities and
         documents) of the original bundle
@@ -227,7 +236,7 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("FriendlyName", friendly_name)),
@@ -244,7 +253,7 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBundleCopyResponse, RawError]:
         """Retrieve a list of all Bundles Copies for a Bundle.
 
@@ -260,7 +269,7 @@ class AsyncNumbersV2BundleCopyWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Copies"),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -132,7 +133,7 @@ class AsyncApi20100401SigningKey:
         self._with_raw_response = AsyncApi20100401SigningKeyWithRawResponse(client, server, auth)
 
     async def delete_signing_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Send a ``DELETE`` request.
 
@@ -152,7 +153,7 @@ class AsyncApi20100401SigningKey:
         )
 
     async def fetch_signing_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountSigningKey:
         """Send a ``GET`` request.
 
@@ -178,7 +179,7 @@ class AsyncApi20100401SigningKey:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSigningKeyResponse:
         """Create a new signing key
 
@@ -207,7 +208,7 @@ class AsyncApi20100401SigningKey:
         sid: str,
         *,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSigningKey:
         """Send a ``POST`` request.
 
@@ -352,7 +353,7 @@ class Api20100401SigningKeyWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncApi20100401SigningKeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_signing_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -376,7 +377,7 @@ class AsyncApi20100401SigningKeyWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def fetch_signing_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountSigningKey, RawError]:
         """Send a ``GET`` request.
 
@@ -405,7 +406,7 @@ class AsyncApi20100401SigningKeyWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSigningKeyResponse, RawError]:
         """Create a new signing key
 
@@ -440,7 +441,7 @@ class AsyncApi20100401SigningKeyWithRawResponse(SecuredRawResponse[AsyncRawClien
         sid: str,
         *,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSigningKey, RawError]:
         """Send a ``POST`` request.
 

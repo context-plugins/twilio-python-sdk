@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -209,7 +210,7 @@ class AsyncConversationsV1CredentialApi:
         sandbox: bool | None = None,
         api_key: str | None = None,
         secret: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Credential:
         """Add a new push notification credential to your account
 
@@ -248,7 +249,7 @@ class AsyncConversationsV1CredentialApi:
             ),
         )
 
-    async def delete_credential(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_credential(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Remove a push notification credential from your account
 
         Args:
@@ -264,7 +265,7 @@ class AsyncConversationsV1CredentialApi:
         return unwrap(await self._with_raw_response.delete_credential(sid, request_options=request_options))
 
     async def fetch_credential(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Credential:
         """Fetch a push notification credential from your account
 
@@ -286,7 +287,7 @@ class AsyncConversationsV1CredentialApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCredentialResponse:
         """Retrieve a list of all push notification credentials on your account
 
@@ -319,7 +320,7 @@ class AsyncConversationsV1CredentialApi:
         sandbox: bool | None = None,
         api_key: str | None = None,
         secret: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Credential:
         """Update an existing push notification credential on your account
 
@@ -401,7 +402,7 @@ class ConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Credentials"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[CredentialEnumPushTypeOrStr]("Type", type_),
@@ -432,7 +433,7 @@ class ConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -455,7 +456,7 @@ class ConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Credential],
@@ -484,7 +485,7 @@ class ConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Credentials"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -533,7 +534,7 @@ class ConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -563,7 +564,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
         sandbox: bool | None = None,
         api_key: str | None = None,
         secret: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Credential, RawError]:
         """Add a new push notification credential to your account
 
@@ -588,7 +589,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Credentials"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[CredentialEnumPushTypeOrStr]("Type", type_),
@@ -606,7 +607,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
         )
 
     async def delete_credential(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a push notification credential from your account
 
@@ -619,7 +620,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -629,7 +630,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
         )
 
     async def fetch_credential(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Credential, RawError]:
         """Fetch a push notification credential from your account
 
@@ -642,7 +643,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1Credential],
@@ -656,7 +657,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCredentialResponse, RawError]:
         """Retrieve a list of all push notification credentials on your account
 
@@ -671,7 +672,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Credentials"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -694,7 +695,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
         sandbox: bool | None = None,
         api_key: str | None = None,
         secret: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Credential, RawError]:
         """Update an existing push notification credential on your account
 
@@ -720,7 +721,7 @@ class AsyncConversationsV1CredentialApiWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Credentials/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Credentials/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

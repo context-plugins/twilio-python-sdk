@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -131,7 +132,7 @@ class AsyncTaskrouterV1Event:
         self._with_raw_response = AsyncTaskrouterV1EventWithRawResponse(client, server, auth)
 
     async def fetch_event(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TaskrouterV1WorkspaceEvent:
         """Send a ``GET`` request.
 
@@ -166,7 +167,7 @@ class AsyncTaskrouterV1Event:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEventResponse:
         """Send a ``GET`` request.
 
@@ -248,7 +249,7 @@ class TaskrouterV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TaskrouterV1WorkspaceEvent],
@@ -313,7 +314,7 @@ class TaskrouterV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Events"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Events"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),
@@ -340,7 +341,7 @@ class TaskrouterV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
 
 class AsyncTaskrouterV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_event(
-        self, workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, workspace_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TaskrouterV1WorkspaceEvent, RawError]:
         """Send a ``GET`` request.
 
@@ -354,7 +355,7 @@ class AsyncTaskrouterV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Events/{Sid}"),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TaskrouterV1WorkspaceEvent],
@@ -380,7 +381,7 @@ class AsyncTaskrouterV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEventResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -419,7 +420,7 @@ class AsyncTaskrouterV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Events"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/Events"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),

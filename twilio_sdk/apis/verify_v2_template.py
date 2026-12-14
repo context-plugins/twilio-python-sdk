@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -72,7 +73,7 @@ class AsyncVerifyV2Template:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListVerificationTemplateResponse:
         """List all the available templates for a given Account.
 
@@ -128,7 +129,7 @@ class VerifyV2TemplateWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Templates"),
+            url_template=self._server.default_twilio_verify("/v2/Templates"),
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
                 param[int | None]("PageSize", page_size),
@@ -150,7 +151,7 @@ class AsyncVerifyV2TemplateWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListVerificationTemplateResponse, RawError]:
         """List all the available templates for a given Account.
 
@@ -166,7 +167,7 @@ class AsyncVerifyV2TemplateWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Templates"),
+            url_template=self._server.default_twilio_verify("/v2/Templates"),
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
                 param[int | None]("PageSize", page_size),

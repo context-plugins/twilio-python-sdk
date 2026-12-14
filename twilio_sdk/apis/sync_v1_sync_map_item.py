@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,8 +21,8 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.challenge_enum_list_orders import ChallengeEnumListOrdersOrStr
 from ..models.enums.sync_map_item_enum_query_from_bound_type import SyncMapItemEnumQueryFromBoundTypeOrStr
+from ..models.enums.sync_map_item_enum_query_result_order import SyncMapItemEnumQueryResultOrderOrStr
 from ..models.list_sync_map_item_response import ListSyncMapItemResponse
 from ..models.sync_v1_service_sync_map_sync_map_item import SyncV1ServiceSyncMapSyncMapItem
 from ..server.server import Server
@@ -141,7 +142,7 @@ class SyncV1SyncMapItem:
         service_sid: str,
         map_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncMapItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
@@ -261,7 +262,7 @@ class AsyncSyncV1SyncMapItem:
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncMapSyncMapItem:
         """Keys in a sync map
 
@@ -306,7 +307,7 @@ class AsyncSyncV1SyncMapItem:
         key: str,
         *,
         if_match: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Keys in a sync map
 
@@ -334,7 +335,7 @@ class AsyncSyncV1SyncMapItem:
         )
 
     async def fetch_sync_map_item(
-        self, service_sid: str, map_sid: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncMapSyncMapItem:
         """Keys in a sync map
 
@@ -363,13 +364,13 @@ class AsyncSyncV1SyncMapItem:
         service_sid: str,
         map_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncMapItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncMapItemResponse:
         """Keys in a sync map
 
@@ -421,7 +422,7 @@ class AsyncSyncV1SyncMapItem:
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncMapSyncMapItem:
         """Keys in a sync map
 
@@ -504,7 +505,7 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -547,7 +548,7 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -574,7 +575,7 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncMapSyncMapItem],
@@ -587,7 +588,7 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         service_sid: str,
         map_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncMapItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
@@ -619,10 +620,10 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             query_params=[
-                param[ChallengeEnumListOrdersOrStr | None]("Order", order),
+                param[SyncMapItemEnumQueryResultOrderOrStr | None]("Order", order),
                 param[str | None]("From", from_),
                 param[SyncMapItemEnumQueryFromBoundTypeOrStr | None]("Bounds", bounds),
                 param[int | None]("PageSize", page_size),
@@ -674,7 +675,7 @@ class SyncV1SyncMapItemWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -701,7 +702,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncMapSyncMapItem, RawError]:
         """Keys in a sync map
 
@@ -725,7 +726,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -748,7 +749,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         key: str,
         *,
         if_match: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Keys in a sync map
 
@@ -768,7 +769,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -778,7 +779,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_sync_map_item(
-        self, service_sid: str, map_sid: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncMapSyncMapItem, RawError]:
         """Keys in a sync map
 
@@ -795,7 +796,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncMapSyncMapItem],
@@ -808,13 +809,13 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         service_sid: str,
         map_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncMapItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncMapItemResponse, RawError]:
         """Keys in a sync map
 
@@ -840,10 +841,10 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             query_params=[
-                param[ChallengeEnumListOrdersOrStr | None]("Order", order),
+                param[SyncMapItemEnumQueryResultOrderOrStr | None]("Order", order),
                 param[str | None]("From", from_),
                 param[SyncMapItemEnumQueryFromBoundTypeOrStr | None]("Bounds", bounds),
                 param[int | None]("PageSize", page_size),
@@ -867,7 +868,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncMapSyncMapItem, RawError]:
         """Keys in a sync map
 
@@ -895,7 +896,7 @@ class AsyncSyncV1SyncMapItemWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Items/{Key}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Key", key)],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

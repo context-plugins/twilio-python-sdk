@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -223,7 +224,7 @@ class AsyncVerifyV2Challenge:
         details_fields: list[Any] | None = None,
         hidden_details: Any | None = None,
         auth_payload: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceEntityChallenge:
         """Create a new Challenge for the Factor
 
@@ -271,7 +272,7 @@ class AsyncVerifyV2Challenge:
         )
 
     async def fetch_challenge(
-        self, service_sid: str, identity: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceEntityChallenge:
         """Fetch a specific Challenge.
 
@@ -304,7 +305,7 @@ class AsyncVerifyV2Challenge:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListChallengeResponse:
         """Retrieve a list of all Challenges for a Factor.
 
@@ -350,7 +351,7 @@ class AsyncVerifyV2Challenge:
         *,
         auth_payload: str | None = None,
         metadata: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceEntityChallenge:
         """Verify a specific Challenge.
 
@@ -434,7 +435,7 @@ class VerifyV2ChallengeWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -469,9 +470,13 @@ class VerifyV2ChallengeWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("Identity", identity), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("Identity", identity),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceEntityChallenge],
@@ -513,7 +518,7 @@ class VerifyV2ChallengeWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             query_params=[
                 param[str | None]("FactorSid", factor_sid),
@@ -560,9 +565,13 @@ class VerifyV2ChallengeWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("Identity", identity), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("Identity", identity),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("AuthPayload", auth_payload), param[Any | None]("Metadata", metadata)),
@@ -585,7 +594,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         details_fields: list[Any] | None = None,
         hidden_details: Any | None = None,
         auth_payload: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceEntityChallenge, RawError]:
         """Create a new Challenge for the Factor
 
@@ -617,7 +626,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -635,7 +644,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_challenge(
-        self, service_sid: str, identity: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceEntityChallenge, RawError]:
         """Fetch a specific Challenge.
 
@@ -652,9 +661,13 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("Identity", identity), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("Identity", identity),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceEntityChallenge],
@@ -673,7 +686,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListChallengeResponse, RawError]:
         """Retrieve a list of all Challenges for a Factor.
 
@@ -696,7 +709,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             query_params=[
                 param[str | None]("FactorSid", factor_sid),
@@ -720,7 +733,7 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         *,
         auth_payload: str | None = None,
         metadata: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceEntityChallenge, RawError]:
         """Verify a specific Challenge.
 
@@ -743,9 +756,13 @@ class AsyncVerifyV2ChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("Identity", identity), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("Identity", identity),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("AuthPayload", auth_payload), param[Any | None]("Metadata", metadata)),

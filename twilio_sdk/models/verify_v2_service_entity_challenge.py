@@ -72,7 +72,7 @@ class VerifyV2ServiceEntityChallenge(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains a dictionary of URL links to nested resources of this Challenge."""
 
 
@@ -94,4 +94,4 @@ class VerifyV2ServiceEntityChallengeDict(TypedDict):
     metadata: NotRequired[Any | None]
     factor_type: NotRequired[ChallengeEnumFactorTypesOrStr]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

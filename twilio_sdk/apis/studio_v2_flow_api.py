@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,7 +22,7 @@ from ..core import (
     unwrap,
 )
 from ..models.enums.flow_enum_status import FlowEnumStatusOrStr
-from ..models.list_flow_response1 import ListFlowResponse1
+from ..models.list_flow_response_twilio_studio import ListFlowResponseTwilioStudio
 from ..models.studio_v2_flow import StudioV2Flow
 from ..server.server import Server
 
@@ -104,7 +105,7 @@ class StudioV2FlowApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListFlowResponse1:
+    ) -> ListFlowResponseTwilioStudio:
         """Retrieve a list of all Flows.
 
         Args:
@@ -182,7 +183,7 @@ class AsyncStudioV2FlowApi:
         *,
         commit_message: str | None = None,
         author_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV2Flow:
         """Create a Flow.
 
@@ -211,7 +212,7 @@ class AsyncStudioV2FlowApi:
             ),
         )
 
-    async def delete_flow2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_flow2(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific Flow.
 
         Args:
@@ -226,7 +227,7 @@ class AsyncStudioV2FlowApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_flow2(sid, request_options=request_options))
 
-    async def fetch_flow2(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> StudioV2Flow:
+    async def fetch_flow2(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> StudioV2Flow:
         """Retrieve a specific Flow.
 
         Args:
@@ -247,8 +248,8 @@ class AsyncStudioV2FlowApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListFlowResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListFlowResponseTwilioStudio:
         """Retrieve a list of all Flows.
 
         Args:
@@ -278,7 +279,7 @@ class AsyncStudioV2FlowApi:
         definition: Any | None = None,
         commit_message: str | None = None,
         author_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StudioV2Flow:
         """Update a Flow.
 
@@ -340,7 +341,7 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows"),
+            url_template=self._server.default_twilio_studio("/v2/Flows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -369,7 +370,7 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -392,7 +393,7 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2Flow],
@@ -407,7 +408,7 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListFlowResponse1, RawError]:
+    ) -> ApiResult[ListFlowResponseTwilioStudio, RawError]:
         """Retrieve a list of all Flows.
 
         Args:
@@ -421,14 +422,14 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows"),
+            url_template=self._server.default_twilio_studio("/v2/Flows"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListFlowResponse1],
+            decoder=json_decoder[ListFlowResponseTwilioStudio],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -460,7 +461,7 @@ class StudioV2FlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -486,7 +487,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         *,
         commit_message: str | None = None,
         author_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2Flow, RawError]:
         """Create a Flow.
 
@@ -503,7 +504,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows"),
+            url_template=self._server.default_twilio_studio("/v2/Flows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -519,7 +520,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def delete_flow2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Flow.
 
@@ -532,7 +533,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -542,7 +543,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_flow2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV2Flow, RawError]:
         """Retrieve a specific Flow.
 
@@ -555,7 +556,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV2Flow],
@@ -569,8 +570,8 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListFlowResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListFlowResponseTwilioStudio, RawError]:
         """Retrieve a list of all Flows.
 
         Args:
@@ -584,14 +585,14 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows"),
+            url_template=self._server.default_twilio_studio("/v2/Flows"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListFlowResponse1],
+            decoder=async_json_decoder[ListFlowResponseTwilioStudio],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -605,7 +606,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         definition: Any | None = None,
         commit_message: str | None = None,
         author_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StudioV2Flow, RawError]:
         """Update a Flow.
 
@@ -623,7 +624,7 @@ class AsyncStudioV2FlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default11("/v2/Flows/{Sid}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

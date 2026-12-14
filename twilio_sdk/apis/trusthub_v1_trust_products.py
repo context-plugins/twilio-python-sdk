@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -184,7 +185,7 @@ class AsyncTrusthubV1TrustProducts:
         policy_sid: str,
         *,
         status_callback: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1TrustProduct:
         """Create a new Trust Product.
 
@@ -207,7 +208,7 @@ class AsyncTrusthubV1TrustProducts:
             ),
         )
 
-    async def delete_trust_product(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_trust_product(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific Trust Product.
 
         Args:
@@ -223,7 +224,7 @@ class AsyncTrusthubV1TrustProducts:
         return unwrap(await self._with_raw_response.delete_trust_product(sid, request_options=request_options))
 
     async def fetch_trust_product(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1TrustProduct:
         """Fetch a specific Trust Product instance.
 
@@ -248,7 +249,7 @@ class AsyncTrusthubV1TrustProducts:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTrustProductResponse:
         """Retrieve a list of all Trust Products for an account.
 
@@ -287,7 +288,7 @@ class AsyncTrusthubV1TrustProducts:
         status_callback: str | None = None,
         friendly_name: str | None = None,
         email: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1TrustProduct:
         """Updates a Trust Product in an account.
 
@@ -345,7 +346,7 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -373,7 +374,7 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -396,7 +397,7 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1TrustProduct],
@@ -431,7 +432,7 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts"),
             query_params=[
                 param[TrustProductEnumStatusOrStr | None]("Status", status),
                 param[str | None]("FriendlyName", friendly_name),
@@ -471,7 +472,7 @@ class TrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -495,7 +496,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
         policy_sid: str,
         *,
         status_callback: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1TrustProduct, RawError]:
         """Create a new Trust Product.
 
@@ -511,7 +512,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -526,7 +527,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def delete_trust_product(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Trust Product.
 
@@ -539,7 +540,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -549,7 +550,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def fetch_trust_product(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1TrustProduct, RawError]:
         """Fetch a specific Trust Product instance.
 
@@ -562,7 +563,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1TrustProduct],
@@ -579,7 +580,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTrustProductResponse, RawError]:
         """Retrieve a list of all Trust Products for an account.
 
@@ -597,7 +598,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/TrustProducts"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts"),
             query_params=[
                 param[TrustProductEnumStatusOrStr | None]("Status", status),
                 param[str | None]("FriendlyName", friendly_name),
@@ -620,7 +621,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
         status_callback: str | None = None,
         friendly_name: str | None = None,
         email: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1TrustProduct, RawError]:
         """Updates a Trust Product in an account.
 
@@ -637,7 +638,7 @@ class AsyncTrusthubV1TrustProductsWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/TrustProducts/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/TrustProducts/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

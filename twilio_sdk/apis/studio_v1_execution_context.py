@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -52,7 +53,7 @@ class AsyncStudioV1ExecutionContext:
         self._with_raw_response = AsyncStudioV1ExecutionContextWithRawResponse(client, server, auth)
 
     async def fetch_execution_context(
-        self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, execution_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV1FlowExecutionExecutionContext:
         """Retrieve the most recent context for an Execution.
 
@@ -94,7 +95,7 @@ class StudioV1ExecutionContextWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowExecutionExecutionContext],
@@ -105,7 +106,7 @@ class StudioV1ExecutionContextWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncStudioV1ExecutionContextWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_execution_context(
-        self, flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, execution_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1FlowExecutionExecutionContext, RawError]:
         """Retrieve the most recent context for an Execution.
 
@@ -119,7 +120,7 @@ class AsyncStudioV1ExecutionContextWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Executions/{ExecutionSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("ExecutionSid", execution_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1FlowExecutionExecutionContext],

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -88,7 +89,7 @@ class AsyncTaskrouterV1WorkerStatistics:
         start_date: RFC3339DateTime | None = None,
         end_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkerWorkerInstanceStatistics:
         """Send a ``GET`` request.
 
@@ -162,7 +163,9 @@ class TaskrouterV1WorkerStatisticsWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Statistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Statistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid)],
             query_params=[
                 param[int | None]("Minutes", minutes),
@@ -187,7 +190,7 @@ class AsyncTaskrouterV1WorkerStatisticsWithRawResponse(SecuredRawResponse[AsyncR
         start_date: RFC3339DateTime | None = None,
         end_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkerInstanceStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -210,7 +213,9 @@ class AsyncTaskrouterV1WorkerStatisticsWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Statistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/{WorkerSid}/Statistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid), param[str]("WorkerSid", worker_sid)],
             query_params=[
                 param[int | None]("Minutes", minutes),

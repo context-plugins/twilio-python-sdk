@@ -67,7 +67,7 @@ class ConversationsV1UserUserConversation(SdkBaseModel):
     resource in place of the resource's ``conversation_sid`` in the URL."""
 
     url: OptionalNullable[str] = UNSET
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains absolute URLs to access the `participant
     <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__ and `conversation
     <https://www.twilio.com/docs/conversations/api/conversation-resource>`__ of this conversation."""
@@ -91,4 +91,4 @@ class ConversationsV1UserUserConversationDict(TypedDict):
     notification_level: NotRequired[UserConversationEnumNotificationLevelOrStr]
     unique_name: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

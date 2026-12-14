@@ -50,7 +50,7 @@ class TaskrouterV1WorkspaceWorkflow(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Workflow resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -67,4 +67,4 @@ class TaskrouterV1WorkspaceWorkflowDict(TypedDict):
     task_reservation_timeout: NotRequired[int]
     workspace_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

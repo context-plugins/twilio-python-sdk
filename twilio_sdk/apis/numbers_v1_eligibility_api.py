@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -27,7 +28,7 @@ class NumbersV1EligibilityApi:
         self._with_raw_response = NumbersV1EligibilityApiWithRawResponse(client, server, auth)
 
     def create_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> NumbersV1Eligibility:
         """Create an eligibility check for a number that you want to host in Twilio.
 
@@ -53,7 +54,7 @@ class AsyncNumbersV1EligibilityApi:
         self._with_raw_response = AsyncNumbersV1EligibilityApiWithRawResponse(client, server, auth)
 
     async def create_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV1Eligibility:
         """Create an eligibility check for a number that you want to host in Twilio.
 
@@ -76,7 +77,7 @@ class AsyncNumbersV1EligibilityApi:
 
 class NumbersV1EligibilityApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1Eligibility, RawError]:
         """Create an eligibility check for a number that you want to host in Twilio.
 
@@ -89,9 +90,9 @@ class NumbersV1EligibilityApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1Eligibility],
             error_mapper=raw_error_response,
@@ -101,7 +102,7 @@ class NumbersV1EligibilityApiWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncNumbersV1EligibilityApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_eligibility(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV1Eligibility, RawError]:
         """Create an eligibility check for a number that you want to host in Twilio.
 
@@ -114,9 +115,9 @@ class AsyncNumbersV1EligibilityApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v1/HostedNumber/Eligibility"),
+            url_template=self._server.default_twilio_numbers("/v1/HostedNumber/Eligibility"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1Eligibility],
             error_mapper=raw_error_response,

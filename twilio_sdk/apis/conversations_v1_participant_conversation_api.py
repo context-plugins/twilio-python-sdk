@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -129,7 +130,7 @@ class AsyncConversationsV1ParticipantConversationApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListParticipantConversationResponse:
         """Retrieve a list of all Conversations that this Participant belongs to by identity or by address. Only one
         parameter should be specified.
@@ -172,7 +173,7 @@ class AsyncConversationsV1ParticipantConversationApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceParticipantConversationResponse:
         """Retrieve a list of all Conversations that this Participant belongs to by identity or by address. Only one
         parameter should be specified.
@@ -246,7 +247,7 @@ class ConversationsV1ParticipantConversationApiWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/ParticipantConversations"),
+            url_template=self._server.default_twilio_conversations("/v1/ParticipantConversations"),
             query_params=[
                 param[str | None]("Identity", identity),
                 param[str | None]("Address", address),
@@ -294,7 +295,9 @@ class ConversationsV1ParticipantConversationApiWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/ParticipantConversations"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/ParticipantConversations"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[str | None]("Identity", identity),
@@ -321,7 +324,7 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListParticipantConversationResponse, RawError]:
         """Retrieve a list of all Conversations that this Participant belongs to by identity or by address. Only one
         parameter should be specified.
@@ -343,7 +346,7 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/ParticipantConversations"),
+            url_template=self._server.default_twilio_conversations("/v1/ParticipantConversations"),
             query_params=[
                 param[str | None]("Identity", identity),
                 param[str | None]("Address", address),
@@ -366,7 +369,7 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceParticipantConversationResponse, RawError]:
         """Retrieve a list of all Conversations that this Participant belongs to by identity or by address. Only one
         parameter should be specified.
@@ -391,7 +394,9 @@ class AsyncConversationsV1ParticipantConversationApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/ParticipantConversations"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/ParticipantConversations"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[str | None]("Identity", identity),

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -87,7 +88,7 @@ class AsyncApi20100401AuthorizedConnectApp:
         self._with_raw_response = AsyncApi20100401AuthorizedConnectAppWithRawResponse(client, server, auth)
 
     async def fetch_authorized_connect_app(
-        self, account_sid: str, connect_app_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, connect_app_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountAuthorizedConnectApp:
         """Fetch an instance of an authorized-connect-app
 
@@ -116,7 +117,7 @@ class AsyncApi20100401AuthorizedConnectApp:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAuthorizedConnectAppResponse:
         """Retrieve a list of authorized-connect-apps belonging to the account used to make the request
 
@@ -212,7 +213,7 @@ class Api20100401AuthorizedConnectAppWithRawResponse(SecuredRawResponse[RawClien
 
 class AsyncApi20100401AuthorizedConnectAppWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_authorized_connect_app(
-        self, account_sid: str, connect_app_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, connect_app_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountAuthorizedConnectApp, RawError]:
         """Fetch an instance of an authorized-connect-app
 
@@ -244,7 +245,7 @@ class AsyncApi20100401AuthorizedConnectAppWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAuthorizedConnectAppResponse, RawError]:
         """Retrieve a list of authorized-connect-apps belonging to the account used to make the request
 

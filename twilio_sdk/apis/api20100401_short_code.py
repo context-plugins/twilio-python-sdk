@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -18,8 +19,8 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_short_code import ApiV2010AccountShortCode
-from ..models.enums.sms_fallback_method14 import SmsFallbackMethod14OrStr
-from ..models.enums.sms_method14 import SmsMethod14OrStr
+from ..models.enums.sms_fallback_method_update_short_code import SmsFallbackMethodUpdateShortCodeOrStr
+from ..models.enums.sms_method_update_short_code import SmsMethodUpdateShortCodeOrStr
 from ..models.list_short_code_response import ListShortCodeResponse
 from ..server.server import Server
 
@@ -97,9 +98,9 @@ class Api20100401ShortCode:
         friendly_name: str | None = None,
         api_version: str | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod14OrStr | None = None,
+        sms_method: SmsMethodUpdateShortCodeOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod14OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodUpdateShortCodeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountShortCode:
         """Update a short code with the following parameters
@@ -149,7 +150,7 @@ class AsyncApi20100401ShortCode:
         self._with_raw_response = AsyncApi20100401ShortCodeWithRawResponse(client, server, auth)
 
     async def fetch_short_code(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountShortCode:
         """Fetch an instance of a short code
 
@@ -176,7 +177,7 @@ class AsyncApi20100401ShortCode:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListShortCodeResponse:
         """Retrieve a list of short-codes belonging to the account used to make the request
 
@@ -217,10 +218,10 @@ class AsyncApi20100401ShortCode:
         friendly_name: str | None = None,
         api_version: str | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod14OrStr | None = None,
+        sms_method: SmsMethodUpdateShortCodeOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod14OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        sms_fallback_method: SmsFallbackMethodUpdateShortCodeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountShortCode:
         """Update a short code with the following parameters
 
@@ -341,9 +342,9 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
         friendly_name: str | None = None,
         api_version: str | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod14OrStr | None = None,
+        sms_method: SmsMethodUpdateShortCodeOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod14OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodUpdateShortCodeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountShortCode, RawError]:
         """Update a short code with the following parameters
@@ -375,9 +376,9 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodUpdateShortCodeOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodUpdateShortCodeOrStr | None]("SmsFallbackMethod", sms_fallback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountShortCode],
@@ -388,7 +389,7 @@ class Api20100401ShortCodeWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_short_code(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountShortCode, RawError]:
         """Fetch an instance of a short code
 
@@ -420,7 +421,7 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListShortCodeResponse, RawError]:
         """Retrieve a list of short-codes belonging to the account used to make the request
 
@@ -463,10 +464,10 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
         friendly_name: str | None = None,
         api_version: str | None = None,
         sms_url: str | None = None,
-        sms_method: SmsMethod14OrStr | None = None,
+        sms_method: SmsMethodUpdateShortCodeOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_fallback_method: SmsFallbackMethod14OrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        sms_fallback_method: SmsFallbackMethodUpdateShortCodeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountShortCode, RawError]:
         """Update a short code with the following parameters
 
@@ -497,9 +498,9 @@ class AsyncApi20100401ShortCodeWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("SmsUrl", sms_url),
-                param[SmsMethod14OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodUpdateShortCodeOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsFallbackMethod14OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodUpdateShortCodeOrStr | None]("SmsFallbackMethod", sms_fallback_method),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountShortCode],

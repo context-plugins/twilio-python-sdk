@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -56,7 +57,7 @@ class AsyncVideoV1Anonymize:
         self._with_raw_response = AsyncVideoV1AnonymizeWithRawResponse(client, server, auth)
 
     async def update_room_participant_anonymize(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomParticipantRoomParticipantAnonymize:
         """Send a ``POST`` request.
 
@@ -98,7 +99,7 @@ class VideoV1AnonymizeWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -110,7 +111,7 @@ class VideoV1AnonymizeWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncVideoV1AnonymizeWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def update_room_participant_anonymize(
-        self, room_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomParticipantRoomParticipantAnonymize, RawError]:
         """Send a ``POST`` request.
 
@@ -124,7 +125,7 @@ class AsyncVideoV1AnonymizeWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Participants/{Sid}/Anonymize"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

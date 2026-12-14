@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -75,7 +76,7 @@ class AsyncVerifyV2Notification:
         challenge_sid: str,
         *,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceEntityChallengeNotification:
         """Create a new Notification for the corresponding Challenge
 
@@ -135,7 +136,7 @@ class VerifyV2NotificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3(
+            url_template=self._server.default_twilio_verify(
                 "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{ChallengeSid}/Notifications"
             ),
             path_params=[
@@ -160,7 +161,7 @@ class AsyncVerifyV2NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient
         challenge_sid: str,
         *,
         ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceEntityChallengeNotification, RawError]:
         """Create a new Notification for the corresponding Challenge
 
@@ -180,7 +181,7 @@ class AsyncVerifyV2NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3(
+            url_template=self._server.default_twilio_verify(
                 "/v2/Services/{ServiceSid}/Entities/{Identity}/Challenges/{ChallengeSid}/Notifications"
             ),
             path_params=[

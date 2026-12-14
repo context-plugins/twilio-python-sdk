@@ -62,7 +62,7 @@ class ApiV2010AccountSipSipDomain(SdkBaseModel):
     voice_url: OptionalNullable[str] = UNSET
     """The URL we call using the ``voice_method`` when the domain receives a call."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of mapping resources associated with the SIP Domain resource identified by their relative URIs."""
 
     sip_registration: OptionalNullable[bool] = UNSET
@@ -100,7 +100,7 @@ class ApiV2010AccountSipSipDomainDict(TypedDict):
     voice_status_callback_method: NotRequired[VoiceStatusCallbackMethodOrStr | None]
     voice_status_callback_url: NotRequired[str | None]
     voice_url: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     sip_registration: NotRequired[bool | None]
     emergency_calling_enabled: NotRequired[bool | None]
     secure: NotRequired[bool | None]

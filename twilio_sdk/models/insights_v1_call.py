@@ -10,10 +10,10 @@ from ..core import UNSET, OptionalNullable, SdkBaseModel
 class InsightsV1Call(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     url: OptionalNullable[str] = UNSET
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class InsightsV1CallDict(TypedDict):
     sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

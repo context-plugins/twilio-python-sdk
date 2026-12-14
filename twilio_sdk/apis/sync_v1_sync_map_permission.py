@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -167,7 +168,7 @@ class AsyncSyncV1SyncMapPermission:
         self._with_raw_response = AsyncSyncV1SyncMapPermissionWithRawResponse(client, server, auth)
 
     async def delete_sync_map_permission(
-        self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Sync Map Permission.
 
@@ -193,7 +194,7 @@ class AsyncSyncV1SyncMapPermission:
         )
 
     async def fetch_sync_map_permission(
-        self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncMapSyncMapPermission:
         """Fetch a specific Sync Map Permission.
 
@@ -226,7 +227,7 @@ class AsyncSyncV1SyncMapPermission:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncMapPermissionResponse:
         """Retrieve a list of all Permissions applying to a Sync Map.
 
@@ -266,7 +267,7 @@ class AsyncSyncV1SyncMapPermission:
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncMapSyncMapPermission:
         """Update an identity's access to a specific Sync Map.
 
@@ -320,9 +321,13 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -350,9 +355,13 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
@@ -387,7 +396,7 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -431,9 +440,13 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
@@ -446,7 +459,7 @@ class SyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_sync_map_permission(
-        self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Sync Map Permission.
 
@@ -464,9 +477,13 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -476,7 +493,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def fetch_sync_map_permission(
-        self, service_sid: str, map_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, map_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncMapSyncMapPermission, RawError]:
         """Fetch a specific Sync Map Permission.
 
@@ -494,9 +511,13 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncMapSyncMapPermission],
@@ -512,7 +533,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncMapPermissionResponse, RawError]:
         """Retrieve a list of all Permissions applying to a Sync Map.
 
@@ -531,7 +552,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -553,7 +574,7 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncMapSyncMapPermission, RawError]:
         """Update an identity's access to a specific Sync Map.
 
@@ -575,9 +596,13 @@ class AsyncSyncV1SyncMapPermissionWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Maps/{MapSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("MapSid", map_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("MapSid", map_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),

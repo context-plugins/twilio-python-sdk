@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .conversations_v2_address import ConversationsV2Address, ConversationsV2AddressDict
-from .enums.type2 import Type2OrStr
+from .enums.type_conversation_orchestrator import TypeConversationOrchestratorOrStr
 
 
 class ConversationsV2Participant(SdkBaseModel):
@@ -21,7 +21,7 @@ class ConversationsV2Participant(SdkBaseModel):
     name: str
     """Participant display name."""
 
-    type_: Optional[Type2OrStr] = Field(default=UNSET, alias="type")
+    type_: Optional[TypeConversationOrchestratorOrStr] = Field(default=UNSET, alias="type")
     """Type of Participant in the Conversation."""
 
     profile_id: Optional[str] = Field(default=UNSET, alias="profileId")
@@ -47,7 +47,7 @@ class ConversationsV2ParticipantDict(TypedDict):
     conversation_id: str
     account_id: str
     name: str
-    type_: NotRequired[Type2OrStr]
+    type_: NotRequired[TypeConversationOrchestratorOrStr]
     profile_id: NotRequired[str]
     addresses: NotRequired[list[ConversationsV2AddressDict]]
     created_at: NotRequired[RFC3339DateTime]

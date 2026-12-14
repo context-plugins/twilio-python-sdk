@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -152,7 +153,7 @@ class AsyncFlexV1InteractionChannelParticipant:
         media_properties: Any,
         *,
         routing_properties: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionChannelParticipant:
         """Add a Participant to a Channel.
 
@@ -189,7 +190,7 @@ class AsyncFlexV1InteractionChannelParticipant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInteractionChannelParticipantResponse:
         """List all Participants for a Channel.
 
@@ -225,7 +226,7 @@ class AsyncFlexV1InteractionChannelParticipant:
         sid: str,
         status: InteractionChannelParticipantEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionChannelParticipant:
         """Update an existing Channel Participant.
 
@@ -279,7 +280,9 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -318,7 +321,9 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -354,7 +359,7 @@ class FlexV1InteractionChannelParticipantWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants/{Sid}"
             ),
             path_params=[
@@ -382,7 +387,7 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
         media_properties: Any,
         *,
         routing_properties: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionChannelParticipant, RawError]:
         """Add a Participant to a Channel.
 
@@ -399,7 +404,9 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -421,7 +428,7 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInteractionChannelParticipantResponse, RawError]:
         """List all Participants for a Channel.
 
@@ -438,7 +445,9 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -458,7 +467,7 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
         sid: str,
         status: InteractionChannelParticipantEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionChannelParticipant, RawError]:
         """Update an existing Channel Participant.
 
@@ -474,7 +483,7 @@ class AsyncFlexV1InteractionChannelParticipantWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Participants/{Sid}"
             ),
             path_params=[

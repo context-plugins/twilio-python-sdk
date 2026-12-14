@@ -70,7 +70,7 @@ class InsightsV1Conference(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains a dictionary of URL links to nested resources of this Conference."""
 
 
@@ -97,4 +97,4 @@ class InsightsV1ConferenceDict(TypedDict):
     tag_info: NotRequired[Any | None]
     processing_state: NotRequired[ConferenceEnumProcessingStateOrStr]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

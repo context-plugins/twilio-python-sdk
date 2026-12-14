@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -33,7 +34,7 @@ class FlexV1InteractionTransfer:
         interaction_sid: str,
         channel_sid: str,
         *,
-        body: Any | None = None,
+        body: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionTransfer:
         """Create a new Transfer.
@@ -85,7 +86,7 @@ class FlexV1InteractionTransfer:
         channel_sid: str,
         sid: str,
         *,
-        body: Any | None = None,
+        body: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionTransfer:
         """Update an existing Transfer.
@@ -123,8 +124,8 @@ class AsyncFlexV1InteractionTransfer:
         interaction_sid: str,
         channel_sid: str,
         *,
-        body: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionTransfer:
         """Create a new Transfer.
 
@@ -147,7 +148,12 @@ class AsyncFlexV1InteractionTransfer:
         )
 
     async def fetch_interaction_transfer(
-        self, interaction_sid: str, channel_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        interaction_sid: str,
+        channel_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionTransfer:
         """Fetch a specific Transfer by SID.
 
@@ -175,8 +181,8 @@ class AsyncFlexV1InteractionTransfer:
         channel_sid: str,
         sid: str,
         *,
-        body: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannelInteractionTransfer:
         """Update an existing Transfer.
 
@@ -210,7 +216,7 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
         interaction_sid: str,
         channel_sid: str,
         *,
-        body: Any | None = None,
+        body: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]:
         """Create a new Transfer.
@@ -226,10 +232,12 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionTransfer],
             error_mapper=raw_error_response,
@@ -252,7 +260,7 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}"
             ),
             path_params=[
@@ -272,7 +280,7 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
         channel_sid: str,
         sid: str,
         *,
-        body: Any | None = None,
+        body: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]:
         """Update an existing Transfer.
@@ -289,7 +297,7 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}"
             ),
             path_params=[
@@ -298,7 +306,7 @@ class FlexV1InteractionTransferWithRawResponse(SecuredRawResponse[RawClient, Ser
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InteractionInteractionChannelInteractionTransfer],
             error_mapper=raw_error_response,
@@ -312,8 +320,8 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
         interaction_sid: str,
         channel_sid: str,
         *,
-        body: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]:
         """Create a new Transfer.
 
@@ -328,10 +336,12 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers"),
+            url_template=self._server.default_twilio_flex(
+                "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers"
+            ),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("ChannelSid", channel_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InteractionInteractionChannelInteractionTransfer],
             error_mapper=raw_error_response,
@@ -339,7 +349,12 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def fetch_interaction_transfer(
-        self, interaction_sid: str, channel_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        interaction_sid: str,
+        channel_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]:
         """Fetch a specific Transfer by SID.
 
@@ -354,7 +369,7 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}"
             ),
             path_params=[
@@ -374,8 +389,8 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
         channel_sid: str,
         sid: str,
         *,
-        body: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]:
         """Update an existing Transfer.
 
@@ -391,7 +406,7 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13(
+            url_template=self._server.default_twilio_flex(
                 "/v1/Interactions/{InteractionSid}/Channels/{ChannelSid}/Transfers/{Sid}"
             ),
             path_params=[
@@ -400,7 +415,7 @@ class AsyncFlexV1InteractionTransferWithRawResponse(SecuredRawResponse[AsyncRawC
                 param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InteractionInteractionChannelInteractionTransfer],
             error_mapper=raw_error_response,

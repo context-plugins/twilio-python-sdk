@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -160,7 +161,7 @@ class AsyncApi20100401AssignedAddOn:
         resource_sid: str,
         installed_add_on_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn:
         """Assign an Add-on installation to the Number specified.
 
@@ -184,7 +185,7 @@ class AsyncApi20100401AssignedAddOn:
         )
 
     async def delete_incoming_phone_number_assigned_add_on(
-        self, account_sid: str, resource_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, resource_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove the assignment of an Add-on installation from the Number specified.
 
@@ -208,7 +209,7 @@ class AsyncApi20100401AssignedAddOn:
         )
 
     async def fetch_incoming_phone_number_assigned_add_on(
-        self, account_sid: str, resource_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, resource_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn:
         """Fetch an instance of an Add-on installation currently assigned to this Number.
 
@@ -239,7 +240,7 @@ class AsyncApi20100401AssignedAddOn:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListIncomingPhoneNumberAssignedAddOnResponse:
         """Retrieve a list of Add-on installations currently assigned to this Number.
 
@@ -330,7 +331,9 @@ class Api20100401AssignedAddOnWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{ResourceSid}/AssignedAddOns/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ResourceSid", resource_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ResourceSid", resource_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -360,7 +363,9 @@ class Api20100401AssignedAddOnWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{ResourceSid}/AssignedAddOns/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ResourceSid", resource_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ResourceSid", resource_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn],
@@ -417,7 +422,7 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
         resource_sid: str,
         installed_add_on_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn, RawError]:
         """Assign an Add-on installation to the Number specified.
 
@@ -446,7 +451,7 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_incoming_phone_number_assigned_add_on(
-        self, account_sid: str, resource_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, resource_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove the assignment of an Add-on installation from the Number specified.
 
@@ -466,7 +471,9 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{ResourceSid}/AssignedAddOns/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ResourceSid", resource_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ResourceSid", resource_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -476,7 +483,7 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_incoming_phone_number_assigned_add_on(
-        self, account_sid: str, resource_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, resource_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn, RawError]:
         """Fetch an instance of an Add-on installation currently assigned to this Number.
 
@@ -496,7 +503,9 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{ResourceSid}/AssignedAddOns/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("ResourceSid", resource_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("ResourceSid", resource_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn],
@@ -512,7 +521,7 @@ class AsyncApi20100401AssignedAddOnWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListIncomingPhoneNumberAssignedAddOnResponse, RawError]:
         """Retrieve a list of Add-on installations currently assigned to this Number.
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from .enums.configuration_webhook_enum_method import ConfigurationWebhookEnumMethodOrStr
 from .enums.configuration_webhook_enum_target import ConfigurationWebhookEnumTargetOrStr
 
 
@@ -12,7 +12,7 @@ class ConversationsV1ConfigurationConfigurationWebhook(SdkBaseModel):
     """The unique ID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ responsible for this
     conversation."""
 
-    method: Optional[AmdStatusCallbackMethodOrStr] = UNSET
+    method: Optional[ConfigurationWebhookEnumMethodOrStr] = UNSET
     """The HTTP method to be used when sending a webhook request."""
 
     filters: OptionalNullable[list[str]] = UNSET
@@ -38,7 +38,7 @@ class ConversationsV1ConfigurationConfigurationWebhook(SdkBaseModel):
 
 class ConversationsV1ConfigurationConfigurationWebhookDict(TypedDict):
     account_sid: NotRequired[str | None]
-    method: NotRequired[AmdStatusCallbackMethodOrStr]
+    method: NotRequired[ConfigurationWebhookEnumMethodOrStr]
     filters: NotRequired[list[str] | None]
     pre_webhook_url: NotRequired[str | None]
     post_webhook_url: NotRequired[str | None]

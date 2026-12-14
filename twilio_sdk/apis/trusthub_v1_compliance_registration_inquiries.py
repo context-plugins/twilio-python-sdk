@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -23,8 +24,8 @@ from ..models.enums.compliance_registration_enum_business_identity_type import (
 from ..models.enums.compliance_registration_enum_business_registration_authority import (
     ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr,
 )
+from ..models.enums.compliance_registration_enum_end_user_type import ComplianceRegistrationEnumEndUserTypeOrStr
 from ..models.enums.compliance_registration_enum_phone_number_type import ComplianceRegistrationEnumPhoneNumberTypeOrStr
-from ..models.enums.customer_type import CustomerTypeOrStr
 from ..models.trusthub_v1_compliance_registration import TrusthubV1ComplianceRegistration
 from ..server.server import Server
 
@@ -35,7 +36,7 @@ class TrusthubV1ComplianceRegistrationInquiries:
 
     def create_compliance_registration(
         self,
-        end_user_type: CustomerTypeOrStr,
+        end_user_type: ComplianceRegistrationEnumEndUserTypeOrStr,
         phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr,
         *,
         business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None,
@@ -216,7 +217,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
 
     async def create_compliance_registration(
         self,
-        end_user_type: CustomerTypeOrStr,
+        end_user_type: ComplianceRegistrationEnumEndUserTypeOrStr,
         phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr,
         *,
         business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None,
@@ -256,7 +257,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
         isv_registering_for_self_or_tenant: str | None = None,
         status_callback_url: str | None = None,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1ComplianceRegistration:
         """Create a new Compliance Registration Inquiry for the authenticated account. This is necessary to start a new
         embedded session.
@@ -361,7 +362,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
         *,
         is_isv_embed: bool | None = None,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1ComplianceRegistration:
         """Resume a specific Regulatory Compliance Inquiry that has expired, or re-open a rejected Compliance Inquiry
         for editing.
@@ -394,7 +395,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiries:
 class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_compliance_registration(
         self,
-        end_user_type: CustomerTypeOrStr,
+        end_user_type: ComplianceRegistrationEnumEndUserTypeOrStr,
         phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr,
         *,
         business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None,
@@ -487,12 +488,12 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9(
+            url_template=self._server.default_twilio_trusthub(
                 "/v1/ComplianceInquiries/Registration/RegulatoryCompliance/GB/Initialize"
             ),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[CustomerTypeOrStr]("EndUserType", end_user_type),
+                param[ComplianceRegistrationEnumEndUserTypeOrStr]("EndUserType", end_user_type),
                 param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
                 param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
                     "BusinessIdentityType", business_identity_type
@@ -566,7 +567,7 @@ class TrusthubV1ComplianceRegistrationInquiriesWithRawResponse(SecuredRawRespons
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9(
+            url_template=self._server.default_twilio_trusthub(
                 "/v1/ComplianceInquiries/Registration/{RegistrationId}/RegulatoryCompliance/GB/Initialize"
             ),
             path_params=[param[str]("RegistrationId", registration_id)],
@@ -586,7 +587,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
 ):
     async def create_compliance_registration(
         self,
-        end_user_type: CustomerTypeOrStr,
+        end_user_type: ComplianceRegistrationEnumEndUserTypeOrStr,
         phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr,
         *,
         business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None,
@@ -626,7 +627,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
         isv_registering_for_self_or_tenant: str | None = None,
         status_callback_url: str | None = None,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1ComplianceRegistration, RawError]:
         """Create a new Compliance Registration Inquiry for the authenticated account. This is necessary to start a new
         embedded session.
@@ -679,12 +680,12 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9(
+            url_template=self._server.default_twilio_trusthub(
                 "/v1/ComplianceInquiries/Registration/RegulatoryCompliance/GB/Initialize"
             ),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[CustomerTypeOrStr]("EndUserType", end_user_type),
+                param[ComplianceRegistrationEnumEndUserTypeOrStr]("EndUserType", end_user_type),
                 param[ComplianceRegistrationEnumPhoneNumberTypeOrStr]("PhoneNumberType", phone_number_type),
                 param[ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None](
                     "BusinessIdentityType", business_identity_type
@@ -740,7 +741,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
         *,
         is_isv_embed: bool | None = None,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1ComplianceRegistration, RawError]:
         """Resume a specific Regulatory Compliance Inquiry that has expired, or re-open a rejected Compliance Inquiry
         for editing.
@@ -758,7 +759,7 @@ class AsyncTrusthubV1ComplianceRegistrationInquiriesWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9(
+            url_template=self._server.default_twilio_trusthub(
                 "/v1/ComplianceInquiries/Registration/{RegistrationId}/RegulatoryCompliance/GB/Initialize"
             ),
             path_params=[param[str]("RegistrationId", registration_id)],

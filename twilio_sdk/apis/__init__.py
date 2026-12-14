@@ -441,12 +441,12 @@ from .trusthub_v1_customer_profiles_evaluations import (
     TrusthubV1CustomerProfilesEvaluations,
 )
 from .trusthub_v1_end_user_api import AsyncTrusthubV1EndUserApi, TrusthubV1EndUserApi
-from .trusthub_v1_end_user_type import AsyncTrusthubV1EndUserType, TrusthubV1EndUserType
+from .trusthub_v1_end_user_type_api import AsyncTrusthubV1EndUserTypeApi, TrusthubV1EndUserTypeApi
 from .trusthub_v1_policies_api import AsyncTrusthubV1PoliciesApi, TrusthubV1PoliciesApi
 from .trusthub_v1_supporting_document_api import AsyncTrusthubV1SupportingDocumentApi, TrusthubV1SupportingDocumentApi
-from .trusthub_v1_supporting_document_type import (
-    AsyncTrusthubV1SupportingDocumentType,
-    TrusthubV1SupportingDocumentType,
+from .trusthub_v1_supporting_document_type_api import (
+    AsyncTrusthubV1SupportingDocumentTypeApi,
+    TrusthubV1SupportingDocumentTypeApi,
 )
 from .trusthub_v1_trust_products import AsyncTrusthubV1TrustProducts, TrusthubV1TrustProducts
 from .trusthub_v1_trust_products_channel_endpoint_assignment import (
@@ -851,10 +851,10 @@ __all__ = [
     "AsyncTrusthubV1CustomerProfilesEntityAssignments",
     "AsyncTrusthubV1CustomerProfilesEvaluations",
     "AsyncTrusthubV1EndUserApi",
-    "AsyncTrusthubV1EndUserType",
+    "AsyncTrusthubV1EndUserTypeApi",
     "AsyncTrusthubV1PoliciesApi",
     "AsyncTrusthubV1SupportingDocumentApi",
-    "AsyncTrusthubV1SupportingDocumentType",
+    "AsyncTrusthubV1SupportingDocumentTypeApi",
     "AsyncTrusthubV1TrustProducts",
     "AsyncTrusthubV1TrustProductsChannelEndpointAssignment",
     "AsyncTrusthubV1TrustProductsEntityAssignments",
@@ -1094,10 +1094,10 @@ __all__ = [
     "TrusthubV1CustomerProfilesEntityAssignments",
     "TrusthubV1CustomerProfilesEvaluations",
     "TrusthubV1EndUserApi",
-    "TrusthubV1EndUserType",
+    "TrusthubV1EndUserTypeApi",
     "TrusthubV1PoliciesApi",
     "TrusthubV1SupportingDocumentApi",
-    "TrusthubV1SupportingDocumentType",
+    "TrusthubV1SupportingDocumentTypeApi",
     "TrusthubV1TrustProducts",
     "TrusthubV1TrustProductsChannelEndpointAssignment",
     "TrusthubV1TrustProductsEntityAssignments",

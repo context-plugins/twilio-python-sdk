@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -183,7 +184,7 @@ class AsyncApi20100401Conference:
         self._with_raw_response = AsyncApi20100401ConferenceWithRawResponse(client, server, auth)
 
     async def fetch_conference(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountConference:
         """Fetch an instance of a conference
 
@@ -216,7 +217,7 @@ class AsyncApi20100401Conference:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConferenceResponse:
         """Retrieve a list of conferences belonging to the account used to make the request
 
@@ -292,7 +293,7 @@ class AsyncApi20100401Conference:
         status: ConferenceEnumUpdateStatusOrStr | None = None,
         announce_url: str | None = None,
         announce_method: AnnounceMethodOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountConference:
         """Voice call conferences
 
@@ -486,7 +487,7 @@ class Api20100401ConferenceWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncApi20100401ConferenceWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_conference(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountConference, RawError]:
         """Fetch an instance of a conference
 
@@ -524,7 +525,7 @@ class AsyncApi20100401ConferenceWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConferenceResponse, RawError]:
         """Retrieve a list of conferences belonging to the account used to make the request
 
@@ -602,7 +603,7 @@ class AsyncApi20100401ConferenceWithRawResponse(SecuredRawResponse[AsyncRawClien
         status: ConferenceEnumUpdateStatusOrStr | None = None,
         announce_url: str | None = None,
         announce_method: AnnounceMethodOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountConference, RawError]:
         """Voice call conferences
 

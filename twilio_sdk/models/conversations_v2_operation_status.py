@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.status21 import Status21OrStr
+from .enums.status_conversations_v2_operation_status import StatusConversationsV2OperationStatusOrStr
 from .error import Error, ErrorDict
 
 
@@ -14,7 +14,7 @@ class ConversationsV2OperationStatus(SdkBaseModel):
     operation_id: str = Field(alias="operationId")
     """Unique identifier for the long-running operation."""
 
-    status: Status21OrStr
+    status: StatusConversationsV2OperationStatusOrStr
     """Current status of the operation."""
 
     created_at: RFC3339DateTime = Field(alias="createdAt")
@@ -37,7 +37,7 @@ class ConversationsV2OperationStatus(SdkBaseModel):
 
 class ConversationsV2OperationStatusDict(TypedDict):
     operation_id: str
-    status: Status21OrStr
+    status: StatusConversationsV2OperationStatusOrStr
     created_at: RFC3339DateTime
     completed_at: NotRequired[RFC3339DateTime | None]
     status_url: str

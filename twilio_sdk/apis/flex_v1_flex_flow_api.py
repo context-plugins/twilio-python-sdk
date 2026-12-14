@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -306,7 +307,7 @@ class AsyncFlexV1FlexFlowApi:
         long_lived: bool | None = None,
         janitor_enabled: bool | None = None,
         integration_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1FlexFlow:
         """Flex Flow
 
@@ -376,7 +377,7 @@ class AsyncFlexV1FlexFlowApi:
             ),
         )
 
-    async def delete_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_flex_flow(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Flex Flow
 
         Args:
@@ -391,7 +392,9 @@ class AsyncFlexV1FlexFlowApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_flex_flow(sid, request_options=request_options))
 
-    async def fetch_flex_flow(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> FlexV1FlexFlow:
+    async def fetch_flex_flow(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> FlexV1FlexFlow:
         """Flex Flow
 
         Args:
@@ -413,7 +416,7 @@ class AsyncFlexV1FlexFlowApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListFlexFlowResponse:
         """Flex Flow
 
@@ -461,7 +464,7 @@ class AsyncFlexV1FlexFlowApi:
         long_lived: bool | None = None,
         janitor_enabled: bool | None = None,
         integration_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1FlexFlow:
         """Flex Flow
 
@@ -605,7 +608,7 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/FlexFlows"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -646,7 +649,7 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -669,7 +672,7 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1FlexFlow],
@@ -700,7 +703,7 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/FlexFlows"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows"),
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
                 param[int | None]("PageSize", page_size),
@@ -781,7 +784,7 @@ class FlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -831,7 +834,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         long_lived: bool | None = None,
         janitor_enabled: bool | None = None,
         integration_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1FlexFlow, RawError]:
         """Flex Flow
 
@@ -877,7 +880,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/FlexFlows"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -905,7 +908,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_flex_flow(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Flex Flow
 
@@ -918,7 +921,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -928,7 +931,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_flex_flow(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1FlexFlow, RawError]:
         """Flex Flow
 
@@ -941,7 +944,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1FlexFlow],
@@ -956,7 +959,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListFlexFlowResponse, RawError]:
         """Flex Flow
 
@@ -972,7 +975,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/FlexFlows"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows"),
             query_params=[
                 param[str | None]("FriendlyName", friendly_name),
                 param[int | None]("PageSize", page_size),
@@ -1006,7 +1009,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         long_lived: bool | None = None,
         janitor_enabled: bool | None = None,
         integration_retry_count: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1FlexFlow, RawError]:
         """Flex Flow
 
@@ -1053,7 +1056,7 @@ class AsyncFlexV1FlexFlowApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/FlexFlows/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/FlexFlows/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

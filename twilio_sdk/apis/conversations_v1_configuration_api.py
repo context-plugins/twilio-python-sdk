@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -154,7 +155,7 @@ class AsyncConversationsV1ConfigurationApi:
         self._with_raw_response = AsyncConversationsV1ConfigurationApiWithRawResponse(client, server, auth)
 
     async def fetch_configuration(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Configuration:
         """Fetch the global configuration of conversations on your account
 
@@ -170,7 +171,7 @@ class AsyncConversationsV1ConfigurationApi:
         return unwrap(await self._with_raw_response.fetch_configuration(request_options=request_options))
 
     async def fetch_service_configuration(
-        self, chat_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ServiceServiceConfiguration:
         """Fetch the configuration of a conversation service
 
@@ -195,7 +196,7 @@ class AsyncConversationsV1ConfigurationApi:
         default_messaging_service_sid: str | None = None,
         default_inactive_timer: str | None = None,
         default_closed_timer: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Configuration:
         """Update the global configuration of conversations on your account
 
@@ -234,7 +235,7 @@ class AsyncConversationsV1ConfigurationApi:
         default_conversation_role_sid: str | None = None,
         default_chat_service_role_sid: str | None = None,
         reachability_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceConfiguration:
         """Update configuration settings of a conversation service
 
@@ -290,7 +291,7 @@ class ConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Configuration],
             error_mapper=raw_error_response,
@@ -311,7 +312,7 @@ class ConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Configuration"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConfiguration],
@@ -346,7 +347,7 @@ class ConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("DefaultChatServiceSid", default_chat_service_sid),
@@ -393,7 +394,7 @@ class ConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Configuration"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -411,7 +412,7 @@ class ConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
 
 class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_configuration(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Configuration, RawError]:
         """Fetch the global configuration of conversations on your account
 
@@ -423,7 +424,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1Configuration],
             error_mapper=raw_error_response,
@@ -431,7 +432,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def fetch_service_configuration(
-        self, chat_service_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ServiceServiceConfiguration, RawError]:
         """Fetch the configuration of a conversation service
 
@@ -444,7 +445,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Configuration"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ServiceServiceConfiguration],
@@ -459,7 +460,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         default_messaging_service_sid: str | None = None,
         default_inactive_timer: str | None = None,
         default_closed_timer: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Configuration, RawError]:
         """Update the global configuration of conversations on your account
 
@@ -479,7 +480,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Configuration"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("DefaultChatServiceSid", default_chat_service_sid),
@@ -501,7 +502,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         default_conversation_role_sid: str | None = None,
         default_chat_service_role_sid: str | None = None,
         reachability_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceConfiguration, RawError]:
         """Update configuration settings of a conversation service
 
@@ -526,7 +527,7 @@ class AsyncConversationsV1ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Configuration"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Configuration"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

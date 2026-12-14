@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -49,7 +50,7 @@ class AsyncInsightsV1GetAccountReport:
         self._with_raw_response = AsyncInsightsV1GetAccountReportWithRawResponse(client, server, auth)
 
     async def fetch_account_report(
-        self, report_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, report_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV2AccountReport:
         """Get Account Level Report for the given Report Id.
 
@@ -85,7 +86,7 @@ class InsightsV1GetAccountReportWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v2/Voice/Reports/{reportId}"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/{reportId}"),
             path_params=[param[str]("reportId", report_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV2AccountReport],
@@ -96,7 +97,7 @@ class InsightsV1GetAccountReportWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncInsightsV1GetAccountReportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_account_report(
-        self, report_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, report_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV2AccountReport, RawError]:
         """Get Account Level Report for the given Report Id.
 
@@ -109,7 +110,7 @@ class AsyncInsightsV1GetAccountReportWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v2/Voice/Reports/{reportId}"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports/{reportId}"),
             path_params=[param[str]("reportId", report_id)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV2AccountReport],

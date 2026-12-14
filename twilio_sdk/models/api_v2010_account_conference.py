@@ -42,7 +42,7 @@ class ApiV2010AccountConference(SdkBaseModel):
     uri: OptionalNullable[str] = UNSET
     """The URI of this resource, relative to ``https://api.twilio.com``."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their URIs relative to ``https://api.twilio.com``."""
 
     reason_conference_ended: Optional[ConferenceEnumReasonConferenceEndedOrStr] = UNSET
@@ -64,6 +64,6 @@ class ApiV2010AccountConferenceDict(TypedDict):
     sid: NotRequired[str | None]
     status: NotRequired[ConferenceEnumStatusOrStr]
     uri: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     reason_conference_ended: NotRequired[ConferenceEnumReasonConferenceEndedOrStr]
     call_sid_ending_conference: NotRequired[str | None]

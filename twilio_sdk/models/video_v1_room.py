@@ -6,17 +6,17 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from .enums.recording_transcription_enum_status import RecordingTranscriptionEnumStatusOrStr
+from .enums.room_enum_room_status import RoomEnumRoomStatusOrStr
 from .enums.room_enum_room_type import RoomEnumRoomTypeOrStr
 from .enums.room_enum_video_codec import RoomEnumVideoCodecOrStr
+from .enums.status_callback_method_video_v1_room import StatusCallbackMethodVideoV1RoomOrStr
 
 
 class VideoV1Room(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """The unique string that Twilio created to identify the Room resource."""
 
-    status: Optional[RecordingTranscriptionEnumStatusOrStr] = UNSET
+    status: Optional[RoomEnumRoomStatusOrStr] = UNSET
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
     """The date and time in GMT when the resource was created specified in `ISO 8601
     <https://en.wikipedia.org/wiki/ISO_8601>`__ format."""
@@ -42,7 +42,7 @@ class VideoV1Room(SdkBaseModel):
     """The URL Twilio calls using the ``status_callback_method`` to send status information to your application on every
     room event. See `Status Callbacks <https://www.twilio.com/docs/video/api/status-callbacks>`__ for more info."""
 
-    status_callback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    status_callback_method: OptionalNullable[StatusCallbackMethodVideoV1RoomOrStr] = UNSET
     """The HTTP method Twilio uses to call ``status_callback``. Can be ``POST`` or ``GET`` and defaults to ``POST``."""
 
     end_time: OptionalNullable[RFC3339DateTime] = UNSET
@@ -97,20 +97,20 @@ class VideoV1Room(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
 class VideoV1RoomDict(TypedDict):
     sid: NotRequired[str | None]
-    status: NotRequired[RecordingTranscriptionEnumStatusOrStr]
+    status: NotRequired[RoomEnumRoomStatusOrStr]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     account_sid: NotRequired[str | None]
     enable_turn: NotRequired[bool | None]
     unique_name: NotRequired[str | None]
     status_callback: NotRequired[str | None]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    status_callback_method: NotRequired[StatusCallbackMethodVideoV1RoomOrStr | None]
     end_time: NotRequired[RFC3339DateTime | None]
     duration: NotRequired[int | None]
     type_: NotRequired[RoomEnumRoomTypeOrStr]
@@ -125,4 +125,4 @@ class VideoV1RoomDict(TypedDict):
     unused_room_timeout: NotRequired[int]
     large_room: NotRequired[bool | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

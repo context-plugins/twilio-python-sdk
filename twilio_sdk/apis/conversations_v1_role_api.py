@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -300,7 +301,7 @@ class AsyncConversationsV1RoleApi:
         type_: RoleEnumRoleTypeOrStr,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Role:
         """Create a new user role in your account's default service
 
@@ -332,7 +333,7 @@ class AsyncConversationsV1RoleApi:
         type_: ServiceRoleEnumRoleTypeOrStr,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceRole:
         """Create a new user role in your service
 
@@ -361,7 +362,7 @@ class AsyncConversationsV1RoleApi:
             ),
         )
 
-    async def delete_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_role(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Remove a user role from your account's default service
 
         Args:
@@ -377,7 +378,7 @@ class AsyncConversationsV1RoleApi:
         return unwrap(await self._with_raw_response.delete_role(sid, request_options=request_options))
 
     async def delete_service_role(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Remove a user role from your service
 
@@ -397,7 +398,9 @@ class AsyncConversationsV1RoleApi:
             await self._with_raw_response.delete_service_role(chat_service_sid, sid, request_options=request_options)
         )
 
-    async def fetch_role(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ConversationsV1Role:
+    async def fetch_role(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ConversationsV1Role:
         """Fetch a user role from your account's default service
 
         Args:
@@ -413,7 +416,7 @@ class AsyncConversationsV1RoleApi:
         return unwrap(await self._with_raw_response.fetch_role(sid, request_options=request_options))
 
     async def fetch_service_role(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ServiceServiceRole:
         """Fetch a user role from your service
 
@@ -439,7 +442,7 @@ class AsyncConversationsV1RoleApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoleResponse:
         """Retrieve a list of all user roles in your account's default service
 
@@ -468,7 +471,7 @@ class AsyncConversationsV1RoleApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceRoleResponse:
         """Retrieve a list of all user roles in your service
 
@@ -493,7 +496,7 @@ class AsyncConversationsV1RoleApi:
         )
 
     async def update_role(
-        self, sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, permission: list[str], *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Role:
         """Update an existing user role in your account's default service
 
@@ -520,7 +523,7 @@ class AsyncConversationsV1RoleApi:
         sid: str,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceRole:
         """Update an existing user role in your service
 
@@ -579,7 +582,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -621,7 +624,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -649,7 +652,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -674,7 +677,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -697,7 +700,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Role],
@@ -721,7 +724,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceRole],
@@ -750,7 +753,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -786,7 +789,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -818,7 +821,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("Permission", permission)),
@@ -854,7 +857,7 @@ class ConversationsV1RoleApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("Permission", permission)),
@@ -872,7 +875,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         type_: RoleEnumRoleTypeOrStr,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Role, RawError]:
         """Create a new user role in your account's default service
 
@@ -892,7 +895,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -912,7 +915,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         type_: ServiceRoleEnumRoleTypeOrStr,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceRole, RawError]:
         """Create a new user role in your service
 
@@ -934,7 +937,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -949,7 +952,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def delete_role(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a user role from your account's default service
 
@@ -962,7 +965,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -972,7 +975,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def delete_service_role(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a user role from your service
 
@@ -987,7 +990,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -997,7 +1000,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_role(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Role, RawError]:
         """Fetch a user role from your account's default service
 
@@ -1010,7 +1013,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1Role],
@@ -1019,7 +1022,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def fetch_service_role(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ServiceServiceRole, RawError]:
         """Fetch a user role from your service
 
@@ -1034,7 +1037,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ServiceServiceRole],
@@ -1048,7 +1051,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoleResponse, RawError]:
         """Retrieve a list of all user roles in your account's default service
 
@@ -1063,7 +1066,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -1082,7 +1085,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceRoleResponse, RawError]:
         """Retrieve a list of all user roles in your service
 
@@ -1099,7 +1102,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -1113,7 +1116,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         )
 
     async def update_role(
-        self, sid: str, permission: list[str], *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, permission: list[str], *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Role, RawError]:
         """Update an existing user role in your account's default service
 
@@ -1131,7 +1134,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Roles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("Permission", permission)),
@@ -1147,7 +1150,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
         sid: str,
         permission: list[str],
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceRole, RawError]:
         """Update an existing user role in your service
 
@@ -1167,7 +1170,7 @@ class AsyncConversationsV1RoleApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Roles/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[list[str]]("Permission", permission)),

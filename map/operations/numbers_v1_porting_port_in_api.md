@@ -4,13 +4,13 @@
 
 Accessor: `client.numbers_v1_porting_port_in_api` · Source: `twilio_sdk/apis/numbers_v1_porting_port_in_api.py` · 4 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
 
 ### client.numbers_v1_porting_port_in_api.create_porting_port_in
 
 - **Route**: `POST /v1/Porting/PortIn`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def create_porting_port_in(body: PortInRequest | PortInRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Porting/PortIn/{PortInRequestSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def delete_porting_port_in(port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `port_in_request_sid`
 - **Params**: `port_in_request_sid` — path `PortInRequestSid`
@@ -40,7 +40,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Porting/PortIn/{PortInRequestSid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def fetch_porting_port_in(port_in_request_sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `port_in_request_sid`
 - **Params**: `port_in_request_sid` — path `PortInRequestSid`
@@ -56,7 +56,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Porting/PortIn/PortInRequests`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default5`
+- **Server**: `default_twilio_numbers`
 - **Signature**: `def list_port_in_requests(*, token: str | None = None, size: int | None = 20, port_in_request_sid: str | None = None, port_in_request_status: str | None = None, created_before: str | None = None, created_after: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `token` — query `Token` · `size` — query `Size` · `port_in_request_sid` — query `PortInRequestSid` · `port_in_request_status` — query `PortInRequestStatus` · `created_before` — query `CreatedBefore` · `created_after` — query `CreatedAfter`
 - **Returns (parsed)**: `ListPortInRequestsResponse`

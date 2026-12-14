@@ -59,7 +59,7 @@ class TaskrouterV1WorkspaceTaskQueue(SdkBaseModel):
     workspace_sid: OptionalNullable[str] = UNSET
     """The SID of the Workspace that contains the TaskQueue."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -78,4 +78,4 @@ class TaskrouterV1WorkspaceTaskQueueDict(TypedDict):
     task_order: NotRequired[TaskQueueEnumTaskOrderOrStr]
     url: NotRequired[str | None]
     workspace_sid: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, SdkBaseModel
-from .enums.sms_fallback_method6 import SmsFallbackMethod6OrStr
-from .enums.sms_method6 import SmsMethod6OrStr
+from .enums.sms_fallback_method_api_v2010_account_short_code import SmsFallbackMethodApiV2010AccountShortCodeOrStr
+from .enums.sms_method_api_v2010_account_short_code import SmsMethodApiV2010AccountShortCodeOrStr
 
 
 class ApiV2010AccountShortCode(SdkBaseModel):
@@ -31,13 +31,13 @@ class ApiV2010AccountShortCode(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """The unique string that that we created to identify this ShortCode resource."""
 
-    sms_fallback_method: OptionalNullable[SmsFallbackMethod6OrStr] = UNSET
+    sms_fallback_method: OptionalNullable[SmsFallbackMethodApiV2010AccountShortCodeOrStr] = UNSET
     """The HTTP method we use to call the ``sms_fallback_url``. Can be: ``GET`` or ``POST``."""
 
     sms_fallback_url: OptionalNullable[str] = UNSET
     """The URL that we call if an error occurs while retrieving or executing the TwiML from ``sms_url``."""
 
-    sms_method: OptionalNullable[SmsMethod6OrStr] = UNSET
+    sms_method: OptionalNullable[SmsMethodApiV2010AccountShortCodeOrStr] = UNSET
     """The HTTP method we use to call the ``sms_url``. Can be: ``GET`` or ``POST``."""
 
     sms_url: OptionalNullable[str] = UNSET
@@ -55,8 +55,8 @@ class ApiV2010AccountShortCodeDict(TypedDict):
     friendly_name: NotRequired[str | None]
     short_code: NotRequired[str | None]
     sid: NotRequired[str | None]
-    sms_fallback_method: NotRequired[SmsFallbackMethod6OrStr | None]
+    sms_fallback_method: NotRequired[SmsFallbackMethodApiV2010AccountShortCodeOrStr | None]
     sms_fallback_url: NotRequired[str | None]
-    sms_method: NotRequired[SmsMethod6OrStr | None]
+    sms_method: NotRequired[SmsMethodApiV2010AccountShortCodeOrStr | None]
     sms_url: NotRequired[str | None]
     uri: NotRequired[str | None]

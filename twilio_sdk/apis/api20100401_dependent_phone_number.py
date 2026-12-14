@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -77,7 +78,7 @@ class AsyncApi20100401DependentPhoneNumber:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDependentPhoneNumberResponse:
         """Phone numbers dependent on an Address resource
 
@@ -164,7 +165,7 @@ class AsyncApi20100401DependentPhoneNumberWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDependentPhoneNumberResponse, RawError]:
         """Phone numbers dependent on an Address resource
 

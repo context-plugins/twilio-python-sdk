@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -104,7 +105,7 @@ class AsyncVideoV1RecordingSettingsApi:
         aws_s3_url: str | None = None,
         aws_storage_enabled: bool | None = None,
         encryption_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1RecordingSettings:
         """Recording settings
 
@@ -141,7 +142,7 @@ class AsyncVideoV1RecordingSettingsApi:
         )
 
     async def fetch_recording_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RecordingSettings:
         """Recording settings
 
@@ -194,7 +195,7 @@ class VideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/RecordingSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/RecordingSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -223,7 +224,7 @@ class VideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/RecordingSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/RecordingSettings/Default"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RecordingSettings],
             error_mapper=raw_error_response,
@@ -241,7 +242,7 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
         aws_s3_url: str | None = None,
         aws_storage_enabled: bool | None = None,
         encryption_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RecordingSettings, RawError]:
         """Recording settings
 
@@ -264,7 +265,7 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/RecordingSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/RecordingSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -281,7 +282,7 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
         )
 
     async def fetch_recording_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RecordingSettings, RawError]:
         """Recording settings
 
@@ -293,7 +294,7 @@ class AsyncVideoV1RecordingSettingsApiWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/RecordingSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/RecordingSettings/Default"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RecordingSettings],
             error_mapper=raw_error_response,

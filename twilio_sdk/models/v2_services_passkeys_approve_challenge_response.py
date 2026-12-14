@@ -66,10 +66,10 @@ class V2ServicesPasskeysApproveChallengeResponse(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains a dictionary of URL links to nested resources of this Challenge."""
 
-    options: Optional[Any] = UNSET
+    options: Optional[dict[str, Any]] = UNSET
     """An object that contains challenge options. Currently only used for ``passkeys``."""
 
 
@@ -91,5 +91,5 @@ class V2ServicesPasskeysApproveChallengeResponseDict(TypedDict):
     metadata: NotRequired[Any | None]
     factor_type: NotRequired[ChallengeEnumFactorTypesOrStr]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
-    options: NotRequired[Any]
+    links: NotRequired[dict[str, Any] | None]
+    options: NotRequired[dict[str, Any]]

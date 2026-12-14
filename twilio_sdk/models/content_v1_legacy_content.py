@@ -28,11 +28,11 @@ class ContentV1LegacyContent(SdkBaseModel):
     language: OptionalNullable[str] = UNSET
     """Two-letter (ISO 639-1) language code (e.g., en) identifying the language the Content resource is in."""
 
-    variables: OptionalNullable[Any] = UNSET
+    variables: OptionalNullable[dict[str, Any]] = UNSET
     """Defines the default placeholder values for variables included in the Content resource. e.g. {"1":
     "Customer_Name"}."""
 
-    types: OptionalNullable[Any] = UNSET
+    types: OptionalNullable[dict[str, Any]] = UNSET
     """The `Content types <https://www.twilio.com/docs/content-api/content-types-overview>`__ (e.g. twilio/text) for
     this Content resource."""
 
@@ -54,8 +54,8 @@ class ContentV1LegacyContentDict(TypedDict):
     account_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     language: NotRequired[str | None]
-    variables: NotRequired[Any | None]
-    types: NotRequired[Any | None]
+    variables: NotRequired[dict[str, Any] | None]
+    types: NotRequired[dict[str, Any] | None]
     legacy_template_name: NotRequired[str | None]
     legacy_body: NotRequired[str | None]
     url: NotRequired[str | None]

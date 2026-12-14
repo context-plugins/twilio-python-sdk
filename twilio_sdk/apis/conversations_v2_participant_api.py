@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -33,9 +34,9 @@ from ..models.v2_conversations_participants_request import (
     V2ConversationsParticipantsRequest,
     V2ConversationsParticipantsRequestDict,
 )
-from ..models.v2_conversations_participants_request1 import (
-    V2ConversationsParticipantsRequest1,
-    V2ConversationsParticipantsRequest1Dict,
+from ..models.v2_conversations_participants_request_update_participant_in_conversation import (
+    V2ConversationsParticipantsRequestUpdateParticipantInConversation,
+    V2ConversationsParticipantsRequestUpdateParticipantInConversationDict,
 )
 from ..models.v2_conversations_participants_response import V2ConversationsParticipantsResponse
 from ..server.server import Server
@@ -65,7 +66,8 @@ class ConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``BadRequestModel | NotFoundModel | ConflictModel | TooManyRequestsModel |
+                InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.create_participant_in_conversation(
                 conversation_sid, body=body, request_options=request_options
@@ -88,7 +90,8 @@ class ConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.fetch_participant2(conversation_sid, sid, request_options=request_options)
         )
@@ -115,7 +118,8 @@ class ConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.list_participant_by_conversation(
                 conversation_sid, page_size=page_size, page_token=page_token, request_options=request_options
@@ -127,7 +131,11 @@ class ConversationsV2ParticipantApi:
         conversation_sid: str,
         sid: str,
         *,
-        body: V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None = None,
+        body: (
+            V2ConversationsParticipantsRequestUpdateParticipantInConversation
+            | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ConversationsV2Participant:
         """Update an existing Participant
@@ -144,7 +152,8 @@ class ConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.update_participant_in_conversation(
                 conversation_sid, sid, body=body, request_options=request_options
@@ -165,7 +174,7 @@ class AsyncConversationsV2ParticipantApi:
         conversation_sid: str,
         *,
         body: V2ConversationsParticipantsRequest | V2ConversationsParticipantsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2Participant:
         """Create a Participant.
 
@@ -180,7 +189,8 @@ class AsyncConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``BadRequestModel | NotFoundModel | ConflictModel | TooManyRequestsModel |
+                InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.create_participant_in_conversation(
                 conversation_sid, body=body, request_options=request_options
@@ -188,7 +198,7 @@ class AsyncConversationsV2ParticipantApi:
         )
 
     async def fetch_participant2(
-        self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV2Participant:
         """Retrieve a Participant.
 
@@ -203,7 +213,8 @@ class AsyncConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.fetch_participant2(conversation_sid, sid, request_options=request_options)
         )
@@ -214,7 +225,7 @@ class AsyncConversationsV2ParticipantApi:
         *,
         page_size: int | None = 50,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ConversationsParticipantsResponse:
         """Retrieve a list of Participants in a Conversation.
 
@@ -230,7 +241,8 @@ class AsyncConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.list_participant_by_conversation(
                 conversation_sid, page_size=page_size, page_token=page_token, request_options=request_options
@@ -242,8 +254,12 @@ class AsyncConversationsV2ParticipantApi:
         conversation_sid: str,
         sid: str,
         *,
-        body: V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: (
+            V2ConversationsParticipantsRequestUpdateParticipantInConversation
+            | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+            | None
+        ) = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2Participant:
         """Update an existing Participant
 
@@ -259,7 +275,8 @@ class AsyncConversationsV2ParticipantApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.update_participant_in_conversation(
                 conversation_sid, sid, body=body, request_options=request_options
@@ -291,7 +308,7 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationSid}/Participants"),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsParticipantsRequest | V2ConversationsParticipantsRequestDict | None](body),
@@ -316,7 +333,9 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Participants/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2Participant],
@@ -345,7 +364,7 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationSid}/Participants"),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             query_params=[param[int | None]("pageSize", page_size), param[str | None]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -359,7 +378,11 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
         conversation_sid: str,
         sid: str,
         *,
-        body: V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None = None,
+        body: (
+            V2ConversationsParticipantsRequestUpdateParticipantInConversation
+            | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2Participant, UpdateParticipantInConversationErrorBody]:
         """Update an existing Participant
@@ -375,10 +398,18 @@ class ConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Participants/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None](body),
+            body=json_body[
+                (
+                    V2ConversationsParticipantsRequestUpdateParticipantInConversation
+                    | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2Participant],
             error_mapper=update_participant_in_conversation_error_mapper,
@@ -392,7 +423,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         conversation_sid: str,
         *,
         body: V2ConversationsParticipantsRequest | V2ConversationsParticipantsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2Participant, CreateParticipantInConversationErrorBody]:
         """Create a Participant.
 
@@ -406,7 +437,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationSid}/Participants"),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[V2ConversationsParticipantsRequest | V2ConversationsParticipantsRequestDict | None](body),
@@ -417,7 +448,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         )
 
     async def fetch_participant2(
-        self, conversation_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conversation_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV2Participant, FetchParticipant2ErrorBody]:
         """Retrieve a Participant.
 
@@ -431,7 +462,9 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Participants/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2Participant],
@@ -445,7 +478,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         *,
         page_size: int | None = 50,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ConversationsParticipantsResponse, ListParticipantByConversationErrorBody]:
         """Retrieve a list of Participants in a Conversation.
 
@@ -460,7 +493,7 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants"),
+            url_template=self._server.default_twilio_conversations("/v2/Conversations/{ConversationSid}/Participants"),
             path_params=[param[str]("ConversationSid", conversation_sid)],
             query_params=[param[int | None]("pageSize", page_size), param[str | None]("pageToken", page_token)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -474,8 +507,12 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
         conversation_sid: str,
         sid: str,
         *,
-        body: V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: (
+            V2ConversationsParticipantsRequestUpdateParticipantInConversation
+            | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+            | None
+        ) = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2Participant, UpdateParticipantInConversationErrorBody]:
         """Update an existing Participant
 
@@ -490,10 +527,18 @@ class AsyncConversationsV2ParticipantApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default7("/v2/Conversations/{ConversationSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_conversations(
+                "/v2/Conversations/{ConversationSid}/Participants/{Sid}"
+            ),
             path_params=[param[str]("ConversationSid", conversation_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None](body),
+            body=json_body[
+                (
+                    V2ConversationsParticipantsRequestUpdateParticipantInConversation
+                    | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2Participant],
             error_mapper=update_participant_in_conversation_error_mapper,

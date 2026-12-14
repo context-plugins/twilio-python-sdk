@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from .enums.service_webhook_configuration_enum_method import ServiceWebhookConfigurationEnumMethodOrStr
 
 
 class ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration(SdkBaseModel):
@@ -28,7 +28,7 @@ class ConversationsV1ServiceServiceConfigurationServiceWebhookConfiguration(SdkB
     ``onConversationRemoved``, ``onParticipantUpdate``, ``onMessageRemove``, ``onMessageUpdated``,
     ``onParticipantRemoved``, ``onMessageUpdate`` or ``onConversationStateUpdated``."""
 
-    method: Optional[AmdStatusCallbackMethodOrStr] = UNSET
+    method: Optional[ServiceWebhookConfigurationEnumMethodOrStr] = UNSET
     """The HTTP method to be used when sending a webhook request. One of ``GET`` or ``POST``."""
 
     url: OptionalNullable[str] = UNSET
@@ -41,5 +41,5 @@ class ConversationsV1ServiceServiceConfigurationServiceWebhookConfigurationDict(
     pre_webhook_url: NotRequired[str | None]
     post_webhook_url: NotRequired[str | None]
     filters: NotRequired[list[str] | None]
-    method: NotRequired[AmdStatusCallbackMethodOrStr]
+    method: NotRequired[ServiceWebhookConfigurationEnumMethodOrStr]
     url: NotRequired[str | None]

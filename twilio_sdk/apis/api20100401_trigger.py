@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_usage_usage_trigger import ApiV2010AccountUsageUsageTrigger
-from ..models.enums.callback_method1 import CallbackMethod1OrStr
+from ..models.enums.callback_method_variant_lspxyo import CallbackMethodVariantLspxyoOrStr
 from ..models.enums.usage_trigger_enum_recurring import UsageTriggerEnumRecurringOrStr
 from ..models.enums.usage_trigger_enum_trigger_field import UsageTriggerEnumTriggerFieldOrStr
 from ..models.list_usage_trigger_response import ListUsageTriggerResponse
@@ -38,7 +39,7 @@ class Api20100401Trigger:
         trigger_value: str,
         usage_category: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         friendly_name: str | None = None,
         recurring: UsageTriggerEnumRecurringOrStr | None = None,
         trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None,
@@ -179,7 +180,7 @@ class Api20100401Trigger:
         account_sid: str,
         sid: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         callback_url: str | None = None,
         friendly_name: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -230,11 +231,11 @@ class AsyncApi20100401Trigger:
         trigger_value: str,
         usage_category: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         friendly_name: str | None = None,
         recurring: UsageTriggerEnumRecurringOrStr | None = None,
         trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountUsageUsageTrigger:
         """Create a new UsageTrigger
 
@@ -280,7 +281,7 @@ class AsyncApi20100401Trigger:
         )
 
     async def delete_usage_trigger(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Webhooks that notify you of usage thresholds
 
@@ -301,7 +302,7 @@ class AsyncApi20100401Trigger:
         )
 
     async def fetch_usage_trigger(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountUsageUsageTrigger:
         """Fetch and instance of a usage-trigger
 
@@ -331,7 +332,7 @@ class AsyncApi20100401Trigger:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListUsageTriggerResponse:
         """Retrieve a list of usage-triggers belonging to the account used to make the request
 
@@ -375,10 +376,10 @@ class AsyncApi20100401Trigger:
         account_sid: str,
         sid: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         callback_url: str | None = None,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountUsageUsageTrigger:
         """Update an instance of a usage trigger
 
@@ -423,7 +424,7 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         trigger_value: str,
         usage_category: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         friendly_name: str | None = None,
         recurring: UsageTriggerEnumRecurringOrStr | None = None,
         trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None,
@@ -464,7 +465,7 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 param[str]("CallbackUrl", callback_url),
                 param[str]("TriggerValue", trigger_value),
                 param[str]("UsageCategory", usage_category),
-                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[CallbackMethodVariantLspxyoOrStr | None]("CallbackMethod", callback_method),
                 param[str | None]("FriendlyName", friendly_name),
                 param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
                 param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
@@ -580,7 +581,7 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         account_sid: str,
         sid: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         callback_url: str | None = None,
         friendly_name: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -607,7 +608,7 @@ class Api20100401TriggerWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[CallbackMethodVariantLspxyoOrStr | None]("CallbackMethod", callback_method),
                 param[str | None]("CallbackUrl", callback_url),
                 param[str | None]("FriendlyName", friendly_name),
             ),
@@ -626,11 +627,11 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         trigger_value: str,
         usage_category: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         friendly_name: str | None = None,
         recurring: UsageTriggerEnumRecurringOrStr | None = None,
         trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]:
         """Create a new UsageTrigger
 
@@ -667,7 +668,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str]("CallbackUrl", callback_url),
                 param[str]("TriggerValue", trigger_value),
                 param[str]("UsageCategory", usage_category),
-                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[CallbackMethodVariantLspxyoOrStr | None]("CallbackMethod", callback_method),
                 param[str | None]("FriendlyName", friendly_name),
                 param[UsageTriggerEnumRecurringOrStr | None]("Recurring", recurring),
                 param[UsageTriggerEnumTriggerFieldOrStr | None]("TriggerBy", trigger_by),
@@ -679,7 +680,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_usage_trigger(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Webhooks that notify you of usage thresholds
 
@@ -704,7 +705,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_usage_trigger(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]:
         """Fetch and instance of a usage-trigger
 
@@ -737,7 +738,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListUsageTriggerResponse, RawError]:
         """Retrieve a list of usage-triggers belonging to the account used to make the request
 
@@ -783,10 +784,10 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         account_sid: str,
         sid: str,
         *,
-        callback_method: CallbackMethod1OrStr | None = None,
+        callback_method: CallbackMethodVariantLspxyoOrStr | None = None,
         callback_url: str | None = None,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]:
         """Update an instance of a usage trigger
 
@@ -810,7 +811,7 @@ class AsyncApi20100401TriggerWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("AccountSid", account_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
-                param[CallbackMethod1OrStr | None]("CallbackMethod", callback_method),
+                param[CallbackMethodVariantLspxyoOrStr | None]("CallbackMethod", callback_method),
                 param[str | None]("CallbackUrl", callback_url),
                 param[str | None]("FriendlyName", friendly_name),
             ),

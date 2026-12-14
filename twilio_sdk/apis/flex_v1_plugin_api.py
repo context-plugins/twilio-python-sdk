@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -166,7 +167,7 @@ class AsyncFlexV1PluginApi:
         flex_metadata: str | None = None,
         friendly_name: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1Plugin:
         """Send a ``POST`` request.
 
@@ -195,7 +196,7 @@ class AsyncFlexV1PluginApi:
         )
 
     async def fetch_plugin(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1Plugin:
         """Send a ``GET`` request.
 
@@ -223,7 +224,7 @@ class AsyncFlexV1PluginApi:
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPluginResponse:
         """Send a ``GET`` request.
 
@@ -257,7 +258,7 @@ class AsyncFlexV1PluginApi:
         flex_metadata: str | None = None,
         friendly_name: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1Plugin:
         """Send a ``POST`` request.
 
@@ -315,7 +316,7 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("UniqueName", unique_name),
@@ -343,7 +344,7 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -375,7 +376,7 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Plugins"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -412,7 +413,7 @@ class FlexV1PluginApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -433,7 +434,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         flex_metadata: str | None = None,
         friendly_name: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1Plugin, RawError]:
         """Send a ``POST`` request.
 
@@ -450,7 +451,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins"),
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("UniqueName", unique_name),
@@ -464,7 +465,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_plugin(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1Plugin, RawError]:
         """Send a ``GET`` request.
 
@@ -478,7 +479,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -494,7 +495,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page: int | None = None,
         page_token: str | None = None,
         flex_metadata: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPluginResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -510,7 +511,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/PluginService/Plugins"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -530,7 +531,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         flex_metadata: str | None = None,
         friendly_name: str | None = None,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1Plugin, RawError]:
         """Send a ``POST`` request.
 
@@ -547,7 +548,7 @@ class AsyncFlexV1PluginApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

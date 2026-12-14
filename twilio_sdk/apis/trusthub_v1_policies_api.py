@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -76,7 +77,7 @@ class AsyncTrusthubV1PoliciesApi:
         self._with_raw_response = AsyncTrusthubV1PoliciesApiWithRawResponse(client, server, auth)
 
     async def fetch_policies(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1Policies:
         """Fetch specific Policy Instance.
 
@@ -98,7 +99,7 @@ class AsyncTrusthubV1PoliciesApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPoliciesResponse:
         """Retrieve a list of all Policys.
 
@@ -140,7 +141,7 @@ class TrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/Policies/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/Policies/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1Policies],
@@ -169,7 +170,7 @@ class TrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/Policies"),
+            url_template=self._server.default_twilio_trusthub("/v1/Policies"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -184,7 +185,7 @@ class TrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_policies(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1Policies, RawError]:
         """Fetch specific Policy Instance.
 
@@ -197,7 +198,7 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/Policies/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/Policies/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1Policies],
@@ -211,7 +212,7 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPoliciesResponse, RawError]:
         """Retrieve a list of all Policys.
 
@@ -226,7 +227,7 @@ class AsyncTrusthubV1PoliciesApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/Policies"),
+            url_template=self._server.default_twilio_trusthub("/v1/Policies"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -80,7 +81,7 @@ class AsyncFlexV1InsightsSegmentsApi:
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInsightsSegmentsResponse:
         """To get segments for given reservation Ids
 
@@ -144,7 +145,7 @@ class FlexV1InsightsSegmentsApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/Segments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Segments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[list[str] | None]("ReservationId", reservation_id),
@@ -170,7 +171,7 @@ class AsyncFlexV1InsightsSegmentsApiWithRawResponse(SecuredRawResponse[AsyncRawC
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInsightsSegmentsResponse, RawError]:
         """To get segments for given reservation Ids
 
@@ -188,7 +189,7 @@ class AsyncFlexV1InsightsSegmentsApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/Segments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Segments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[list[str] | None]("ReservationId", reservation_id),

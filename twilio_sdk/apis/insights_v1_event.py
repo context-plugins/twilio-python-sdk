@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -15,7 +16,7 @@ from ..core import (
     unwrap,
 )
 from ..models.enums.event_enum_twilio_edge import EventEnumTwilioEdgeOrStr
-from ..models.list_event_response1 import ListEventResponse1
+from ..models.list_event_response_twilio_insights import ListEventResponseTwilioInsights
 from ..server.server import Server
 
 
@@ -32,7 +33,7 @@ class InsightsV1Event:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListEventResponse1:
+    ) -> ListEventResponseTwilioInsights:
         """Get a list of Call Insight Events for a Call.
 
         Args:
@@ -78,8 +79,8 @@ class AsyncInsightsV1Event:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListEventResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListEventResponseTwilioInsights:
         """Get a list of Call Insight Events for a Call.
 
         Args:
@@ -123,7 +124,7 @@ class InsightsV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListEventResponse1, RawError]:
+    ) -> ApiResult[ListEventResponseTwilioInsights, RawError]:
         """Get a list of Call Insight Events for a Call.
 
         Args:
@@ -140,7 +141,7 @@ class InsightsV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Events"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Events"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[
                 param[EventEnumTwilioEdgeOrStr | None]("Edge", edge),
@@ -149,7 +150,7 @@ class InsightsV1EventWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListEventResponse1],
+            decoder=json_decoder[ListEventResponseTwilioInsights],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -164,8 +165,8 @@ class AsyncInsightsV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListEventResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListEventResponseTwilioInsights, RawError]:
         """Get a list of Call Insight Events for a Call.
 
         Args:
@@ -182,7 +183,7 @@ class AsyncInsightsV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Events"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Events"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[
                 param[EventEnumTwilioEdgeOrStr | None]("Edge", edge),
@@ -191,7 +192,7 @@ class AsyncInsightsV1EventWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListEventResponse1],
+            decoder=async_json_decoder[ListEventResponseTwilioInsights],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

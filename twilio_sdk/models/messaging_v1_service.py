@@ -5,7 +5,8 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from .enums.fallback_method_twilio_messaging import FallbackMethodTwilioMessagingOrStr
+from .enums.inbound_method import InboundMethodOrStr
 from .enums.service_enum_scan_message_content import ServiceEnumScanMessageContentOrStr
 
 
@@ -34,7 +35,7 @@ class MessagingV1Service(SdkBaseModel):
     field is enabled then the webhook url defined on the phone number will override the ``inbound_request_url`` defined
     for the Messaging Service."""
 
-    inbound_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    inbound_method: OptionalNullable[InboundMethodOrStr] = UNSET
     """The HTTP method we use to call ``inbound_request_url``. Can be ``GET`` or ``POST``."""
 
     fallback_url: OptionalNullable[str] = UNSET
@@ -42,7 +43,7 @@ class MessagingV1Service(SdkBaseModel):
     the Inbound Request URL. If the ``use_inbound_webhook_on_number`` field is enabled then the webhook url defined on
     the phone number will override the ``fallback_url`` defined for the Messaging Service."""
 
-    fallback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    fallback_method: OptionalNullable[FallbackMethodTwilioMessagingOrStr] = UNSET
     """The HTTP method we use to call ``fallback_url``. Can be: ``GET`` or ``POST``."""
 
     status_callback: OptionalNullable[str] = UNSET
@@ -81,7 +82,7 @@ class MessagingV1Service(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Service resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The absolute URLs of related resources."""
 
     usecase: OptionalNullable[str] = UNSET
@@ -105,9 +106,9 @@ class MessagingV1ServiceDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     inbound_request_url: NotRequired[str | None]
-    inbound_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    inbound_method: NotRequired[InboundMethodOrStr | None]
     fallback_url: NotRequired[str | None]
-    fallback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    fallback_method: NotRequired[FallbackMethodTwilioMessagingOrStr | None]
     status_callback: NotRequired[str | None]
     sticky_sender: NotRequired[bool | None]
     mms_converter: NotRequired[bool | None]
@@ -118,7 +119,7 @@ class MessagingV1ServiceDict(TypedDict):
     synchronous_validation: NotRequired[bool | None]
     validity_period: NotRequired[int]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     usecase: NotRequired[str | None]
     us_app_to_person_registered: NotRequired[bool | None]
     use_inbound_webhook_on_number: NotRequired[bool | None]

@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -105,7 +106,7 @@ class AsyncContentV2ContentAndApprovals:
         language: list[str] | None = None,
         content_type: list[str] | None = None,
         channel_eligibility: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListContentAndApprovalsResponse:
         """Retrieve a list of Contents with approval statuses belonging to the account used to make the request
 
@@ -193,7 +194,7 @@ class ContentV2ContentAndApprovalsWithRawResponse(SecuredRawResponse[RawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v2/ContentAndApprovals"),
+            url_template=self._server.default_twilio_content("/v2/ContentAndApprovals"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -231,7 +232,7 @@ class AsyncContentV2ContentAndApprovalsWithRawResponse(SecuredRawResponse[AsyncR
         language: list[str] | None = None,
         content_type: list[str] | None = None,
         channel_eligibility: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListContentAndApprovalsResponse, RawError]:
         """Retrieve a list of Contents with approval statuses belonging to the account used to make the request
 
@@ -255,7 +256,7 @@ class AsyncContentV2ContentAndApprovalsWithRawResponse(SecuredRawResponse[AsyncR
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v2/ContentAndApprovals"),
+            url_template=self._server.default_twilio_content("/v2/ContentAndApprovals"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

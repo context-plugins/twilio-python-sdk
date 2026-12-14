@@ -41,7 +41,7 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOn(SdkBase
     uri: OptionalNullable[str] = UNSET
     """The URI of the resource, relative to ``https://api.twilio.com``."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related resources identified by their relative URIs."""
 
 
@@ -56,4 +56,4 @@ class ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberAssignedAddOnDict(Typ
     date_created: NotRequired[str | None]
     date_updated: NotRequired[str | None]
     uri: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]

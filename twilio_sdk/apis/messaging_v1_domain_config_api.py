@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -95,7 +96,7 @@ class AsyncMessagingV1DomainConfigApi:
         self._with_raw_response = AsyncMessagingV1DomainConfigApiWithRawResponse(client, server, auth)
 
     async def fetch_domain_config(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1DomainConfig:
         """Send a ``GET`` request.
 
@@ -119,7 +120,7 @@ class AsyncMessagingV1DomainConfigApi:
         callback_url: str | None = None,
         continue_on_failure: bool | None = None,
         disable_https: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1DomainConfig:
         """Send a ``POST`` request.
 
@@ -174,7 +175,7 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1DomainConfig],
@@ -213,7 +214,7 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -231,7 +232,7 @@ class MessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_domain_config(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1DomainConfig, RawError]:
         """Send a ``GET`` request.
 
@@ -244,7 +245,7 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1DomainConfig],
@@ -260,7 +261,7 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
         callback_url: str | None = None,
         continue_on_failure: bool | None = None,
         disable_https: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1DomainConfig, RawError]:
         """Send a ``POST`` request.
 
@@ -283,7 +284,7 @@ class AsyncMessagingV1DomainConfigApiWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/LinkShortening/Domains/{DomainSid}/Config"),
+            url_template=self._server.default_twilio_messaging("/v1/LinkShortening/Domains/{DomainSid}/Config"),
             path_params=[param[str]("DomainSid", domain_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

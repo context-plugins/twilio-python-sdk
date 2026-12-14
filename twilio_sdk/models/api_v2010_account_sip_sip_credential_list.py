@@ -25,7 +25,7 @@ class ApiV2010AccountSipSipCredentialList(SdkBaseModel):
     sid: OptionalNullable[str] = UNSET
     """A 34 character string that uniquely identifies this resource."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of credentials associated with this credential list."""
 
     uri: OptionalNullable[str] = UNSET
@@ -38,5 +38,5 @@ class ApiV2010AccountSipSipCredentialListDict(TypedDict):
     date_updated: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     sid: NotRequired[str | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     uri: NotRequired[str | None]

@@ -68,7 +68,7 @@ class VideoV1RoomRoomRecording(SdkBaseModel):
     room_sid: OptionalNullable[str] = UNSET
     """The SID of the Room resource the recording is associated with."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -89,4 +89,4 @@ class VideoV1RoomRoomRecordingDict(TypedDict):
     offset: NotRequired[int | None]
     media_external_location: NotRequired[str | None]
     room_sid: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

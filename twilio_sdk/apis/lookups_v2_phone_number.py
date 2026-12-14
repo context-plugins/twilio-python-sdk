@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -138,7 +139,7 @@ class AsyncLookupsV2PhoneNumber:
         last_verified_date: str | None = None,
         verification_sid: str | None = None,
         partner_sub_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> LookupResponse:
         """The Lookup API allows you to query information on a phone number so that you can make a trusted interaction
         with your user
@@ -278,7 +279,7 @@ class LookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
                 param[str | None]("Fields", fields),
@@ -324,7 +325,7 @@ class AsyncLookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient
         last_verified_date: str | None = None,
         verification_sid: str | None = None,
         partner_sub_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[LookupResponse, RawError]:
         """The Lookup API allows you to query information on a phone number so that you can make a trusted interaction
         with your user
@@ -370,7 +371,7 @@ class AsyncLookupsV2PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default4("/v2/PhoneNumbers/{PhoneNumber}"),
+            url_template=self._server.default_twilio_lookups("/v2/PhoneNumbers/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
                 param[str | None]("Fields", fields),

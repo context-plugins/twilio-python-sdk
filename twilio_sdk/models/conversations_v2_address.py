@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.channel1 import Channel1OrStr
+from .enums.channel_conversation_orchestrator import ChannelConversationOrchestratorOrStr
 
 
 class ConversationsV2Address(SdkBaseModel):
-    channel: Channel1OrStr
+    channel: ChannelConversationOrchestratorOrStr
     """The channel for Communication."""
 
     address: str
@@ -23,6 +23,6 @@ class ConversationsV2Address(SdkBaseModel):
 
 
 class ConversationsV2AddressDict(TypedDict):
-    channel: Channel1OrStr
+    channel: ChannelConversationOrchestratorOrStr
     address: str
     channel_id: NotRequired[str]

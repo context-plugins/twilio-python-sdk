@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -105,7 +106,7 @@ class AsyncVideoV1CompositionSettingsApi:
         aws_s3_url: str | None = None,
         aws_storage_enabled: bool | None = None,
         encryption_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1CompositionSettings:
         """Recording composition settings
 
@@ -143,7 +144,7 @@ class AsyncVideoV1CompositionSettingsApi:
         )
 
     async def fetch_composition_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1CompositionSettings:
         """Recording composition settings
 
@@ -197,7 +198,7 @@ class VideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/CompositionSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/CompositionSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -226,7 +227,7 @@ class VideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/CompositionSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/CompositionSettings/Default"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1CompositionSettings],
             error_mapper=raw_error_response,
@@ -244,7 +245,7 @@ class AsyncVideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[Async
         aws_s3_url: str | None = None,
         aws_storage_enabled: bool | None = None,
         encryption_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1CompositionSettings, RawError]:
         """Recording composition settings
 
@@ -268,7 +269,7 @@ class AsyncVideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/CompositionSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/CompositionSettings/Default"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -285,7 +286,7 @@ class AsyncVideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[Async
         )
 
     async def fetch_composition_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1CompositionSettings, RawError]:
         """Recording composition settings
 
@@ -297,7 +298,7 @@ class AsyncVideoV1CompositionSettingsApiWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/CompositionSettings/Default"),
+            url_template=self._server.default_twilio_video("/v1/CompositionSettings/Default"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1CompositionSettings],
             error_mapper=raw_error_response,

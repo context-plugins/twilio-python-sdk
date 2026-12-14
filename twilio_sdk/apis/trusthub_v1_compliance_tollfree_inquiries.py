@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -17,8 +18,8 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
+from ..models.enums.compliance_tollfree_inquiry_enum_business_type import ComplianceTollfreeInquiryEnumBusinessTypeOrStr
 from ..models.enums.compliance_tollfree_inquiry_enum_opt_in_type import ComplianceTollfreeInquiryEnumOptInTypeOrStr
-from ..models.enums.tollfree_verification_enum_business_type import TollfreeVerificationEnumBusinessTypeOrStr
 from ..models.trusthub_v1_compliance_tollfree_inquiry import TrusthubV1ComplianceTollfreeInquiry
 from ..server.server import Server
 
@@ -57,7 +58,7 @@ class TrusthubV1ComplianceTollfreeInquiries:
         business_registration_number: str | None = None,
         business_registration_authority: str | None = None,
         business_registration_country: str | None = None,
-        business_type: TollfreeVerificationEnumBusinessTypeOrStr | None = None,
+        business_type: ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None = None,
         doing_business_as: str | None = None,
         opt_in_confirmation_message: str | None = None,
         help_message_sample: str | None = None,
@@ -210,7 +211,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiries:
         business_registration_number: str | None = None,
         business_registration_authority: str | None = None,
         business_registration_country: str | None = None,
-        business_type: TollfreeVerificationEnumBusinessTypeOrStr | None = None,
+        business_type: ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None = None,
         doing_business_as: str | None = None,
         opt_in_confirmation_message: str | None = None,
         help_message_sample: str | None = None,
@@ -221,7 +222,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiries:
         opt_in_keywords: list[str] | None = None,
         vetting_id: str | None = None,
         vetting_provider: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1ComplianceTollfreeInquiry:
         """Create a new Compliance Tollfree Verification Inquiry for the authenticated account. This is necessary to
         start a new embedded session.
@@ -360,7 +361,7 @@ class TrusthubV1ComplianceTollfreeInquiriesWithRawResponse(SecuredRawResponse[Ra
         business_registration_number: str | None = None,
         business_registration_authority: str | None = None,
         business_registration_country: str | None = None,
-        business_type: TollfreeVerificationEnumBusinessTypeOrStr | None = None,
+        business_type: ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None = None,
         doing_business_as: str | None = None,
         opt_in_confirmation_message: str | None = None,
         help_message_sample: str | None = None,
@@ -429,7 +430,7 @@ class TrusthubV1ComplianceTollfreeInquiriesWithRawResponse(SecuredRawResponse[Ra
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Tollfree/Initialize"),
+            url_template=self._server.default_twilio_trusthub("/v1/ComplianceInquiries/Tollfree/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("TollfreePhoneNumber", tollfree_phone_number),
@@ -459,7 +460,7 @@ class TrusthubV1ComplianceTollfreeInquiriesWithRawResponse(SecuredRawResponse[Ra
                 param[str | None]("BusinessRegistrationNumber", business_registration_number),
                 param[str | None]("BusinessRegistrationAuthority", business_registration_authority),
                 param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None]("BusinessType", business_type),
                 param[str | None]("DoingBusinessAs", doing_business_as),
                 param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
                 param[str | None]("HelpMessageSample", help_message_sample),
@@ -511,7 +512,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiriesWithRawResponse(
         business_registration_number: str | None = None,
         business_registration_authority: str | None = None,
         business_registration_country: str | None = None,
-        business_type: TollfreeVerificationEnumBusinessTypeOrStr | None = None,
+        business_type: ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None = None,
         doing_business_as: str | None = None,
         opt_in_confirmation_message: str | None = None,
         help_message_sample: str | None = None,
@@ -522,7 +523,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiriesWithRawResponse(
         opt_in_keywords: list[str] | None = None,
         vetting_id: str | None = None,
         vetting_provider: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1ComplianceTollfreeInquiry, RawError]:
         """Create a new Compliance Tollfree Verification Inquiry for the authenticated account. This is necessary to
         start a new embedded session.
@@ -580,7 +581,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiriesWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Tollfree/Initialize"),
+            url_template=self._server.default_twilio_trusthub("/v1/ComplianceInquiries/Tollfree/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("TollfreePhoneNumber", tollfree_phone_number),
@@ -610,7 +611,7 @@ class AsyncTrusthubV1ComplianceTollfreeInquiriesWithRawResponse(
                 param[str | None]("BusinessRegistrationNumber", business_registration_number),
                 param[str | None]("BusinessRegistrationAuthority", business_registration_authority),
                 param[str | None]("BusinessRegistrationCountry", business_registration_country),
-                param[TollfreeVerificationEnumBusinessTypeOrStr | None]("BusinessType", business_type),
+                param[ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None]("BusinessType", business_type),
                 param[str | None]("DoingBusinessAs", doing_business_as),
                 param[str | None]("OptInConfirmationMessage", opt_in_confirmation_message),
                 param[str | None]("HelpMessageSample", help_message_sample),

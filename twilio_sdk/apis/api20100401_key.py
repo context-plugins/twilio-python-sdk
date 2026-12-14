@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -135,7 +136,7 @@ class AsyncApi20100401Key:
         self._with_raw_response = AsyncApi20100401KeyWithRawResponse(client, server, auth)
 
     async def delete_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """API keys
 
@@ -154,7 +155,7 @@ class AsyncApi20100401Key:
         return unwrap(await self._with_raw_response.delete_key(account_sid, sid, request_options=request_options))
 
     async def fetch_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountKey:
         """API keys
 
@@ -179,7 +180,7 @@ class AsyncApi20100401Key:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListKeyResponse:
         """API keys
 
@@ -209,7 +210,7 @@ class AsyncApi20100401Key:
         sid: str,
         *,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountKey:
         """API keys
 
@@ -361,7 +362,7 @@ class Api20100401KeyWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncApi20100401KeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """API keys
 
@@ -386,7 +387,7 @@ class AsyncApi20100401KeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_key(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountKey, RawError]:
         """API keys
 
@@ -416,7 +417,7 @@ class AsyncApi20100401KeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListKeyResponse, RawError]:
         """API keys
 
@@ -452,7 +453,7 @@ class AsyncApi20100401KeyWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         sid: str,
         *,
         friendly_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountKey, RawError]:
         """API keys
 

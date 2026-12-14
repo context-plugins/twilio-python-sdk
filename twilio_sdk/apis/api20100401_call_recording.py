@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -23,7 +24,9 @@ from ..core import (
 from ..errors.update_call_recording_error import UpdateCallRecordingErrorBody, update_call_recording_error_mapper
 from ..models.api_v2010_account_call_call_recording import ApiV2010AccountCallCallRecording
 from ..models.enums.call_recording_enum_status import CallRecordingEnumStatusOrStr
-from ..models.enums.recording_status_callback_method1 import RecordingStatusCallbackMethod1OrStr
+from ..models.enums.recording_status_callback_method_create_call_recording import (
+    RecordingStatusCallbackMethodCreateCallRecordingOrStr,
+)
 from ..models.list_call_recording_response import ListCallRecordingResponse
 from ..server.server import Server
 
@@ -39,7 +42,7 @@ class Api20100401CallRecording:
         *,
         recording_status_callback_event: list[str] | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod1OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateCallRecordingOrStr | None = None,
         trim: str | None = None,
         recording_channels: str | None = None,
         recording_track: str | None = None,
@@ -229,7 +232,8 @@ class Api20100401CallRecording:
             OK
 
         Raises:
-            ApiError: Request Timeout ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Request Timeout ``error`` is ``AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording |
+                RawError``."""
         return unwrap(
             self._with_raw_response.update_call_recording(
                 account_sid, call_sid, sid, status, pause_behavior=pause_behavior, request_options=request_options
@@ -252,12 +256,12 @@ class AsyncApi20100401CallRecording:
         *,
         recording_status_callback_event: list[str] | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod1OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateCallRecordingOrStr | None = None,
         trim: str | None = None,
         recording_channels: str | None = None,
         recording_track: str | None = None,
         recording_configuration_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallCallRecording:
         """Create a recording for the call
 
@@ -311,7 +315,7 @@ class AsyncApi20100401CallRecording:
         )
 
     async def delete_call_recording(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a recording from your account
 
@@ -335,7 +339,7 @@ class AsyncApi20100401CallRecording:
         )
 
     async def fetch_call_recording(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountCallCallRecording:
         """Fetch an instance of a recording for a call
 
@@ -369,7 +373,7 @@ class AsyncApi20100401CallRecording:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCallRecordingResponse:
         """Retrieve a list of recordings belonging to the call used to make the request
 
@@ -422,7 +426,7 @@ class AsyncApi20100401CallRecording:
         status: CallRecordingEnumStatusOrStr,
         *,
         pause_behavior: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallCallRecording:
         """Changes the status of the recording to paused, stopped, or in-progress. Note: Pass ``Twilio.CURRENT`` instead
         of recording sid to reference current active recording.
@@ -446,7 +450,8 @@ class AsyncApi20100401CallRecording:
             OK
 
         Raises:
-            ApiError: Request Timeout ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Request Timeout ``error`` is ``AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.update_call_recording(
                 account_sid, call_sid, sid, status, pause_behavior=pause_behavior, request_options=request_options
@@ -466,7 +471,7 @@ class Api20100401CallRecordingWithRawResponse(SecuredRawResponse[RawClient, Serv
         *,
         recording_status_callback_event: list[str] | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod1OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateCallRecordingOrStr | None = None,
         trim: str | None = None,
         recording_channels: str | None = None,
         recording_track: str | None = None,
@@ -514,7 +519,7 @@ class Api20100401CallRecordingWithRawResponse(SecuredRawResponse[RawClient, Serv
             body=form_body(
                 param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[RecordingStatusCallbackMethod1OrStr | None](
+                param[RecordingStatusCallbackMethodCreateCallRecordingOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("Trim", trim),
@@ -549,7 +554,9 @@ class Api20100401CallRecordingWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -579,7 +586,9 @@ class Api20100401CallRecordingWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ApiV2010AccountCallCallRecording],
@@ -680,7 +689,9 @@ class Api20100401CallRecordingWithRawResponse(SecuredRawResponse[RawClient, Serv
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -702,12 +713,12 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
         *,
         recording_status_callback_event: list[str] | None = None,
         recording_status_callback: str | None = None,
-        recording_status_callback_method: RecordingStatusCallbackMethod1OrStr | None = None,
+        recording_status_callback_method: RecordingStatusCallbackMethodCreateCallRecordingOrStr | None = None,
         trim: str | None = None,
         recording_channels: str | None = None,
         recording_track: str | None = None,
         recording_configuration_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallCallRecording, RawError]:
         """Create a recording for the call
 
@@ -750,7 +761,7 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
             body=form_body(
                 param[list[str] | None]("RecordingStatusCallbackEvent", recording_status_callback_event),
                 param[str | None]("RecordingStatusCallback", recording_status_callback),
-                param[RecordingStatusCallbackMethod1OrStr | None](
+                param[RecordingStatusCallbackMethodCreateCallRecordingOrStr | None](
                     "RecordingStatusCallbackMethod", recording_status_callback_method
                 ),
                 param[str | None]("Trim", trim),
@@ -765,7 +776,7 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_call_recording(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a recording from your account
 
@@ -785,7 +796,9 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -795,7 +808,7 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_call_recording(
-        self, account_sid: str, call_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, call_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountCallCallRecording, RawError]:
         """Fetch an instance of a recording for a call
 
@@ -815,7 +828,9 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ApiV2010AccountCallCallRecording],
@@ -834,7 +849,7 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCallRecordingResponse, RawError]:
         """Retrieve a list of recordings belonging to the call used to make the request
 
@@ -888,7 +903,7 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
         status: CallRecordingEnumStatusOrStr,
         *,
         pause_behavior: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallCallRecording, UpdateCallRecordingErrorBody]:
         """Changes the status of the recording to paused, stopped, or in-progress. Note: Pass ``Twilio.CURRENT`` instead
         of recording sid to reference current active recording.
@@ -916,7 +931,9 @@ class AsyncApi20100401CallRecordingWithRawResponse(SecuredRawResponse[AsyncRawCl
                 "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

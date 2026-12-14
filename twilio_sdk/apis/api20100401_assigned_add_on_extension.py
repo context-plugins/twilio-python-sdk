@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -113,7 +114,7 @@ class AsyncApi20100401AssignedAddOnExtension:
         assigned_add_on_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> IncomingPhoneNumberAssignedAddOnExtension:
         """Fetch an instance of an Extension for the Assigned Add-on.
 
@@ -146,7 +147,7 @@ class AsyncApi20100401AssignedAddOnExtension:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListIncomingPhoneNumberAssignedAddOnExtensionResponse:
         """Retrieve a list of Extensions for the Assigned Add-on.
 
@@ -281,7 +282,7 @@ class AsyncApi20100401AssignedAddOnExtensionWithRawResponse(
         assigned_add_on_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[IncomingPhoneNumberAssignedAddOnExtension, RawError]:
         """Fetch an instance of an Extension for the Assigned Add-on.
 
@@ -322,7 +323,7 @@ class AsyncApi20100401AssignedAddOnExtensionWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListIncomingPhoneNumberAssignedAddOnExtensionResponse, RawError]:
         """Retrieve a list of Extensions for the Assigned Add-on.
 

@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.evaluation_enum_status import EvaluationEnumStatusOrStr
+from .enums.trust_product_evaluation_enum_status import TrustProductEvaluationEnumStatusOrStr
 
 
 class TrusthubV1TrustProductTrustProductEvaluation(SdkBaseModel):
@@ -22,7 +22,7 @@ class TrusthubV1TrustProductTrustProductEvaluation(SdkBaseModel):
     trust_product_sid: OptionalNullable[str] = UNSET
     """The unique string that we created to identify the trust_product resource."""
 
-    status: Optional[EvaluationEnumStatusOrStr] = UNSET
+    status: Optional[TrustProductEvaluationEnumStatusOrStr] = UNSET
     """The compliance status of the Evaluation resource."""
 
     results: OptionalNullable[list[Any]] = UNSET
@@ -37,7 +37,7 @@ class TrusthubV1TrustProductTrustProductEvaluationDict(TypedDict):
     account_sid: NotRequired[str | None]
     policy_sid: NotRequired[str | None]
     trust_product_sid: NotRequired[str | None]
-    status: NotRequired[EvaluationEnumStatusOrStr]
+    status: NotRequired[TrustProductEvaluationEnumStatusOrStr]
     results: NotRequired[list[Any] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

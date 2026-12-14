@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -49,7 +50,7 @@ class AsyncMessagingV2DomainCerts:
         self._with_raw_response = AsyncMessagingV2DomainCertsWithRawResponse(client, server, auth)
 
     async def fetch_domain_cert_v42(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV2DomainCertV4:
         """Send a ``GET`` request.
 
@@ -85,7 +86,7 @@ class MessagingV2DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v2/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV2DomainCertV4],
@@ -96,7 +97,7 @@ class MessagingV2DomainCertsWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncMessagingV2DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_domain_cert_v42(
-        self, domain_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, domain_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV2DomainCertV4, RawError]:
         """Send a ``GET`` request.
 
@@ -109,7 +110,7 @@ class AsyncMessagingV2DomainCertsWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/LinkShortening/Domains/{DomainSid}/Certificate"),
+            url_template=self._server.default_twilio_messaging("/v2/LinkShortening/Domains/{DomainSid}/Certificate"),
             path_params=[param[str]("DomainSid", domain_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV2DomainCertV4],

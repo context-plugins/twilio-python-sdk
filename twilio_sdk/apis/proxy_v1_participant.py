@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_participant_response1 import ListParticipantResponse1
+from ..models.list_participant_response_twilio_proxy import ListParticipantResponseTwilioProxy
 from ..models.proxy_v1_service_session_participant import ProxyV1ServiceSessionParticipant
 from ..server.server import Server
 
@@ -127,7 +128,7 @@ class ProxyV1Participant:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListParticipantResponse1:
+    ) -> ListParticipantResponseTwilioProxy:
         """Retrieve a list of all Participants in a Session.
 
         Args:
@@ -175,7 +176,7 @@ class AsyncProxyV1Participant:
         friendly_name: str | None = None,
         proxy_identifier: str | None = None,
         proxy_identifier_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServiceSessionParticipant:
         """Add a new Participant to the Session
 
@@ -209,7 +210,7 @@ class AsyncProxyV1Participant:
         )
 
     async def delete_participant2(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Participant. This is a soft-delete. The participant remains associated with the session and
         cannot be re-added. Participants are only permanently deleted when the `Session
@@ -236,7 +237,7 @@ class AsyncProxyV1Participant:
         )
 
     async def fetch_participant3(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ProxyV1ServiceSessionParticipant:
         """Fetch a specific Participant.
 
@@ -268,8 +269,8 @@ class AsyncProxyV1Participant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListParticipantResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListParticipantResponseTwilioProxy:
         """Retrieve a list of all Participants in a Session.
 
         Args:
@@ -334,7 +335,9 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -369,9 +372,13 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -398,9 +405,13 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1ServiceSessionParticipant],
@@ -417,7 +428,7 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListParticipantResponse1, RawError]:
+    ) -> ApiResult[ListParticipantResponseTwilioProxy, RawError]:
         """Retrieve a list of all Participants in a Session.
 
         Args:
@@ -435,7 +446,9 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -443,7 +456,7 @@ class ProxyV1ParticipantWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListParticipantResponse1],
+            decoder=json_decoder[ListParticipantResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -459,7 +472,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         friendly_name: str | None = None,
         proxy_identifier: str | None = None,
         proxy_identifier_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServiceSessionParticipant, RawError]:
         """Add a new Participant to the Session
 
@@ -479,7 +492,9 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -495,7 +510,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_participant2(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Participant. This is a soft-delete. The participant remains associated with the session and
         cannot be re-added. Participants are only permanently deleted when the `Session
@@ -514,9 +529,13 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -526,7 +545,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_participant3(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ProxyV1ServiceSessionParticipant, RawError]:
         """Fetch a specific Participant.
 
@@ -543,9 +562,13 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ProxyV1ServiceSessionParticipant],
@@ -561,8 +584,8 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListParticipantResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListParticipantResponseTwilioProxy, RawError]:
         """Retrieve a list of all Participants in a Session.
 
         Args:
@@ -580,7 +603,9 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Participants"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -588,7 +613,7 @@ class AsyncProxyV1ParticipantWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListParticipantResponse1],
+            decoder=async_json_decoder[ListParticipantResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

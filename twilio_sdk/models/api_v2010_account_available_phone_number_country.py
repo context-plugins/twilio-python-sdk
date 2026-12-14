@@ -21,7 +21,7 @@ class ApiV2010AccountAvailablePhoneNumberCountry(SdkBaseModel):
     """Whether all phone numbers available in the country are new to the Twilio platform. ``true`` if they are and
     ``false`` if all numbers are not in the Twilio Phone Number Beta program."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A list of related AvailablePhoneNumber resources identified by their URIs relative to
     ``https://api.twilio.com``."""
 
@@ -31,4 +31,4 @@ class ApiV2010AccountAvailablePhoneNumberCountryDict(TypedDict):
     country: NotRequired[str | None]
     uri: NotRequired[str | None]
     beta: NotRequired[bool | None]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]

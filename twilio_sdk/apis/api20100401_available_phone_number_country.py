@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -88,7 +89,7 @@ class AsyncApi20100401AvailablePhoneNumberCountry:
         self._with_raw_response = AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(client, server, auth)
 
     async def fetch_available_phone_number_country(
-        self, account_sid: str, country_code: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, country_code: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountAvailablePhoneNumberCountry:
         """Country codes with available phone numbers
 
@@ -118,7 +119,7 @@ class AsyncApi20100401AvailablePhoneNumberCountry:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAvailablePhoneNumberCountryResponse:
         """Country codes with available phone numbers
 
@@ -217,7 +218,7 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def fetch_available_phone_number_country(
-        self, account_sid: str, country_code: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, country_code: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountAvailablePhoneNumberCountry, RawError]:
         """Country codes with available phone numbers
 
@@ -250,7 +251,7 @@ class AsyncApi20100401AvailablePhoneNumberCountryWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAvailablePhoneNumberCountryResponse, RawError]:
         """Country codes with available phone numbers
 

@@ -26,7 +26,7 @@ class ConversationsV1Service(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this service."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains absolute API resource URLs to access conversations, users, roles, bindings and configuration of this
     service."""
 
@@ -38,4 +38,4 @@ class ConversationsV1ServiceDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

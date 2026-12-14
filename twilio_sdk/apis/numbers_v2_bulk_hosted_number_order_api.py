@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -27,7 +28,7 @@ class NumbersV2BulkHostedNumberOrderApi:
         self._with_raw_response = NumbersV2BulkHostedNumberOrderApiWithRawResponse(client, server, auth)
 
     def create_bulk_hosted_number_order(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> NumbersV2BulkHostedNumberOrder:
         """Host multiple phone numbers on Twilio's platform.
 
@@ -83,7 +84,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApi:
         self._with_raw_response = AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(client, server, auth)
 
     async def create_bulk_hosted_number_order(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2BulkHostedNumberOrder:
         """Host multiple phone numbers on Twilio's platform.
 
@@ -106,7 +107,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApi:
         bulk_hosting_sid: str,
         *,
         order_status: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2BulkHostedNumberOrder:
         """Fetch a specific BulkHostedNumberOrder.
 
@@ -136,7 +137,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApi:
 
 class NumbersV2BulkHostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_bulk_hosted_number_order(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2BulkHostedNumberOrder, RawError]:
         """Host multiple phone numbers on Twilio's platform.
 
@@ -149,9 +150,9 @@ class NumbersV2BulkHostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/Bulk"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/Bulk"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2BulkHostedNumberOrder],
             error_mapper=raw_error_response,
@@ -179,7 +180,7 @@ class NumbersV2BulkHostedNumberOrderApiWithRawResponse(SecuredRawResponse[RawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/Bulk/{BulkHostingSid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/Bulk/{BulkHostingSid}"),
             path_params=[param[str]("BulkHostingSid", bulk_hosting_sid)],
             query_params=[param[str | None]("OrderStatus", order_status)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -193,7 +194,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
     SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]
 ):
     async def create_bulk_hosted_number_order(
-        self, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, body: dict[str, Any] | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2BulkHostedNumberOrder, RawError]:
         """Host multiple phone numbers on Twilio's platform.
 
@@ -206,9 +207,9 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/Bulk"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/Bulk"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Any | None](body),
+            body=json_body[dict[str, Any] | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2BulkHostedNumberOrder],
             error_mapper=raw_error_response,
@@ -220,7 +221,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
         bulk_hosting_sid: str,
         *,
         order_status: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2BulkHostedNumberOrder, RawError]:
         """Fetch a specific BulkHostedNumberOrder.
 
@@ -236,7 +237,7 @@ class AsyncNumbersV2BulkHostedNumberOrderApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/HostedNumber/Orders/Bulk/{BulkHostingSid}"),
+            url_template=self._server.default_twilio_numbers("/v2/HostedNumber/Orders/Bulk/{BulkHostingSid}"),
             path_params=[param[str]("BulkHostingSid", bulk_hosting_sid)],
             query_params=[param[str | None]("OrderStatus", order_status)],
             auth_scheme=self._auth.account_sid_auth_token,

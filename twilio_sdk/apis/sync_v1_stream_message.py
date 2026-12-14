@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -61,7 +62,7 @@ class AsyncSyncV1StreamMessage:
         self._with_raw_response = AsyncSyncV1StreamMessageWithRawResponse(client, server, auth)
 
     async def create_stream_message(
-        self, service_sid: str, stream_sid: str, data: Any, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, stream_sid: str, data: Any, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncStreamStreamMessage:
         """Create a new Stream Message.
 
@@ -109,7 +110,7 @@ class SyncV1StreamMessageWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("StreamSid", stream_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any]("Data", data)),
@@ -122,7 +123,7 @@ class SyncV1StreamMessageWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncSyncV1StreamMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_stream_message(
-        self, service_sid: str, stream_sid: str, data: Any, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, stream_sid: str, data: Any, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncStreamStreamMessage, RawError]:
         """Create a new Stream Message.
 
@@ -139,7 +140,7 @@ class AsyncSyncV1StreamMessageWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Streams/{StreamSid}/Messages"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("StreamSid", stream_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any]("Data", data)),

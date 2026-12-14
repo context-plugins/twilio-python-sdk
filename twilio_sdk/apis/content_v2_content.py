@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -105,7 +106,7 @@ class AsyncContentV2Content:
         language: list[str] | None = None,
         content_type: list[str] | None = None,
         channel_eligibility: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListContentResponse:
         """Retrieve a list of Contents belonging to the account used to make the request
 
@@ -193,7 +194,7 @@ class ContentV2ContentWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v2/Content"),
+            url_template=self._server.default_twilio_content("/v2/Content"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -231,7 +232,7 @@ class AsyncContentV2ContentWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         language: list[str] | None = None,
         content_type: list[str] | None = None,
         channel_eligibility: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListContentResponse, RawError]:
         """Retrieve a list of Contents belonging to the account used to make the request
 
@@ -255,7 +256,7 @@ class AsyncContentV2ContentWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default2("/v2/Content"),
+            url_template=self._server.default_twilio_content("/v2/Content"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),

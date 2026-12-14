@@ -25,7 +25,7 @@ class SyncV1ServiceSyncList(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Sync List resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of the Sync List's nested resources."""
 
     revision: OptionalNullable[str] = UNSET
@@ -55,7 +55,7 @@ class SyncV1ServiceSyncListDict(TypedDict):
     account_sid: NotRequired[str | None]
     service_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     revision: NotRequired[str | None]
     date_expires: NotRequired[RFC3339DateTime | None]
     date_created: NotRequired[RFC3339DateTime | None]

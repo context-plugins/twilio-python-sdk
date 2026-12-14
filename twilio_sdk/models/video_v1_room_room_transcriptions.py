@@ -47,7 +47,7 @@ class VideoV1RoomRoomTranscriptions(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the resource."""
 
-    configuration: OptionalNullable[Any] = UNSET
+    configuration: OptionalNullable[dict[str, Any]] = UNSET
     """An JSON object that describes the video layout of the composition in terms of regions. See `Specifying Video
     Layouts <https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts>`__ for more info."""
 
@@ -64,4 +64,4 @@ class VideoV1RoomRoomTranscriptionsDict(TypedDict):
     end_time: NotRequired[RFC3339DateTime | None]
     duration: NotRequired[int | None]
     url: NotRequired[str | None]
-    configuration: NotRequired[Any | None]
+    configuration: NotRequired[dict[str, Any] | None]

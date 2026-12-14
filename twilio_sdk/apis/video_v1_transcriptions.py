@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -29,7 +30,11 @@ class VideoV1Transcriptions:
         self._with_raw_response = VideoV1TranscriptionsWithRawResponse(client, server, auth)
 
     def create_room_transcriptions(
-        self, room_sid: str, *, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        room_sid: str,
+        *,
+        configuration: dict[str, Any] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> VideoV1RoomRoomTranscriptions:
         """transcriptions in video rooms
 
@@ -106,7 +111,7 @@ class VideoV1Transcriptions:
         ttid: str,
         *,
         status: RoomTranscriptionsEnumStatusOrStr | None = None,
-        configuration: Any | None = None,
+        configuration: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> VideoV1RoomRoomTranscriptions:
         """transcriptions in video rooms
@@ -140,7 +145,11 @@ class AsyncVideoV1Transcriptions:
         self._with_raw_response = AsyncVideoV1TranscriptionsWithRawResponse(client, server, auth)
 
     async def create_room_transcriptions(
-        self, room_sid: str, *, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        room_sid: str,
+        *,
+        configuration: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1RoomRoomTranscriptions:
         """transcriptions in video rooms
 
@@ -162,7 +171,7 @@ class AsyncVideoV1Transcriptions:
         )
 
     async def fetch_room_transcriptions(
-        self, room_sid: str, ttid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, ttid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomTranscriptions:
         """transcriptions in video rooms
 
@@ -188,7 +197,7 @@ class AsyncVideoV1Transcriptions:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoomTranscriptionsResponse:
         """transcriptions in video rooms
 
@@ -217,8 +226,8 @@ class AsyncVideoV1Transcriptions:
         ttid: str,
         *,
         status: RoomTranscriptionsEnumStatusOrStr | None = None,
-        configuration: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        configuration: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1RoomRoomTranscriptions:
         """transcriptions in video rooms
 
@@ -248,7 +257,11 @@ class AsyncVideoV1Transcriptions:
 
 class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def create_room_transcriptions(
-        self, room_sid: str, *, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        room_sid: str,
+        *,
+        configuration: dict[str, Any] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]:
         """transcriptions in video rooms
 
@@ -262,10 +275,10 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[Any | None]("Configuration", configuration)),
+            body=form_body(param[dict[str, Any] | None]("Configuration", configuration)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
@@ -287,7 +300,7 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomTranscriptions],
@@ -318,7 +331,7 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -337,7 +350,7 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
         ttid: str,
         *,
         status: RoomTranscriptionsEnumStatusOrStr | None = None,
-        configuration: Any | None = None,
+        configuration: dict[str, Any] | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]:
         """transcriptions in video rooms
@@ -354,12 +367,12 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
-                param[Any | None]("Configuration", configuration),
+                param[dict[str, Any] | None]("Configuration", configuration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomTranscriptions],
@@ -370,7 +383,11 @@ class VideoV1TranscriptionsWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_room_transcriptions(
-        self, room_sid: str, *, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        room_sid: str,
+        *,
+        configuration: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]:
         """transcriptions in video rooms
 
@@ -384,10 +401,10 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[Any | None]("Configuration", configuration)),
+            body=form_body(param[dict[str, Any] | None]("Configuration", configuration)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],
             error_mapper=raw_error_response,
@@ -395,7 +412,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def fetch_room_transcriptions(
-        self, room_sid: str, ttid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, ttid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]:
         """transcriptions in video rooms
 
@@ -409,7 +426,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],
@@ -424,7 +441,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoomTranscriptionsResponse, RawError]:
         """transcriptions in video rooms
 
@@ -440,7 +457,7 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions"),
             path_params=[param[str]("RoomSid", room_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -459,8 +476,8 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
         ttid: str,
         *,
         status: RoomTranscriptionsEnumStatusOrStr | None = None,
-        configuration: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        configuration: dict[str, Any] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]:
         """transcriptions in video rooms
 
@@ -476,12 +493,12 @@ class AsyncVideoV1TranscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/Transcriptions/{Ttid}"),
             path_params=[param[str]("RoomSid", room_sid), param[str]("Ttid", ttid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[RoomTranscriptionsEnumStatusOrStr | None]("Status", status),
-                param[Any | None]("Configuration", configuration),
+                param[dict[str, Any] | None]("Configuration", configuration),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomTranscriptions],

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
+from .enums.webhook_enum_methods import WebhookEnumMethodsOrStr
 from .enums.webhook_enum_status import WebhookEnumStatusOrStr
 from .enums.webhook_enum_version import WebhookEnumVersionOrStr
 
@@ -35,7 +35,7 @@ class VerifyV2ServiceWebhook(SdkBaseModel):
     webhook_url: OptionalNullable[str] = UNSET
     """The URL associated with this Webhook."""
 
-    webhook_method: Optional[AmdStatusCallbackMethodOrStr] = UNSET
+    webhook_method: Optional[WebhookEnumMethodsOrStr] = UNSET
     """The method to be used when calling the webhook's URL."""
 
     date_created: OptionalNullable[RFC3339DateTime] = UNSET
@@ -59,7 +59,7 @@ class VerifyV2ServiceWebhookDict(TypedDict):
     status: NotRequired[WebhookEnumStatusOrStr]
     version: NotRequired[WebhookEnumVersionOrStr]
     webhook_url: NotRequired[str | None]
-    webhook_method: NotRequired[AmdStatusCallbackMethodOrStr]
+    webhook_method: NotRequired[WebhookEnumMethodsOrStr]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]

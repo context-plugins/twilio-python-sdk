@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -18,7 +19,7 @@ from ..core import (
     unwrap,
 )
 from ..models.api_v2010_account_call_stream import ApiV2010AccountCallStream
-from ..models.enums.status_callback_method19 import StatusCallbackMethod19OrStr
+from ..models.enums.status_callback_method_create_stream import StatusCallbackMethodCreateStreamOrStr
 from ..models.enums.stream_enum_track import StreamEnumTrackOrStr
 from ..models.enums.stream_enum_update_status import StreamEnumUpdateStatusOrStr
 from ..server.server import Server
@@ -37,7 +38,7 @@ class Api20100401Stream:
         name: str | None = None,
         track: StreamEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod19OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateStreamOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -718,7 +719,7 @@ class AsyncApi20100401Stream:
         name: str | None = None,
         track: StreamEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod19OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateStreamOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -917,7 +918,7 @@ class AsyncApi20100401Stream:
         parameter98_value: str | None = None,
         parameter99_name: str | None = None,
         parameter99_value: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallStream:
         """Create a Stream
 
@@ -1358,7 +1359,7 @@ class AsyncApi20100401Stream:
         sid: str,
         status: StreamEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCallStream:
         """Stop a Stream using either the SID of the Stream resource or the ``name`` used when creating the resource
 
@@ -1398,7 +1399,7 @@ class Api20100401StreamWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         name: str | None = None,
         track: StreamEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod19OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateStreamOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -1827,7 +1828,7 @@ class Api20100401StreamWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
                 param[str | None]("Name", name),
                 param[StreamEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod19OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateStreamOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Parameter1.Name", parameter1_name),
                 param[str | None]("Parameter1.Value", parameter1_value),
                 param[str | None]("Parameter2.Name", parameter2_name),
@@ -2060,7 +2061,9 @@ class Api20100401StreamWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[StreamEnumUpdateStatusOrStr]("Status", status)),
@@ -2081,7 +2084,7 @@ class AsyncApi20100401StreamWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         name: str | None = None,
         track: StreamEnumTrackOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod19OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateStreamOrStr | None = None,
         parameter1_name: str | None = None,
         parameter1_value: str | None = None,
         parameter2_name: str | None = None,
@@ -2280,7 +2283,7 @@ class AsyncApi20100401StreamWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         parameter98_value: str | None = None,
         parameter99_name: str | None = None,
         parameter99_value: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallStream, RawError]:
         """Create a Stream
 
@@ -2510,7 +2513,7 @@ class AsyncApi20100401StreamWithRawResponse(SecuredRawResponse[AsyncRawClient, S
                 param[str | None]("Name", name),
                 param[StreamEnumTrackOrStr | None]("Track", track),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod19OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateStreamOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Parameter1.Name", parameter1_name),
                 param[str | None]("Parameter1.Value", parameter1_value),
                 param[str | None]("Parameter2.Name", parameter2_name),
@@ -2723,7 +2726,7 @@ class AsyncApi20100401StreamWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         sid: str,
         status: StreamEnumUpdateStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCallStream, RawError]:
         """Stop a Stream using either the SID of the Stream resource or the ``name`` used when creating the resource
 
@@ -2743,7 +2746,9 @@ class AsyncApi20100401StreamWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             http_method="POST",
             url_template=self._server.default("/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Streams/{Sid}.json"),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("CallSid", call_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("CallSid", call_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[StreamEnumUpdateStatusOrStr]("Status", status)),

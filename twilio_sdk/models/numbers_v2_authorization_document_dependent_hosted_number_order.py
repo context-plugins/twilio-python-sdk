@@ -3,7 +3,10 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .capabilities import Capabilities, CapabilitiesDict
+from .capabilities_twilio_numbers_without_restricted_voice import (
+    CapabilitiesTwilioNumbersWithoutRestrictedVoice,
+    CapabilitiesTwilioNumbersWithoutRestrictedVoiceDict,
+)
 from .enums.dependent_hosted_number_order_enum_status import DependentHostedNumberOrderEnumStatusOrStr
 
 
@@ -35,7 +38,7 @@ class NumbersV2AuthorizationDocumentDependentHostedNumberOrder(SdkBaseModel):
     phone_number: OptionalNullable[str] = UNSET
     """An E164 formatted phone number hosted by this HostedNumberOrder."""
 
-    capabilities: OptionalNullable[Capabilities] = UNSET
+    capabilities: OptionalNullable[CapabilitiesTwilioNumbersWithoutRestrictedVoice] = UNSET
     """A mapping of capabilities this hosted phone number will have enabled on Twilio's platform."""
 
     friendly_name: OptionalNullable[str] = UNSET
@@ -80,7 +83,7 @@ class NumbersV2AuthorizationDocumentDependentHostedNumberOrderDict(TypedDict):
     address_sid: NotRequired[str | None]
     signing_document_sid: NotRequired[str | None]
     phone_number: NotRequired[str | None]
-    capabilities: NotRequired[CapabilitiesDict | None]
+    capabilities: NotRequired[CapabilitiesTwilioNumbersWithoutRestrictedVoiceDict | None]
     friendly_name: NotRequired[str | None]
     status: NotRequired[DependentHostedNumberOrderEnumStatusOrStr]
     failure_reason: NotRequired[str | None]

@@ -5,21 +5,27 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .author import Author, AuthorDict
-from .recipient2 import Recipient2, Recipient2Dict
-from .unions.content2 import Content2, Content2Dict
+from .recipient_v2_conversations_communications_request import (
+    RecipientV2ConversationsCommunicationsRequest,
+    RecipientV2ConversationsCommunicationsRequestDict,
+)
+from .unions.content_v2_conversations_communications_request import (
+    ContentV2ConversationsCommunicationsRequest,
+    ContentV2ConversationsCommunicationsRequestDict,
+)
 
 
 class V2ConversationsCommunicationsRequest(SdkBaseModel):
     author: Author
-    content: Content2
+    content: ContentV2ConversationsCommunicationsRequest
     """The content of the Communication."""
 
     channel_id: Optional[str] = Field(default=UNSET, alias="channelId")
-    recipients: list[Recipient2]
+    recipients: list[RecipientV2ConversationsCommunicationsRequest]
 
 
 class V2ConversationsCommunicationsRequestDict(TypedDict):
     author: AuthorDict
-    content: Content2Dict
+    content: ContentV2ConversationsCommunicationsRequestDict
     channel_id: NotRequired[str]
-    recipients: list[Recipient2Dict]
+    recipients: list[RecipientV2ConversationsCommunicationsRequestDict]

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -55,7 +56,7 @@ class AsyncApi20100401Token:
         self._with_raw_response = AsyncApi20100401TokenWithRawResponse(client, server, auth)
 
     async def create_token(
-        self, account_sid: str, *, ttl: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, *, ttl: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountToken:
         """Create a new token for ICE servers
 
@@ -110,7 +111,7 @@ class Api20100401TokenWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncApi20100401TokenWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_token(
-        self, account_sid: str, *, ttl: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, *, ttl: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountToken, RawError]:
         """Create a new token for ICE servers
 

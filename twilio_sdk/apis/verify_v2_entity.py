@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -128,7 +129,7 @@ class AsyncVerifyV2Entity:
         self._with_raw_response = AsyncVerifyV2EntityWithRawResponse(client, server, auth)
 
     async def create_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceEntity:
         """Create a new Entity for the Service
 
@@ -150,7 +151,7 @@ class AsyncVerifyV2Entity:
         )
 
     async def delete_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Entity.
 
@@ -172,7 +173,7 @@ class AsyncVerifyV2Entity:
         )
 
     async def fetch_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceEntity:
         """Fetch a specific Entity.
 
@@ -200,7 +201,7 @@ class AsyncVerifyV2Entity:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEntityResponse:
         """Retrieve a list of all Entities for a Service.
 
@@ -246,7 +247,7 @@ class VerifyV2EntityWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Identity", identity)),
@@ -273,7 +274,7 @@ class VerifyV2EntityWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -299,7 +300,7 @@ class VerifyV2EntityWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceEntity],
@@ -330,7 +331,7 @@ class VerifyV2EntityWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -346,7 +347,7 @@ class VerifyV2EntityWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceEntity, RawError]:
         """Create a new Entity for the Service
 
@@ -362,7 +363,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Identity", identity)),
@@ -373,7 +374,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Entity.
 
@@ -389,7 +390,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -399,7 +400,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_entity(
-        self, service_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, identity: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceEntity, RawError]:
         """Fetch a specific Entity.
 
@@ -415,7 +416,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities/{Identity}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities/{Identity}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Identity", identity)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceEntity],
@@ -430,7 +431,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEntityResponse, RawError]:
         """Retrieve a list of all Entities for a Service.
 
@@ -446,7 +447,7 @@ class AsyncVerifyV2EntityWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Entities"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Entities"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

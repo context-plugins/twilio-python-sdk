@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -62,7 +63,7 @@ class AsyncInsightsV1CreateAccountReport:
         self,
         *,
         body: InsightsV2CreateAccountReportRequest | InsightsV2CreateAccountReportRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV2CreateReportResponse:
         """Create a Report for a specific account with given time range and filters.
 
@@ -101,7 +102,7 @@ class InsightsV1CreateAccountReportWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v2/Voice/Reports"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InsightsV2CreateAccountReportRequest | InsightsV2CreateAccountReportRequestDict | None](
                 body
@@ -118,7 +119,7 @@ class AsyncInsightsV1CreateAccountReportWithRawResponse(SecuredRawResponse[Async
         self,
         *,
         body: InsightsV2CreateAccountReportRequest | InsightsV2CreateAccountReportRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV2CreateReportResponse, RawError]:
         """Create a Report for a specific account with given time range and filters.
 
@@ -131,7 +132,7 @@ class AsyncInsightsV1CreateAccountReportWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default14("/v2/Voice/Reports"),
+            url_template=self._server.default_twilio_insights("/v2/Voice/Reports"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[InsightsV2CreateAccountReportRequest | InsightsV2CreateAccountReportRequestDict | None](
                 body

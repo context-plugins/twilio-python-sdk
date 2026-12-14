@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -21,7 +22,7 @@ from ..core import (
 )
 from ..models.enums.service_enum_geo_match_level import ServiceEnumGeoMatchLevelOrStr
 from ..models.enums.service_enum_number_selection_behavior import ServiceEnumNumberSelectionBehaviorOrStr
-from ..models.list_service_response3 import ListServiceResponse3
+from ..models.list_service_response_twilio_proxy import ListServiceResponseTwilioProxy
 from ..models.proxy_v1_service import ProxyV1Service
 from ..server.server import Server
 
@@ -132,7 +133,7 @@ class ProxyV1ServiceApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse3:
+    ) -> ListServiceResponseTwilioProxy:
         """Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will be returned per page.
 
         Args:
@@ -241,7 +242,7 @@ class AsyncProxyV1ServiceApi:
         intercept_callback_url: str | None = None,
         out_of_session_callback_url: str | None = None,
         chat_instance_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1Service:
         """Create a new Service for Twilio Proxy
 
@@ -295,7 +296,7 @@ class AsyncProxyV1ServiceApi:
             ),
         )
 
-    async def delete_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_service4(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific Service.
 
         Args:
@@ -310,7 +311,9 @@ class AsyncProxyV1ServiceApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_service4(sid, request_options=request_options))
 
-    async def fetch_service4(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ProxyV1Service:
+    async def fetch_service4(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ProxyV1Service:
         """Fetch a specific Service.
 
         Args:
@@ -331,8 +334,8 @@ class AsyncProxyV1ServiceApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse3:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListServiceResponseTwilioProxy:
         """Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will be returned per page.
 
         Args:
@@ -365,7 +368,7 @@ class AsyncProxyV1ServiceApi:
         intercept_callback_url: str | None = None,
         out_of_session_callback_url: str | None = None,
         chat_instance_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1Service:
         """Update a specific Service.
 
@@ -477,7 +480,7 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services"),
+            url_template=self._server.default_twilio_proxy("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("UniqueName", unique_name),
@@ -511,7 +514,7 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -534,7 +537,7 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1Service],
@@ -549,7 +552,7 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse3, RawError]:
+    ) -> ApiResult[ListServiceResponseTwilioProxy, RawError]:
         """Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will be returned per page.
 
         Args:
@@ -563,14 +566,14 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services"),
+            url_template=self._server.default_twilio_proxy("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse3],
+            decoder=json_decoder[ListServiceResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -627,7 +630,7 @@ class ProxyV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -661,7 +664,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         intercept_callback_url: str | None = None,
         out_of_session_callback_url: str | None = None,
         chat_instance_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1Service, RawError]:
         """Create a new Service for Twilio Proxy
 
@@ -700,7 +703,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services"),
+            url_template=self._server.default_twilio_proxy("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("UniqueName", unique_name),
@@ -721,7 +724,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_service4(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Service.
 
@@ -734,7 +737,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -744,7 +747,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_service4(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ProxyV1Service, RawError]:
         """Fetch a specific Service.
 
@@ -757,7 +760,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ProxyV1Service],
@@ -771,8 +774,8 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse3, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListServiceResponseTwilioProxy, RawError]:
         """Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will be returned per page.
 
         Args:
@@ -786,14 +789,14 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services"),
+            url_template=self._server.default_twilio_proxy("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListServiceResponse3],
+            decoder=async_json_decoder[ListServiceResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -810,7 +813,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         intercept_callback_url: str | None = None,
         out_of_session_callback_url: str | None = None,
         chat_instance_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1Service, RawError]:
         """Update a specific Service.
 
@@ -850,7 +853,7 @@ class AsyncProxyV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

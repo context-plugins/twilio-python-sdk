@@ -3,11 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .business_information1 import BusinessInformation1, BusinessInformation1Dict
+from .business_information_with_managing_company_profile import (
+    BusinessInformationWithManagingCompanyProfile,
+    BusinessInformationWithManagingCompanyProfileDict,
+)
 from .compliance_keywords import ComplianceKeywords, ComplianceKeywordsDict
 from .content_examples import ContentExamples, ContentExamplesDict
 from .enums.state import StateOrStr
-from .setup1 import Setup1, Setup1Dict
+from .setup_with_request_type import SetupWithRequestType, SetupWithRequestTypeDict
 from .sms_campaign_details import SmsCampaignDetails, SmsCampaignDetailsDict
 from .user_sign_up import UserSignUp, UserSignUpDict
 
@@ -46,10 +49,10 @@ class CreateShortCodeApplicationResponse(SdkBaseModel):
     state: Optional[StateOrStr] = UNSET
     """The state of the application."""
 
-    setup: Optional[Setup1] = UNSET
+    setup: Optional[SetupWithRequestType] = UNSET
     """Setup configuration for the application."""
 
-    business_information: Optional[BusinessInformation1] = UNSET
+    business_information: Optional[BusinessInformationWithManagingCompanyProfile] = UNSET
     """Business information associated with the application."""
 
     user_sign_up: Optional[UserSignUp] = UNSET
@@ -89,8 +92,8 @@ class CreateShortCodeApplicationResponseDict(TypedDict):
     notification_emails: NotRequired[list[str]]
     iso_country: NotRequired[str]
     state: NotRequired[StateOrStr]
-    setup: NotRequired[Setup1Dict]
-    business_information: NotRequired[BusinessInformation1Dict]
+    setup: NotRequired[SetupWithRequestTypeDict]
+    business_information: NotRequired[BusinessInformationWithManagingCompanyProfileDict]
     user_sign_up: NotRequired[UserSignUpDict]
     compliance_keywords: NotRequired[ComplianceKeywordsDict]
     content_examples: NotRequired[ContentExamplesDict]

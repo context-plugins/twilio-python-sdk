@@ -26,7 +26,7 @@ class ConversationsV1ServiceServiceConfiguration(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this service configuration."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains an absolute API resource URL to access the push notifications configuration of this service."""
 
     reachability_enabled: OptionalNullable[bool] = UNSET
@@ -40,5 +40,5 @@ class ConversationsV1ServiceServiceConfigurationDict(TypedDict):
     default_conversation_role_sid: NotRequired[str | None]
     default_chat_service_role_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     reachability_enabled: NotRequired[bool | None]

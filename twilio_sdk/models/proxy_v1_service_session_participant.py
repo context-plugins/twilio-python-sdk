@@ -50,7 +50,7 @@ class ProxyV1ServiceSessionParticipant(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Participant resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs to resources related the participant."""
 
 
@@ -67,4 +67,4 @@ class ProxyV1ServiceSessionParticipantDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

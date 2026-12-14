@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -104,7 +105,7 @@ class AsyncTrusthubV1ComplianceInquiries:
         notification_email: str | None = None,
         theme_set_id: str | None = None,
         primary_profile_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1ComplianceInquiry:
         """Create a new Compliance Inquiry for the authenticated account. This is necessary to start a new embedded
         session.
@@ -138,7 +139,7 @@ class AsyncTrusthubV1ComplianceInquiries:
         primary_profile_sid: str,
         *,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1ComplianceInquiry:
         """Resume a specific Compliance Inquiry that has expired, or re-open a rejected Compliance Inquiry for editing.
 
@@ -192,7 +193,7 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Customers/Initialize"),
+            url_template=self._server.default_twilio_trusthub("/v1/ComplianceInquiries/Customers/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("NotificationEmail", notification_email),
@@ -228,7 +229,9 @@ class TrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[RawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize"
+            ),
             path_params=[param[str]("CustomerId", customer_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -248,7 +251,7 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
         notification_email: str | None = None,
         theme_set_id: str | None = None,
         primary_profile_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1ComplianceInquiry, RawError]:
         """Create a new Compliance Inquiry for the authenticated account. This is necessary to start a new embedded
         session.
@@ -266,7 +269,7 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Customers/Initialize"),
+            url_template=self._server.default_twilio_trusthub("/v1/ComplianceInquiries/Customers/Initialize"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("NotificationEmail", notification_email),
@@ -285,7 +288,7 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
         primary_profile_sid: str,
         *,
         theme_set_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1ComplianceInquiry, RawError]:
         """Resume a specific Compliance Inquiry that has expired, or re-open a rejected Compliance Inquiry for editing.
 
@@ -302,7 +305,9 @@ class AsyncTrusthubV1ComplianceInquiriesWithRawResponse(SecuredRawResponse[Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize"),
+            url_template=self._server.default_twilio_trusthub(
+                "/v1/ComplianceInquiries/Customers/{CustomerId}/Initialize"
+            ),
             path_params=[param[str]("CustomerId", customer_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

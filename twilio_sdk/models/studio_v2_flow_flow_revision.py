@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.flow_enum_status import FlowEnumStatusOrStr
+from .enums.flow_revision_enum_status import FlowRevisionEnumStatusOrStr
 
 
 class StudioV2FlowFlowRevision(SdkBaseModel):
@@ -24,7 +24,7 @@ class StudioV2FlowFlowRevision(SdkBaseModel):
     definition: OptionalNullable[Any] = UNSET
     """JSON representation of flow definition."""
 
-    status: Optional[FlowEnumStatusOrStr] = UNSET
+    status: Optional[FlowRevisionEnumStatusOrStr] = UNSET
     """The status of the Flow. Can be: ``draft`` or ``published``."""
 
     revision: int = 0
@@ -57,7 +57,7 @@ class StudioV2FlowFlowRevisionDict(TypedDict):
     author_sid: NotRequired[str | None]
     friendly_name: NotRequired[str | None]
     definition: NotRequired[Any | None]
-    status: NotRequired[FlowEnumStatusOrStr]
+    status: NotRequired[FlowRevisionEnumStatusOrStr]
     revision: NotRequired[int]
     commit_message: NotRequired[str | None]
     valid: NotRequired[bool | None]

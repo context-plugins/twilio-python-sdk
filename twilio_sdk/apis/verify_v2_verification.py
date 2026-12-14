@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
     unwrap,
 )
 from ..errors.create_verification_error import CreateVerificationErrorBody, create_verification_error_mapper
-from ..models.enums.message_enum_risk_check import MessageEnumRiskCheckOrStr
+from ..models.enums.verification_enum_risk_check import VerificationEnumRiskCheckOrStr
 from ..models.enums.verification_enum_status import VerificationEnumStatusOrStr
 from ..models.verify_v2_service_verification import VerifyV2ServiceVerification
 from ..server.server import Server
@@ -49,7 +50,7 @@ class VerifyV2Verification:
         template_custom_substitutions: str | None = None,
         device_ip: str | None = None,
         enable_sna_client_token: bool | None = None,
-        risk_check: MessageEnumRiskCheckOrStr | None = None,
+        risk_check: VerificationEnumRiskCheckOrStr | None = None,
         tags: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceVerification:
@@ -112,7 +113,8 @@ class VerifyV2Verification:
             Created
 
         Raises:
-            ApiError: Too Many Requests ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Too Many Requests ``error`` is ``V2ServicesVerifications429ErrorCreateVerification |
+                RawError``."""
         return unwrap(
             self._with_raw_response.create_verification(
                 service_sid,
@@ -214,9 +216,9 @@ class AsyncVerifyV2Verification:
         template_custom_substitutions: str | None = None,
         device_ip: str | None = None,
         enable_sna_client_token: bool | None = None,
-        risk_check: MessageEnumRiskCheckOrStr | None = None,
+        risk_check: VerificationEnumRiskCheckOrStr | None = None,
         tags: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceVerification:
         """Create a new Verification using a Service
 
@@ -277,7 +279,8 @@ class AsyncVerifyV2Verification:
             Created
 
         Raises:
-            ApiError: Too Many Requests ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Too Many Requests ``error`` is ``V2ServicesVerifications429ErrorCreateVerification |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.create_verification(
                 service_sid,
@@ -304,7 +307,7 @@ class AsyncVerifyV2Verification:
         )
 
     async def fetch_verification(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceVerification:
         """Fetch a specific Verification
 
@@ -330,7 +333,7 @@ class AsyncVerifyV2Verification:
         sid: str,
         status: VerificationEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceVerification:
         """Update a Verification status
 
@@ -378,7 +381,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
         template_custom_substitutions: str | None = None,
         device_ip: str | None = None,
         enable_sna_client_token: bool | None = None,
-        risk_check: MessageEnumRiskCheckOrStr | None = None,
+        risk_check: VerificationEnumRiskCheckOrStr | None = None,
         tags: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceVerification, CreateVerificationErrorBody]:
@@ -441,7 +444,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -461,7 +464,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
                 param[str | None]("DeviceIp", device_ip),
                 param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
-                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[VerificationEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
                 param[str | None]("Tags", tags),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -486,7 +489,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceVerification],
@@ -517,7 +520,7 @@ class VerifyV2VerificationWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[VerificationEnumStatusOrStr]("Status", status)),
@@ -549,9 +552,9 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
         template_custom_substitutions: str | None = None,
         device_ip: str | None = None,
         enable_sna_client_token: bool | None = None,
-        risk_check: MessageEnumRiskCheckOrStr | None = None,
+        risk_check: VerificationEnumRiskCheckOrStr | None = None,
         tags: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceVerification, CreateVerificationErrorBody]:
         """Create a new Verification using a Service
 
@@ -612,7 +615,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -632,7 +635,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str | None]("TemplateCustomSubstitutions", template_custom_substitutions),
                 param[str | None]("DeviceIp", device_ip),
                 param[bool | None]("EnableSnaClientToken", enable_sna_client_token),
-                param[MessageEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
+                param[VerificationEnumRiskCheckOrStr | None]("RiskCheck", risk_check),
                 param[str | None]("Tags", tags),
             ),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -642,7 +645,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def fetch_verification(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceVerification, RawError]:
         """Fetch a specific Verification
 
@@ -657,7 +660,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceVerification],
@@ -671,7 +674,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
         sid: str,
         status: VerificationEnumStatusOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceVerification, RawError]:
         """Update a Verification status
 
@@ -688,7 +691,7 @@ class AsyncVerifyV2VerificationWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Verifications/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[VerificationEnumStatusOrStr]("Status", status)),

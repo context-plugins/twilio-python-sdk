@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_supporting_document_response1 import ListSupportingDocumentResponse1
+from ..models.list_supporting_document_response_twilio_trusthub import ListSupportingDocumentResponseTwilioTrusthub
 from ..models.trusthub_v1_supporting_document import TrusthubV1SupportingDocument
 from ..server.server import Server
 
@@ -97,7 +98,7 @@ class TrusthubV1SupportingDocumentApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListSupportingDocumentResponse1:
+    ) -> ListSupportingDocumentResponseTwilioTrusthub:
         """Retrieve a list of all Supporting Document for an account.
 
         Args:
@@ -162,7 +163,7 @@ class AsyncTrusthubV1SupportingDocumentApi:
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1SupportingDocument:
         """Create a new Supporting Document.
 
@@ -186,7 +187,7 @@ class AsyncTrusthubV1SupportingDocumentApi:
         )
 
     async def delete_supporting_document2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Supporting Document.
 
@@ -203,7 +204,7 @@ class AsyncTrusthubV1SupportingDocumentApi:
         return unwrap(await self._with_raw_response.delete_supporting_document2(sid, request_options=request_options))
 
     async def fetch_supporting_document2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TrusthubV1SupportingDocument:
         """Fetch specific Supporting Document Instance.
 
@@ -225,8 +226,8 @@ class AsyncTrusthubV1SupportingDocumentApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListSupportingDocumentResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListSupportingDocumentResponseTwilioTrusthub:
         """Retrieve a list of all Supporting Document for an account.
 
         Args:
@@ -253,7 +254,7 @@ class AsyncTrusthubV1SupportingDocumentApi:
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TrusthubV1SupportingDocument:
         """Update an existing Supporting Document.
 
@@ -304,7 +305,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/SupportingDocuments"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -331,7 +332,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -354,7 +355,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[TrusthubV1SupportingDocument],
@@ -369,7 +370,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListSupportingDocumentResponse1, RawError]:
+    ) -> ApiResult[ListSupportingDocumentResponseTwilioTrusthub, RawError]:
         """Retrieve a list of all Supporting Document for an account.
 
         Args:
@@ -383,14 +384,14 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/SupportingDocuments"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListSupportingDocumentResponse1],
+            decoder=json_decoder[ListSupportingDocumentResponseTwilioTrusthub],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -417,7 +418,7 @@ class TrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -437,7 +438,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1SupportingDocument, RawError]:
         """Create a new Supporting Document.
 
@@ -453,7 +454,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/SupportingDocuments"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -467,7 +468,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def delete_supporting_document2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Supporting Document.
 
@@ -480,7 +481,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -490,7 +491,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def fetch_supporting_document2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TrusthubV1SupportingDocument, RawError]:
         """Fetch specific Supporting Document Instance.
 
@@ -503,7 +504,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[TrusthubV1SupportingDocument],
@@ -517,8 +518,8 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListSupportingDocumentResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListSupportingDocumentResponseTwilioTrusthub, RawError]:
         """Retrieve a list of all Supporting Document for an account.
 
         Args:
@@ -532,14 +533,14 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default9("/v1/SupportingDocuments"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListSupportingDocumentResponse1],
+            decoder=async_json_decoder[ListSupportingDocumentResponseTwilioTrusthub],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -550,7 +551,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TrusthubV1SupportingDocument, RawError]:
         """Update an existing Supporting Document.
 
@@ -566,7 +567,7 @@ class AsyncTrusthubV1SupportingDocumentApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default9("/v1/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_trusthub("/v1/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

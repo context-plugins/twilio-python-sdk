@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -164,7 +165,7 @@ class AsyncNumbersV2SupportingDocument:
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceSupportingDocument:
         """Create a new Supporting Document.
 
@@ -188,7 +189,7 @@ class AsyncNumbersV2SupportingDocument:
         )
 
     async def delete_supporting_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Supporting Document.
 
@@ -205,7 +206,7 @@ class AsyncNumbersV2SupportingDocument:
         return unwrap(await self._with_raw_response.delete_supporting_document(sid, request_options=request_options))
 
     async def fetch_supporting_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceSupportingDocument:
         """Fetch specific Supporting Document Instance.
 
@@ -227,7 +228,7 @@ class AsyncNumbersV2SupportingDocument:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSupportingDocumentResponse:
         """Retrieve a list of all Supporting Document for an account.
 
@@ -255,7 +256,7 @@ class AsyncNumbersV2SupportingDocument:
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceSupportingDocument:
         """Update an existing Supporting Document.
 
@@ -306,7 +307,7 @@ class NumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -333,7 +334,7 @@ class NumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -356,7 +357,7 @@ class NumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceSupportingDocument],
@@ -385,7 +386,7 @@ class NumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -419,7 +420,7 @@ class NumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[RawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -439,7 +440,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
         type_: str,
         *,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceSupportingDocument, RawError]:
         """Create a new Supporting Document.
 
@@ -455,7 +456,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -469,7 +470,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
         )
 
     async def delete_supporting_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Supporting Document.
 
@@ -482,7 +483,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -492,7 +493,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
         )
 
     async def fetch_supporting_document(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceSupportingDocument, RawError]:
         """Fetch specific Supporting Document Instance.
 
@@ -505,7 +506,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceSupportingDocument],
@@ -519,7 +520,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSupportingDocumentResponse, RawError]:
         """Retrieve a list of all Supporting Document for an account.
 
@@ -534,7 +535,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -552,7 +553,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
         *,
         friendly_name: str | None = None,
         attributes: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceSupportingDocument, RawError]:
         """Update an existing Supporting Document.
 
@@ -568,7 +569,7 @@ class AsyncNumbersV2SupportingDocumentWithRawResponse(SecuredRawResponse[AsyncRa
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/SupportingDocuments/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

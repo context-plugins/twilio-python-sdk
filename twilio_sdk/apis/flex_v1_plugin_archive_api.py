@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -56,7 +57,7 @@ class AsyncFlexV1PluginArchiveApi:
         self._with_raw_response = AsyncFlexV1PluginArchiveApiWithRawResponse(client, server, auth)
 
     async def update_plugin_archive(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1PluginArchive:
         """Send a ``POST`` request.
 
@@ -98,7 +99,7 @@ class FlexV1PluginArchiveApiWithRawResponse(SecuredRawResponse[RawClient, Server
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}/Archive"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}/Archive"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -110,7 +111,7 @@ class FlexV1PluginArchiveApiWithRawResponse(SecuredRawResponse[RawClient, Server
 
 class AsyncFlexV1PluginArchiveApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def update_plugin_archive(
-        self, sid: str, *, flex_metadata: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, flex_metadata: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1PluginArchive, RawError]:
         """Send a ``POST`` request.
 
@@ -124,7 +125,7 @@ class AsyncFlexV1PluginArchiveApiWithRawResponse(SecuredRawResponse[AsyncRawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/PluginService/Plugins/{Sid}/Archive"),
+            url_template=self._server.default_twilio_flex("/v1/PluginService/Plugins/{Sid}/Archive"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Flex-Metadata", flex_metadata), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

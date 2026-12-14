@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -136,7 +137,7 @@ class AsyncMessagingV1ChannelSender:
         self._with_raw_response = AsyncMessagingV1ChannelSenderWithRawResponse(client, server, auth)
 
     async def create_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceChannelSender:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -159,7 +160,7 @@ class AsyncMessagingV1ChannelSender:
         )
 
     async def delete_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -182,7 +183,7 @@ class AsyncMessagingV1ChannelSender:
         )
 
     async def fetch_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1ServiceChannelSender:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -211,7 +212,7 @@ class AsyncMessagingV1ChannelSender:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListChannelSenderResponse:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -261,7 +262,7 @@ class MessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Sid", sid)),
@@ -287,7 +288,9 @@ class MessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -312,7 +315,9 @@ class MessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1ServiceChannelSender],
@@ -344,7 +349,7 @@ class MessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -360,7 +365,7 @@ class MessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceChannelSender, RawError]:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -375,7 +380,7 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("Sid", sid)),
@@ -386,7 +391,7 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -401,7 +406,9 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -411,7 +418,7 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_channel_sender(
-        self, messaging_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, messaging_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1ServiceChannelSender, RawError]:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -426,7 +433,9 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/ChannelSenders/{Sid}"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1ServiceChannelSender],
@@ -441,7 +450,7 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListChannelSenderResponse, RawError]:
         """A Messaging Service resource to read, fetch all Channel Senders associated with a Messaging Service.
 
@@ -458,7 +467,7 @@ class AsyncMessagingV1ChannelSenderWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/{MessagingServiceSid}/ChannelSenders"),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

@@ -51,7 +51,7 @@ class ConversationsV1ServiceServiceConversation(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this conversation."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains absolute URLs to access the `participants
     <https://www.twilio.com/docs/conversations/api/conversation-participant-resource>`__, `messages
     <https://www.twilio.com/docs/conversations/api/conversation-message-resource>`__ and `webhooks
@@ -73,5 +73,5 @@ class ConversationsV1ServiceServiceConversationDict(TypedDict):
     date_updated: NotRequired[RFC3339DateTime | None]
     timers: NotRequired[Any | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     bindings: NotRequired[Any | None]

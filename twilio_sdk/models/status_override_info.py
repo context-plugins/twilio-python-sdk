@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.status1 import Status1OrStr
+from .enums.status_status_override_info import StatusStatusOverrideInfoOrStr
 
 
 class StatusOverrideInfo(SdkBaseModel):
     """The override status of the country for the sender Id"""
 
-    status: Optional[Status1OrStr] = UNSET
+    status: Optional[StatusStatusOverrideInfoOrStr] = UNSET
 
 
 class StatusOverrideInfoDict(TypedDict):
-    status: NotRequired[Status1OrStr]
+    status: NotRequired[StatusStatusOverrideInfoOrStr]

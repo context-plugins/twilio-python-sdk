@@ -13,44 +13,44 @@ class Server:
     def default(self, path: str) -> UrlTemplate:
         return self.config.default.resolve(path)
 
-    def default1(self, path: str) -> UrlTemplate:
-        return self.config.default1.resolve(path)
+    def default_twilio_messaging(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_messaging.resolve(path)
 
-    def default2(self, path: str) -> UrlTemplate:
-        return self.config.default2.resolve(path)
+    def default_twilio_content(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_content.resolve(path)
 
-    def default3(self, path: str) -> UrlTemplate:
-        return self.config.default3.resolve(path)
+    def default_twilio_verify(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_verify.resolve(path)
 
-    def default4(self, path: str) -> UrlTemplate:
-        return self.config.default4.resolve(path)
+    def default_twilio_lookups(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_lookups.resolve(path)
 
-    def default5(self, path: str) -> UrlTemplate:
-        return self.config.default5.resolve(path)
+    def default_twilio_numbers(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_numbers.resolve(path)
 
-    def default6(self, path: str) -> UrlTemplate:
-        return self.config.default6.resolve(path)
+    def default_twilio_video(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_video.resolve(path)
 
-    def default7(self, path: str) -> UrlTemplate:
-        return self.config.default7.resolve(path)
+    def default_twilio_conversations(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_conversations.resolve(path)
 
-    def default8(self, path: str) -> UrlTemplate:
-        return self.config.default8.resolve(path)
+    def default_twilio_taskrouter(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_taskrouter.resolve(path)
 
-    def default9(self, path: str) -> UrlTemplate:
-        return self.config.default9.resolve(path)
+    def default_twilio_trusthub(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_trusthub.resolve(path)
 
-    def default10(self, path: str) -> UrlTemplate:
-        return self.config.default10.resolve(path)
+    def default_twilio_proxy(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_proxy.resolve(path)
 
-    def default11(self, path: str) -> UrlTemplate:
-        return self.config.default11.resolve(path)
+    def default_twilio_studio(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_studio.resolve(path)
 
-    def default12(self, path: str) -> UrlTemplate:
-        return self.config.default12.resolve(path)
+    def default_twilio_sync(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_sync.resolve(path)
 
-    def default13(self, path: str) -> UrlTemplate:
-        return self.config.default13.resolve(path)
+    def default_twilio_flex(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_flex.resolve(path)
 
-    def default14(self, path: str) -> UrlTemplate:
-        return self.config.default14.resolve(path)
+    def default_twilio_insights(self, path: str) -> UrlTemplate:
+        return self.config.default_twilio_insights.resolve(path)

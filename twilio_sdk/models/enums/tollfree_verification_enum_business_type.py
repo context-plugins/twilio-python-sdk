@@ -6,7 +6,7 @@ from ...core import open_enum_validator
 
 class TollfreeVerificationEnumBusinessType(str, Enum):
     """The type of business, valid values are PRIVATE_PROFIT, PUBLIC_PROFIT, NON_PROFIT, SOLE_PROPRIETOR, GOVERNMENT.
-    Required field., Type of Business."""
+    Required field."""
 
     PRIVATE_PROFIT = "PRIVATE_PROFIT"
     PUBLIC_PROFIT = "PUBLIC_PROFIT"

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -167,7 +168,12 @@ class AsyncSyncV1SyncListPermission:
         self._with_raw_response = AsyncSyncV1SyncListPermissionWithRawResponse(client, server, auth)
 
     async def delete_sync_list_permission(
-        self, service_sid: str, list_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        list_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a specific Sync List Permission.
 
@@ -193,7 +199,12 @@ class AsyncSyncV1SyncListPermission:
         )
 
     async def fetch_sync_list_permission(
-        self, service_sid: str, list_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        list_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncListSyncListPermission:
         """Fetch a specific Sync List Permission.
 
@@ -226,7 +237,7 @@ class AsyncSyncV1SyncListPermission:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncListPermissionResponse:
         """Retrieve a list of all Permissions applying to a Sync List.
 
@@ -266,7 +277,7 @@ class AsyncSyncV1SyncListPermission:
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncListSyncListPermission:
         """Update an identity's access to a specific Sync List.
 
@@ -320,9 +331,13 @@ class SyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -350,9 +365,13 @@ class SyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncListSyncListPermission],
@@ -387,7 +406,7 @@ class SyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -431,9 +450,13 @@ class SyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),
@@ -446,7 +469,12 @@ class SyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_sync_list_permission(
-        self, service_sid: str, list_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        list_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a specific Sync List Permission.
 
@@ -464,9 +492,13 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -476,7 +508,12 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def fetch_sync_list_permission(
-        self, service_sid: str, list_sid: str, identity: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        list_sid: str,
+        identity: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncListSyncListPermission, RawError]:
         """Fetch a specific Sync List Permission.
 
@@ -494,9 +531,13 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncListSyncListPermission],
@@ -512,7 +553,7 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncListPermissionResponse, RawError]:
         """Retrieve a list of all Permissions applying to a Sync List.
 
@@ -531,7 +572,7 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -553,7 +594,7 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
         write: bool,
         manage: bool,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncListSyncListPermission, RawError]:
         """Update an identity's access to a specific Sync List.
 
@@ -575,9 +616,13 @@ class AsyncSyncV1SyncListPermissionWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"),
+            url_template=self._server.default_twilio_sync(
+                "/v1/Services/{ServiceSid}/Lists/{ListSid}/Permissions/{Identity}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[str]("Identity", identity)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[str]("Identity", identity),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool]("Read", read), param[bool]("Write", write), param[bool]("Manage", manage)),

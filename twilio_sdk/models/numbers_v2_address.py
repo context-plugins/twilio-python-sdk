@@ -53,7 +53,7 @@ class NumbersV2Address(SdkBaseModel):
     street_secondary: OptionalNullable[str] = UNSET
     """The additional street address information."""
 
-    subresource_uris: Optional[Any] = UNSET
+    subresource_uris: Optional[dict[str, Any]] = UNSET
     """A list of related resources identified by their URIs."""
 
     validated: Optional[bool] = UNSET
@@ -79,6 +79,6 @@ class NumbersV2AddressDict(TypedDict):
     status: NotRequired[str]
     street: NotRequired[str | None]
     street_secondary: NotRequired[str | None]
-    subresource_uris: NotRequired[Any]
+    subresource_uris: NotRequired[dict[str, Any]]
     validated: NotRequired[bool]
     verified: NotRequired[bool]

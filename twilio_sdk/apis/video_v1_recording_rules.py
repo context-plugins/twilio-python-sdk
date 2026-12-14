@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -73,7 +74,7 @@ class AsyncVideoV1RecordingRules:
         self._with_raw_response = AsyncVideoV1RecordingRulesWithRawResponse(client, server, auth)
 
     async def fetch_room_recording_rule(
-        self, room_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomRecordingRule:
         """Returns a list of Recording Rules for the Room.
 
@@ -92,7 +93,7 @@ class AsyncVideoV1RecordingRules:
         )
 
     async def update_room_recording_rule(
-        self, room_sid: str, *, rules: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, rules: Any | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1RoomRoomRecordingRule:
         """Update the Recording Rules for the Room
 
@@ -133,7 +134,7 @@ class VideoV1RecordingRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/RecordingRules"),
             path_params=[param[str]("RoomSid", room_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1RoomRoomRecordingRule],
@@ -156,7 +157,7 @@ class VideoV1RecordingRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/RecordingRules"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any | None]("Rules", rules)),
@@ -169,7 +170,7 @@ class VideoV1RecordingRulesWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncVideoV1RecordingRulesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_room_recording_rule(
-        self, room_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomRecordingRule, RawError]:
         """Returns a list of Recording Rules for the Room.
 
@@ -182,7 +183,7 @@ class AsyncVideoV1RecordingRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/RecordingRules"),
             path_params=[param[str]("RoomSid", room_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1RoomRoomRecordingRule],
@@ -191,7 +192,7 @@ class AsyncVideoV1RecordingRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def update_room_recording_rule(
-        self, room_sid: str, *, rules: Any | None = None, request_options: RequestOptionsOrDict | None = None
+        self, room_sid: str, *, rules: Any | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1RoomRoomRecordingRule, RawError]:
         """Update the Recording Rules for the Room
 
@@ -205,7 +206,7 @@ class AsyncVideoV1RecordingRulesWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{RoomSid}/RecordingRules"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{RoomSid}/RecordingRules"),
             path_params=[param[str]("RoomSid", room_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[Any | None]("Rules", rules)),

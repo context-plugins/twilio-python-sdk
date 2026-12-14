@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -64,7 +65,7 @@ class AsyncContentv1ApprovalCreate:
         content_sid: str,
         body: ContentApprovalRequest | ContentApprovalRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ContentV1ContentApprovalCreate:
         """Create a ContentApprovalRequest for a content item
 
@@ -108,7 +109,7 @@ class Contentv1ApprovalCreateWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default2("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
+            url_template=self._server.default_twilio_content("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
             path_params=[param[str]("ContentSid", content_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentApprovalRequest | ContentApprovalRequestDict](body),
@@ -125,7 +126,7 @@ class AsyncContentv1ApprovalCreateWithRawResponse(SecuredRawResponse[AsyncRawCli
         content_sid: str,
         body: ContentApprovalRequest | ContentApprovalRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ContentV1ContentApprovalCreate, RawError]:
         """Create a ContentApprovalRequest for a content item
 
@@ -139,7 +140,7 @@ class AsyncContentv1ApprovalCreateWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default2("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
+            url_template=self._server.default_twilio_content("/v1/Content/{ContentSid}/ApprovalRequests/whatsapp"),
             path_params=[param[str]("ContentSid", content_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ContentApprovalRequest | ContentApprovalRequestDict](body),

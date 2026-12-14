@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,7 +21,7 @@ from ..core import (
     unwrap,
 )
 from ..models.conversations_v1_service import ConversationsV1Service
-from ..models.list_service_response2 import ListServiceResponse2
+from ..models.list_service_response_twilio_conversations import ListServiceResponseTwilioConversations
 from ..server.server import Server
 
 
@@ -84,7 +85,7 @@ class ConversationsV1ServiceApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse2:
+    ) -> ListServiceResponseTwilioConversations:
         """Retrieve a list of all conversation services on your account
 
         Args:
@@ -115,7 +116,7 @@ class AsyncConversationsV1ServiceApi:
         self._with_raw_response = AsyncConversationsV1ServiceApiWithRawResponse(client, server, auth)
 
     async def create_service3(
-        self, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Service:
         """Create a new conversation service on your account
 
@@ -131,7 +132,7 @@ class AsyncConversationsV1ServiceApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.create_service3(friendly_name, request_options=request_options))
 
-    async def delete_service3(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_service3(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Remove a conversation service with all its nested resources from your account
 
         Args:
@@ -147,7 +148,7 @@ class AsyncConversationsV1ServiceApi:
         return unwrap(await self._with_raw_response.delete_service3(sid, request_options=request_options))
 
     async def fetch_service3(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Service:
         """Fetch a conversation service from your account
 
@@ -169,8 +170,8 @@ class AsyncConversationsV1ServiceApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse2:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListServiceResponseTwilioConversations:
         """Retrieve a list of all conversation services on your account
 
         Args:
@@ -211,7 +212,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services"),
+            url_template=self._server.default_twilio_conversations("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -234,7 +235,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -257,7 +258,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Service],
@@ -272,7 +273,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse2, RawError]:
+    ) -> ApiResult[ListServiceResponseTwilioConversations, RawError]:
         """Retrieve a list of all conversation services on your account
 
         Args:
@@ -286,14 +287,14 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services"),
+            url_template=self._server.default_twilio_conversations("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse2],
+            decoder=json_decoder[ListServiceResponseTwilioConversations],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -301,7 +302,7 @@ class ConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Ser
 
 class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_service3(
-        self, friendly_name: str, *, request_options: RequestOptionsOrDict | None = None
+        self, friendly_name: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Service, RawError]:
         """Create a new conversation service on your account
 
@@ -314,7 +315,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services"),
+            url_template=self._server.default_twilio_conversations("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("FriendlyName", friendly_name)),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -324,7 +325,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def delete_service3(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Remove a conversation service with all its nested resources from your account
 
@@ -337,7 +338,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -347,7 +348,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def fetch_service3(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Service, RawError]:
         """Fetch a conversation service from your account
 
@@ -360,7 +361,7 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1Service],
@@ -374,8 +375,8 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse2, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListServiceResponseTwilioConversations, RawError]:
         """Retrieve a list of all conversation services on your account
 
         Args:
@@ -389,14 +390,14 @@ class AsyncConversationsV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services"),
+            url_template=self._server.default_twilio_conversations("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListServiceResponse2],
+            decoder=async_json_decoder[ListServiceResponseTwilioConversations],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -65,7 +66,7 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApi:
         self,
         webhook_type: PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Allows the client to delete a webhook configuration.
 
@@ -108,7 +109,7 @@ class NumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(SecuredRawRes
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/Configuration/Webhook/{WebhookType}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Configuration/Webhook/{WebhookType}"),
             path_params=[param[PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr]("WebhookType", webhook_type)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -125,7 +126,7 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(
         self,
         webhook_type: PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Allows the client to delete a webhook configuration.
 
@@ -138,7 +139,7 @@ class AsyncNumbersV1PortingWebhookConfigurationDeleteApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v1/Porting/Configuration/Webhook/{WebhookType}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Configuration/Webhook/{WebhookType}"),
             path_params=[param[PortingWebhookConfigurationDeleteEnumWebhookTypeOrStr]("WebhookType", webhook_type)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,

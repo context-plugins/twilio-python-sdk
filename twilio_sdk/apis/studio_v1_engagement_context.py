@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -52,7 +53,7 @@ class AsyncStudioV1EngagementContext:
         self._with_raw_response = AsyncStudioV1EngagementContextWithRawResponse(client, server, auth)
 
     async def fetch_engagement_context(
-        self, flow_sid: str, engagement_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, engagement_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV1FlowEngagementEngagementContext:
         """Retrieve the most recent context for an Engagement.
 
@@ -94,7 +95,7 @@ class StudioV1EngagementContextWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("EngagementSid", engagement_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV1FlowEngagementEngagementContext],
@@ -105,7 +106,7 @@ class StudioV1EngagementContextWithRawResponse(SecuredRawResponse[RawClient, Ser
 
 class AsyncStudioV1EngagementContextWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_engagement_context(
-        self, flow_sid: str, engagement_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, flow_sid: str, engagement_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV1FlowEngagementEngagementContext, RawError]:
         """Retrieve the most recent context for an Engagement.
 
@@ -119,7 +120,7 @@ class AsyncStudioV1EngagementContextWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context"),
+            url_template=self._server.default_twilio_studio("/v1/Flows/{FlowSid}/Engagements/{EngagementSid}/Context"),
             path_params=[param[str]("FlowSid", flow_sid), param[str]("EngagementSid", engagement_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV1FlowEngagementEngagementContext],

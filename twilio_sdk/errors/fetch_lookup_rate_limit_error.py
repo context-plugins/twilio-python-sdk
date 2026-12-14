@@ -4,17 +4,24 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
+from ..models.v2_rate_limits_fields_bucket400_error_model import V2RateLimitsFieldsBucket400ErrorModel
+from ..models.v2_rate_limits_fields_bucket404_error_fetch_lookup_rate_limit import (
+    V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit,
+)
 
-FetchLookupRateLimitErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
+FetchLookupRateLimitErrorBody: TypeAlias = (
+    V2RateLimitsFieldsBucket400ErrorModel | V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit | RawError
+)
 
 
 @dataclass(frozen=True, slots=True)
 class _FetchLookupRateLimitError:
     def map(self, status_code: int, content: bytes) -> FetchLookupRateLimitErrorBody:
         match status_code:
-            case 400 | 404:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
+            case 400:
+                return decode_json[V2RateLimitsFieldsBucket400ErrorModel](content)
+            case 404:
+                return decode_json[V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit](content)
             case _:
                 return RawError(status_code, content)
 

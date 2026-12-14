@@ -5,8 +5,6 @@ from ...core import open_enum_validator
 
 
 class BundleEnumSortDirection(str, Enum):
-    """Sort order direction, ascending or descending"""
-
     ASC = "ASC"
     DESC = "DESC"
 

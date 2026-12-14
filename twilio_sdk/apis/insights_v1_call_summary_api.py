@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -63,7 +64,7 @@ class AsyncInsightsV1CallSummaryApi:
         call_sid: str,
         *,
         processing_state: SummaryEnumProcessingStateOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV1CallSummary:
         """Get a specific Call Summary.
 
@@ -109,7 +110,7 @@ class InsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Summary"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Summary"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[param[SummaryEnumProcessingStateOrStr | None]("ProcessingState", processing_state)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -125,7 +126,7 @@ class AsyncInsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[AsyncRawCl
         call_sid: str,
         *,
         processing_state: SummaryEnumProcessingStateOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV1CallSummary, RawError]:
         """Get a specific Call Summary.
 
@@ -139,7 +140,7 @@ class AsyncInsightsV1CallSummaryApiWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Summary"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Summary"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[param[SummaryEnumProcessingStateOrStr | None]("ProcessingState", processing_state)],
             auth_scheme=self._auth.account_sid_auth_token,

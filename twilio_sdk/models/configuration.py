@@ -42,7 +42,7 @@ class Configuration(SdkBaseModel):
     memory_store_id: Optional[str] = Field(default=UNSET, alias="memoryStoreId")
     """Memory Store ID for Profile resolution."""
 
-    channel_settings: Optional[Any] = Field(default=UNSET, alias="channelSettings")
+    channel_settings: Optional[dict[str, Any]] = Field(default=UNSET, alias="channelSettings")
     """Channel-specific parameters forwarded as-is to the downstream sending service. Allows passing backend-specific
     fields without requiring API changes."""
 
@@ -69,7 +69,7 @@ class ConfigurationDict(TypedDict):
     description: NotRequired[str]
     conversation_grouping_type: NotRequired[ConversationGroupingTypeOrStr]
     memory_store_id: NotRequired[str]
-    channel_settings: NotRequired[Any]
+    channel_settings: NotRequired[dict[str, Any]]
     status_callbacks: NotRequired[list[ConversationsV2StatusCallbackConfigDict]]
     intelligence_configuration_ids: NotRequired[list[str]]
     memory_extraction_enabled: NotRequired[bool]

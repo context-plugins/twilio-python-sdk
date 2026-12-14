@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -22,11 +23,11 @@ from ..core import (
 from ..models.api_v2010_account_incoming_phone_number import ApiV2010AccountIncomingPhoneNumber
 from ..models.enums.incoming_phone_number_enum_emergency_status import IncomingPhoneNumberEnumEmergencyStatusOrStr
 from ..models.enums.incoming_phone_number_enum_voice_receive_mode import IncomingPhoneNumberEnumVoiceReceiveModeOrStr
-from ..models.enums.sms_fallback_method9 import SmsFallbackMethod9OrStr
-from ..models.enums.sms_method9 import SmsMethod9OrStr
-from ..models.enums.status_callback_method10 import StatusCallbackMethod10OrStr
-from ..models.enums.voice_fallback_method9 import VoiceFallbackMethod9OrStr
-from ..models.enums.voice_method9 import VoiceMethod9OrStr
+from ..models.enums.sms_fallback_method_variant_ufzvvc import SmsFallbackMethodVariantUfzvvcOrStr
+from ..models.enums.sms_method_variant_eemfnw import SmsMethodVariantEemfnwOrStr
+from ..models.enums.status_callback_method_variant_ssrqoe import StatusCallbackMethodVariantSsrqoeOrStr
+from ..models.enums.voice_fallback_method_variant_vdnibm import VoiceFallbackMethodVariantVdnibmOrStr
+from ..models.enums.voice_method_variant_uymmjm import VoiceMethodVariantUymmjmOrStr
 from ..models.list_incoming_phone_number_response import ListIncomingPhoneNumberResponse
 from ..server.server import Server
 
@@ -42,17 +43,17 @@ class Api20100401IncomingPhoneNumber:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -262,17 +263,17 @@ class Api20100401IncomingPhoneNumber:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -394,17 +395,17 @@ class AsyncApi20100401IncomingPhoneNumber:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -415,7 +416,7 @@ class AsyncApi20100401IncomingPhoneNumber:
         bundle_sid: str | None = None,
         phone_number: str | None = None,
         area_code: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountIncomingPhoneNumber:
         """Purchase a phone-number for the account.
 
@@ -514,7 +515,7 @@ class AsyncApi20100401IncomingPhoneNumber:
         )
 
     async def delete_incoming_phone_number(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a phone-numbers belonging to the account used to make the request.
 
@@ -537,7 +538,7 @@ class AsyncApi20100401IncomingPhoneNumber:
         )
 
     async def fetch_incoming_phone_number(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountIncomingPhoneNumber:
         """Fetch an incoming-phone-number belonging to the account used to make the request.
 
@@ -568,7 +569,7 @@ class AsyncApi20100401IncomingPhoneNumber:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListIncomingPhoneNumberResponse:
         """Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
 
@@ -616,17 +617,17 @@ class AsyncApi20100401IncomingPhoneNumber:
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -635,7 +636,7 @@ class AsyncApi20100401IncomingPhoneNumber:
         identity_sid: str | None = None,
         address_sid: str | None = None,
         bundle_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountIncomingPhoneNumber:
         """Update an incoming-phone-number instance.
 
@@ -745,17 +746,17 @@ class Api20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[RawClient
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -839,17 +840,17 @@ class Api20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[RawClient
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[IncomingPhoneNumberEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
                 param[str | None]("EmergencyAddressSid", emergency_address_sid),
@@ -977,17 +978,17 @@ class Api20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[RawClient
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -1069,17 +1070,17 @@ class Api20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[RawClient
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[IncomingPhoneNumberEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
                 param[str | None]("EmergencyAddressSid", emergency_address_sid),
@@ -1104,17 +1105,17 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -1125,7 +1126,7 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         bundle_sid: str | None = None,
         phone_number: str | None = None,
         area_code: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]:
         """Purchase a phone-number for the account.
 
@@ -1198,17 +1199,17 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[IncomingPhoneNumberEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
                 param[str | None]("EmergencyAddressSid", emergency_address_sid),
@@ -1227,7 +1228,7 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def delete_incoming_phone_number(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a phone-numbers belonging to the account used to make the request.
 
@@ -1252,7 +1253,7 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_incoming_phone_number(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]:
         """Fetch an incoming-phone-number belonging to the account used to make the request.
 
@@ -1286,7 +1287,7 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListIncomingPhoneNumberResponse, RawError]:
         """Retrieve a list of incoming-phone-numbers belonging to the account used to make the request.
 
@@ -1336,17 +1337,17 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         api_version: str | None = None,
         friendly_name: str | None = None,
         sms_application_sid: str | None = None,
-        sms_fallback_method: SmsFallbackMethod9OrStr | None = None,
+        sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None,
         sms_fallback_url: str | None = None,
-        sms_method: SmsMethod9OrStr | None = None,
+        sms_method: SmsMethodVariantEemfnwOrStr | None = None,
         sms_url: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod10OrStr | None = None,
+        status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None,
         voice_application_sid: str | None = None,
         voice_caller_id_lookup: bool | None = None,
-        voice_fallback_method: VoiceFallbackMethod9OrStr | None = None,
+        voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None,
         voice_fallback_url: str | None = None,
-        voice_method: VoiceMethod9OrStr | None = None,
+        voice_method: VoiceMethodVariantUymmjmOrStr | None = None,
         voice_url: str | None = None,
         emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None,
         emergency_address_sid: str | None = None,
@@ -1355,7 +1356,7 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
         identity_sid: str | None = None,
         address_sid: str | None = None,
         bundle_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]:
         """Update an incoming-phone-number instance.
 
@@ -1428,17 +1429,17 @@ class AsyncApi20100401IncomingPhoneNumberWithRawResponse(SecuredRawResponse[Asyn
                 param[str | None]("ApiVersion", api_version),
                 param[str | None]("FriendlyName", friendly_name),
                 param[str | None]("SmsApplicationSid", sms_application_sid),
-                param[SmsFallbackMethod9OrStr | None]("SmsFallbackMethod", sms_fallback_method),
+                param[SmsFallbackMethodVariantUfzvvcOrStr | None]("SmsFallbackMethod", sms_fallback_method),
                 param[str | None]("SmsFallbackUrl", sms_fallback_url),
-                param[SmsMethod9OrStr | None]("SmsMethod", sms_method),
+                param[SmsMethodVariantEemfnwOrStr | None]("SmsMethod", sms_method),
                 param[str | None]("SmsUrl", sms_url),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod10OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodVariantSsrqoeOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("VoiceApplicationSid", voice_application_sid),
                 param[bool | None]("VoiceCallerIdLookup", voice_caller_id_lookup),
-                param[VoiceFallbackMethod9OrStr | None]("VoiceFallbackMethod", voice_fallback_method),
+                param[VoiceFallbackMethodVariantVdnibmOrStr | None]("VoiceFallbackMethod", voice_fallback_method),
                 param[str | None]("VoiceFallbackUrl", voice_fallback_url),
-                param[VoiceMethod9OrStr | None]("VoiceMethod", voice_method),
+                param[VoiceMethodVariantUymmjmOrStr | None]("VoiceMethod", voice_method),
                 param[str | None]("VoiceUrl", voice_url),
                 param[IncomingPhoneNumberEnumEmergencyStatusOrStr | None]("EmergencyStatus", emergency_status),
                 param[str | None]("EmergencyAddressSid", emergency_address_sid),

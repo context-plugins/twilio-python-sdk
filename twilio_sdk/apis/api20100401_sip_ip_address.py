@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -227,7 +228,7 @@ class AsyncApi20100401SipIpAddress:
         ip_address: str,
         *,
         cidr_prefix_length: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipIpAccessControlListSipIpAddress:
         """Create a new IpAddress resource.
 
@@ -266,7 +267,7 @@ class AsyncApi20100401SipIpAddress:
         ip_access_control_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete an IpAddress resource.
 
@@ -295,7 +296,7 @@ class AsyncApi20100401SipIpAddress:
         ip_access_control_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipIpAccessControlListSipIpAddress:
         """Read one IpAddress resource.
 
@@ -326,7 +327,7 @@ class AsyncApi20100401SipIpAddress:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipIpAddressResponse:
         """Read multiple IpAddress resources.
 
@@ -365,7 +366,7 @@ class AsyncApi20100401SipIpAddress:
         ip_address: str | None = None,
         friendly_name: str | None = None,
         cidr_prefix_length: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountSipSipIpAccessControlListSipIpAddress:
         """Update an IpAddress resource.
 
@@ -438,7 +439,8 @@ class Api20100401SipIpAddressWithRawResponse(SecuredRawResponse[RawClient, Serve
                 "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("IpAccessControlListSid", ip_access_control_list_sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("IpAccessControlListSid", ip_access_control_list_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -555,7 +557,8 @@ class Api20100401SipIpAddressWithRawResponse(SecuredRawResponse[RawClient, Serve
                 "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("IpAccessControlListSid", ip_access_control_list_sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("IpAccessControlListSid", ip_access_control_list_sid),
             ],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -628,7 +631,7 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
         ip_address: str,
         *,
         cidr_prefix_length: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlListSipIpAddress, RawError]:
         """Create a new IpAddress resource.
 
@@ -653,7 +656,8 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
                 "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("IpAccessControlListSid", ip_access_control_list_sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("IpAccessControlListSid", ip_access_control_list_sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -673,7 +677,7 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
         ip_access_control_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete an IpAddress resource.
 
@@ -710,7 +714,7 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
         ip_access_control_list_sid: str,
         sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlListSipIpAddress, RawError]:
         """Read one IpAddress resource.
 
@@ -748,7 +752,7 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipIpAddressResponse, RawError]:
         """Read multiple IpAddress resources.
 
@@ -770,7 +774,8 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
                 "/2010-04-01/Accounts/{AccountSid}/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses.json"
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("IpAccessControlListSid", ip_access_control_list_sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("IpAccessControlListSid", ip_access_control_list_sid),
             ],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -792,7 +797,7 @@ class AsyncApi20100401SipIpAddressWithRawResponse(SecuredRawResponse[AsyncRawCli
         ip_address: str | None = None,
         friendly_name: str | None = None,
         cidr_prefix_length: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountSipSipIpAccessControlListSipIpAddress, RawError]:
         """Update an IpAddress resource.
 

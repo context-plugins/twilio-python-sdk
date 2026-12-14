@@ -39,7 +39,7 @@ class TaskrouterV1WorkspaceTaskChannel(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Task Channel resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -53,4 +53,4 @@ class TaskrouterV1WorkspaceTaskChannelDict(TypedDict):
     workspace_sid: NotRequired[str | None]
     channel_optimized_routing: NotRequired[bool | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

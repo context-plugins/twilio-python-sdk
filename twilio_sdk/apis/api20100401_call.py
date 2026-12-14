@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -26,10 +27,10 @@ from ..models.enums.call_enum_status import CallEnumStatusOrStr
 from ..models.enums.call_enum_update_status import CallEnumUpdateStatusOrStr
 from ..models.enums.fallback_method import FallbackMethodOrStr
 from ..models.enums.method import MethodOrStr
-from ..models.enums.method1 import Method1OrStr
+from ..models.enums.method_update_call import MethodUpdateCallOrStr
 from ..models.enums.recording_status_callback_method import RecordingStatusCallbackMethodOrStr
-from ..models.enums.status_callback_method8 import StatusCallbackMethod8OrStr
-from ..models.enums.status_callback_method9 import StatusCallbackMethod9OrStr
+from ..models.enums.status_callback_method_create_call import StatusCallbackMethodCreateCallOrStr
+from ..models.enums.status_callback_method_update_call import StatusCallbackMethodUpdateCallOrStr
 from ..models.list_call_response import ListCallResponse
 from ..server.server import Server
 
@@ -49,7 +50,7 @@ class Api20100401Call:
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
         status_callback_event: list[str] | None = None,
-        status_callback_method: StatusCallbackMethod8OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateCallOrStr | None = None,
         send_digits: str | None = None,
         timeout: int | None = None,
         record: bool | None = None,
@@ -358,12 +359,12 @@ class Api20100401Call:
         sid: str,
         *,
         url: str | None = None,
-        method: Method1OrStr | None = None,
+        method: MethodUpdateCallOrStr | None = None,
         status: CallEnumUpdateStatusOrStr | None = None,
         fallback_url: str | None = None,
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod9OrStr | None = None,
+        status_callback_method: StatusCallbackMethodUpdateCallOrStr | None = None,
         twiml: str | None = None,
         time_limit: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -442,7 +443,7 @@ class AsyncApi20100401Call:
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
         status_callback_event: list[str] | None = None,
-        status_callback_method: StatusCallbackMethod8OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateCallOrStr | None = None,
         send_digits: str | None = None,
         timeout: int | None = None,
         record: bool | None = None,
@@ -472,7 +473,7 @@ class AsyncApi20100401Call:
         url: str | None = None,
         twiml: str | None = None,
         application_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCall:
         """Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections
 
@@ -636,7 +637,7 @@ class AsyncApi20100401Call:
         )
 
     async def delete_call(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
         Account Portal logs.
@@ -656,7 +657,7 @@ class AsyncApi20100401Call:
         return unwrap(await self._with_raw_response.delete_call(account_sid, sid, request_options=request_options))
 
     async def fetch_call(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountCall:
         """Fetch the call specified by the provided Call SID
 
@@ -691,7 +692,7 @@ class AsyncApi20100401Call:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCallResponse:
         """Retrieves a collection of calls made to and from your account
 
@@ -753,15 +754,15 @@ class AsyncApi20100401Call:
         sid: str,
         *,
         url: str | None = None,
-        method: Method1OrStr | None = None,
+        method: MethodUpdateCallOrStr | None = None,
         status: CallEnumUpdateStatusOrStr | None = None,
         fallback_url: str | None = None,
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod9OrStr | None = None,
+        status_callback_method: StatusCallbackMethodUpdateCallOrStr | None = None,
         twiml: str | None = None,
         time_limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountCall:
         """Initiates a call redirect or terminates a call
 
@@ -834,7 +835,7 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
         status_callback_event: list[str] | None = None,
-        status_callback_method: StatusCallbackMethod8OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateCallOrStr | None = None,
         send_digits: str | None = None,
         timeout: int | None = None,
         record: bool | None = None,
@@ -993,7 +994,7 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
                 param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateCallOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("SendDigits", send_digits),
                 param[int | None]("Timeout", timeout),
                 param[bool | None]("Record", record),
@@ -1165,12 +1166,12 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         sid: str,
         *,
         url: str | None = None,
-        method: Method1OrStr | None = None,
+        method: MethodUpdateCallOrStr | None = None,
         status: CallEnumUpdateStatusOrStr | None = None,
         fallback_url: str | None = None,
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod9OrStr | None = None,
+        status_callback_method: StatusCallbackMethodUpdateCallOrStr | None = None,
         twiml: str | None = None,
         time_limit: int | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -1216,12 +1217,12 @@ class Api20100401CallWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("Url", url),
-                param[Method1OrStr | None]("Method", method),
+                param[MethodUpdateCallOrStr | None]("Method", method),
                 param[CallEnumUpdateStatusOrStr | None]("Status", status),
                 param[str | None]("FallbackUrl", fallback_url),
                 param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodUpdateCallOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Twiml", twiml),
                 param[int | None]("TimeLimit", time_limit),
             ),
@@ -1244,7 +1245,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
         status_callback_event: list[str] | None = None,
-        status_callback_method: StatusCallbackMethod8OrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateCallOrStr | None = None,
         send_digits: str | None = None,
         timeout: int | None = None,
         record: bool | None = None,
@@ -1274,7 +1275,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         url: str | None = None,
         twiml: str | None = None,
         application_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCall, RawError]:
         """Create a new outgoing call to phones, SIP-enabled endpoints or Twilio Client connections
 
@@ -1403,7 +1404,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
                 param[list[str] | None]("StatusCallbackEvent", status_callback_event),
-                param[StatusCallbackMethod8OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateCallOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("SendDigits", send_digits),
                 param[int | None]("Timeout", timeout),
                 param[bool | None]("Record", record),
@@ -1445,7 +1446,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def delete_call(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a Call record from your account. Once the record is deleted, it will no longer appear in the API and
         Account Portal logs.
@@ -1471,7 +1472,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_call(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountCall, RawError]:
         """Fetch the call specified by the provided Call SID
 
@@ -1511,7 +1512,7 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCallResponse, RawError]:
         """Retrieves a collection of calls made to and from your account
 
@@ -1575,15 +1576,15 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         sid: str,
         *,
         url: str | None = None,
-        method: Method1OrStr | None = None,
+        method: MethodUpdateCallOrStr | None = None,
         status: CallEnumUpdateStatusOrStr | None = None,
         fallback_url: str | None = None,
         fallback_method: FallbackMethodOrStr | None = None,
         status_callback: str | None = None,
-        status_callback_method: StatusCallbackMethod9OrStr | None = None,
+        status_callback_method: StatusCallbackMethodUpdateCallOrStr | None = None,
         twiml: str | None = None,
         time_limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountCall, RawError]:
         """Initiates a call redirect or terminates a call
 
@@ -1626,12 +1627,12 @@ class AsyncApi20100401CallWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("Url", url),
-                param[Method1OrStr | None]("Method", method),
+                param[MethodUpdateCallOrStr | None]("Method", method),
                 param[CallEnumUpdateStatusOrStr | None]("Status", status),
                 param[str | None]("FallbackUrl", fallback_url),
                 param[FallbackMethodOrStr | None]("FallbackMethod", fallback_method),
                 param[str | None]("StatusCallback", status_callback),
-                param[StatusCallbackMethod9OrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodUpdateCallOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[str | None]("Twiml", twiml),
                 param[int | None]("TimeLimit", time_limit),
             ),

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -264,7 +265,7 @@ class AsyncApi20100401Address:
         emergency_enabled: bool | None = None,
         auto_correct_address: bool | None = None,
         street_secondary: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountAddress:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -312,7 +313,7 @@ class AsyncApi20100401Address:
         )
 
     async def delete_address(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -333,7 +334,7 @@ class AsyncApi20100401Address:
         return unwrap(await self._with_raw_response.delete_address(account_sid, sid, request_options=request_options))
 
     async def fetch_address(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountAddress:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -364,7 +365,7 @@ class AsyncApi20100401Address:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAddressResponse:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -416,7 +417,7 @@ class AsyncApi20100401Address:
         emergency_enabled: bool | None = None,
         auto_correct_address: bool | None = None,
         street_secondary: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountAddress:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -716,7 +717,7 @@ class AsyncApi20100401AddressWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         emergency_enabled: bool | None = None,
         auto_correct_address: bool | None = None,
         street_secondary: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountAddress, RawError]:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -767,7 +768,7 @@ class AsyncApi20100401AddressWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_address(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -794,7 +795,7 @@ class AsyncApi20100401AddressWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_address(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountAddress, RawError]:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -830,7 +831,7 @@ class AsyncApi20100401AddressWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAddressResponse, RawError]:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase
@@ -884,7 +885,7 @@ class AsyncApi20100401AddressWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         emergency_enabled: bool | None = None,
         auto_correct_address: bool | None = None,
         street_secondary: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountAddress, RawError]:
         """An Address instance resource represents your or your customer's physical location within a country. Around
         the world, some local authorities require the name and address of the user to be on file with Twilio to purchase

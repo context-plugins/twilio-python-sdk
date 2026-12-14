@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -112,7 +113,7 @@ class AsyncInsightsV1ConferenceParticipant:
         *,
         events: str | None = None,
         metrics: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> InsightsV1ConferenceConferenceParticipant:
         """Get a specific Conference Participant Summary for a Conference.
 
@@ -145,7 +146,7 @@ class AsyncInsightsV1ConferenceParticipant:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConferenceParticipantResponse:
         """Get a list of Conference Participants Summaries for a Conference.
 
@@ -207,7 +208,9 @@ class InsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}"),
+            url_template=self._server.default_twilio_insights(
+                "/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}"
+            ),
             path_params=[param[str]("ConferenceSid", conference_sid), param[str]("ParticipantSid", participant_sid)],
             query_params=[param[str | None]("Events", events), param[str | None]("Metrics", metrics)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -245,7 +248,7 @@ class InsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}/Participants"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences/{ConferenceSid}/Participants"),
             path_params=[param[str]("ConferenceSid", conference_sid)],
             query_params=[
                 param[str | None]("ParticipantSid", participant_sid),
@@ -270,7 +273,7 @@ class AsyncInsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[Asy
         *,
         events: str | None = None,
         metrics: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[InsightsV1ConferenceConferenceParticipant, RawError]:
         """Get a specific Conference Participant Summary for a Conference.
 
@@ -286,7 +289,9 @@ class AsyncInsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}"),
+            url_template=self._server.default_twilio_insights(
+                "/v1/Conferences/{ConferenceSid}/Participants/{ParticipantSid}"
+            ),
             path_params=[param[str]("ConferenceSid", conference_sid), param[str]("ParticipantSid", participant_sid)],
             query_params=[param[str | None]("Events", events), param[str | None]("Metrics", metrics)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -305,7 +310,7 @@ class AsyncInsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConferenceParticipantResponse, RawError]:
         """Get a list of Conference Participants Summaries for a Conference.
 
@@ -324,7 +329,7 @@ class AsyncInsightsV1ConferenceParticipantWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}/Participants"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences/{ConferenceSid}/Participants"),
             path_params=[param[str]("ConferenceSid", conference_sid)],
             query_params=[
                 param[str | None]("ParticipantSid", participant_sid),

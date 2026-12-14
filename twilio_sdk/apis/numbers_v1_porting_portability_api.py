@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -70,7 +71,7 @@ class AsyncNumbersV1PortingPortabilityApi:
         *,
         target_account_sid: str | None = None,
         address_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV1PortingPortability:
         """Check if a single phone number can be ported to Twilio
 
@@ -126,10 +127,11 @@ class NumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
-                param[str | None]("TargetAccountSid", target_account_sid), param[str | None]("AddressSid", address_sid)
+                param[str | None]("TargetAccountSid", target_account_sid),
+                param[str | None]("AddressSid", address_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV1PortingPortability],
@@ -145,7 +147,7 @@ class AsyncNumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[Asyn
         *,
         target_account_sid: str | None = None,
         address_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV1PortingPortability, RawError]:
         """Check if a single phone number can be ported to Twilio
 
@@ -162,10 +164,11 @@ class AsyncNumbersV1PortingPortabilityApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
+            url_template=self._server.default_twilio_numbers("/v1/Porting/Portability/PhoneNumber/{PhoneNumber}"),
             path_params=[param[str]("PhoneNumber", phone_number)],
             query_params=[
-                param[str | None]("TargetAccountSid", target_account_sid), param[str | None]("AddressSid", address_sid)
+                param[str | None]("TargetAccountSid", target_account_sid),
+                param[str | None]("AddressSid", address_sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV1PortingPortability],

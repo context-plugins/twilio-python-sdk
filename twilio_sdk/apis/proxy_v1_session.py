@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -203,7 +204,7 @@ class AsyncProxyV1Session:
         mode: SessionEnumModeOrStr | None = None,
         status: SessionEnumStatusOrStr | None = None,
         participants: list[Any] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServiceSession:
         """Create a new Session
 
@@ -241,7 +242,7 @@ class AsyncProxyV1Session:
         )
 
     async def delete_session(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Session.
 
@@ -260,7 +261,7 @@ class AsyncProxyV1Session:
         return unwrap(await self._with_raw_response.delete_session(service_sid, sid, request_options=request_options))
 
     async def fetch_session(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ProxyV1ServiceSession:
         """Fetch a specific Session.
 
@@ -285,7 +286,7 @@ class AsyncProxyV1Session:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSessionResponse:
         """Retrieve a list of all Sessions for the Service. A maximum of 100 records will be returned per page.
 
@@ -317,7 +318,7 @@ class AsyncProxyV1Session:
         date_expiry: RFC3339DateTime | None = None,
         ttl: int | None = None,
         status: SessionEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServiceSession:
         """Update a specific Session.
 
@@ -384,7 +385,7 @@ class ProxyV1SessionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -417,7 +418,7 @@ class ProxyV1SessionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -442,7 +443,7 @@ class ProxyV1SessionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1ServiceSession],
@@ -474,7 +475,7 @@ class ProxyV1SessionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -516,7 +517,7 @@ class ProxyV1SessionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -542,7 +543,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         mode: SessionEnumModeOrStr | None = None,
         status: SessionEnumStatusOrStr | None = None,
         participants: list[Any] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServiceSession, RawError]:
         """Create a new Session
 
@@ -565,7 +566,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -583,7 +584,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_session(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Session.
 
@@ -598,7 +599,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -608,7 +609,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_session(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ProxyV1ServiceSession, RawError]:
         """Fetch a specific Session.
 
@@ -623,7 +624,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ProxyV1ServiceSession],
@@ -638,7 +639,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSessionResponse, RawError]:
         """Retrieve a list of all Sessions for the Service. A maximum of 100 records will be returned per page.
 
@@ -655,7 +656,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -676,7 +677,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date_expiry: RFC3339DateTime | None = None,
         ttl: int | None = None,
         status: SessionEnumStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServiceSession, RawError]:
         """Update a specific Session.
 
@@ -697,7 +698,7 @@ class AsyncProxyV1SessionWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/Sessions/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -90,7 +91,7 @@ class AsyncFlexV2WebChannels:
         customer_friendly_name: str | None = None,
         pre_engagement_data: str | None = None,
         identity: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV2WebChannel:
         """Send a ``POST`` request.
 
@@ -168,7 +169,7 @@ class FlexV2WebChannelsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v2/WebChats"),
+            url_template=self._server.default_twilio_flex("/v2/WebChats"),
             headers=[param[str | None]("Ui-Version", ui_version), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("AddressSid", address_sid),
@@ -194,7 +195,7 @@ class AsyncFlexV2WebChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         customer_friendly_name: str | None = None,
         pre_engagement_data: str | None = None,
         identity: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV2WebChannel, RawError]:
         """Send a ``POST`` request.
 
@@ -219,7 +220,7 @@ class AsyncFlexV2WebChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v2/WebChats"),
+            url_template=self._server.default_twilio_flex("/v2/WebChats"),
             headers=[param[str | None]("Ui-Version", ui_version), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("AddressSid", address_sid),

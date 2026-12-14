@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .billing import Billing, BillingDict
-from .capabilities1 import Capabilities1, Capabilities1Dict
+from .capabilities_twilio_numbers import CapabilitiesTwilioNumbers, CapabilitiesTwilioNumbersDict
 from .certifications import Certifications, CertificationsDict
 from .flags import Flags, FlagsDict
 from .geography import Geography, GeographyDict
@@ -36,7 +36,7 @@ class NumbersV1AvailablePhoneNumber(SdkBaseModel):
     locked_until: OptionalNullable[int] = Field(default=UNSET, alias="LockedUntil")
     """The Unix timestamp when the phone number lock expires."""
 
-    capabilities: OptionalNullable[Capabilities1] = Field(default=UNSET, alias="Capabilities")
+    capabilities: OptionalNullable[CapabilitiesTwilioNumbers] = Field(default=UNSET, alias="Capabilities")
     """The set of Boolean properties that describes the SMS, MMS, Voice, and Fax capabilities of the phone number."""
 
     geography: OptionalNullable[Geography] = Field(default=UNSET, alias="Geography")
@@ -76,7 +76,7 @@ class NumbersV1AvailablePhoneNumberDict(TypedDict):
     nxx: NotRequired[str | None]
     locked: NotRequired[bool | None]
     locked_until: NotRequired[int | None]
-    capabilities: NotRequired[Capabilities1Dict | None]
+    capabilities: NotRequired[CapabilitiesTwilioNumbersDict | None]
     geography: NotRequired[GeographyDict | None]
     address_requirements: NotRequired[str | None]
     certifications: NotRequired[CertificationsDict | None]

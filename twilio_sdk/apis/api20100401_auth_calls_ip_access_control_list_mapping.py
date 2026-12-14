@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -162,7 +163,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMapping:
         domain_sid: str,
         ip_access_control_list_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SipAuthCallsIpAccessControlListMapping:
         """Create a new IP Access Control List mapping
 
@@ -186,7 +187,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMapping:
         )
 
     async def delete_sip_auth_calls_ip_access_control_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete an IP Access Control List mapping from the requested domain
 
@@ -210,7 +211,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMapping:
         )
 
     async def fetch_sip_auth_calls_ip_access_control_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SipAuthCallsIpAccessControlListMapping:
         """Fetch a specific instance of an IP Access Control List mapping
 
@@ -241,7 +242,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMapping:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSipAuthCallsIpAccessControlListMappingResponse:
         """Retrieve a list of IP Access Control List mappings belonging to the domain used in the request
 
@@ -332,7 +333,9 @@ class Api20100401AuthCallsIpAccessControlListMappingWithRawResponse(SecuredRawRe
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings/{Sid}.json",
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -362,7 +365,9 @@ class Api20100401AuthCallsIpAccessControlListMappingWithRawResponse(SecuredRawRe
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings/{Sid}.json",
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SipAuthCallsIpAccessControlListMapping],
@@ -421,7 +426,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
         domain_sid: str,
         ip_access_control_list_sid: str,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SipAuthCallsIpAccessControlListMapping, RawError]:
         """Create a new IP Access Control List mapping
 
@@ -450,7 +455,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
         )
 
     async def delete_sip_auth_calls_ip_access_control_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete an IP Access Control List mapping from the requested domain
 
@@ -470,7 +475,9 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings/{Sid}.json",
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -480,7 +487,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
         )
 
     async def fetch_sip_auth_calls_ip_access_control_list_mapping(
-        self, account_sid: str, domain_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, domain_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SipAuthCallsIpAccessControlListMapping, RawError]:
         """Fetch a specific instance of an IP Access Control List mapping
 
@@ -500,7 +507,9 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
                 "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Auth/Calls/IpAccessControlListMappings/{Sid}.json",
             ),
             path_params=[
-                param[str]("AccountSid", account_sid), param[str]("DomainSid", domain_sid), param[str]("Sid", sid)
+                param[str]("AccountSid", account_sid),
+                param[str]("DomainSid", domain_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SipAuthCallsIpAccessControlListMapping],
@@ -516,7 +525,7 @@ class AsyncApi20100401AuthCallsIpAccessControlListMappingWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSipAuthCallsIpAccessControlListMappingResponse, RawError]:
         """Retrieve a list of IP Access Control List mappings belonging to the domain used in the request
 

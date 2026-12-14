@@ -66,7 +66,7 @@ class TaskrouterV1Workspace(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Workspace resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -85,4 +85,4 @@ class TaskrouterV1WorkspaceDict(TypedDict):
     timeout_activity_sid: NotRequired[str | None]
     prioritize_queue_order: NotRequired[WorkspaceEnumQueueOrderOrStr]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

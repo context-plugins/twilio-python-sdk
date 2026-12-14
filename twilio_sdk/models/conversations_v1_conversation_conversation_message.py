@@ -54,7 +54,7 @@ class ConversationsV1ConversationConversationMessage(SdkBaseModel):
     delivery: OptionalNullable[Any] = UNSET
     """An object that contains the summary of delivery statuses for the message to non-chat participants."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains an absolute API resource URL to access the delivery & read receipts of this message."""
 
     content_sid: OptionalNullable[str] = UNSET
@@ -75,5 +75,5 @@ class ConversationsV1ConversationConversationMessageDict(TypedDict):
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
     delivery: NotRequired[Any | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     content_sid: NotRequired[str | None]

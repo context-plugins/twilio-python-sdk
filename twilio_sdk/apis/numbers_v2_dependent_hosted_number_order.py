@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -94,7 +95,7 @@ class AsyncNumbersV2DependentHostedNumberOrder:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDependentHostedNumberOrderResponse:
         """Retrieve a list of dependent HostedNumberOrders belonging to the AuthorizationDocument.
 
@@ -176,7 +177,7 @@ class NumbersV2DependentHostedNumberOrderWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5(
+            url_template=self._server.default_twilio_numbers(
                 "/v2/HostedNumber/AuthorizationDocuments/{SigningDocumentSid}/DependentHostedNumberOrders"
             ),
             path_params=[param[str]("SigningDocumentSid", signing_document_sid)],
@@ -210,7 +211,7 @@ class AsyncNumbersV2DependentHostedNumberOrderWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDependentHostedNumberOrderResponse, RawError]:
         """Retrieve a list of dependent HostedNumberOrders belonging to the AuthorizationDocument.
 
@@ -235,7 +236,7 @@ class AsyncNumbersV2DependentHostedNumberOrderWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5(
+            url_template=self._server.default_twilio_numbers(
                 "/v2/HostedNumber/AuthorizationDocuments/{SigningDocumentSid}/DependentHostedNumberOrders"
             ),
             path_params=[param[str]("SigningDocumentSid", signing_document_sid)],

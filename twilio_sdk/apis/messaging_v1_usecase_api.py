@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -44,7 +45,7 @@ class AsyncMessagingV1UsecaseApi:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncMessagingV1UsecaseApiWithRawResponse(client, server, auth)
 
-    async def fetch_usecase(self, *, request_options: RequestOptionsOrDict | None = None) -> MessagingV1Usecase:
+    async def fetch_usecase(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> MessagingV1Usecase:
         """Use Case resource. Fetch possible use cases for a Messaging Service.
 
         Args:
@@ -77,7 +78,7 @@ class MessagingV1UsecaseApiWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/Usecases"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/Usecases"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1Usecase],
             error_mapper=raw_error_response,
@@ -87,7 +88,7 @@ class MessagingV1UsecaseApiWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncMessagingV1UsecaseApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_usecase(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1Usecase, RawError]:
         """Use Case resource. Fetch possible use cases for a Messaging Service.
 
@@ -99,7 +100,7 @@ class AsyncMessagingV1UsecaseApiWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/Usecases"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/Usecases"),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1Usecase],
             error_mapper=raw_error_response,

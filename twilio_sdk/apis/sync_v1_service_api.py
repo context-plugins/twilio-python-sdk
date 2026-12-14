@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_service_response4 import ListServiceResponse4
+from ..models.list_service_response_twilio_sync import ListServiceResponseTwilioSync
 from ..models.sync_v1_service import SyncV1Service
 from ..server.server import Server
 
@@ -118,7 +119,7 @@ class SyncV1ServiceApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse4:
+    ) -> ListServiceResponseTwilioSync:
         """Containers for sync objects
 
         Args:
@@ -214,7 +215,7 @@ class AsyncSyncV1ServiceApi:
         reachability_debouncing_enabled: bool | None = None,
         reachability_debouncing_window: int | None = None,
         webhooks_from_rest_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1Service:
         """Containers for sync objects
 
@@ -257,7 +258,7 @@ class AsyncSyncV1ServiceApi:
             ),
         )
 
-    async def delete_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_service5(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Containers for sync objects
 
         Args:
@@ -272,7 +273,9 @@ class AsyncSyncV1ServiceApi:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_service5(sid, request_options=request_options))
 
-    async def fetch_service5(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> SyncV1Service:
+    async def fetch_service5(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> SyncV1Service:
         """Containers for sync objects
 
         Args:
@@ -293,8 +296,8 @@ class AsyncSyncV1ServiceApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListServiceResponse4:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListServiceResponseTwilioSync:
         """Containers for sync objects
 
         Args:
@@ -326,7 +329,7 @@ class AsyncSyncV1ServiceApi:
         reachability_debouncing_enabled: bool | None = None,
         reachability_debouncing_window: int | None = None,
         webhooks_from_rest_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1Service:
         """Containers for sync objects
 
@@ -416,7 +419,7 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services"),
+            url_template=self._server.default_twilio_sync("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
@@ -447,7 +450,7 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -470,7 +473,7 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1Service],
@@ -485,7 +488,7 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse4, RawError]:
+    ) -> ApiResult[ListServiceResponseTwilioSync, RawError]:
         """Containers for sync objects
 
         Args:
@@ -499,14 +502,14 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services"),
+            url_template=self._server.default_twilio_sync("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListServiceResponse4],
+            decoder=json_decoder[ListServiceResponseTwilioSync],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -552,7 +555,7 @@ class SyncV1ServiceApiWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -582,7 +585,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         reachability_debouncing_enabled: bool | None = None,
         reachability_debouncing_window: int | None = None,
         webhooks_from_rest_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1Service, RawError]:
         """Containers for sync objects
 
@@ -611,7 +614,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services"),
+            url_template=self._server.default_twilio_sync("/v1/Services"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str | None]("FriendlyName", friendly_name),
@@ -629,7 +632,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def delete_service5(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Containers for sync objects
 
@@ -642,7 +645,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -652,7 +655,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def fetch_service5(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1Service, RawError]:
         """Containers for sync objects
 
@@ -665,7 +668,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1Service],
@@ -679,8 +682,8 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListServiceResponse4, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListServiceResponseTwilioSync, RawError]:
         """Containers for sync objects
 
         Args:
@@ -694,14 +697,14 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services"),
+            url_template=self._server.default_twilio_sync("/v1/Services"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListServiceResponse4],
+            decoder=async_json_decoder[ListServiceResponseTwilioSync],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -717,7 +720,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         reachability_debouncing_enabled: bool | None = None,
         reachability_debouncing_window: int | None = None,
         webhooks_from_rest_enabled: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1Service, RawError]:
         """Containers for sync objects
 
@@ -747,7 +750,7 @@ class AsyncSyncV1ServiceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{Sid}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

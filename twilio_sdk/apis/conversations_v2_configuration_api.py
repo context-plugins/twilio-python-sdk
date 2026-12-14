@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -24,9 +25,9 @@ from ..models.v2_control_plane_configurations_request import (
     V2ControlPlaneConfigurationsRequest,
     V2ControlPlaneConfigurationsRequestDict,
 )
-from ..models.v2_control_plane_configurations_request1 import (
-    V2ControlPlaneConfigurationsRequest1,
-    V2ControlPlaneConfigurationsRequest1Dict,
+from ..models.v2_control_plane_configurations_request_update_configuration import (
+    V2ControlPlaneConfigurationsRequestUpdateConfiguration,
+    V2ControlPlaneConfigurationsRequestUpdateConfigurationDict,
 )
 from ..models.v2_control_plane_configurations_response import V2ControlPlaneConfigurationsResponse
 from ..server.server import Server
@@ -58,7 +59,8 @@ class ConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | ConflictModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.create_configuration(
                 idempotency_key=idempotency_key, body=body, request_options=request_options
@@ -83,7 +85,8 @@ class ConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Not Found Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``NotFoundModel | ConflictModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.delete_configuration(
                 sid, idempotency_key=idempotency_key, request_options=request_options
@@ -104,8 +107,8 @@ class ConversationsV2ConfigurationApi:
             OK
 
         Raises:
-            ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is ``NotFoundModel
+                | TooManyRequestsModel | InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(self._with_raw_response.fetch_configuration2(sid, request_options=request_options))
 
     def list_configuration(
@@ -130,7 +133,8 @@ class ConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.list_configuration(
                 page_size=page_size,
@@ -145,7 +149,11 @@ class ConversationsV2ConfigurationApi:
         sid: str,
         *,
         idempotency_key: str | None = None,
-        body: V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None = None,
+        body: (
+            V2ControlPlaneConfigurationsRequestUpdateConfiguration
+            | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ConversationsV2OperationAccepted:
         """Update an existing Configuration
@@ -164,7 +172,8 @@ class ConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``BadRequestModel | NotFoundModel | ConflictModel | TooManyRequestsModel |
+                InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(
             self._with_raw_response.update_configuration2(
                 sid, idempotency_key=idempotency_key, body=body, request_options=request_options
@@ -185,7 +194,7 @@ class AsyncConversationsV2ConfigurationApi:
         *,
         idempotency_key: str | None = None,
         body: V2ControlPlaneConfigurationsRequest | V2ControlPlaneConfigurationsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2OperationAccepted:
         """Create a new Configuration
 
@@ -202,7 +211,8 @@ class AsyncConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | ConflictModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.create_configuration(
                 idempotency_key=idempotency_key, body=body, request_options=request_options
@@ -210,7 +220,7 @@ class AsyncConversationsV2ConfigurationApi:
         )
 
     async def delete_configuration(
-        self, sid: str, *, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, idempotency_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV2OperationAccepted:
         """Delete a Configuration
 
@@ -227,7 +237,8 @@ class AsyncConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Not Found Conflict Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``NotFoundModel | ConflictModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_configuration(
                 sid, idempotency_key=idempotency_key, request_options=request_options
@@ -235,7 +246,7 @@ class AsyncConversationsV2ConfigurationApi:
         )
 
     async def fetch_configuration2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV2Configuration:
         """Retrieve a Configuration.
 
@@ -248,8 +259,8 @@ class AsyncConversationsV2ConfigurationApi:
             OK
 
         Raises:
-            ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+            ApiError: Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is ``NotFoundModel
+                | TooManyRequestsModel | InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(await self._with_raw_response.fetch_configuration2(sid, request_options=request_options))
 
     async def list_configuration(
@@ -258,7 +269,7 @@ class AsyncConversationsV2ConfigurationApi:
         page_size: int | None = 50,
         page_token: str | None = None,
         memory_store_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ControlPlaneConfigurationsResponse:
         """Retrieve a list of Configurations.
 
@@ -274,7 +285,8 @@ class AsyncConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Not Found Too Many Requests Internal Server Error Service Unavailable ``error`` is
-                ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``BadRequestModel | NotFoundModel | TooManyRequestsModel | InternalServerErrorModel |
+                ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.list_configuration(
                 page_size=page_size,
@@ -289,8 +301,12 @@ class AsyncConversationsV2ConfigurationApi:
         sid: str,
         *,
         idempotency_key: str | None = None,
-        body: V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: (
+            V2ControlPlaneConfigurationsRequestUpdateConfiguration
+            | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+            | None
+        ) = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV2OperationAccepted:
         """Update an existing Configuration
 
@@ -308,7 +324,8 @@ class AsyncConversationsV2ConfigurationApi:
 
         Raises:
             ApiError: Bad Request Not Found Conflict Too Many Requests Internal Server Error Service Unavailable
-                ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 | RawError``."""
+                ``error`` is ``BadRequestModel | NotFoundModel | ConflictModel | TooManyRequestsModel |
+                InternalServerErrorModel | ServiceUnavailableModel | RawError``."""
         return unwrap(
             await self._with_raw_response.update_configuration2(
                 sid, idempotency_key=idempotency_key, body=body, request_options=request_options
@@ -342,7 +359,7 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations"),
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             body=json_body[V2ControlPlaneConfigurationsRequest | V2ControlPlaneConfigurationsRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -368,7 +385,7 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -391,7 +408,7 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2Configuration],
@@ -420,7 +437,7 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations"),
             query_params=[
                 param[int | None]("pageSize", page_size),
                 param[str | None]("pageToken", page_token),
@@ -437,7 +454,11 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
         sid: str,
         *,
         idempotency_key: str | None = None,
-        body: V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None = None,
+        body: (
+            V2ControlPlaneConfigurationsRequestUpdateConfiguration
+            | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2OperationAccepted, UpdateConfiguration2ErrorBody]:
         """Update an existing Configuration
@@ -455,12 +476,16 @@ class ConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
-            body=json_body[V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None](
-                body
-            ),
+            body=json_body[
+                (
+                    V2ControlPlaneConfigurationsRequestUpdateConfiguration
+                    | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV2OperationAccepted],
             error_mapper=update_configuration2_error_mapper,
@@ -474,7 +499,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         *,
         idempotency_key: str | None = None,
         body: V2ControlPlaneConfigurationsRequest | V2ControlPlaneConfigurationsRequestDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2OperationAccepted, CreateConfigurationErrorBody]:
         """Create a new Configuration
 
@@ -490,7 +515,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations"),
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             body=json_body[V2ControlPlaneConfigurationsRequest | V2ControlPlaneConfigurationsRequestDict | None](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -500,7 +525,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def delete_configuration(
-        self, sid: str, *, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, idempotency_key: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV2OperationAccepted, DeleteConfigurationErrorBody]:
         """Delete a Configuration
 
@@ -516,7 +541,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -526,7 +551,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         )
 
     async def fetch_configuration2(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV2Configuration, FetchConfiguration2ErrorBody]:
         """Retrieve a Configuration.
 
@@ -539,7 +564,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2Configuration],
@@ -553,7 +578,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         page_size: int | None = 50,
         page_token: str | None = None,
         memory_store_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ControlPlaneConfigurationsResponse, ListConfigurationErrorBody]:
         """Retrieve a list of Configurations.
 
@@ -568,7 +593,7 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations"),
             query_params=[
                 param[int | None]("pageSize", page_size),
                 param[str | None]("pageToken", page_token),
@@ -585,8 +610,12 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
         sid: str,
         *,
         idempotency_key: str | None = None,
-        body: V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        body: (
+            V2ControlPlaneConfigurationsRequestUpdateConfiguration
+            | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+            | None
+        ) = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV2OperationAccepted, UpdateConfiguration2ErrorBody]:
         """Update an existing Configuration
 
@@ -603,12 +632,16 @@ class AsyncConversationsV2ConfigurationApiWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default7("/v2/ControlPlane/Configurations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v2/ControlPlane/Configurations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[str | None]("Idempotency-Key", idempotency_key)],
-            body=json_body[V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None](
-                body
-            ),
+            body=json_body[
+                (
+                    V2ControlPlaneConfigurationsRequestUpdateConfiguration
+                    | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV2OperationAccepted],
             error_mapper=update_configuration2_error_mapper,

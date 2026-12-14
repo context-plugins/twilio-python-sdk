@@ -34,7 +34,7 @@ class ApiV2010Account(SdkBaseModel):
     status: Optional[AccountEnumStatusOrStr] = UNSET
     """The status of this account. Usually ``active``, but can be ``suspended`` or ``closed``."""
 
-    subresource_uris: OptionalNullable[Any] = UNSET
+    subresource_uris: OptionalNullable[dict[str, Any]] = UNSET
     """A Map of various subresources available for the given Account Instance"""
 
     type_: Optional[AccountEnumTypeOrStr] = Field(default=UNSET, alias="type")
@@ -52,6 +52,6 @@ class ApiV2010AccountDict(TypedDict):
     owner_account_sid: NotRequired[str | None]
     sid: NotRequired[str | None]
     status: NotRequired[AccountEnumStatusOrStr]
-    subresource_uris: NotRequired[Any | None]
+    subresource_uris: NotRequired[dict[str, Any] | None]
     type_: NotRequired[AccountEnumTypeOrStr]
     uri: NotRequired[str | None]

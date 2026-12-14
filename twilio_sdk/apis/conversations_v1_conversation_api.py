@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -22,9 +23,10 @@ from ..core import (
 )
 from ..models.conversations_v1_conversation import ConversationsV1Conversation
 from ..models.conversations_v1_service_service_conversation import ConversationsV1ServiceServiceConversation
-from ..models.enums.confirmation import ConfirmationOrStr
 from ..models.enums.conversation_enum_state import ConversationEnumStateOrStr
+from ..models.enums.conversation_enum_webhook_enabled_type import ConversationEnumWebhookEnabledTypeOrStr
 from ..models.enums.service_conversation_enum_state import ServiceConversationEnumStateOrStr
+from ..models.enums.service_conversation_enum_webhook_enabled_type import ServiceConversationEnumWebhookEnabledTypeOrStr
 from ..models.list_conversation_response import ListConversationResponse
 from ..models.list_service_conversation_response import ListServiceConversationResponse
 from ..server.server import Server
@@ -37,7 +39,7 @@ class ConversationsV1ConversationApi:
     def create_conversation(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -104,7 +106,7 @@ class ConversationsV1ConversationApi:
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         attributes: str | None = None,
@@ -175,7 +177,7 @@ class ConversationsV1ConversationApi:
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> None:
         """Remove a conversation from your account's default service
@@ -203,7 +205,7 @@ class ConversationsV1ConversationApi:
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> None:
         """Remove a conversation from your service
@@ -382,7 +384,7 @@ class ConversationsV1ConversationApi:
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -453,7 +455,7 @@ class ConversationsV1ConversationApi:
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -535,7 +537,7 @@ class AsyncConversationsV1ConversationApi:
     async def create_conversation(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -547,7 +549,7 @@ class AsyncConversationsV1ConversationApi:
         timers_closed: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Conversation:
         """Create a new conversation in your account's default service
 
@@ -602,7 +604,7 @@ class AsyncConversationsV1ConversationApi:
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         attributes: str | None = None,
@@ -614,7 +616,7 @@ class AsyncConversationsV1ConversationApi:
         timers_closed: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceConversation:
         """Create a new conversation in your service
 
@@ -673,8 +675,8 @@ class AsyncConversationsV1ConversationApi:
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Remove a conversation from your account's default service
 
@@ -701,8 +703,8 @@ class AsyncConversationsV1ConversationApi:
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Remove a conversation from your service
 
@@ -731,7 +733,7 @@ class AsyncConversationsV1ConversationApi:
         )
 
     async def fetch_conversation(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1Conversation:
         """Fetch a conversation from your account's default service
 
@@ -749,7 +751,7 @@ class AsyncConversationsV1ConversationApi:
         return unwrap(await self._with_raw_response.fetch_conversation(sid, request_options=request_options))
 
     async def fetch_service_conversation(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ConversationsV1ServiceServiceConversation:
         """Fetch a conversation from your service
 
@@ -782,7 +784,7 @@ class AsyncConversationsV1ConversationApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListConversationResponse:
         """Retrieve a list of conversations in your account's default service
 
@@ -833,7 +835,7 @@ class AsyncConversationsV1ConversationApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListServiceConversationResponse:
         """Retrieve a list of conversations in your service
 
@@ -882,7 +884,7 @@ class AsyncConversationsV1ConversationApi:
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -894,7 +896,7 @@ class AsyncConversationsV1ConversationApi:
         unique_name: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1Conversation:
         """Update an existing conversation in your account's default service
 
@@ -953,7 +955,7 @@ class AsyncConversationsV1ConversationApi:
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -965,7 +967,7 @@ class AsyncConversationsV1ConversationApi:
         unique_name: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceConversation:
         """Update an existing conversation in your service
 
@@ -1032,7 +1034,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
     def create_conversation(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -1076,9 +1078,11 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations"),
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1104,7 +1108,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         attributes: str | None = None,
@@ -1151,10 +1155,12 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1180,7 +1186,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Remove a conversation from your account's default service
@@ -1196,10 +1202,12 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1213,7 +1221,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Remove a conversation from your service
@@ -1232,10 +1240,12 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1259,7 +1269,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1Conversation],
@@ -1285,7 +1295,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ConversationsV1ServiceServiceConversation],
@@ -1330,7 +1340,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations"),
             query_params=[
                 param[str | None]("StartDate", start_date),
                 param[str | None]("EndDate", end_date),
@@ -1386,7 +1396,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[str | None]("StartDate", start_date),
@@ -1406,7 +1416,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -1452,10 +1462,12 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1482,7 +1494,7 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -1531,10 +1543,12 @@ class ConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1561,7 +1575,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
     async def create_conversation(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -1573,7 +1587,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         timers_closed: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Conversation, RawError]:
         """Create a new conversation in your account's default service
 
@@ -1605,9 +1619,11 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations"),
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1633,7 +1649,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         attributes: str | None = None,
@@ -1645,7 +1661,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         timers_closed: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]:
         """Create a new conversation in your service
 
@@ -1680,10 +1696,12 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -1709,8 +1727,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Remove a conversation from your account's default service
 
@@ -1725,10 +1743,12 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1742,8 +1762,8 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Remove a conversation from your service
 
@@ -1761,10 +1781,12 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -1774,7 +1796,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_conversation(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1Conversation, RawError]:
         """Fetch a conversation from your account's default service
 
@@ -1788,7 +1810,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1Conversation],
@@ -1797,7 +1819,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         )
 
     async def fetch_service_conversation(
-        self, chat_service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, chat_service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]:
         """Fetch a conversation from your service
 
@@ -1814,7 +1836,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ConversationsV1ServiceServiceConversation],
@@ -1831,7 +1853,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListConversationResponse, RawError]:
         """Retrieve a list of conversations in your account's default service
 
@@ -1859,7 +1881,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations"),
             query_params=[
                 param[str | None]("StartDate", start_date),
                 param[str | None]("EndDate", end_date),
@@ -1884,7 +1906,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListServiceConversationResponse, RawError]:
         """Retrieve a list of conversations in your service
 
@@ -1915,7 +1937,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             query_params=[
                 param[str | None]("StartDate", start_date),
@@ -1935,7 +1957,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         self,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -1947,7 +1969,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         unique_name: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1Conversation, RawError]:
         """Update an existing conversation in your account's default service
 
@@ -1981,10 +2003,12 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Conversations/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -2011,7 +2035,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         chat_service_sid: str,
         sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
         date_updated: RFC3339DateTime | None = None,
@@ -2023,7 +2047,7 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
         unique_name: str | None = None,
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]:
         """Update an existing conversation in your service
 
@@ -2060,10 +2084,12 @@ class AsyncConversationsV1ConversationApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
+            url_template=self._server.default_twilio_conversations("/v1/Services/{ChatServiceSid}/Conversations/{Sid}"),
             path_params=[param[str]("ChatServiceSid", chat_service_sid), param[str]("Sid", sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(

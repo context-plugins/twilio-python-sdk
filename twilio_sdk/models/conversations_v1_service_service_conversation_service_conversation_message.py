@@ -57,7 +57,7 @@ class ConversationsV1ServiceServiceConversationServiceConversationMessage(SdkBas
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this message."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains an absolute API resource URL to access the delivery & read receipts of this message."""
 
     content_sid: OptionalNullable[str] = UNSET
@@ -79,5 +79,5 @@ class ConversationsV1ServiceServiceConversationServiceConversationMessageDict(Ty
     date_updated: NotRequired[RFC3339DateTime | None]
     delivery: NotRequired[Any | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]
     content_sid: NotRequired[str | None]

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -20,7 +21,7 @@ from ..errors.create_v3_typing_indicator_error import (
     create_v3_typing_indicator_error_mapper,
 )
 from ..models.unions.typing_indicator_request import TypingIndicatorRequest, TypingIndicatorRequestDict
-from ..models.v2_indicators_typing_json_response import V2IndicatorsTypingJsonResponse
+from ..models.v3_indicators_typing_json_response import V3IndicatorsTypingJsonResponse
 from ..server.server import Server
 
 
@@ -33,7 +34,7 @@ class MessagingV3TypingIndicator:
         body: TypingIndicatorRequest | TypingIndicatorRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> V2IndicatorsTypingJsonResponse:
+    ) -> V3IndicatorsTypingJsonResponse:
         """Send a typing indicator to notify the recipient that you are composing a message. Supported channels:
         WhatsApp, Apple Messages for Business. The request body varies by channel — use the ``channel`` field as the
         discriminator.
@@ -49,8 +50,9 @@ class MessagingV3TypingIndicator:
         Raises:
             ApiError: Invalid request. The request body is missing required fields or contains invalid values.
                 Authentication credentials are missing or invalid. The account is not authorized to send typing
-                indicators for this channel. ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+                indicators for this channel. ``error`` is ``V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator |
+                V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator |
+                V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator | RawError``."""
         return unwrap(self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options))
 
     @property
@@ -66,8 +68,8 @@ class AsyncMessagingV3TypingIndicator:
         self,
         body: TypingIndicatorRequest | TypingIndicatorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> V2IndicatorsTypingJsonResponse:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> V3IndicatorsTypingJsonResponse:
         """Send a typing indicator to notify the recipient that you are composing a message. Supported channels:
         WhatsApp, Apple Messages for Business. The request body varies by channel — use the ``channel`` field as the
         discriminator.
@@ -83,8 +85,9 @@ class AsyncMessagingV3TypingIndicator:
         Raises:
             ApiError: Invalid request. The request body is missing required fields or contains invalid values.
                 Authentication credentials are missing or invalid. The account is not authorized to send typing
-                indicators for this channel. ``error`` is ``AccountsCallsRecordingsSidJson201041408Error1 |
-                RawError``."""
+                indicators for this channel. ``error`` is ``V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator |
+                V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator |
+                V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator | RawError``."""
         return unwrap(await self._with_raw_response.create_v3_typing_indicator(body, request_options=request_options))
 
     @property
@@ -98,7 +101,7 @@ class MessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
         body: TypingIndicatorRequest | TypingIndicatorRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[V2IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]:
+    ) -> ApiResult[V3IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]:
         """Send a typing indicator to notify the recipient that you are composing a message. Supported channels:
         WhatsApp, Apple Messages for Business. The request body varies by channel — use the ``channel`` field as the
         discriminator.
@@ -112,11 +115,11 @@ class MessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v3/Indicators/Typing.json"),
+            url_template=self._server.default_twilio_messaging("/v3/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TypingIndicatorRequest | TypingIndicatorRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[V2IndicatorsTypingJsonResponse],
+            decoder=json_decoder[V3IndicatorsTypingJsonResponse],
             error_mapper=create_v3_typing_indicator_error_mapper,
             request_options=request_options,
         )
@@ -127,8 +130,8 @@ class AsyncMessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
         self,
         body: TypingIndicatorRequest | TypingIndicatorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[V2IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[V3IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]:
         """Send a typing indicator to notify the recipient that you are composing a message. Supported channels:
         WhatsApp, Apple Messages for Business. The request body varies by channel — use the ``channel`` field as the
         discriminator.
@@ -142,11 +145,11 @@ class AsyncMessagingV3TypingIndicatorWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v3/Indicators/Typing.json"),
+            url_template=self._server.default_twilio_messaging("/v3/Indicators/Typing.json"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TypingIndicatorRequest | TypingIndicatorRequestDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[V2IndicatorsTypingJsonResponse],
+            decoder=async_json_decoder[V3IndicatorsTypingJsonResponse],
             error_mapper=create_v3_typing_indicator_error_mapper,
             request_options=request_options,
         )

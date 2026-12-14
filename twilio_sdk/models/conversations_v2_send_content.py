@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -8,6 +8,8 @@ from ..core import UNSET, Optional, SdkBaseModel
 
 class ConversationsV2SendContent(SdkBaseModel):
     """Content for a send action. Supports text, templates, and media."""
+
+    model_config = ConfigDict(extra="forbid")
 
     text: Optional[str] = UNSET
     """Plain text message body."""

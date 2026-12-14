@@ -51,7 +51,7 @@ class TaskrouterV1WorkspaceWorker(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Worker resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
@@ -68,4 +68,4 @@ class TaskrouterV1WorkspaceWorkerDict(TypedDict):
     sid: NotRequired[str | None]
     workspace_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

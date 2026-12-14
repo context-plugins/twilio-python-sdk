@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -92,7 +93,7 @@ class AsyncVerifyV2VerificationCheck:
         amount: str | None = None,
         payee: str | None = None,
         sna_client_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceVerificationCheck:
         """challenge a specific Verification Check.
 
@@ -170,7 +171,7 @@ class VerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/VerificationCheck"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/VerificationCheck"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -199,7 +200,7 @@ class AsyncVerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[AsyncRawC
         amount: str | None = None,
         payee: str | None = None,
         sna_client_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceVerificationCheck, RawError]:
         """challenge a specific Verification Check.
 
@@ -223,7 +224,7 @@ class AsyncVerifyV2VerificationCheckWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/VerificationCheck"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/VerificationCheck"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

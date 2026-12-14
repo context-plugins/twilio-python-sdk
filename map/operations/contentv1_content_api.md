@@ -4,13 +4,13 @@
 
 Accessor: `client.contentv1_content_api` · Source: `twilio_sdk/apis/contentv1_content_api.py` · 5 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
 
 ### client.contentv1_content_api.create_content
 
 - **Route**: `POST /v1/Content`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default2`
+- **Server**: `default_twilio_content`
 - **Signature**: `def create_content(body: ContentCreateRequest | ContentCreateRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Content/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default2`
+- **Server**: `default_twilio_content`
 - **Signature**: `def delete_content(sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`
 - **Params**: `sid` — path `Sid`
@@ -40,7 +40,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Content/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default2`
+- **Server**: `default_twilio_content`
 - **Signature**: `def fetch_content(sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`
 - **Params**: `sid` — path `Sid`
@@ -56,7 +56,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Content`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default2`
+- **Server**: `default_twilio_content`
 - **Signature**: `def list_content(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
 - **Returns (parsed)**: `ListContentResponse`
@@ -71,7 +71,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `PUT /v1/Content/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default2`
+- **Server**: `default_twilio_content`
 - **Signature**: `def update_content(sid: str, body: ContentUpdateRequest | ContentUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `sid`, `body`
 - **Params**: `sid` — path `Sid` · `body` — JSON body

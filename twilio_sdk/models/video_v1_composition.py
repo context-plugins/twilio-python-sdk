@@ -5,9 +5,9 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from .enums.composition_enum_format import CompositionEnumFormatOrStr
 from .enums.composition_enum_status import CompositionEnumStatusOrStr
+from .enums.status_callback_method_twilio_video import StatusCallbackMethodTwilioVideoOrStr
 
 
 class VideoV1Composition(SdkBaseModel):
@@ -89,13 +89,13 @@ class VideoV1Composition(SdkBaseModel):
     status_callback: OptionalNullable[str] = UNSET
     """The URL called using the ``status_callback_method`` to send status information on every composition event."""
 
-    status_callback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    status_callback_method: OptionalNullable[StatusCallbackMethodTwilioVideoOrStr] = UNSET
     """The HTTP method used to call ``status_callback``. Can be: ``POST`` or ``GET``, defaults to ``POST``."""
 
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URL of the media file associated with the composition."""
 
 
@@ -118,6 +118,6 @@ class VideoV1CompositionDict(TypedDict):
     duration: NotRequired[int]
     media_external_location: NotRequired[str | None]
     status_callback: NotRequired[str | None]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
+    status_callback_method: NotRequired[StatusCallbackMethodTwilioVideoOrStr | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

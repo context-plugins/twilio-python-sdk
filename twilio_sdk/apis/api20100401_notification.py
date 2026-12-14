@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     Date,
     RawClient,
     RawError,
@@ -107,7 +108,7 @@ class AsyncApi20100401Notification:
         self._with_raw_response = AsyncApi20100401NotificationWithRawResponse(client, server, auth)
 
     async def fetch_notification(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountNotificationInstance:
         """Fetch a notification belonging to the account used to make the request
 
@@ -138,7 +139,7 @@ class AsyncApi20100401Notification:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListNotificationResponse:
         """Retrieve a list of notifications belonging to the account used to make the request
 
@@ -270,7 +271,7 @@ class Api20100401NotificationWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncApi20100401NotificationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_notification(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountNotificationInstance, RawError]:
         """Fetch a notification belonging to the account used to make the request
 
@@ -304,7 +305,7 @@ class AsyncApi20100401NotificationWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListNotificationResponse, RawError]:
         """Retrieve a list of notifications belonging to the account used to make the request
 

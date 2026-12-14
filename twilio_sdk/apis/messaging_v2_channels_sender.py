@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -155,7 +156,7 @@ class AsyncMessagingV2ChannelsSender:
         self,
         body: MessagingV2ChannelsSenderRequestsCreate | MessagingV2ChannelsSenderRequestsCreateDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV2ChannelsSenderResponse:
         """Create a Sender.
 
@@ -171,7 +172,9 @@ class AsyncMessagingV2ChannelsSender:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.create_channels_sender(body, request_options=request_options))
 
-    async def delete_channels_sender(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_channels_sender(
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> None:
         """(WhatsApp only) Delete a Sender.
 
         Args:
@@ -187,7 +190,7 @@ class AsyncMessagingV2ChannelsSender:
         return unwrap(await self._with_raw_response.delete_channels_sender(sid, request_options=request_options))
 
     async def fetch_channels_sender(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV2ChannelsSenderResponse:
         """Retrieve a Sender.
 
@@ -210,7 +213,7 @@ class AsyncMessagingV2ChannelsSender:
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListChannelsSenderResponse:
         """Retrieve a list of Senders for an account.
 
@@ -238,7 +241,7 @@ class AsyncMessagingV2ChannelsSender:
         sid: str,
         *,
         body: MessagingV2ChannelsSenderRequestsUpdate | MessagingV2ChannelsSenderRequestsUpdateDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV2ChannelsSenderResponse:
         """(WhatsApp only) Update a Sender. You can update a sender's information, including ``profile``, ``webhook``,
         and ``configuration``. To verify a phone number, set ``configuration.verification_code`` to the One-time
@@ -282,7 +285,7 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Channels/Senders"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[MessagingV2ChannelsSenderRequestsCreate | MessagingV2ChannelsSenderRequestsCreateDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -305,7 +308,7 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -328,7 +331,7 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV2ChannelsSenderResponse],
@@ -359,7 +362,7 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/Channels/Senders"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders"),
             query_params=[
                 param[str]("Channel", channel),
                 param[int | None]("PageSize", page_size),
@@ -393,7 +396,7 @@ class MessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[RawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[
@@ -411,7 +414,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         self,
         body: MessagingV2ChannelsSenderRequestsCreate | MessagingV2ChannelsSenderRequestsCreateDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV2ChannelsSenderResponse, RawError]:
         """Create a Sender.
 
@@ -424,7 +427,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Channels/Senders"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[MessagingV2ChannelsSenderRequestsCreate | MessagingV2ChannelsSenderRequestsCreateDict](body),
             auth_scheme=self._auth.account_sid_auth_token,
@@ -434,7 +437,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def delete_channels_sender(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """(WhatsApp only) Delete a Sender.
 
@@ -447,7 +450,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -457,7 +460,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         )
 
     async def fetch_channels_sender(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV2ChannelsSenderResponse, RawError]:
         """Retrieve a Sender.
 
@@ -470,7 +473,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV2ChannelsSenderResponse],
@@ -485,7 +488,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         page_size: int | None = 50,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListChannelsSenderResponse, RawError]:
         """Retrieve a list of Senders for an account.
 
@@ -501,7 +504,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v2/Channels/Senders"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders"),
             query_params=[
                 param[str]("Channel", channel),
                 param[int | None]("PageSize", page_size),
@@ -519,7 +522,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
         sid: str,
         *,
         body: MessagingV2ChannelsSenderRequestsUpdate | MessagingV2ChannelsSenderRequestsUpdateDict | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV2ChannelsSenderResponse, RawError]:
         """(WhatsApp only) Update a Sender. You can update a sender's information, including ``profile``, ``webhook``,
         and ``configuration``. To verify a phone number, set ``configuration.verification_code`` to the One-time
@@ -535,7 +538,7 @@ class AsyncMessagingV2ChannelsSenderWithRawResponse(SecuredRawResponse[AsyncRawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v2/Channels/Senders/{Sid}"),
+            url_template=self._server.default_twilio_messaging("/v2/Channels/Senders/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[

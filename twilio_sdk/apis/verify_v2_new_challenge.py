@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -67,7 +68,7 @@ class AsyncVerifyV2NewChallenge:
         service_sid: str,
         body: CreatePasskeysChallengeRequest | CreatePasskeysChallengeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V2ServicesPasskeysChallengesResponse:
         """Create a Passkeys Challenge
 
@@ -111,7 +112,7 @@ class VerifyV2NewChallengeWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreatePasskeysChallengeRequest | CreatePasskeysChallengeRequestDict](body),
@@ -128,7 +129,7 @@ class AsyncVerifyV2NewChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient
         service_sid: str,
         body: CreatePasskeysChallengeRequest | CreatePasskeysChallengeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V2ServicesPasskeysChallengesResponse, RawError]:
         """Create a Passkeys Challenge
 
@@ -142,7 +143,7 @@ class AsyncVerifyV2NewChallengeWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/Passkeys/Challenges"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreatePasskeysChallengeRequest | CreatePasskeysChallengeRequestDict](body),

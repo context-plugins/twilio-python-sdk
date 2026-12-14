@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -53,7 +54,7 @@ class AsyncFlexV1InsightsUserRolesApi:
         self._with_raw_response = AsyncFlexV1InsightsUserRolesApiWithRawResponse(client, server, auth)
 
     async def fetch_insights_user_roles(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1InsightsUserRoles:
         """This is used by Flex UI and Quality Management to fetch the Flex Insights roles for the user
 
@@ -93,7 +94,7 @@ class FlexV1InsightsUserRolesApiWithRawResponse(SecuredRawResponse[RawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/UserRoles"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/UserRoles"),
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InsightsUserRoles],
@@ -104,7 +105,7 @@ class FlexV1InsightsUserRolesApiWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncFlexV1InsightsUserRolesApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_insights_user_roles(
-        self, *, authorization: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, authorization: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1InsightsUserRoles, RawError]:
         """This is used by Flex UI and Quality Management to fetch the Flex Insights roles for the user
 
@@ -117,7 +118,7 @@ class AsyncFlexV1InsightsUserRolesApiWithRawResponse(SecuredRawResponse[AsyncRaw
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/UserRoles"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/UserRoles"),
             headers=[param[str | None]("Authorization", authorization)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InsightsUserRoles],

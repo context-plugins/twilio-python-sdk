@@ -4,13 +4,13 @@
 
 Accessor: `client.taskrouter_v1_worker` · Source: `twilio_sdk/apis/taskrouter_v1_worker.py` · 5 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded, and an operation with no table mentions nothing but builtins and those.
 
 ### client.taskrouter_v1_worker.create_worker
 
 - **Route**: `POST /v1/Workspaces/{WorkspaceSid}/Workers`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default8`
+- **Server**: `default_twilio_taskrouter`
 - **Signature**: `def create_worker(workspace_sid: str, friendly_name: str, *, activity_sid: str | None = None, attributes: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_sid`, `friendly_name`
 - **Params**: `workspace_sid` — path `WorkspaceSid` · `friendly_name` — form field `FriendlyName` · `activity_sid` — form field `ActivitySid` · `attributes` — form field `Attributes`
@@ -26,7 +26,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `DELETE /v1/Workspaces/{WorkspaceSid}/Workers/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default8`
+- **Server**: `default_twilio_taskrouter`
 - **Signature**: `def delete_worker(workspace_sid: str, sid: str, *, if_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_sid`, `sid`
 - **Params**: `workspace_sid` — path `WorkspaceSid` · `sid` — path `Sid` · `if_match` — header `If-Match`
@@ -38,7 +38,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Workspaces/{WorkspaceSid}/Workers/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default8`
+- **Server**: `default_twilio_taskrouter`
 - **Signature**: `def fetch_worker(workspace_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_sid`, `sid`
 - **Params**: `workspace_sid` — path `WorkspaceSid` · `sid` — path `Sid`
@@ -54,7 +54,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /v1/Workspaces/{WorkspaceSid}/Workers`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default8`
+- **Server**: `default_twilio_taskrouter`
 - **Signature**: `def list_worker(workspace_sid: str, *, activity_name: str | None = None, activity_sid: str | None = None, available: str | None = None, friendly_name: str | None = None, target_workers_expression: str | None = None, task_queue_name: str | None = None, task_queue_sid: str | None = None, ordering: str | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_sid`
 - **Params**: `workspace_sid` — path `WorkspaceSid` · `activity_name` — query `ActivityName` · `activity_sid` — query `ActivitySid` · `available` — query `Available` · `friendly_name` — query `FriendlyName` · `target_workers_expression` — query `TargetWorkersExpression` · `task_queue_name` — query `TaskQueueName` · `task_queue_sid` — query `TaskQueueSid` · `ordering` — query `Ordering` · `page_size` — query `PageSize` · `page` — query `Page` · `page_token` — query `PageToken`
@@ -70,7 +70,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v1/Workspaces/{WorkspaceSid}/Workers/{Sid}`
 - **Auth**: `account_sid_auth_token`
-- **Server**: `default8`
+- **Server**: `default_twilio_taskrouter`
 - **Signature**: `def update_worker(workspace_sid: str, sid: str, *, if_match: str | None = None, activity_sid: str | None = None, attributes: str | None = None, friendly_name: str | None = None, reject_pending_reservations: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_sid`, `sid`
 - **Params**: `workspace_sid` — path `WorkspaceSid` · `sid` — path `Sid` · `if_match` — header `If-Match` · `activity_sid` — form field `ActivitySid` · `attributes` — form field `Attributes` · `friendly_name` — form field `FriendlyName` · `reject_pending_reservations` — form field `RejectPendingReservations`

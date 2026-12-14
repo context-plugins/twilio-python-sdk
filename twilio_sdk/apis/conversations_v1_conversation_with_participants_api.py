@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -22,10 +23,15 @@ from ..models.conversations_v1_conversation_with_participants import Conversatio
 from ..models.conversations_v1_service_service_conversation_with_participants import (
     ConversationsV1ServiceServiceConversationWithParticipants,
 )
-from ..models.enums.confirmation import ConfirmationOrStr
 from ..models.enums.conversation_with_participants_enum_state import ConversationWithParticipantsEnumStateOrStr
+from ..models.enums.conversation_with_participants_enum_webhook_enabled_type import (
+    ConversationWithParticipantsEnumWebhookEnabledTypeOrStr,
+)
 from ..models.enums.service_conversation_with_participants_enum_state import (
     ServiceConversationWithParticipantsEnumStateOrStr,
+)
+from ..models.enums.service_conversation_with_participants_enum_webhook_enabled_type import (
+    ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr,
 )
 from ..server.server import Server
 
@@ -37,7 +43,7 @@ class ConversationsV1ConversationWithParticipantsApi:
     def create_conversation_with_participants(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -110,7 +116,7 @@ class ConversationsV1ConversationWithParticipantsApi:
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -197,7 +203,7 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
     async def create_conversation_with_participants(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -210,7 +216,7 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
         participant: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ConversationWithParticipants:
         """Create a new conversation with the list of participants in your account's default service
 
@@ -270,7 +276,7 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -283,7 +289,7 @@ class AsyncConversationsV1ConversationWithParticipantsApi:
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
         participant: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ConversationsV1ServiceServiceConversationWithParticipants:
         """Create a new conversation with the list of participants in your account's default service
 
@@ -352,7 +358,7 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
     def create_conversation_with_participants(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -401,9 +407,11 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/ConversationWithParticipants"),
+            url_template=self._server.default_twilio_conversations("/v1/ConversationWithParticipants"),
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -430,7 +438,7 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -482,10 +490,14 @@ class ConversationsV1ConversationWithParticipantsApiWithRawResponse(SecuredRawRe
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/ConversationWithParticipants"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/ConversationWithParticipants"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -515,7 +527,7 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
     async def create_conversation_with_participants(
         self,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -528,7 +540,7 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
         participant: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ConversationWithParticipants, RawError]:
         """Create a new conversation with the list of participants in your account's default service
 
@@ -564,9 +576,11 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/ConversationWithParticipants"),
+            url_template=self._server.default_twilio_conversations("/v1/ConversationWithParticipants"),
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(
@@ -593,7 +607,7 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
         self,
         chat_service_sid: str,
         *,
-        x_twilio_webhook_enabled: ConfirmationOrStr | None = None,
+        x_twilio_webhook_enabled: ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None,
         friendly_name: str | None = None,
         unique_name: str | None = None,
         date_created: RFC3339DateTime | None = None,
@@ -606,7 +620,7 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
         bindings_email_address: str | None = None,
         bindings_email_name: str | None = None,
         participant: list[str] | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ConversationsV1ServiceServiceConversationWithParticipants, RawError]:
         """Create a new conversation with the list of participants in your account's default service
 
@@ -645,10 +659,14 @@ class AsyncConversationsV1ConversationWithParticipantsApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default7("/v1/Services/{ChatServiceSid}/ConversationWithParticipants"),
+            url_template=self._server.default_twilio_conversations(
+                "/v1/Services/{ChatServiceSid}/ConversationWithParticipants"
+            ),
             path_params=[param[str]("ChatServiceSid", chat_service_sid)],
             headers=[
-                param[ConfirmationOrStr | None]("X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled),
+                param[ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None](
+                    "X-Twilio-Webhook-Enabled", x_twilio_webhook_enabled
+                ),
                 param[UUID]("Idempotency-Key", uuid4()),
             ],
             body=form_body(

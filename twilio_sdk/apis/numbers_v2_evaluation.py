@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -100,7 +101,7 @@ class AsyncNumbersV2Evaluation:
         self._with_raw_response = AsyncNumbersV2EvaluationWithRawResponse(client, server, auth)
 
     async def create_evaluation(
-        self, bundle_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundleEvaluation:
         """Creates an evaluation for a bundle
 
@@ -117,7 +118,7 @@ class AsyncNumbersV2Evaluation:
         return unwrap(await self._with_raw_response.create_evaluation(bundle_sid, request_options=request_options))
 
     async def fetch_evaluation(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundleEvaluation:
         """Fetch specific Evaluation Instance.
 
@@ -141,7 +142,7 @@ class AsyncNumbersV2Evaluation:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEvaluationResponse:
         """Retrieve a list of Evaluations associated to the Bundle resource.
 
@@ -184,7 +185,9 @@ class NumbersV2EvaluationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -208,7 +211,9 @@ class NumbersV2EvaluationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundleEvaluation],
@@ -239,7 +244,9 @@ class NumbersV2EvaluationWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -255,7 +262,7 @@ class NumbersV2EvaluationWithRawResponse(SecuredRawResponse[RawClient, Server, A
 
 class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_evaluation(
-        self, bundle_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleEvaluation, RawError]:
         """Creates an evaluation for a bundle
 
@@ -268,7 +275,9 @@ class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -278,7 +287,7 @@ class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_evaluation(
-        self, bundle_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleEvaluation, RawError]:
         """Fetch specific Evaluation Instance.
 
@@ -292,7 +301,9 @@ class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations/{Sid}"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundleEvaluation],
@@ -307,7 +318,7 @@ class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEvaluationResponse, RawError]:
         """Retrieve a list of Evaluations associated to the Bundle resource.
 
@@ -323,7 +334,9 @@ class AsyncNumbersV2EvaluationWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/Evaluations"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

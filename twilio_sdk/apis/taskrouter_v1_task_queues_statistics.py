@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -102,7 +103,7 @@ class AsyncTaskrouterV1TaskQueuesStatistics:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTaskQueuesStatisticsResponse:
         """Send a ``GET`` request.
 
@@ -192,7 +193,7 @@ class TaskrouterV1TaskQueuesStatisticsWithRawResponse(SecuredRawResponse[RawClie
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),
@@ -228,7 +229,7 @@ class AsyncTaskrouterV1TaskQueuesStatisticsWithRawResponse(
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTaskQueuesStatisticsResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -255,7 +256,7 @@ class AsyncTaskrouterV1TaskQueuesStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics"),
+            url_template=self._server.default_twilio_taskrouter("/v1/Workspaces/{WorkspaceSid}/TaskQueues/Statistics"),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),

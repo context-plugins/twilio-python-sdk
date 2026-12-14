@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -253,7 +254,7 @@ class AsyncNumbersV2Bundle:
         end_user_type: BundleEnumEndUserTypeOrStr | None = None,
         number_type: str | None = None,
         is_test: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceBundle:
         """Create a new Bundle.
 
@@ -290,7 +291,7 @@ class AsyncNumbersV2Bundle:
             ),
         )
 
-    async def delete_bundle(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_bundle(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Delete a specific Bundle.
 
         Args:
@@ -306,7 +307,7 @@ class AsyncNumbersV2Bundle:
         return unwrap(await self._with_raw_response.delete_bundle(sid, request_options=request_options))
 
     async def fetch_bundle(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundle:
         """Fetch a specific Bundle instance.
 
@@ -341,7 +342,7 @@ class AsyncNumbersV2Bundle:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBundleResponse:
         """Retrieve a list of all Bundles for an account.
 
@@ -413,7 +414,7 @@ class AsyncNumbersV2Bundle:
         status_callback: str | None = None,
         friendly_name: str | None = None,
         email: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> NumbersV2RegulatoryComplianceBundle:
         """Updates a Bundle in an account.
 
@@ -481,7 +482,7 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -513,7 +514,7 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -536,7 +537,7 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[NumbersV2RegulatoryComplianceBundle],
@@ -604,7 +605,7 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles"),
             query_params=[
                 param[BundleEnumStatusOrStr | None]("Status", status),
                 param[str | None]("BundleSids", bundle_sids),
@@ -654,7 +655,7 @@ class NumbersV2BundleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -682,7 +683,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         end_user_type: BundleEnumEndUserTypeOrStr | None = None,
         number_type: str | None = None,
         is_test: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundle, RawError]:
         """Create a new Bundle.
 
@@ -704,7 +705,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FriendlyName", friendly_name),
@@ -723,7 +724,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def delete_bundle(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Bundle.
 
@@ -736,7 +737,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -746,7 +747,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def fetch_bundle(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundle, RawError]:
         """Fetch a specific Bundle instance.
 
@@ -759,7 +760,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[NumbersV2RegulatoryComplianceBundle],
@@ -786,7 +787,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBundleResponse, RawError]:
         """Retrieve a list of all Bundles for an account.
 
@@ -827,7 +828,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles"),
             query_params=[
                 param[BundleEnumStatusOrStr | None]("Status", status),
                 param[str | None]("BundleSids", bundle_sids),
@@ -860,7 +861,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         status_callback: str | None = None,
         friendly_name: str | None = None,
         email: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundle, RawError]:
         """Updates a Bundle in an account.
 
@@ -877,7 +878,7 @@ class AsyncNumbersV2BundleWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{Sid}"),
+            url_template=self._server.default_twilio_numbers("/v2/RegulatoryCompliance/Bundles/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

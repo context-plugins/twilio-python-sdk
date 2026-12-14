@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -173,7 +174,7 @@ class AsyncFlexV1WebChannelApi:
         *,
         chat_unique_name: str | None = None,
         pre_engagement_data: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1WebChannel:
         """Send a ``POST`` request.
 
@@ -204,7 +205,7 @@ class AsyncFlexV1WebChannelApi:
             ),
         )
 
-    async def delete_web_channel(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> None:
+    async def delete_web_channel(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> None:
         """Send a ``DELETE`` request.
 
         Args:
@@ -220,7 +221,7 @@ class AsyncFlexV1WebChannelApi:
         return unwrap(await self._with_raw_response.delete_web_channel(sid, request_options=request_options))
 
     async def fetch_web_channel(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1WebChannel:
         """Send a ``GET`` request.
 
@@ -242,7 +243,7 @@ class AsyncFlexV1WebChannelApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWebChannelResponse:
         """Send a ``GET`` request.
 
@@ -270,7 +271,7 @@ class AsyncFlexV1WebChannelApi:
         *,
         chat_status: WebChannelEnumChatStatusOrStr | None = None,
         post_engagement_data: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1WebChannel:
         """Send a ``POST`` request.
 
@@ -325,7 +326,7 @@ class FlexV1WebChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/WebChannels"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FlexFlowSid", flex_flow_sid),
@@ -355,7 +356,7 @@ class FlexV1WebChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -378,7 +379,7 @@ class FlexV1WebChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1WebChannel],
@@ -407,7 +408,7 @@ class FlexV1WebChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/WebChannels"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -440,7 +441,7 @@ class FlexV1WebChannelApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -464,7 +465,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         *,
         chat_unique_name: str | None = None,
         pre_engagement_data: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1WebChannel, RawError]:
         """Send a ``POST`` request.
 
@@ -482,7 +483,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/WebChannels"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("FlexFlowSid", flex_flow_sid),
@@ -499,7 +500,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def delete_web_channel(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Send a ``DELETE`` request.
 
@@ -512,7 +513,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -522,7 +523,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         )
 
     async def fetch_web_channel(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1WebChannel, RawError]:
         """Send a ``GET`` request.
 
@@ -535,7 +536,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1WebChannel],
@@ -549,7 +550,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWebChannelResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -564,7 +565,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/WebChannels"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels"),
             query_params=[
                 param[int | None]("PageSize", page_size),
                 param[int | None]("Page", page),
@@ -582,7 +583,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         *,
         chat_status: WebChannelEnumChatStatusOrStr | None = None,
         post_engagement_data: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1WebChannel, RawError]:
         """Send a ``POST`` request.
 
@@ -597,7 +598,7 @@ class AsyncFlexV1WebChannelApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/WebChannels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/WebChannels/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

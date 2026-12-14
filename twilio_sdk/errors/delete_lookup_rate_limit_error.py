@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.accounts_calls_recordings_sid_json201041408_error1 import AccountsCallsRecordingsSidJson201041408Error1
+from ..models.v2_rate_limits_fields_bucket400_error_model import V2RateLimitsFieldsBucket400ErrorModel
 
-DeleteLookupRateLimitErrorBody: TypeAlias = AccountsCallsRecordingsSidJson201041408Error1 | RawError
+DeleteLookupRateLimitErrorBody: TypeAlias = V2RateLimitsFieldsBucket400ErrorModel | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,7 @@ class _DeleteLookupRateLimitError:
     def map(self, status_code: int, content: bytes) -> DeleteLookupRateLimitErrorBody:
         match status_code:
             case 400:
-                return decode_json[AccountsCallsRecordingsSidJson201041408Error1](content)
+                return decode_json[V2RateLimitsFieldsBucket400ErrorModel](content)
             case _:
                 return RawError(status_code, content)
 

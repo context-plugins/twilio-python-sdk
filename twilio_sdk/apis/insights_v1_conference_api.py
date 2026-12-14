@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -15,7 +16,7 @@ from ..core import (
     unwrap,
 )
 from ..models.insights_v1_conference import InsightsV1Conference
-from ..models.list_conference_response1 import ListConferenceResponse1
+from ..models.list_conference_response_twilio_insights import ListConferenceResponseTwilioInsights
 from ..server.server import Server
 
 
@@ -57,7 +58,7 @@ class InsightsV1ConferenceApi:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListConferenceResponse1:
+    ) -> ListConferenceResponseTwilioInsights:
         """Get a list of Conference Summaries.
 
         Args:
@@ -111,7 +112,7 @@ class AsyncInsightsV1ConferenceApi:
         self._with_raw_response = AsyncInsightsV1ConferenceApiWithRawResponse(client, server, auth)
 
     async def fetch_conference2(
-        self, conference_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conference_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> InsightsV1Conference:
         """Get a specific Conference Summary.
 
@@ -143,8 +144,8 @@ class AsyncInsightsV1ConferenceApi:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListConferenceResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListConferenceResponseTwilioInsights:
         """Get a list of Conference Summaries.
 
         Args:
@@ -208,7 +209,7 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences/{ConferenceSid}"),
             path_params=[param[str]("ConferenceSid", conference_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[InsightsV1Conference],
@@ -233,7 +234,7 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListConferenceResponse1, RawError]:
+    ) -> ApiResult[ListConferenceResponseTwilioInsights, RawError]:
         """Get a list of Conference Summaries.
 
         Args:
@@ -257,7 +258,7 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences"),
             query_params=[
                 param[str | None]("ConferenceSid", conference_sid),
                 param[str | None]("FriendlyName", friendly_name),
@@ -274,7 +275,7 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListConferenceResponse1],
+            decoder=json_decoder[ListConferenceResponseTwilioInsights],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -282,7 +283,7 @@ class InsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[RawClient, Serve
 
 class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_conference2(
-        self, conference_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, conference_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[InsightsV1Conference, RawError]:
         """Get a specific Conference Summary.
 
@@ -295,7 +296,7 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences/{ConferenceSid}"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences/{ConferenceSid}"),
             path_params=[param[str]("ConferenceSid", conference_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[InsightsV1Conference],
@@ -319,8 +320,8 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListConferenceResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListConferenceResponseTwilioInsights, RawError]:
         """Get a list of Conference Summaries.
 
         Args:
@@ -344,7 +345,7 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Conferences"),
+            url_template=self._server.default_twilio_insights("/v1/Conferences"),
             query_params=[
                 param[str | None]("ConferenceSid", conference_sid),
                 param[str | None]("FriendlyName", friendly_name),
@@ -361,7 +362,7 @@ class AsyncInsightsV1ConferenceApiWithRawResponse(SecuredRawResponse[AsyncRawCli
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListConferenceResponse1],
+            decoder=async_json_decoder[ListConferenceResponseTwilioInsights],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

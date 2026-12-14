@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -122,7 +123,7 @@ class AsyncProxyV1Interaction:
         self._with_raw_response = AsyncProxyV1InteractionWithRawResponse(client, server, auth)
 
     async def delete_interaction(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Interaction.
 
@@ -147,7 +148,7 @@ class AsyncProxyV1Interaction:
         )
 
     async def fetch_interaction(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ProxyV1ServiceSessionInteraction:
         """Retrieve a list of Interactions for a given `Session <https://www.twilio.com/docs/proxy/api/session>`__.
 
@@ -179,7 +180,7 @@ class AsyncProxyV1Interaction:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInteractionResponse:
         """Retrieve a list of all Interactions for a Session. A maximum of 100 records will be returned per page.
 
@@ -234,9 +235,13 @@ class ProxyV1InteractionWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -263,9 +268,13 @@ class ProxyV1InteractionWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1ServiceSessionInteraction],
@@ -300,7 +309,9 @@ class ProxyV1InteractionWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -316,7 +327,7 @@ class ProxyV1InteractionWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 
 class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_interaction(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Interaction.
 
@@ -333,9 +344,13 @@ class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -345,7 +360,7 @@ class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_interaction(
-        self, service_sid: str, session_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, session_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ProxyV1ServiceSessionInteraction, RawError]:
         """Retrieve a list of Interactions for a given `Session <https://www.twilio.com/docs/proxy/api/session>`__.
 
@@ -362,9 +377,13 @@ class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions/{Sid}"
+            ),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid), param[str]("Sid", sid)
+                param[str]("ServiceSid", service_sid),
+                param[str]("SessionSid", session_sid),
+                param[str]("Sid", sid),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ProxyV1ServiceSessionInteraction],
@@ -380,7 +399,7 @@ class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInteractionResponse, RawError]:
         """Retrieve a list of all Interactions for a Session. A maximum of 100 records will be returned per page.
 
@@ -399,7 +418,9 @@ class AsyncProxyV1InteractionWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions"),
+            url_template=self._server.default_twilio_proxy(
+                "/v1/Services/{ServiceSid}/Sessions/{SessionSid}/Interactions"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("SessionSid", session_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

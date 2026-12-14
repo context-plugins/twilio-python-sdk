@@ -31,7 +31,7 @@ class VerifyV2ServiceEntity(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The URL of this resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains a dictionary of URL links to nested resources of this Entity."""
 
 
@@ -43,4 +43,4 @@ class VerifyV2ServiceEntityDict(TypedDict):
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

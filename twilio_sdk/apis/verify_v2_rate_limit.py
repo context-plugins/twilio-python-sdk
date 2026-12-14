@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -171,7 +172,7 @@ class AsyncVerifyV2RateLimit:
         unique_name: str,
         *,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimit:
         """Create a new Rate Limit for a Service
 
@@ -196,7 +197,7 @@ class AsyncVerifyV2RateLimit:
         )
 
     async def delete_rate_limit(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Rate Limit.
 
@@ -217,7 +218,7 @@ class AsyncVerifyV2RateLimit:
         )
 
     async def fetch_rate_limit(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VerifyV2ServiceRateLimit:
         """Fetch a specific Rate Limit.
 
@@ -242,7 +243,7 @@ class AsyncVerifyV2RateLimit:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRateLimitResponse:
         """Retrieve a list of all Rate Limits for a service.
 
@@ -272,7 +273,7 @@ class AsyncVerifyV2RateLimit:
         sid: str,
         *,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimit:
         """Update a specific Rate Limit.
 
@@ -324,7 +325,7 @@ class VerifyV2RateLimitWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("UniqueName", unique_name), param[str | None]("Description", description)),
@@ -350,7 +351,7 @@ class VerifyV2RateLimitWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -375,7 +376,7 @@ class VerifyV2RateLimitWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VerifyV2ServiceRateLimit],
@@ -407,7 +408,7 @@ class VerifyV2RateLimitWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -442,7 +443,7 @@ class VerifyV2RateLimitWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("Description", description)),
@@ -460,7 +461,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         unique_name: str,
         *,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimit, RawError]:
         """Create a new Rate Limit for a Service
 
@@ -477,7 +478,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("UniqueName", unique_name), param[str | None]("Description", description)),
@@ -488,7 +489,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def delete_rate_limit(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Rate Limit.
 
@@ -503,7 +504,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -513,7 +514,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         )
 
     async def fetch_rate_limit(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VerifyV2ServiceRateLimit, RawError]:
         """Fetch a specific Rate Limit.
 
@@ -528,7 +529,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VerifyV2ServiceRateLimit],
@@ -543,7 +544,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRateLimitResponse, RawError]:
         """Retrieve a list of all Rate Limits for a service.
 
@@ -560,7 +561,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -579,7 +580,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         sid: str,
         *,
         description: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimit, RawError]:
         """Update a specific Rate Limit.
 
@@ -595,7 +596,7 @@ class AsyncVerifyV2RateLimitWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
+            url_template=self._server.default_twilio_verify("/v2/Services/{ServiceSid}/RateLimits/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("Description", description)),

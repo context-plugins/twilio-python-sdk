@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -65,7 +66,7 @@ class AsyncMessagingV1UsAppToPersonUsecase:
         messaging_service_sid: str,
         *,
         brand_registration_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ServiceUsAppToPersonUsecase:
         """Messaging Service Use Case resource. Fetch possible use cases for service. The Use Cases API returns an empty
         list if there is an issue with the customer's A2P brand registration. This Brand cannot register any campaign
@@ -117,7 +118,9 @@ class MessagingV1UsAppToPersonUsecaseWithRawResponse(SecuredRawResponse[RawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[param[str | None]("BrandRegistrationSid", brand_registration_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -133,7 +136,7 @@ class AsyncMessagingV1UsAppToPersonUsecaseWithRawResponse(SecuredRawResponse[Asy
         messaging_service_sid: str,
         *,
         brand_registration_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ServiceUsAppToPersonUsecase, RawError]:
         """Messaging Service Use Case resource. Fetch possible use cases for service. The Use Cases API returns an empty
         list if there is an issue with the customer's A2P brand registration. This Brand cannot register any campaign
@@ -150,7 +153,9 @@ class AsyncMessagingV1UsAppToPersonUsecaseWithRawResponse(SecuredRawResponse[Asy
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/Services/{MessagingServiceSid}/Compliance/Usa2p/Usecases"
+            ),
             path_params=[param[str]("MessagingServiceSid", messaging_service_sid)],
             query_params=[param[str | None]("BrandRegistrationSid", brand_registration_sid)],
             auth_scheme=self._auth.account_sid_auth_token,

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -117,7 +118,7 @@ class AsyncMessagingV1BrandVetting:
         vetting_provider: BrandVettingEnumVettingProviderOrStr,
         *,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1BrandRegistrationsBrandVetting:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -141,7 +142,7 @@ class AsyncMessagingV1BrandVetting:
         )
 
     async def fetch_brand_vetting(
-        self, brand_sid: str, brand_vetting_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, brand_sid: str, brand_vetting_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> MessagingV1BrandRegistrationsBrandVetting:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -167,7 +168,7 @@ class AsyncMessagingV1BrandVetting:
         brand_sid: str,
         *,
         vetting_provider: BrandVettingEnumVettingProviderOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBrandVettingResponse:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -216,7 +217,7 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+            url_template=self._server.default_twilio_messaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
             path_params=[param[str]("BrandSid", brand_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -244,7 +245,9 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}"
+            ),
             path_params=[param[str]("BrandSid", brand_sid), param[str]("BrandVettingSid", brand_vetting_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[MessagingV1BrandRegistrationsBrandVetting],
@@ -271,7 +274,7 @@ class MessagingV1BrandVettingWithRawResponse(SecuredRawResponse[RawClient, Serve
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+            url_template=self._server.default_twilio_messaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
             path_params=[param[str]("BrandSid", brand_sid)],
             query_params=[param[BrandVettingEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider)],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -288,7 +291,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
         vetting_provider: BrandVettingEnumVettingProviderOrStr,
         *,
         vetting_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1BrandRegistrationsBrandVetting, RawError]:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -304,7 +307,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+            url_template=self._server.default_twilio_messaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
             path_params=[param[str]("BrandSid", brand_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -318,7 +321,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def fetch_brand_vetting(
-        self, brand_sid: str, brand_vetting_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, brand_sid: str, brand_vetting_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[MessagingV1BrandRegistrationsBrandVetting, RawError]:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -332,7 +335,9 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}"),
+            url_template=self._server.default_twilio_messaging(
+                "/v1/a2p/BrandRegistrations/{BrandSid}/Vettings/{BrandVettingSid}"
+            ),
             path_params=[param[str]("BrandSid", brand_sid), param[str]("BrandVettingSid", brand_vetting_sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[MessagingV1BrandRegistrationsBrandVetting],
@@ -345,7 +350,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
         brand_sid: str,
         *,
         vetting_provider: BrandVettingEnumVettingProviderOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBrandVettingResponse, RawError]:
         """A Messaging Service resource to add and get Brand Vettings.
 
@@ -359,7 +364,7 @@ class AsyncMessagingV1BrandVettingWithRawResponse(SecuredRawResponse[AsyncRawCli
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default1("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
+            url_template=self._server.default_twilio_messaging("/v1/a2p/BrandRegistrations/{BrandSid}/Vettings"),
             path_params=[param[str]("BrandSid", brand_sid)],
             query_params=[param[BrandVettingEnumVettingProviderOrStr | None]("VettingProvider", vetting_provider)],
             auth_scheme=self._auth.account_sid_auth_token,

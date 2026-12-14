@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -372,7 +373,7 @@ class AsyncApi20100401Message:
         body: str | None = None,
         media_url: list[str] | None = None,
         content_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountMessage:
         """Send a message
 
@@ -512,7 +513,7 @@ class AsyncApi20100401Message:
         )
 
     async def delete_message(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Deletes a Message resource from your account
 
@@ -531,7 +532,7 @@ class AsyncApi20100401Message:
         return unwrap(await self._with_raw_response.delete_message(account_sid, sid, request_options=request_options))
 
     async def fetch_message(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiV2010AccountMessage:
         """Fetch a specific Message
 
@@ -561,7 +562,7 @@ class AsyncApi20100401Message:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMessageResponse:
         """Retrieve a list of Message resources associated with a Twilio Account
 
@@ -617,7 +618,7 @@ class AsyncApi20100401Message:
         *,
         body: str | None = None,
         status: MessageEnumUpdateStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountMessage:
         """Update a Message resource (used to redact Message ``body`` text and to cancel not-yet-sent messages)
 
@@ -999,7 +1000,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         body: str | None = None,
         media_url: list[str] | None = None,
         content_sid: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountMessage, RawError]:
         """Send a message
 
@@ -1142,7 +1143,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_message(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Deletes a Message resource from your account
 
@@ -1167,7 +1168,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_message(
-        self, account_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ApiV2010AccountMessage, RawError]:
         """Fetch a specific Message
 
@@ -1202,7 +1203,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMessageResponse, RawError]:
         """Retrieve a list of Message resources associated with a Twilio Account
 
@@ -1260,7 +1261,7 @@ class AsyncApi20100401MessageWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         *,
         body: str | None = None,
         status: MessageEnumUpdateStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountMessage, RawError]:
         """Update a Message resource (used to redact Message ``body`` text and to cancel not-yet-sent messages)
 

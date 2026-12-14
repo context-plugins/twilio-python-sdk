@@ -80,7 +80,7 @@ class MessagingV1BrandRegistrations(SdkBaseModel):
     """A boolean that specifies whether brand should be a mock or not. If true, brand will be registered as a mock
     brand. Defaults to false if no value is provided."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class MessagingV1BrandRegistrationsDict(TypedDict):
@@ -104,4 +104,4 @@ class MessagingV1BrandRegistrationsDict(TypedDict):
     tax_exempt_status: NotRequired[str | None]
     skip_automatic_sec_vet: NotRequired[bool | None]
     mock: NotRequired[bool | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

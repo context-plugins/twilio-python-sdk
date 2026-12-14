@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -83,7 +84,7 @@ class AsyncInsightsV1Metric:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMetricResponse:
         """Get a list of Call Metrics for a Call.
 
@@ -149,7 +150,7 @@ class InsightsV1MetricWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Metrics"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Metrics"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[
                 param[MetricEnumTwilioEdgeOrStr | None]("Edge", edge),
@@ -175,7 +176,7 @@ class AsyncInsightsV1MetricWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMetricResponse, RawError]:
         """Get a list of Call Metrics for a Call.
 
@@ -194,7 +195,7 @@ class AsyncInsightsV1MetricWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default14("/v1/Voice/{CallSid}/Metrics"),
+            url_template=self._server.default_twilio_insights("/v1/Voice/{CallSid}/Metrics"),
             path_params=[param[str]("CallSid", call_sid)],
             query_params=[
                 param[MetricEnumTwilioEdgeOrStr | None]("Edge", edge),

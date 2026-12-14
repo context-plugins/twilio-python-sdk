@@ -5,7 +5,7 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.authorization_document_enum_status import AuthorizationDocumentEnumStatusOrStr
+from .enums.authorization_document_enum_status_twilio_numbers import AuthorizationDocumentEnumStatusTwilioNumbersOrStr
 
 
 class NumbersV2AuthorizationDocument(SdkBaseModel):
@@ -16,7 +16,7 @@ class NumbersV2AuthorizationDocument(SdkBaseModel):
     """A 34 character string that uniquely identifies the Address resource that is associated with this
     AuthorizationDocument."""
 
-    status: Optional[AuthorizationDocumentEnumStatusOrStr] = UNSET
+    status: Optional[AuthorizationDocumentEnumStatusTwilioNumbersOrStr] = UNSET
     """Status of an instance resource. It can hold one of the values: 1. opened 2. signing, 3. signed LOA, 4. canceled,
     5. failed. See the section entitled `Status Values
     <https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values>`__
@@ -36,16 +36,16 @@ class NumbersV2AuthorizationDocument(SdkBaseModel):
     format."""
 
     url: OptionalNullable[str] = UNSET
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class NumbersV2AuthorizationDocumentDict(TypedDict):
     sid: NotRequired[str | None]
     address_sid: NotRequired[str | None]
-    status: NotRequired[AuthorizationDocumentEnumStatusOrStr]
+    status: NotRequired[AuthorizationDocumentEnumStatusTwilioNumbersOrStr]
     email: NotRequired[str | None]
     cc_emails: NotRequired[list[str] | None]
     date_created: NotRequired[RFC3339DateTime | None]
     date_updated: NotRequired[RFC3339DateTime | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

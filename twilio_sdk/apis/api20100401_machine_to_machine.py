@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -177,7 +178,7 @@ class AsyncApi20100401MachineToMachine:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListAvailablePhoneNumberMachineToMachineResponse:
         """Available machine-to-machine phone numbers
 
@@ -424,7 +425,7 @@ class AsyncApi20100401MachineToMachineWithRawResponse(SecuredRawResponse[AsyncRa
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListAvailablePhoneNumberMachineToMachineResponse, RawError]:
         """Available machine-to-machine phone numbers
 

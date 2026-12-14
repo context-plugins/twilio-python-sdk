@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -59,7 +60,7 @@ class AsyncNumbersV2ReplaceItems:
         self._with_raw_response = AsyncNumbersV2ReplaceItemsWithRawResponse(client, server, auth)
 
     async def create_replace_items(
-        self, bundle_sid: str, from_bundle_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, from_bundle_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> NumbersV2RegulatoryComplianceBundleReplaceItems:
         """Replaces all bundle items in the target bundle (specified in the path) with all the bundle items of the
         source bundle (specified by the from_bundle_sid body param)
@@ -105,7 +106,9 @@ class NumbersV2ReplaceItemsWithRawResponse(SecuredRawResponse[RawClient, Server,
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("FromBundleSid", from_bundle_sid)),
@@ -118,7 +121,7 @@ class NumbersV2ReplaceItemsWithRawResponse(SecuredRawResponse[RawClient, Server,
 
 class AsyncNumbersV2ReplaceItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_replace_items(
-        self, bundle_sid: str, from_bundle_sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bundle_sid: str, from_bundle_sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[NumbersV2RegulatoryComplianceBundleReplaceItems, RawError]:
         """Replaces all bundle items in the target bundle (specified in the path) with all the bundle items of the
         source bundle (specified by the from_bundle_sid body param)
@@ -134,7 +137,9 @@ class AsyncNumbersV2ReplaceItemsWithRawResponse(SecuredRawResponse[AsyncRawClien
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default5("/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems"),
+            url_template=self._server.default_twilio_numbers(
+                "/v2/RegulatoryCompliance/Bundles/{BundleSid}/ReplaceItems"
+            ),
             path_params=[param[str]("BundleSid", bundle_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str]("FromBundleSid", from_bundle_sid)),

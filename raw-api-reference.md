@@ -5,7 +5,7 @@
 > Source: [TwilioSdkClient](twilio_sdk/client.py)
 
 <details>
-<summary><code>def create_bulk_lookup(*, body: LookupRequest | LookupRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[LookupResponse1, RawError]</code></summary>
+<summary><code>def create_bulk_lookup(*, body: LookupRequest | LookupRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[LookupResponseCreateBulkLookup, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -34,7 +34,7 @@ Discussions made regarding how to help the customer to correlation request and r
 result = client.with_raw_response.create_bulk_lookup()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type LookupResponse1
+        ...  # TODO: Handle 'payload' of type LookupResponseCreateBulkLookup
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -45,7 +45,7 @@ match result:
 result = await async_client.with_raw_response.create_bulk_lookup()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type LookupResponse1
+        ...  # TODO: Handle 'payload' of type LookupResponseCreateBulkLookup
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -71,9 +71,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[LookupResponse1](twilio_sdk/models/lookup_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[LookupResponseCreateBulkLookup](twilio_sdk/models/lookup_response_create_bulk_lookup.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[LookupResponse1](twilio_sdk/models/lookup_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[LookupResponseCreateBulkLookup](twilio_sdk/models/lookup_response_create_bulk_lookup.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -163,7 +163,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2PhoneNumbersOverrides400ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -251,7 +251,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2PhoneNumbersOverrides400ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -337,7 +337,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2RateLimitsFieldsBucket400ErrorModel](twilio_sdk/models/v2_rate_limits_fields_bucket400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -423,7 +423,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2RateLimits400ErrorFetchLookupAccountRateLimits](twilio_sdk/models/v2_rate_limits400_error_fetch_lookup_account_rate_limits.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -511,7 +511,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2PhoneNumbersOverrides400ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides400_error_model.py)</code> |
+| 404 | <code>[V2PhoneNumbersOverrides404ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides404_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -597,7 +598,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2RateLimitsFieldsBucket400ErrorModel](twilio_sdk/models/v2_rate_limits_fields_bucket400_error_model.py)</code> |
+| 404 | <code>[V2RateLimitsFieldsBucket404ErrorFetchLookupRateLimit](twilio_sdk/models/v2_rate_limits_fields_bucket404_error_fetch_lookup_rate_limit.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -637,9 +639,9 @@ result = client.with_raw_response.update_challenge_passkeys(
     ApprovePasskeysChallengeRequest(
         id="6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
         raw_id="eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
-        authenticator_attachment=AuthenticatorAttachment2.PLATFORM,
-        type_=Type1.PUBLIC_KEY,
-        response=Response1(
+        authenticator_attachment=AuthenticatorAttachmentApprovePasskeysChallengeRequest.PLATFORM,
+        type_=TypeApprovePasskeysChallengeRequest.PUBLIC_KEY,
+        response=ResponseApprovePasskeysChallengeRequest(
             authenticator_data="o3mm9u6vuaVeN4wRgDTid",
             client_data_json="eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
             signature="MEYCIQDDs662ykELzpmxkQaOR6HY5GwO7n",
@@ -662,9 +664,9 @@ result = await async_client.with_raw_response.update_challenge_passkeys(
     ApprovePasskeysChallengeRequest(
         id="6ySmhJd6qGUMCthiqszyb4Od4U6TFn0v3DLz-1EZrNQ",
         raw_id="eb24a684977aa8650c0ad862aaccf26f839de14e93167d2fdc32f3fb5119acd4",
-        authenticator_attachment=AuthenticatorAttachment2.PLATFORM,
-        type_=Type1.PUBLIC_KEY,
-        response=Response1(
+        authenticator_attachment=AuthenticatorAttachmentApprovePasskeysChallengeRequest.PLATFORM,
+        type_=TypeApprovePasskeysChallengeRequest.PUBLIC_KEY,
+        response=ResponseApprovePasskeysChallengeRequest(
             authenticator_data="o3mm9u6vuaVeN4wRgDTid",
             client_data_json="eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiV1VZd05EaGtNV0UzWldNellUSmhOamszTURBMU9XTXlOelkyWW1Kak4yVXdaZyIsIm9yaWdpbiI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
             signature="MEYCIQDDs662ykELzpmxkQaOR6HY5GwO7n",
@@ -793,7 +795,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2PhoneNumbersOverrides400ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides400_error_model.py)</code> |
+| 404 | <code>[V2PhoneNumbersOverrides404ErrorModel](twilio_sdk/models/v2_phone_numbers_overrides404_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -880,7 +883,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V2RateLimitsFieldsBucket400ErrorModel](twilio_sdk/models/v2_rate_limits_fields_bucket400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -2145,7 +2148,7 @@ match result:
 > Source: [Api20100401Application](twilio_sdk/apis/api20100401_application.py)
 
 <details>
-<summary><code>def create_application(account_sid: str, *, api_version: str | None = None, voice_url: str | None = None, voice_method: VoiceMethod7OrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethod7OrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod6OrStr | None = None, voice_caller_id_lookup: bool | None = None, sms_url: str | None = None, sms_method: SmsMethod7OrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethod7OrStr | None = None, sms_status_callback: str | None = None, message_status_callback: str | None = None, friendly_name: str | None = None, public_application_connect_enabled: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountApplication, RawError]</code></summary>
+<summary><code>def create_application(account_sid: str, *, api_version: str | None = None, voice_url: str | None = None, voice_method: VoiceMethodVariantVtdubxOrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None, voice_caller_id_lookup: bool | None = None, sms_url: str | None = None, sms_method: SmsMethodVariantHmqdymOrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None, sms_status_callback: str | None = None, message_status_callback: str | None = None, friendly_name: str | None = None, public_application_connect_enabled: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountApplication, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2171,16 +2174,16 @@ Create a new application within your account
 result = client.api20100401_application.with_raw_response.create_application(
     "some example string",
     voice_url="https://example.com",
-    voice_method=VoiceMethod7.GET,
+    voice_method=VoiceMethodVariantVtdubx.GET,
     voice_fallback_url="https://example.com",
-    voice_fallback_method=VoiceFallbackMethod7.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod6.GET,
+    status_callback_method=StatusCallbackMethodVariantHhlcbj.GET,
     voice_caller_id_lookup=True,
     sms_url="https://example.com",
-    sms_method=SmsMethod7.GET,
+    sms_method=SmsMethodVariantHmqdym.GET,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod7.GET,
+    sms_fallback_method=SmsFallbackMethodVariantNwcssz.GET,
     sms_status_callback="https://example.com",
     message_status_callback="https://example.com",
     friendly_name="friendly_name",
@@ -2199,16 +2202,16 @@ match result:
 result = await async_client.api20100401_application.with_raw_response.create_application(
     "some example string",
     voice_url="https://example.com",
-    voice_method=VoiceMethod7.GET,
+    voice_method=VoiceMethodVariantVtdubx.GET,
     voice_fallback_url="https://example.com",
-    voice_fallback_method=VoiceFallbackMethod7.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod6.GET,
+    status_callback_method=StatusCallbackMethodVariantHhlcbj.GET,
     voice_caller_id_lookup=True,
     sms_url="https://example.com",
-    sms_method=SmsMethod7.GET,
+    sms_method=SmsMethodVariantHmqdym.GET,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod7.GET,
+    sms_fallback_method=SmsFallbackMethodVariantNwcssz.GET,
     sms_status_callback="https://example.com",
     message_status_callback="https://example.com",
     friendly_name="friendly_name",
@@ -2234,16 +2237,16 @@ match result:
 | <code>account_sid</code> | <code>str</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that will create the resource. |
 | <code>api_version</code> | <code>str \| None</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. The default value is the account's default API version.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL we should call when the phone number assigned to this application receives a call.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod7OrStr](twilio_sdk/models/enums/voice_method7.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantVtdubxOrStr](twilio_sdk/models/enums/voice_method_variant_vtdubx.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod7OrStr](twilio_sdk/models/enums/voice_fallback_method7.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantSsuqwcOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_ssuqwc.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod6OrStr](twilio_sdk/models/enums/status_callback_method6.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantHhlcbjOrStr](twilio_sdk/models/enums/status_callback_method_variant_hhlcbj.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether we should look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true` or `false`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod7OrStr](twilio_sdk/models/enums/sms_method7.py) \| None</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantHmqdymOrStr](twilio_sdk/models/enums/sms_method_variant_hmqdym.py) \| None</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod7OrStr](twilio_sdk/models/enums/sms_fallback_method7.py) \| None</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantNwcsszOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_nwcssz.py) \| None</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_status_callback</code> | <code>str \| None</code> | The URL we should call using a POST method to send status information about SMS messages sent by the application.<br>**Default**: <code>None</code> |
 | <code>message_status_callback</code> | <code>str \| None</code> | The URL we should call using a POST method to send message status information to your application.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the new application. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
@@ -2525,7 +2528,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_application(account_sid: str, sid: str, *, friendly_name: str | None = None, api_version: str | None = None, voice_url: str | None = None, voice_method: VoiceMethod7OrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethod7OrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod6OrStr | None = None, voice_caller_id_lookup: bool | None = None, sms_url: str | None = None, sms_method: SmsMethod7OrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethod7OrStr | None = None, sms_status_callback: str | None = None, message_status_callback: str | None = None, public_application_connect_enabled: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountApplication, RawError]</code></summary>
+<summary><code>def update_application(account_sid: str, sid: str, *, friendly_name: str | None = None, api_version: str | None = None, voice_url: str | None = None, voice_method: VoiceMethodVariantVtdubxOrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantHhlcbjOrStr | None = None, voice_caller_id_lookup: bool | None = None, sms_url: str | None = None, sms_method: SmsMethodVariantHmqdymOrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethodVariantNwcsszOrStr | None = None, sms_status_callback: str | None = None, message_status_callback: str | None = None, public_application_connect_enabled: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountApplication, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2553,16 +2556,16 @@ result = client.api20100401_application.with_raw_response.update_application(
     "some example string",
     friendly_name="friendly_name",
     voice_url="https://example.com",
-    voice_method=VoiceMethod7.GET,
+    voice_method=VoiceMethodVariantVtdubx.GET,
     voice_fallback_url="https://example.com",
-    voice_fallback_method=VoiceFallbackMethod7.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod6.GET,
+    status_callback_method=StatusCallbackMethodVariantHhlcbj.GET,
     voice_caller_id_lookup=True,
     sms_url="https://example.com",
-    sms_method=SmsMethod7.GET,
+    sms_method=SmsMethodVariantHmqdym.GET,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod7.GET,
+    sms_fallback_method=SmsFallbackMethodVariantNwcssz.GET,
     sms_status_callback="https://example.com",
     message_status_callback="https://example.com",
     public_application_connect_enabled=True,
@@ -2582,16 +2585,16 @@ result = await async_client.api20100401_application.with_raw_response.update_app
     "some example string",
     friendly_name="friendly_name",
     voice_url="https://example.com",
-    voice_method=VoiceMethod7.GET,
+    voice_method=VoiceMethodVariantVtdubx.GET,
     voice_fallback_url="https://example.com",
-    voice_fallback_method=VoiceFallbackMethod7.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod6.GET,
+    status_callback_method=StatusCallbackMethodVariantHhlcbj.GET,
     voice_caller_id_lookup=True,
     sms_url="https://example.com",
-    sms_method=SmsMethod7.GET,
+    sms_method=SmsMethodVariantHmqdym.GET,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod7.GET,
+    sms_fallback_method=SmsFallbackMethodVariantNwcssz.GET,
     sms_status_callback="https://example.com",
     message_status_callback="https://example.com",
     public_application_connect_enabled=True,
@@ -2618,16 +2621,16 @@ match result:
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
 | <code>api_version</code> | <code>str \| None</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`. The default value is your account's default API version.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL we should call when the phone number assigned to this application receives a call.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod7OrStr](twilio_sdk/models/enums/voice_method7.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantVtdubxOrStr](twilio_sdk/models/enums/voice_method_variant_vtdubx.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod7OrStr](twilio_sdk/models/enums/voice_fallback_method7.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantSsuqwcOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_ssuqwc.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod6OrStr](twilio_sdk/models/enums/status_callback_method6.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantHhlcbjOrStr](twilio_sdk/models/enums/status_callback_method_variant_hhlcbj.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether we should look up the caller's caller-ID name from the CNAM database (additional charges apply). Can be: `true` or `false`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod7OrStr](twilio_sdk/models/enums/sms_method7.py) \| None</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantHmqdymOrStr](twilio_sdk/models/enums/sms_method_variant_hmqdym.py) \| None</code> | The HTTP method we should use to call `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod7OrStr](twilio_sdk/models/enums/sms_fallback_method7.py) \| None</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantNwcsszOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_nwcssz.py) \| None</code> | The HTTP method we should use to call `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_status_callback</code> | <code>str \| None</code> | Same as message_status_callback: The URL we should call using a POST method to send status information about SMS messages sent by the application. Deprecated, included for backwards compatibility.<br>**Default**: <code>None</code> |
 | <code>message_status_callback</code> | <code>str \| None</code> | The URL we should call using a POST method to send message status information to your application.<br>**Default**: <code>None</code> |
 | <code>public_application_connect_enabled</code> | <code>bool \| None</code> | Whether to allow other Twilio accounts to dial this applicaton using Dial verb. Can be: `true` or `false`.<br>**Default**: <code>None</code> |
@@ -4632,7 +4635,7 @@ match result:
 > Source: [Api20100401Call](twilio_sdk/apis/api20100401_call.py)
 
 <details>
-<summary><code>def create_call(account_sid: str, to: str, from_: str, *, method: MethodOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodOrStr | None = None, status_callback: str | None = None, status_callback_event: list[str] | None = None, status_callback_method: StatusCallbackMethod8OrStr | None = None, send_digits: str | None = None, timeout: int | None = None, record: bool | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodOrStr | None = None, recording_configuration_id: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, machine_detection: str | None = None, machine_detection_timeout: int | None = None, recording_status_callback_event: list[str] | None = None, trim: str | None = None, caller_id: str | None = None, machine_detection_speech_threshold: int | None = None, machine_detection_speech_end_threshold: int | None = None, machine_detection_silence_timeout: int | None = None, async_amd: str | None = None, async_amd_status_callback: str | None = None, async_amd_status_callback_method: AsyncAmdStatusCallbackMethodOrStr | None = None, byoc: str | None = None, call_reason: str | None = None, call_token: str | None = None, recording_track: str | None = None, time_limit: int | None = None, client_notification_url: str | None = None, url: str | None = None, twiml: str | None = None, application_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCall, RawError]</code></summary>
+<summary><code>def create_call(account_sid: str, to: str, from_: str, *, method: MethodOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodOrStr | None = None, status_callback: str | None = None, status_callback_event: list[str] | None = None, status_callback_method: StatusCallbackMethodCreateCallOrStr | None = None, send_digits: str | None = None, timeout: int | None = None, record: bool | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodOrStr | None = None, recording_configuration_id: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, machine_detection: str | None = None, machine_detection_timeout: int | None = None, recording_status_callback_event: list[str] | None = None, trim: str | None = None, caller_id: str | None = None, machine_detection_speech_threshold: int | None = None, machine_detection_speech_end_threshold: int | None = None, machine_detection_silence_timeout: int | None = None, async_amd: str | None = None, async_amd_status_callback: str | None = None, async_amd_status_callback_method: AsyncAmdStatusCallbackMethodOrStr | None = None, byoc: str | None = None, call_reason: str | None = None, call_token: str | None = None, recording_track: str | None = None, time_limit: int | None = None, client_notification_url: str | None = None, url: str | None = None, twiml: str | None = None, application_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCall, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4663,7 +4666,7 @@ result = client.api20100401_call.with_raw_response.create_call(
     fallback_url="https://example.com",
     fallback_method=FallbackMethod.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod8.GET,
+    status_callback_method=StatusCallbackMethodCreateCall.GET,
     send_digits="send_digits",
     timeout=1,
     record=True,
@@ -4705,7 +4708,7 @@ result = await async_client.api20100401_call.with_raw_response.create_call(
     fallback_url="https://example.com",
     fallback_method=FallbackMethod.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod8.GET,
+    status_callback_method=StatusCallbackMethodCreateCall.GET,
     send_digits="send_digits",
     timeout=1,
     record=True,
@@ -4754,7 +4757,7 @@ match result:
 | <code>fallback_method</code> | <code>[FallbackMethodOrStr](twilio_sdk/models/enums/fallback_method.py) \| None</code> | The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application. If no `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted).<br>**Default**: <code>None</code> |
 | <code>status_callback_event</code> | <code>list&#91;str&#93; \| None</code> | The call progress events that we will send to the `status_callback` URL. Can be: `initiated`, `ringing`, `answered`, and `completed`. If no event is specified, we send the `completed` status. If you want to receive multiple events, specify each one in a separate `status_callback_event` parameter. See the code sample for [monitoring call progress](https://www.twilio.com/docs/voice/api/call-resource?code-sample=code-create-a-call-resource-and-specify-a-statuscallbackevent&code-sdk-version=json). If an `application_sid` is present, this parameter is ignored.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod8OrStr](twilio_sdk/models/enums/status_callback_method8.py) \| None</code> | The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodCreateCallOrStr](twilio_sdk/models/enums/status_callback_method_create_call.py) \| None</code> | The HTTP method we should use when calling the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>send_digits</code> | <code>str \| None</code> | The string of keys to dial after connecting to the number, with a maximum length of 32 digits. Valid digits in the string include any digit (`0`-`9`), '`A`', '`B`', '`C`', '`D`', '`#`', and '`*`'. You can also use '`w`' to insert a half-second pause and '`W`' to insert a one-second pause. For example, to pause for one second after connecting and then dial extension 1234 followed by the # key, set this parameter to `W1234#`. Be sure to URL-encode this string because the '`#`' character has special meaning in a URL. If both `SendDigits` and `MachineDetection` parameters are provided, then `MachineDetection` will be ignored.<br>**Default**: <code>None</code> |
 | <code>timeout</code> | <code>int \| None</code> | The integer number of seconds that we should allow the phone to ring before assuming there is no answer. The default is `60` seconds and the maximum is `600` seconds. For some call flows, we will add a 5-second buffer to the timeout value you provide. For this reason, a timeout value of 10 seconds could result in an actual timeout closer to 15 seconds. You can set this to a short time, such as `15` seconds, to hang up before reaching an answering machine or voicemail.<br>**Default**: <code>None</code> |
 | <code>record</code> | <code>bool \| None</code> | Whether to record the call. Can be `true` to record the phone call, or `false` to not. The default is `false`. The `recording_url` is sent to the `status_callback` URL.<br>**Default**: <code>None</code> |
@@ -5082,7 +5085,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_call(account_sid: str, sid: str, *, url: str | None = None, method: Method1OrStr | None = None, status: CallEnumUpdateStatusOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod9OrStr | None = None, twiml: str | None = None, time_limit: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCall, RawError]</code></summary>
+<summary><code>def update_call(account_sid: str, sid: str, *, url: str | None = None, method: MethodUpdateCallOrStr | None = None, status: CallEnumUpdateStatusOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodUpdateCallOrStr | None = None, twiml: str | None = None, time_limit: int | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCall, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5109,12 +5112,12 @@ result = client.api20100401_call.with_raw_response.update_call(
     "some example string",
     "some example string",
     url="https://example.com",
-    method=Method1.GET,
+    method=MethodUpdateCall.GET,
     status=CallEnumUpdateStatus.COMPLETED,
     fallback_url="https://example.com",
     fallback_method=FallbackMethod.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod9.GET,
+    status_callback_method=StatusCallbackMethodUpdateCall.GET,
     twiml="<Response><Say>Enjoy</Say></Response>",
     time_limit=600,
 )
@@ -5132,12 +5135,12 @@ result = await async_client.api20100401_call.with_raw_response.update_call(
     "some example string",
     "some example string",
     url="https://example.com",
-    method=Method1.GET,
+    method=MethodUpdateCall.GET,
     status=CallEnumUpdateStatus.COMPLETED,
     fallback_url="https://example.com",
     fallback_method=FallbackMethod.GET,
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod9.GET,
+    status_callback_method=StatusCallbackMethodUpdateCall.GET,
     twiml="<Response><Say>Enjoy</Say></Response>",
     time_limit=600,
 )
@@ -5161,12 +5164,12 @@ match result:
 | <code>account_sid</code> | <code>str</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Call resource(s) to update. |
 | <code>sid</code> | <code>str</code> | The Twilio-provided string that uniquely identifies the Call resource to update |
 | <code>url</code> | <code>str \| None</code> | The absolute URL that returns the TwiML instructions for the call. We will call this URL using the `method` when the call connects. For more information, see the [Url Parameter](https://www.twilio.com/docs/voice/make-calls#specify-a-url-parameter) section in [Making Calls](https://www.twilio.com/docs/voice/make-calls).<br>**Default**: <code>None</code> |
-| <code>method</code> | <code>[Method1OrStr](twilio_sdk/models/enums/method1.py) \| None</code> | The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
+| <code>method</code> | <code>[MethodUpdateCallOrStr](twilio_sdk/models/enums/method_update_call.py) \| None</code> | The HTTP method we should use when calling the `url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>status</code> | <code>[CallEnumUpdateStatusOrStr](twilio_sdk/models/enums/call_enum_update_status.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>fallback_url</code> | <code>str \| None</code> | The URL that we call using the `fallback_method` if an error occurs when requesting or executing the TwiML at `url`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>fallback_method</code> | <code>[FallbackMethodOrStr](twilio_sdk/models/enums/fallback_method.py) \| None</code> | The HTTP method that we should use to request the `fallback_url`. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application. If no `status_callback_event` is specified, we will send the `completed` status. If an `application_sid` parameter is present, this parameter is ignored. URLs must contain a valid hostname (underscores are not permitted).<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod9OrStr](twilio_sdk/models/enums/status_callback_method9.py) \| None</code> | The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodUpdateCallOrStr](twilio_sdk/models/enums/status_callback_method_update_call.py) \| None</code> | The HTTP method we should use when requesting the `status_callback` URL. Can be: `GET` or `POST` and the default is `POST`. If an `application_sid` parameter is present, this parameter is ignored.<br>**Default**: <code>None</code> |
 | <code>twiml</code> | <code>str \| None</code> | TwiML instructions for the call Twilio will use without fetching Twiml from url. Twiml and url parameters are mutually exclusive<br>**Default**: <code>None</code> |
 | <code>time_limit</code> | <code>int \| None</code> | The maximum duration of the call in seconds. Constraints depend on account and configuration.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -5376,7 +5379,7 @@ match result:
 > Source: [Api20100401CallRecording](twilio_sdk/apis/api20100401_call_recording.py)
 
 <details>
-<summary><code>def create_call_recording(account_sid: str, call_sid: str, *, recording_status_callback_event: list[str] | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethod1OrStr | None = None, trim: str | None = None, recording_channels: str | None = None, recording_track: str | None = None, recording_configuration_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallCallRecording, RawError]</code></summary>
+<summary><code>def create_call_recording(account_sid: str, call_sid: str, *, recording_status_callback_event: list[str] | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodCreateCallRecordingOrStr | None = None, trim: str | None = None, recording_channels: str | None = None, recording_track: str | None = None, recording_configuration_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallCallRecording, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5404,7 +5407,7 @@ result = client.api20100401_call_recording.with_raw_response.create_call_recordi
     "some example string",
     recording_status_callback_event=["in-progress completed failed"],
     recording_status_callback="https://example.com",
-    recording_status_callback_method=RecordingStatusCallbackMethod1.GET,
+    recording_status_callback_method=RecordingStatusCallbackMethodCreateCallRecording.GET,
     trim="do-not-trim",
     recording_channels="dual",
     recording_track="both",
@@ -5424,7 +5427,7 @@ result = await async_client.api20100401_call_recording.with_raw_response.create_
     "some example string",
     recording_status_callback_event=["in-progress completed failed"],
     recording_status_callback="https://example.com",
-    recording_status_callback_method=RecordingStatusCallbackMethod1.GET,
+    recording_status_callback_method=RecordingStatusCallbackMethodCreateCallRecording.GET,
     trim="do-not-trim",
     recording_channels="dual",
     recording_track="both",
@@ -5450,7 +5453,7 @@ match result:
 | <code>call_sid</code> | <code>str</code> | The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) to associate the resource with. |
 | <code>recording_status_callback_event</code> | <code>list&#91;str&#93; \| None</code> | The recording status events on which we should call the `recording_status_callback` URL. Can be: `in-progress`, `completed` and `absent` and the default is `completed`. Separate multiple event values with a space.<br>**Default**: <code>None</code> |
 | <code>recording_status_callback</code> | <code>str \| None</code> | The URL we should call using the `recording_status_callback_method` on each recording event specified in  `recording_status_callback_event`. For more information, see [RecordingStatusCallback parameters](https://www.twilio.com/docs/voice/api/recording#recordingstatuscallback).<br>**Default**: <code>None</code> |
-| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethod1OrStr](twilio_sdk/models/enums/recording_status_callback_method1.py) \| None</code> | The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethodCreateCallRecordingOrStr](twilio_sdk/models/enums/recording_status_callback_method_create_call_recording.py) \| None</code> | The HTTP method we should use to call `recording_status_callback`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>trim</code> | <code>str \| None</code> | Whether to trim any leading and trailing silence in the recording. Can be: `trim-silence` or `do-not-trim` and the default is `do-not-trim`. `trim-silence` trims the silence from the beginning and end of the recording and `do-not-trim` does not.<br>**Default**: <code>None</code> |
 | <code>recording_channels</code> | <code>str \| None</code> | The number of channels used in the recording. Can be: `mono` or `dual` and the default is `mono`. `mono` records all parties of the call into one channel. `dual` records each party of a 2-party call into separate channels.<br>**Default**: <code>None</code> |
 | <code>recording_track</code> | <code>str \| None</code> | The audio track to record for the call. Can be: `inbound`, `outbound` or `both`. The default is `both`. `inbound` records the audio that is received by Twilio. `outbound` records the audio that is generated from Twilio. `both` records the audio that is received and generated by Twilio.<br>**Default**: <code>None</code> |
@@ -5834,7 +5837,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 408 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 408 | <code>[AccountsCallsRecordingsSidJson201041408ErrorUpdateCallRecording](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error_update_call_recording.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -5850,7 +5853,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Api20100401CallTranscription](twilio_sdk/apis/api20100401_call_transcription.py)
 
 <details>
-<summary><code>def create_realtime_transcription(account_sid: str, call_sid: str, *, name: str | None = None, track: RealtimeTranscriptionEnumTrackOrStr | None = None, status_callback_url: str | None = None, status_callback_method: StatusCallbackMethod17OrStr | None = None, inbound_track_label: str | None = None, outbound_track_label: str | None = None, partial_results: bool | None = None, language_code: str | None = None, transcription_engine: str | None = None, profanity_filter: bool | None = None, speech_model: str | None = None, hints: str | None = None, enable_automatic_punctuation: bool | None = None, intelligence_service: str | None = None, conversation_configuration: str | None = None, conversation_id: str | None = None, transcription_configuration_id: str | None = None, enable_provider_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallRealtimeTranscription, RawError]</code></summary>
+<summary><code>def create_realtime_transcription(account_sid: str, call_sid: str, *, name: str | None = None, track: RealtimeTranscriptionEnumTrackOrStr | None = None, status_callback_url: str | None = None, status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None, inbound_track_label: str | None = None, outbound_track_label: str | None = None, partial_results: bool | None = None, language_code: str | None = None, transcription_engine: str | None = None, profanity_filter: bool | None = None, speech_model: str | None = None, hints: str | None = None, enable_automatic_punctuation: bool | None = None, intelligence_service: str | None = None, conversation_configuration: str | None = None, conversation_id: str | None = None, transcription_configuration_id: str | None = None, enable_provider_data: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallRealtimeTranscription, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5947,7 +5950,7 @@ match result:
 | <code>name</code> | <code>str \| None</code> | The user-specified name of this Transcription, if one was given when the Transcription was created. This may be used to stop the Transcription.<br>**Default**: <code>None</code> |
 | <code>track</code> | <code>[RealtimeTranscriptionEnumTrackOrStr](twilio_sdk/models/enums/realtime_transcription_enum_track.py) \| None</code> | One of `inbound_track`, `outbound_track`, `both_tracks`.<br>**Default**: <code>None</code> |
 | <code>status_callback_url</code> | <code>str \| None</code> | Absolute URL of the status callback.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod17OrStr](twilio_sdk/models/enums/status_callback_method17.py) \| None</code> | The http method for the status_callback (one of GET, POST).<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantBxqwwoOrStr](twilio_sdk/models/enums/status_callback_method_variant_bxqwwo.py) \| None</code> | The http method for the status_callback (one of GET, POST).<br>**Default**: <code>None</code> |
 | <code>inbound_track_label</code> | <code>str \| None</code> | Friendly name given to the Inbound Track<br>**Default**: <code>None</code> |
 | <code>outbound_track_label</code> | <code>str \| None</code> | Friendly name given to the Outbound Track<br>**Default**: <code>None</code> |
 | <code>partial_results</code> | <code>bool \| None</code> | Indicates if partial results are going to be sent to the customer<br>**Default**: <code>None</code> |
@@ -6972,7 +6975,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_connect_app(account_sid: str, sid: str, *, authorize_redirect_url: str | None = None, company_name: str | None = None, deauthorize_callback_method: DeauthorizeCallbackMethod1OrStr | None = None, deauthorize_callback_url: str | None = None, description: str | None = None, friendly_name: str | None = None, homepage_url: str | None = None, permissions: list[ConnectAppEnumPermissionOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConnectApp, RawError]</code></summary>
+<summary><code>def update_connect_app(account_sid: str, sid: str, *, authorize_redirect_url: str | None = None, company_name: str | None = None, deauthorize_callback_method: DeauthorizeCallbackMethodUpdateConnectAppOrStr | None = None, deauthorize_callback_url: str | None = None, description: str | None = None, friendly_name: str | None = None, homepage_url: str | None = None, permissions: list[ConnectAppEnumPermissionOrStr] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConnectApp, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7000,7 +7003,7 @@ result = client.api20100401_connect_app.with_raw_response.update_connect_app(
     "some example string",
     authorize_redirect_url="https://example.com",
     company_name="company_name",
-    deauthorize_callback_method=DeauthorizeCallbackMethod1.GET,
+    deauthorize_callback_method=DeauthorizeCallbackMethodUpdateConnectApp.GET,
     deauthorize_callback_url="https://example.com",
     description="description",
     friendly_name="friendly_name",
@@ -7022,7 +7025,7 @@ result = await async_client.api20100401_connect_app.with_raw_response.update_con
     "some example string",
     authorize_redirect_url="https://example.com",
     company_name="company_name",
-    deauthorize_callback_method=DeauthorizeCallbackMethod1.GET,
+    deauthorize_callback_method=DeauthorizeCallbackMethodUpdateConnectApp.GET,
     deauthorize_callback_url="https://example.com",
     description="description",
     friendly_name="friendly_name",
@@ -7050,7 +7053,7 @@ match result:
 | <code>sid</code> | <code>str</code> | The Twilio-provided string that uniquely identifies the ConnectApp resource to update. |
 | <code>authorize_redirect_url</code> | <code>str \| None</code> | The URL to redirect the user to after we authenticate the user and obtain authorization to access the Connect App.<br>**Default**: <code>None</code> |
 | <code>company_name</code> | <code>str \| None</code> | The company name to set for the Connect App.<br>**Default**: <code>None</code> |
-| <code>deauthorize_callback_method</code> | <code>[DeauthorizeCallbackMethod1OrStr](twilio_sdk/models/enums/deauthorize_callback_method1.py) \| None</code> | The HTTP method to use when calling `deauthorize_callback_url`.<br>**Default**: <code>None</code> |
+| <code>deauthorize_callback_method</code> | <code>[DeauthorizeCallbackMethodUpdateConnectAppOrStr](twilio_sdk/models/enums/deauthorize_callback_method_update_connect_app.py) \| None</code> | The HTTP method to use when calling `deauthorize_callback_url`.<br>**Default**: <code>None</code> |
 | <code>deauthorize_callback_url</code> | <code>str \| None</code> | The URL to call using the `deauthorize_callback_method` to de-authorize the Connect App.<br>**Default**: <code>None</code> |
 | <code>description</code> | <code>str \| None</code> | A description of the Connect App.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
@@ -8543,7 +8546,7 @@ match result:
 > Source: [Api20100401Domain](twilio_sdk/apis/api20100401_domain.py)
 
 <details>
-<summary><code>def create_sip_domain(account_sid: str, domain_name: str, *, friendly_name: str | None = None, voice_url: str | None = None, voice_method: VoiceMethod7OrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethod7OrStr | None = None, voice_status_callback_url: str | None = None, voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None, sip_registration: bool | None = None, emergency_calling_enabled: bool | None = None, secure: bool | None = None, byoc_trunk_sid: str | None = None, emergency_caller_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]</code></summary>
+<summary><code>def create_sip_domain(account_sid: str, domain_name: str, *, friendly_name: str | None = None, voice_url: str | None = None, voice_method: VoiceMethodVariantVtdubxOrStr | None = None, voice_fallback_url: str | None = None, voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None, voice_status_callback_url: str | None = None, voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None, sip_registration: bool | None = None, emergency_calling_enabled: bool | None = None, secure: bool | None = None, byoc_trunk_sid: str | None = None, emergency_caller_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8571,9 +8574,9 @@ result = client.api20100401_domain.with_raw_response.create_sip_domain(
     "dunder-mifflin-scranton.sip.twilio.com",
     friendly_name="Scranton Office",
     voice_url="https://dundermifflin.example.com/twilio/app.php",
-    voice_method=VoiceMethod7.POST,
-    voice_fallback_method=VoiceFallbackMethod7.POST,
-    voice_status_callback_method=VoiceStatusCallbackMethod1.POST,
+    voice_method=VoiceMethodVariantVtdubx.POST,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.POST,
+    voice_status_callback_method=VoiceStatusCallbackMethodVariantQqkszq.POST,
     sip_registration=True,
     emergency_calling_enabled=True,
     secure=True,
@@ -8595,9 +8598,9 @@ result = await async_client.api20100401_domain.with_raw_response.create_sip_doma
     "dunder-mifflin-scranton.sip.twilio.com",
     friendly_name="Scranton Office",
     voice_url="https://dundermifflin.example.com/twilio/app.php",
-    voice_method=VoiceMethod7.POST,
-    voice_fallback_method=VoiceFallbackMethod7.POST,
-    voice_status_callback_method=VoiceStatusCallbackMethod1.POST,
+    voice_method=VoiceMethodVariantVtdubx.POST,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.POST,
+    voice_status_callback_method=VoiceStatusCallbackMethodVariantQqkszq.POST,
     sip_registration=True,
     emergency_calling_enabled=True,
     secure=True,
@@ -8625,11 +8628,11 @@ match result:
 | <code>domain_name</code> | <code>str</code> | The unique address you reserve on Twilio to which you route your SIP traffic. Domain names can contain letters, digits, and "-" and must end with `sip.twilio.com`. |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL we should when the domain receives a call.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod7OrStr](twilio_sdk/models/enums/voice_method7.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantVtdubxOrStr](twilio_sdk/models/enums/voice_method_variant_vtdubx.py) \| None</code> | The HTTP method we should use to call `voice_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML from `voice_url`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod7OrStr](twilio_sdk/models/enums/voice_fallback_method7.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantSsuqwcOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_ssuqwc.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_status_callback_url</code> | <code>str \| None</code> | The URL that we should call to pass status parameters (such as call ended) to your application.<br>**Default**: <code>None</code> |
-| <code>voice_status_callback_method</code> | <code>[VoiceStatusCallbackMethod1OrStr](twilio_sdk/models/enums/voice_status_callback_method1.py) \| None</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_status_callback_method</code> | <code>[VoiceStatusCallbackMethodVariantQqkszqOrStr](twilio_sdk/models/enums/voice_status_callback_method_variant_qqkszq.py) \| None</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sip_registration</code> | <code>bool \| None</code> | Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false` does not.<br>**Default**: <code>None</code> |
 | <code>emergency_calling_enabled</code> | <code>bool \| None</code> | Whether emergency calling is enabled for the domain. If enabled, allows emergency calls on the domain from phone numbers with validated addresses.<br>**Default**: <code>None</code> |
 | <code>secure</code> | <code>bool \| None</code> | Whether secure SIP is enabled for the domain. If enabled, TLS will be enforced and SRTP will be negotiated on all incoming calls to this sip domain.<br>**Default**: <code>None</code> |
@@ -8903,7 +8906,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_sip_domain(account_sid: str, sid: str, *, friendly_name: str | None = None, voice_fallback_method: VoiceFallbackMethod7OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod15OrStr | None = None, voice_status_callback_method: VoiceStatusCallbackMethod1OrStr | None = None, voice_status_callback_url: str | None = None, voice_url: str | None = None, sip_registration: bool | None = None, domain_name: str | None = None, emergency_calling_enabled: bool | None = None, secure: bool | None = None, byoc_trunk_sid: str | None = None, emergency_caller_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]</code></summary>
+<summary><code>def update_sip_domain(account_sid: str, sid: str, *, friendly_name: str | None = None, voice_fallback_method: VoiceFallbackMethodVariantSsuqwcOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodUpdateSipDomainOrStr | None = None, voice_status_callback_method: VoiceStatusCallbackMethodVariantQqkszqOrStr | None = None, voice_status_callback_url: str | None = None, voice_url: str | None = None, sip_registration: bool | None = None, domain_name: str | None = None, emergency_calling_enabled: bool | None = None, secure: bool | None = None, byoc_trunk_sid: str | None = None, emergency_caller_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountSipSipDomain, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8930,9 +8933,9 @@ result = client.api20100401_domain.with_raw_response.update_sip_domain(
     "some example string",
     "some example string",
     friendly_name="Scranton Office",
-    voice_fallback_method=VoiceFallbackMethod7.POST,
-    voice_method=VoiceMethod15.POST,
-    voice_status_callback_method=VoiceStatusCallbackMethod1.POST,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.POST,
+    voice_method=VoiceMethodUpdateSipDomain.POST,
+    voice_status_callback_method=VoiceStatusCallbackMethodVariantQqkszq.POST,
     voice_url="https://dundermifflin.example.com/twilio/app.php",
     sip_registration=True,
     domain_name="dunder-mifflin-scranton.sip.twilio.com",
@@ -8955,9 +8958,9 @@ result = await async_client.api20100401_domain.with_raw_response.update_sip_doma
     "some example string",
     "some example string",
     friendly_name="Scranton Office",
-    voice_fallback_method=VoiceFallbackMethod7.POST,
-    voice_method=VoiceMethod15.POST,
-    voice_status_callback_method=VoiceStatusCallbackMethod1.POST,
+    voice_fallback_method=VoiceFallbackMethodVariantSsuqwc.POST,
+    voice_method=VoiceMethodUpdateSipDomain.POST,
+    voice_status_callback_method=VoiceStatusCallbackMethodVariantQqkszq.POST,
     voice_url="https://dundermifflin.example.com/twilio/app.php",
     sip_registration=True,
     domain_name="dunder-mifflin-scranton.sip.twilio.com",
@@ -8986,10 +8989,10 @@ match result:
 | <code>account_sid</code> | <code>str</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the SipDomain resource to update. |
 | <code>sid</code> | <code>str</code> | The Twilio-provided string that uniquely identifies the SipDomain resource to update. |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod7OrStr](twilio_sdk/models/enums/voice_fallback_method7.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantSsuqwcOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_ssuqwc.py) \| None</code> | The HTTP method we should use to call `voice_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while retrieving or executing the TwiML requested by `voice_url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod15OrStr](twilio_sdk/models/enums/voice_method15.py) \| None</code> | The HTTP method we should use to call `voice_url`<br>**Default**: <code>None</code> |
-| <code>voice_status_callback_method</code> | <code>[VoiceStatusCallbackMethod1OrStr](twilio_sdk/models/enums/voice_status_callback_method1.py) \| None</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodUpdateSipDomainOrStr](twilio_sdk/models/enums/voice_method_update_sip_domain.py) \| None</code> | The HTTP method we should use to call `voice_url`<br>**Default**: <code>None</code> |
+| <code>voice_status_callback_method</code> | <code>[VoiceStatusCallbackMethodVariantQqkszqOrStr](twilio_sdk/models/enums/voice_status_callback_method_variant_qqkszq.py) \| None</code> | The HTTP method we should use to call `voice_status_callback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_status_callback_url</code> | <code>str \| None</code> | The URL that we should call to pass status parameters (such as call ended) to your application.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL we should call when the domain receives a call.<br>**Default**: <code>None</code> |
 | <code>sip_registration</code> | <code>bool \| None</code> | Whether to allow SIP Endpoints to register with the domain to receive calls. Can be `true` or `false`. `true` allows SIP Endpoints to register with the domain to receive calls, `false` does not.<br>**Default**: <code>None</code> |
@@ -9203,7 +9206,7 @@ match result:
 > Source: [Api20100401IncomingPhoneNumber](twilio_sdk/apis/api20100401_incoming_phone_number.py)
 
 <details>
-<summary><code>def create_incoming_phone_number(account_sid: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethod9OrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethod9OrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod10OrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethod9OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod9OrStr | None = None, voice_url: str | None = None, emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, phone_number: str | None = None, area_code: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]</code></summary>
+<summary><code>def create_incoming_phone_number(account_sid: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethodVariantEemfnwOrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodVariantUymmjmOrStr | None = None, voice_url: str | None = None, emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, phone_number: str | None = None, area_code: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -9231,17 +9234,17 @@ result = client.api20100401_incoming_phone_number.with_raw_response.create_incom
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     emergency_status=IncomingPhoneNumberEnumEmergencyStatus.ACTIVE,
     emergency_address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9266,17 +9269,17 @@ result = await async_client.api20100401_incoming_phone_number.with_raw_response.
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     emergency_status=IncomingPhoneNumberEnumEmergencyStatus.ACTIVE,
     emergency_address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9307,17 +9310,17 @@ match result:
 | <code>api_version</code> | <code>str \| None</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the new phone number.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod9OrStr](twilio_sdk/models/enums/sms_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantUfzvvcOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_ufzvvc.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod9OrStr](twilio_sdk/models/enums/sms_method9.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantEemfnwOrStr](twilio_sdk/models/enums/sms_method_variant_eemfnw.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the new phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod10OrStr](twilio_sdk/models/enums/status_callback_method10.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantSsrqoeOrStr](twilio_sdk/models/enums/status_callback_method_variant_ssrqoe.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_application_sid</code> | <code>str \| None</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod9OrStr](twilio_sdk/models/enums/voice_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantVdnibmOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_vdnibm.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod9OrStr](twilio_sdk/models/enums/voice_method9.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantUymmjmOrStr](twilio_sdk/models/enums/voice_method_variant_uymmjm.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.<br>**Default**: <code>None</code> |
 | <code>emergency_status</code> | <code>[IncomingPhoneNumberEnumEmergencyStatusOrStr](twilio_sdk/models/enums/incoming_phone_number_enum_emergency_status.py) \| None</code> | The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls by dialing valid emergency numbers for the country.<br>**Default**: <code>None</code> |
 | <code>emergency_address_sid</code> | <code>str \| None</code> | The SID of the emergency address configuration to use for emergency calling from the new phone number.<br>**Default**: <code>None</code> |
@@ -9608,7 +9611,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_incoming_phone_number(account_sid_template: str, sid: str, *, account_sid: str | None = None, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethod9OrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethod9OrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod10OrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethod9OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod9OrStr | None = None, voice_url: str | None = None, emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberEnumVoiceReceiveModeOrStr | None = None, identity_sid: str | None = None, address_sid: str | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]</code></summary>
+<summary><code>def update_incoming_phone_number(account_sid_template: str, sid: str, *, account_sid: str | None = None, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethodVariantEemfnwOrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodVariantUymmjmOrStr | None = None, voice_url: str | None = None, emergency_status: IncomingPhoneNumberEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberEnumVoiceReceiveModeOrStr | None = None, identity_sid: str | None = None, address_sid: str | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumber, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -9638,17 +9641,17 @@ result = client.api20100401_incoming_phone_number.with_raw_response.update_incom
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     emergency_status=IncomingPhoneNumberEnumEmergencyStatus.INACTIVE,
     emergency_address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9674,17 +9677,17 @@ result = await async_client.api20100401_incoming_phone_number.with_raw_response.
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     emergency_status=IncomingPhoneNumberEnumEmergencyStatus.INACTIVE,
     emergency_address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9716,17 +9719,17 @@ match result:
 | <code>api_version</code> | <code>str \| None</code> | The API version to use for incoming calls made to the phone number. The default is `2010-04-01`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe this phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | The SID of the application that should handle SMS messages sent to the number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod9OrStr](twilio_sdk/models/enums/sms_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantUfzvvcOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_ufzvvc.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod9OrStr](twilio_sdk/models/enums/sms_method9.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantEemfnwOrStr](twilio_sdk/models/enums/sms_method_variant_eemfnw.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod10OrStr](twilio_sdk/models/enums/status_callback_method10.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantSsrqoeOrStr](twilio_sdk/models/enums/status_callback_method_variant_ssrqoe.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_application_sid</code> | <code>str \| None</code> | The SID of the application we should use to handle phone calls to the phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod9OrStr](twilio_sdk/models/enums/voice_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantVdnibmOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_vdnibm.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod9OrStr](twilio_sdk/models/enums/voice_method9.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantUymmjmOrStr](twilio_sdk/models/enums/voice_method_variant_uymmjm.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL that we should call to answer a call to the phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.<br>**Default**: <code>None</code> |
 | <code>emergency_status</code> | <code>[IncomingPhoneNumberEnumEmergencyStatusOrStr](twilio_sdk/models/enums/incoming_phone_number_enum_emergency_status.py) \| None</code> | The parameter displays if emergency calling is enabled for this number. Active numbers may place emergency calls by dialing valid emergency numbers for the country.<br>**Default**: <code>None</code> |
 | <code>emergency_address_sid</code> | <code>str \| None</code> | The SID of the emergency address configuration to use for emergency calling from this phone number.<br>**Default**: <code>None</code> |
@@ -9764,7 +9767,7 @@ match result:
 > Source: [Api20100401IncomingPhoneNumberLocal](twilio_sdk/apis/api20100401_incoming_phone_number_local.py)
 
 <details>
-<summary><code>def create_incoming_phone_number_local(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethod9OrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethod9OrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod10OrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethod9OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod9OrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal, RawError]</code></summary>
+<summary><code>def create_incoming_phone_number_local(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethodVariantEemfnwOrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodVariantUymmjmOrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberLocalEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberLocalEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberLocal, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -9793,17 +9796,17 @@ result = client.api20100401_incoming_phone_number_local.with_raw_response.create
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9827,17 +9830,17 @@ result = await async_client.api20100401_incoming_phone_number_local.with_raw_res
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -9867,17 +9870,17 @@ match result:
 | <code>api_version</code> | <code>str \| None</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those set on the application.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod9OrStr](twilio_sdk/models/enums/sms_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantUfzvvcOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_ufzvvc.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod9OrStr](twilio_sdk/models/enums/sms_method9.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantEemfnwOrStr](twilio_sdk/models/enums/sms_method_variant_eemfnw.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the new phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod10OrStr](twilio_sdk/models/enums/status_callback_method10.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantSsrqoeOrStr](twilio_sdk/models/enums/status_callback_method_variant_ssrqoe.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_application_sid</code> | <code>str \| None</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod9OrStr](twilio_sdk/models/enums/voice_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantVdnibmOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_vdnibm.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod9OrStr](twilio_sdk/models/enums/voice_method9.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantUymmjmOrStr](twilio_sdk/models/enums/voice_method_variant_uymmjm.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.<br>**Default**: <code>None</code> |
 | <code>identity_sid</code> | <code>str \| None</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an identity to meet local regulations.<br>**Default**: <code>None</code> |
 | <code>address_sid</code> | <code>str \| None</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations.<br>**Default**: <code>None</code> |
@@ -10004,7 +10007,7 @@ match result:
 > Source: [Api20100401IncomingPhoneNumberMobile](twilio_sdk/apis/api20100401_incoming_phone_number_mobile.py)
 
 <details>
-<summary><code>def create_incoming_phone_number_mobile(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethod9OrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethod9OrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod10OrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethod9OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod9OrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberMobileEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberMobileEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile, RawError]</code></summary>
+<summary><code>def create_incoming_phone_number_mobile(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethodVariantEemfnwOrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodVariantUymmjmOrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberMobileEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberMobileEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberMobile, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -10033,17 +10036,17 @@ result = client.api20100401_incoming_phone_number_mobile.with_raw_response.creat
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10067,17 +10070,17 @@ result = await async_client.api20100401_incoming_phone_number_mobile.with_raw_re
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10107,17 +10110,17 @@ match result:
 | <code>api_version</code> | <code>str \| None</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, the is a formatted version of the phone number.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all of the `sms_*_url` urls and use those of the application.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod9OrStr](twilio_sdk/models/enums/sms_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantUfzvvcOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_ufzvvc.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod9OrStr](twilio_sdk/models/enums/sms_method9.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantEemfnwOrStr](twilio_sdk/models/enums/sms_method_variant_eemfnw.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the new phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod10OrStr](twilio_sdk/models/enums/status_callback_method10.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantSsrqoeOrStr](twilio_sdk/models/enums/status_callback_method_variant_ssrqoe.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_application_sid</code> | <code>str \| None</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use only those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod9OrStr](twilio_sdk/models/enums/voice_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantVdnibmOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_vdnibm.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod9OrStr](twilio_sdk/models/enums/voice_method9.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantUymmjmOrStr](twilio_sdk/models/enums/voice_method_variant_uymmjm.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.<br>**Default**: <code>None</code> |
 | <code>identity_sid</code> | <code>str \| None</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an identity to meet local regulations.<br>**Default**: <code>None</code> |
 | <code>address_sid</code> | <code>str \| None</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations.<br>**Default**: <code>None</code> |
@@ -10244,7 +10247,7 @@ match result:
 > Source: [Api20100401IncomingPhoneNumberTollFree](twilio_sdk/apis/api20100401_incoming_phone_number_toll_free.py)
 
 <details>
-<summary><code>def create_incoming_phone_number_toll_free(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethod9OrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethod9OrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod10OrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethod9OrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethod9OrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberTollFreeEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberTollFreeEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree, RawError]</code></summary>
+<summary><code>def create_incoming_phone_number_toll_free(account_sid: str, phone_number: str, *, api_version: str | None = None, friendly_name: str | None = None, sms_application_sid: str | None = None, sms_fallback_method: SmsFallbackMethodVariantUfzvvcOrStr | None = None, sms_fallback_url: str | None = None, sms_method: SmsMethodVariantEemfnwOrStr | None = None, sms_url: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantSsrqoeOrStr | None = None, voice_application_sid: str | None = None, voice_caller_id_lookup: bool | None = None, voice_fallback_method: VoiceFallbackMethodVariantVdnibmOrStr | None = None, voice_fallback_url: str | None = None, voice_method: VoiceMethodVariantUymmjmOrStr | None = None, voice_url: str | None = None, identity_sid: str | None = None, address_sid: str | None = None, emergency_status: IncomingPhoneNumberTollFreeEnumEmergencyStatusOrStr | None = None, emergency_address_sid: str | None = None, trunk_sid: str | None = None, voice_receive_mode: IncomingPhoneNumberTollFreeEnumVoiceReceiveModeOrStr | None = None, bundle_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFree, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -10273,17 +10276,17 @@ result = client.api20100401_incoming_phone_number_toll_free.with_raw_response.cr
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10307,17 +10310,17 @@ result = await async_client.api20100401_incoming_phone_number_toll_free.with_raw
     api_version="api_version",
     friendly_name="friendly_name",
     sms_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    sms_fallback_method=SmsFallbackMethod9.GET,
+    sms_fallback_method=SmsFallbackMethodVariantUfzvvc.GET,
     sms_fallback_url="https://example.com",
-    sms_method=SmsMethod9.GET,
+    sms_method=SmsMethodVariantEemfnw.GET,
     sms_url="https://example.com",
     status_callback="https://example.com",
-    status_callback_method=StatusCallbackMethod10.GET,
+    status_callback_method=StatusCallbackMethodVariantSsrqoe.GET,
     voice_application_sid="APaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     voice_caller_id_lookup=True,
-    voice_fallback_method=VoiceFallbackMethod9.GET,
+    voice_fallback_method=VoiceFallbackMethodVariantVdnibm.GET,
     voice_fallback_url="https://example.com",
-    voice_method=VoiceMethod9.GET,
+    voice_method=VoiceMethodVariantUymmjm.GET,
     voice_url="https://example.com",
     identity_sid="RIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     address_sid="ADaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -10347,17 +10350,17 @@ match result:
 | <code>api_version</code> | <code>str \| None</code> | The API version to use for incoming calls made to the new phone number. The default is `2010-04-01`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe the new phone number. It can be up to 64 characters long. By default, this is a formatted version of the phone number.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | The SID of the application that should handle SMS messages sent to the new phone number. If an `sms_application_sid` is present, we ignore all `sms_*_url` values and use those of the application.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod9OrStr](twilio_sdk/models/enums/sms_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodVariantUfzvvcOrStr](twilio_sdk/models/enums/sms_fallback_method_variant_ufzvvc.py) \| None</code> | The HTTP method that we should use to call `sms_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs while requesting or executing the TwiML defined by `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod9OrStr](twilio_sdk/models/enums/sms_method9.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodVariantEemfnwOrStr](twilio_sdk/models/enums/sms_method_variant_eemfnw.py) \| None</code> | The HTTP method that we should use to call `sms_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when the new phone number receives an incoming SMS message.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod10OrStr](twilio_sdk/models/enums/status_callback_method10.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantSsrqoeOrStr](twilio_sdk/models/enums/status_callback_method_variant_ssrqoe.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_application_sid</code> | <code>str \| None</code> | The SID of the application we should use to handle calls to the new phone number. If a `voice_application_sid` is present, we ignore all of the voice urls and use those set on the application. Setting a `voice_application_sid` will automatically delete your `trunk_sid` and vice versa.<br>**Default**: <code>None</code> |
 | <code>voice_caller_id_lookup</code> | <code>bool \| None</code> | Whether to lookup the caller's name from the CNAM database and post it to your app. Can be: `true` or `false` and defaults to `false`.<br>**Default**: <code>None</code> |
-| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethod9OrStr](twilio_sdk/models/enums/voice_fallback_method9.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_fallback_method</code> | <code>[VoiceFallbackMethodVariantVdnibmOrStr](twilio_sdk/models/enums/voice_fallback_method_variant_vdnibm.py) \| None</code> | The HTTP method that we should use to call `voice_fallback_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_fallback_url</code> | <code>str \| None</code> | The URL that we should call when an error occurs retrieving or executing the TwiML requested by `url`.<br>**Default**: <code>None</code> |
-| <code>voice_method</code> | <code>[VoiceMethod9OrStr](twilio_sdk/models/enums/voice_method9.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>voice_method</code> | <code>[VoiceMethodVariantUymmjmOrStr](twilio_sdk/models/enums/voice_method_variant_uymmjm.py) \| None</code> | The HTTP method that we should use to call `voice_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>voice_url</code> | <code>str \| None</code> | The URL that we should call to answer a call to the new phone number. The `voice_url` will not be called if a `voice_application_sid` or a `trunk_sid` is set.<br>**Default**: <code>None</code> |
 | <code>identity_sid</code> | <code>str \| None</code> | The SID of the Identity resource that we should associate with the new phone number. Some regions require an Identity to meet local regulations.<br>**Default**: <code>None</code> |
 | <code>address_sid</code> | <code>str \| None</code> | The SID of the Address resource we should associate with the new phone number. Some regions require addresses to meet local regulations.<br>**Default**: <code>None</code> |
@@ -12319,7 +12322,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_member(account_sid: str, queue_sid: str, call_sid: str, url: str, *, method: Method2OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountQueueMember, RawError]</code></summary>
+<summary><code>def update_member(account_sid: str, queue_sid: str, call_sid: str, url: str, *, method: MethodUpdateMemberOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountQueueMember, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -12343,7 +12346,11 @@ Dequeue a member from a queue and have the member's call begin executing the Twi
 
 ```python
 result = client.api20100401_member.with_raw_response.update_member(
-    "some example string", "some example string", "some example string", "https://example.com", method=Method2.GET
+    "some example string",
+    "some example string",
+    "some example string",
+    "https://example.com",
+    method=MethodUpdateMember.GET,
 )
 match result:
     case Success(payload=payload):
@@ -12356,7 +12363,11 @@ match result:
 
 ```python
 result = await async_client.api20100401_member.with_raw_response.update_member(
-    "some example string", "some example string", "some example string", "https://example.com", method=Method2.GET
+    "some example string",
+    "some example string",
+    "some example string",
+    "https://example.com",
+    method=MethodUpdateMember.GET,
 )
 match result:
     case Success(payload=payload):
@@ -12379,7 +12390,7 @@ match result:
 | <code>queue_sid</code> | <code>str</code> | The SID of the Queue in which to find the members to update. |
 | <code>call_sid</code> | <code>str</code> | The [Call](https://www.twilio.com/docs/voice/api/call-resource) SID of the resource(s) to update. |
 | <code>url</code> | <code>str</code> | The absolute URL of the Queue resource. |
-| <code>method</code> | <code>[Method2OrStr](twilio_sdk/models/enums/method2.py) \| None</code> | How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as encoded form data and `GET` sends the data as query parameters.<br>**Default**: <code>None</code> |
+| <code>method</code> | <code>[MethodUpdateMemberOrStr](twilio_sdk/models/enums/method_update_member.py) \| None</code> | How to pass the update request data. Can be `GET` or `POST` and the default is `POST`. `POST` sends the data as encoded form data and `GET` sends the data as query parameters.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -13879,7 +13890,7 @@ match result:
 > Source: [Api20100401Participant](twilio_sdk/apis/api20100401_participant.py)
 
 <details>
-<summary><code>def create_participant(account_sid: str, conference_sid: str, from_: str, to: str, *, status_callback: str | None = None, status_callback_method: StatusCallbackMethod16OrStr | None = None, status_callback_event: list[str] | None = None, label: str | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_record: str | None = None, conference_trim: str | None = None, conference_status_callback: str | None = None, conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[str] | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethod2OrStr | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, region: str | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None, recording_status_callback_event: list[str] | None = None, conference_recording_status_callback_event: list[str] | None = None, coaching: bool | None = None, call_sid_to_coach: str | None = None, jitter_buffer_size: str | None = None, byoc: str | None = None, caller_id: str | None = None, call_reason: str | None = None, recording_track: str | None = None, recording_configuration_id: str | None = None, time_limit: int | None = None, machine_detection: str | None = None, machine_detection_timeout: int | None = None, machine_detection_speech_threshold: int | None = None, machine_detection_speech_end_threshold: int | None = None, machine_detection_silence_timeout: int | None = None, amd_status_callback: str | None = None, amd_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: str | None = None, call_token: str | None = None, client_notification_url: str | None = None, caller_display_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]</code></summary>
+<summary><code>def create_participant(account_sid: str, conference_sid: str, from_: str, to: str, *, status_callback: str | None = None, status_callback_method: StatusCallbackMethodCreateParticipantOrStr | None = None, status_callback_event: list[str] | None = None, label: str | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_record: str | None = None, conference_trim: str | None = None, conference_status_callback: str | None = None, conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[str] | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, region: str | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None, recording_status_callback_event: list[str] | None = None, conference_recording_status_callback_event: list[str] | None = None, coaching: bool | None = None, call_sid_to_coach: str | None = None, jitter_buffer_size: str | None = None, byoc: str | None = None, caller_id: str | None = None, call_reason: str | None = None, recording_track: str | None = None, recording_configuration_id: str | None = None, time_limit: int | None = None, machine_detection: str | None = None, machine_detection_timeout: int | None = None, machine_detection_speech_threshold: int | None = None, machine_detection_speech_end_threshold: int | None = None, machine_detection_silence_timeout: int | None = None, amd_status_callback: str | None = None, amd_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: str | None = None, call_token: str | None = None, client_notification_url: str | None = None, caller_display_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -13908,7 +13919,7 @@ result = client.api20100401_participant.with_raw_response.create_participant(
     "+17736774757",
     "+14157663747",
     status_callback="https://myapp.com/events",
-    status_callback_method=StatusCallbackMethod16.POST,
+    status_callback_method=StatusCallbackMethodCreateParticipant.POST,
     status_callback_event=["ringing"],
     label="customer",
     record=True,
@@ -13950,7 +13961,7 @@ result = await async_client.api20100401_participant.with_raw_response.create_par
     "+17736774757",
     "+14157663747",
     status_callback="https://myapp.com/events",
-    status_callback_method=StatusCallbackMethod16.POST,
+    status_callback_method=StatusCallbackMethodCreateParticipant.POST,
     status_callback_event=["ringing"],
     label="customer",
     record=True,
@@ -13998,7 +14009,7 @@ match result:
 | <code>from_</code> | <code>str</code> | The phone number, Client identifier, or username portion of SIP address that made this call. Phone numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). Client identifiers are formatted `client:name`. If using a phone number, it must be a Twilio number or a Verified [outgoing caller id](https://www.twilio.com/docs/voice/api/outgoing-caller-ids) for your account. If the `to` parameter is a phone number, `from` must also be a phone number. If `to` is sip address, this value of `from` should be a username portion to be used to populate the P-Asserted-Identity header that is passed to the SIP endpoint. |
 | <code>to</code> | <code>str</code> | The phone number, SIP address, Client, TwiML App identifier that received this call. Phone numbers are in [E.164](https://www.twilio.com/docs/glossary/what-e164) format (e.g., +16175551212). SIP addresses are formatted as `sip:name@company.com`. Client identifiers are formatted `client:name`. TwiML App identifiers are formatted `app:<APP_SID>`. [Custom parameters](https://www.twilio.com/docs/voice/api/conference-participant-resource#custom-parameters) may also be specified. |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod16OrStr](twilio_sdk/models/enums/status_callback_method16.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodCreateParticipantOrStr](twilio_sdk/models/enums/status_callback_method_create_participant.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` and `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>status_callback_event</code> | <code>list&#91;str&#93; \| None</code> | The conference state changes that should generate a call to `status_callback`. Can be: `initiated`, `ringing`, `answered`, and `completed`. Separate multiple values with a space. The default value is `completed`.<br>**Default**: <code>None</code> |
 | <code>label</code> | <code>str \| None</code> | A label for this participant. If one is supplied, it may subsequently be used to fetch, update or delete the participant.<br>**Default**: <code>None</code> |
 | <code>timeout</code> | <code>int \| None</code> | The number of seconds that we should allow the phone to ring before assuming there is no answer. Can be an integer between `5` and `600`, inclusive. The default value is `60`. We always add a 5-second timeout buffer to outgoing calls, so  value of 10 would result in an actual timeout that was closer to 15 seconds.<br>**Default**: <code>None</code> |
@@ -14018,7 +14029,7 @@ match result:
 | <code>conference_status_callback_event</code> | <code>list&#91;str&#93; \| None</code> | The conference state changes that should generate a call to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `modify`, `speaker`, and `announcement`. Separate multiple values with a space. Defaults to `start end`.<br>**Default**: <code>None</code> |
 | <code>recording_channels</code> | <code>str \| None</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`.<br>**Default**: <code>None</code> |
 | <code>recording_status_callback</code> | <code>str \| None</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes.<br>**Default**: <code>None</code> |
-| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethod2OrStr](twilio_sdk/models/enums/recording_status_callback_method2.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethodCreateParticipantOrStr](twilio_sdk/models/enums/recording_status_callback_method_create_participant.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>sip_auth_username</code> | <code>str \| None</code> | The SIP username used for authentication.<br>**Default**: <code>None</code> |
 | <code>sip_auth_password</code> | <code>str \| None</code> | The SIP password for authentication.<br>**Default**: <code>None</code> |
 | <code>region</code> | <code>str \| None</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`.<br>**Default**: <code>None</code> |
@@ -14328,7 +14339,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_participant(account_sid: str, conference_sid: str, call_sid: str, *, muted: bool | None = None, hold: bool | None = None, hold_url: str | None = None, hold_method: HoldMethodOrStr | None = None, announce_url: str | None = None, announce_method: AnnounceMethod1OrStr | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, beep_on_exit: bool | None = None, end_conference_on_exit: bool | None = None, coaching: bool | None = None, call_sid_to_coach: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]</code></summary>
+<summary><code>def update_participant(account_sid: str, conference_sid: str, call_sid: str, *, muted: bool | None = None, hold: bool | None = None, hold_url: str | None = None, hold_method: HoldMethodOrStr | None = None, announce_url: str | None = None, announce_method: AnnounceMethodUpdateParticipantOrStr | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, beep_on_exit: bool | None = None, end_conference_on_exit: bool | None = None, coaching: bool | None = None, call_sid_to_coach: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountConferenceParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -14408,7 +14419,7 @@ match result:
 | <code>hold_url</code> | <code>str \| None</code> | The URL we call using the `hold_method` for music that plays when the participant is on hold. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.<br>**Default**: <code>None</code> |
 | <code>hold_method</code> | <code>[HoldMethodOrStr](twilio_sdk/models/enums/hold_method.py) \| None</code> | The HTTP method we should use to call `hold_url`. Can be: `GET` or `POST` and the default is `GET`.<br>**Default**: <code>None</code> |
 | <code>announce_url</code> | <code>str \| None</code> | The URL we call using the `announce_method` for an announcement to the participant. The URL may return an MP3 file, a WAV file, or a TwiML document that contains `<Play>`, `<Say>`, `<Pause>`, or `<Redirect>` verbs.<br>**Default**: <code>None</code> |
-| <code>announce_method</code> | <code>[AnnounceMethod1OrStr](twilio_sdk/models/enums/announce_method1.py) \| None</code> | The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>announce_method</code> | <code>[AnnounceMethodUpdateParticipantOrStr](twilio_sdk/models/enums/announce_method_update_participant.py) \| None</code> | The HTTP method we should use to call `announce_url`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>wait_url</code> | <code>str \| None</code> | The URL that Twilio calls using the `wait_method` before the conference has started. The URL may return an MP3 file, a WAV file, or a TwiML document. The default value is the URL of our standard hold music. If you do not want anything to play while waiting for the conference to start, specify an empty string by setting `wait_url` to `''`. For more details on the allowable verbs within the `waitUrl`, see the `waitUrl` attribute in the https://www.twilio.com/docs/voice/twiml/conference#attributes-waiturl.<br>**Default**: <code>None</code> |
 | <code>wait_method</code> | <code>[WaitMethodOrStr](twilio_sdk/models/enums/wait_method.py) \| None</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.<br>**Default**: <code>None</code> |
 | <code>beep_on_exit</code> | <code>bool \| None</code> | Whether to play a notification beep to the conference when the participant exits. Can be: `true` or `false`.<br>**Default**: <code>None</code> |
@@ -16245,7 +16256,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_short_code(account_sid: str, sid: str, *, friendly_name: str | None = None, api_version: str | None = None, sms_url: str | None = None, sms_method: SmsMethod14OrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethod14OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountShortCode, RawError]</code></summary>
+<summary><code>def update_short_code(account_sid: str, sid: str, *, friendly_name: str | None = None, api_version: str | None = None, sms_url: str | None = None, sms_method: SmsMethodUpdateShortCodeOrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethodUpdateShortCodeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountShortCode, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -16274,9 +16285,9 @@ result = client.api20100401_short_code.with_raw_response.update_short_code(
     friendly_name="friendly_name",
     api_version="2010-04-01",
     sms_url="https://example.com",
-    sms_method=SmsMethod14.POST,
+    sms_method=SmsMethodUpdateShortCode.POST,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod14.POST,
+    sms_fallback_method=SmsFallbackMethodUpdateShortCode.POST,
 )
 match result:
     case Success(payload=payload):
@@ -16294,9 +16305,9 @@ result = await async_client.api20100401_short_code.with_raw_response.update_shor
     friendly_name="friendly_name",
     api_version="2010-04-01",
     sms_url="https://example.com",
-    sms_method=SmsMethod14.POST,
+    sms_method=SmsMethodUpdateShortCode.POST,
     sms_fallback_url="https://example.com",
-    sms_fallback_method=SmsFallbackMethod14.POST,
+    sms_fallback_method=SmsFallbackMethodUpdateShortCode.POST,
 )
 match result:
     case Success(payload=payload):
@@ -16320,9 +16331,9 @@ match result:
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you created to describe this resource. It can be up to 64 characters long. By default, the `FriendlyName` is the short code.<br>**Default**: <code>None</code> |
 | <code>api_version</code> | <code>str \| None</code> | The API version to use to start a new TwiML session. Can be: `2010-04-01` or `2008-08-01`.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL we should call when receiving an incoming SMS message to this short code.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[SmsMethod14OrStr](twilio_sdk/models/enums/sms_method14.py) \| None</code> | The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodUpdateShortCodeOrStr](twilio_sdk/models/enums/sms_method_update_short_code.py) \| None</code> | The HTTP method we should use when calling the `sms_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | The URL that we should call if an error occurs while retrieving or executing the TwiML from `sms_url`.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[SmsFallbackMethod14OrStr](twilio_sdk/models/enums/sms_fallback_method14.py) \| None</code> | The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodUpdateShortCodeOrStr](twilio_sdk/models/enums/sms_fallback_method_update_short_code.py) \| None</code> | The HTTP method that we should use to call the `sms_fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -17128,7 +17139,7 @@ match result:
 > Source: [Api20100401Siprec](twilio_sdk/apis/api20100401_siprec.py)
 
 <details>
-<summary><code>def create_siprec(account_sid: str, call_sid: str, *, name: str | None = None, connector_name: str | None = None, track: SiprecEnumTrackOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod17OrStr | None = None, parameter1_name: str | None = None, parameter1_value: str | None = None, parameter2_name: str | None = None, parameter2_value: str | None = None, parameter3_name: str | None = None, parameter3_value: str | None = None, parameter4_name: str | None = None, parameter4_value: str | None = None, parameter5_name: str | None = None, parameter5_value: str | None = None, parameter6_name: str | None = None, parameter6_value: str | None = None, parameter7_name: str | None = None, parameter7_value: str | None = None, parameter8_name: str | None = None, parameter8_value: str | None = None, parameter9_name: str | None = None, parameter9_value: str | None = None, parameter10_name: str | None = None, parameter10_value: str | None = None, parameter11_name: str | None = None, parameter11_value: str | None = None, parameter12_name: str | None = None, parameter12_value: str | None = None, parameter13_name: str | None = None, parameter13_value: str | None = None, parameter14_name: str | None = None, parameter14_value: str | None = None, parameter15_name: str | None = None, parameter15_value: str | None = None, parameter16_name: str | None = None, parameter16_value: str | None = None, parameter17_name: str | None = None, parameter17_value: str | None = None, parameter18_name: str | None = None, parameter18_value: str | None = None, parameter19_name: str | None = None, parameter19_value: str | None = None, parameter20_name: str | None = None, parameter20_value: str | None = None, parameter21_name: str | None = None, parameter21_value: str | None = None, parameter22_name: str | None = None, parameter22_value: str | None = None, parameter23_name: str | None = None, parameter23_value: str | None = None, parameter24_name: str | None = None, parameter24_value: str | None = None, parameter25_name: str | None = None, parameter25_value: str | None = None, parameter26_name: str | None = None, parameter26_value: str | None = None, parameter27_name: str | None = None, parameter27_value: str | None = None, parameter28_name: str | None = None, parameter28_value: str | None = None, parameter29_name: str | None = None, parameter29_value: str | None = None, parameter30_name: str | None = None, parameter30_value: str | None = None, parameter31_name: str | None = None, parameter31_value: str | None = None, parameter32_name: str | None = None, parameter32_value: str | None = None, parameter33_name: str | None = None, parameter33_value: str | None = None, parameter34_name: str | None = None, parameter34_value: str | None = None, parameter35_name: str | None = None, parameter35_value: str | None = None, parameter36_name: str | None = None, parameter36_value: str | None = None, parameter37_name: str | None = None, parameter37_value: str | None = None, parameter38_name: str | None = None, parameter38_value: str | None = None, parameter39_name: str | None = None, parameter39_value: str | None = None, parameter40_name: str | None = None, parameter40_value: str | None = None, parameter41_name: str | None = None, parameter41_value: str | None = None, parameter42_name: str | None = None, parameter42_value: str | None = None, parameter43_name: str | None = None, parameter43_value: str | None = None, parameter44_name: str | None = None, parameter44_value: str | None = None, parameter45_name: str | None = None, parameter45_value: str | None = None, parameter46_name: str | None = None, parameter46_value: str | None = None, parameter47_name: str | None = None, parameter47_value: str | None = None, parameter48_name: str | None = None, parameter48_value: str | None = None, parameter49_name: str | None = None, parameter49_value: str | None = None, parameter50_name: str | None = None, parameter50_value: str | None = None, parameter51_name: str | None = None, parameter51_value: str | None = None, parameter52_name: str | None = None, parameter52_value: str | None = None, parameter53_name: str | None = None, parameter53_value: str | None = None, parameter54_name: str | None = None, parameter54_value: str | None = None, parameter55_name: str | None = None, parameter55_value: str | None = None, parameter56_name: str | None = None, parameter56_value: str | None = None, parameter57_name: str | None = None, parameter57_value: str | None = None, parameter58_name: str | None = None, parameter58_value: str | None = None, parameter59_name: str | None = None, parameter59_value: str | None = None, parameter60_name: str | None = None, parameter60_value: str | None = None, parameter61_name: str | None = None, parameter61_value: str | None = None, parameter62_name: str | None = None, parameter62_value: str | None = None, parameter63_name: str | None = None, parameter63_value: str | None = None, parameter64_name: str | None = None, parameter64_value: str | None = None, parameter65_name: str | None = None, parameter65_value: str | None = None, parameter66_name: str | None = None, parameter66_value: str | None = None, parameter67_name: str | None = None, parameter67_value: str | None = None, parameter68_name: str | None = None, parameter68_value: str | None = None, parameter69_name: str | None = None, parameter69_value: str | None = None, parameter70_name: str | None = None, parameter70_value: str | None = None, parameter71_name: str | None = None, parameter71_value: str | None = None, parameter72_name: str | None = None, parameter72_value: str | None = None, parameter73_name: str | None = None, parameter73_value: str | None = None, parameter74_name: str | None = None, parameter74_value: str | None = None, parameter75_name: str | None = None, parameter75_value: str | None = None, parameter76_name: str | None = None, parameter76_value: str | None = None, parameter77_name: str | None = None, parameter77_value: str | None = None, parameter78_name: str | None = None, parameter78_value: str | None = None, parameter79_name: str | None = None, parameter79_value: str | None = None, parameter80_name: str | None = None, parameter80_value: str | None = None, parameter81_name: str | None = None, parameter81_value: str | None = None, parameter82_name: str | None = None, parameter82_value: str | None = None, parameter83_name: str | None = None, parameter83_value: str | None = None, parameter84_name: str | None = None, parameter84_value: str | None = None, parameter85_name: str | None = None, parameter85_value: str | None = None, parameter86_name: str | None = None, parameter86_value: str | None = None, parameter87_name: str | None = None, parameter87_value: str | None = None, parameter88_name: str | None = None, parameter88_value: str | None = None, parameter89_name: str | None = None, parameter89_value: str | None = None, parameter90_name: str | None = None, parameter90_value: str | None = None, parameter91_name: str | None = None, parameter91_value: str | None = None, parameter92_name: str | None = None, parameter92_value: str | None = None, parameter93_name: str | None = None, parameter93_value: str | None = None, parameter94_name: str | None = None, parameter94_value: str | None = None, parameter95_name: str | None = None, parameter95_value: str | None = None, parameter96_name: str | None = None, parameter96_value: str | None = None, parameter97_name: str | None = None, parameter97_value: str | None = None, parameter98_name: str | None = None, parameter98_value: str | None = None, parameter99_name: str | None = None, parameter99_value: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallSiprec, RawError]</code></summary>
+<summary><code>def create_siprec(account_sid: str, call_sid: str, *, name: str | None = None, connector_name: str | None = None, track: SiprecEnumTrackOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantBxqwwoOrStr | None = None, parameter1_name: str | None = None, parameter1_value: str | None = None, parameter2_name: str | None = None, parameter2_value: str | None = None, parameter3_name: str | None = None, parameter3_value: str | None = None, parameter4_name: str | None = None, parameter4_value: str | None = None, parameter5_name: str | None = None, parameter5_value: str | None = None, parameter6_name: str | None = None, parameter6_value: str | None = None, parameter7_name: str | None = None, parameter7_value: str | None = None, parameter8_name: str | None = None, parameter8_value: str | None = None, parameter9_name: str | None = None, parameter9_value: str | None = None, parameter10_name: str | None = None, parameter10_value: str | None = None, parameter11_name: str | None = None, parameter11_value: str | None = None, parameter12_name: str | None = None, parameter12_value: str | None = None, parameter13_name: str | None = None, parameter13_value: str | None = None, parameter14_name: str | None = None, parameter14_value: str | None = None, parameter15_name: str | None = None, parameter15_value: str | None = None, parameter16_name: str | None = None, parameter16_value: str | None = None, parameter17_name: str | None = None, parameter17_value: str | None = None, parameter18_name: str | None = None, parameter18_value: str | None = None, parameter19_name: str | None = None, parameter19_value: str | None = None, parameter20_name: str | None = None, parameter20_value: str | None = None, parameter21_name: str | None = None, parameter21_value: str | None = None, parameter22_name: str | None = None, parameter22_value: str | None = None, parameter23_name: str | None = None, parameter23_value: str | None = None, parameter24_name: str | None = None, parameter24_value: str | None = None, parameter25_name: str | None = None, parameter25_value: str | None = None, parameter26_name: str | None = None, parameter26_value: str | None = None, parameter27_name: str | None = None, parameter27_value: str | None = None, parameter28_name: str | None = None, parameter28_value: str | None = None, parameter29_name: str | None = None, parameter29_value: str | None = None, parameter30_name: str | None = None, parameter30_value: str | None = None, parameter31_name: str | None = None, parameter31_value: str | None = None, parameter32_name: str | None = None, parameter32_value: str | None = None, parameter33_name: str | None = None, parameter33_value: str | None = None, parameter34_name: str | None = None, parameter34_value: str | None = None, parameter35_name: str | None = None, parameter35_value: str | None = None, parameter36_name: str | None = None, parameter36_value: str | None = None, parameter37_name: str | None = None, parameter37_value: str | None = None, parameter38_name: str | None = None, parameter38_value: str | None = None, parameter39_name: str | None = None, parameter39_value: str | None = None, parameter40_name: str | None = None, parameter40_value: str | None = None, parameter41_name: str | None = None, parameter41_value: str | None = None, parameter42_name: str | None = None, parameter42_value: str | None = None, parameter43_name: str | None = None, parameter43_value: str | None = None, parameter44_name: str | None = None, parameter44_value: str | None = None, parameter45_name: str | None = None, parameter45_value: str | None = None, parameter46_name: str | None = None, parameter46_value: str | None = None, parameter47_name: str | None = None, parameter47_value: str | None = None, parameter48_name: str | None = None, parameter48_value: str | None = None, parameter49_name: str | None = None, parameter49_value: str | None = None, parameter50_name: str | None = None, parameter50_value: str | None = None, parameter51_name: str | None = None, parameter51_value: str | None = None, parameter52_name: str | None = None, parameter52_value: str | None = None, parameter53_name: str | None = None, parameter53_value: str | None = None, parameter54_name: str | None = None, parameter54_value: str | None = None, parameter55_name: str | None = None, parameter55_value: str | None = None, parameter56_name: str | None = None, parameter56_value: str | None = None, parameter57_name: str | None = None, parameter57_value: str | None = None, parameter58_name: str | None = None, parameter58_value: str | None = None, parameter59_name: str | None = None, parameter59_value: str | None = None, parameter60_name: str | None = None, parameter60_value: str | None = None, parameter61_name: str | None = None, parameter61_value: str | None = None, parameter62_name: str | None = None, parameter62_value: str | None = None, parameter63_name: str | None = None, parameter63_value: str | None = None, parameter64_name: str | None = None, parameter64_value: str | None = None, parameter65_name: str | None = None, parameter65_value: str | None = None, parameter66_name: str | None = None, parameter66_value: str | None = None, parameter67_name: str | None = None, parameter67_value: str | None = None, parameter68_name: str | None = None, parameter68_value: str | None = None, parameter69_name: str | None = None, parameter69_value: str | None = None, parameter70_name: str | None = None, parameter70_value: str | None = None, parameter71_name: str | None = None, parameter71_value: str | None = None, parameter72_name: str | None = None, parameter72_value: str | None = None, parameter73_name: str | None = None, parameter73_value: str | None = None, parameter74_name: str | None = None, parameter74_value: str | None = None, parameter75_name: str | None = None, parameter75_value: str | None = None, parameter76_name: str | None = None, parameter76_value: str | None = None, parameter77_name: str | None = None, parameter77_value: str | None = None, parameter78_name: str | None = None, parameter78_value: str | None = None, parameter79_name: str | None = None, parameter79_value: str | None = None, parameter80_name: str | None = None, parameter80_value: str | None = None, parameter81_name: str | None = None, parameter81_value: str | None = None, parameter82_name: str | None = None, parameter82_value: str | None = None, parameter83_name: str | None = None, parameter83_value: str | None = None, parameter84_name: str | None = None, parameter84_value: str | None = None, parameter85_name: str | None = None, parameter85_value: str | None = None, parameter86_name: str | None = None, parameter86_value: str | None = None, parameter87_name: str | None = None, parameter87_value: str | None = None, parameter88_name: str | None = None, parameter88_value: str | None = None, parameter89_name: str | None = None, parameter89_value: str | None = None, parameter90_name: str | None = None, parameter90_value: str | None = None, parameter91_name: str | None = None, parameter91_value: str | None = None, parameter92_name: str | None = None, parameter92_value: str | None = None, parameter93_name: str | None = None, parameter93_value: str | None = None, parameter94_name: str | None = None, parameter94_value: str | None = None, parameter95_name: str | None = None, parameter95_value: str | None = None, parameter96_name: str | None = None, parameter96_value: str | None = None, parameter97_name: str | None = None, parameter97_value: str | None = None, parameter98_name: str | None = None, parameter98_value: str | None = None, parameter99_name: str | None = None, parameter99_value: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallSiprec, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -17212,7 +17223,7 @@ match result:
 | <code>connector_name</code> | <code>str \| None</code> | Unique name used when configuring the connector via Marketplace Add-on.<br>**Default**: <code>None</code> |
 | <code>track</code> | <code>[SiprecEnumTrackOrStr](twilio_sdk/models/enums/siprec_enum_track.py) \| None</code> | One of `inbound_track`, `outbound_track`, `both_tracks`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | Absolute URL of the status callback.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod17OrStr](twilio_sdk/models/enums/status_callback_method17.py) \| None</code> | The http method for the status_callback (one of GET, POST).<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantBxqwwoOrStr](twilio_sdk/models/enums/status_callback_method_variant_bxqwwo.py) \| None</code> | The http method for the status_callback (one of GET, POST).<br>**Default**: <code>None</code> |
 | <code>parameter1_name</code> | <code>str \| None</code> | Parameter name<br>**Default**: <code>None</code> |
 | <code>parameter1_value</code> | <code>str \| None</code> | Parameter value<br>**Default**: <code>None</code> |
 | <code>parameter2_name</code> | <code>str \| None</code> | Parameter name<br>**Default**: <code>None</code> |
@@ -17525,7 +17536,7 @@ match result:
 > Source: [Api20100401Stream](twilio_sdk/apis/api20100401_stream.py)
 
 <details>
-<summary><code>def create_stream(account_sid: str, call_sid: str, url: str, *, name: str | None = None, track: StreamEnumTrackOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod19OrStr | None = None, parameter1_name: str | None = None, parameter1_value: str | None = None, parameter2_name: str | None = None, parameter2_value: str | None = None, parameter3_name: str | None = None, parameter3_value: str | None = None, parameter4_name: str | None = None, parameter4_value: str | None = None, parameter5_name: str | None = None, parameter5_value: str | None = None, parameter6_name: str | None = None, parameter6_value: str | None = None, parameter7_name: str | None = None, parameter7_value: str | None = None, parameter8_name: str | None = None, parameter8_value: str | None = None, parameter9_name: str | None = None, parameter9_value: str | None = None, parameter10_name: str | None = None, parameter10_value: str | None = None, parameter11_name: str | None = None, parameter11_value: str | None = None, parameter12_name: str | None = None, parameter12_value: str | None = None, parameter13_name: str | None = None, parameter13_value: str | None = None, parameter14_name: str | None = None, parameter14_value: str | None = None, parameter15_name: str | None = None, parameter15_value: str | None = None, parameter16_name: str | None = None, parameter16_value: str | None = None, parameter17_name: str | None = None, parameter17_value: str | None = None, parameter18_name: str | None = None, parameter18_value: str | None = None, parameter19_name: str | None = None, parameter19_value: str | None = None, parameter20_name: str | None = None, parameter20_value: str | None = None, parameter21_name: str | None = None, parameter21_value: str | None = None, parameter22_name: str | None = None, parameter22_value: str | None = None, parameter23_name: str | None = None, parameter23_value: str | None = None, parameter24_name: str | None = None, parameter24_value: str | None = None, parameter25_name: str | None = None, parameter25_value: str | None = None, parameter26_name: str | None = None, parameter26_value: str | None = None, parameter27_name: str | None = None, parameter27_value: str | None = None, parameter28_name: str | None = None, parameter28_value: str | None = None, parameter29_name: str | None = None, parameter29_value: str | None = None, parameter30_name: str | None = None, parameter30_value: str | None = None, parameter31_name: str | None = None, parameter31_value: str | None = None, parameter32_name: str | None = None, parameter32_value: str | None = None, parameter33_name: str | None = None, parameter33_value: str | None = None, parameter34_name: str | None = None, parameter34_value: str | None = None, parameter35_name: str | None = None, parameter35_value: str | None = None, parameter36_name: str | None = None, parameter36_value: str | None = None, parameter37_name: str | None = None, parameter37_value: str | None = None, parameter38_name: str | None = None, parameter38_value: str | None = None, parameter39_name: str | None = None, parameter39_value: str | None = None, parameter40_name: str | None = None, parameter40_value: str | None = None, parameter41_name: str | None = None, parameter41_value: str | None = None, parameter42_name: str | None = None, parameter42_value: str | None = None, parameter43_name: str | None = None, parameter43_value: str | None = None, parameter44_name: str | None = None, parameter44_value: str | None = None, parameter45_name: str | None = None, parameter45_value: str | None = None, parameter46_name: str | None = None, parameter46_value: str | None = None, parameter47_name: str | None = None, parameter47_value: str | None = None, parameter48_name: str | None = None, parameter48_value: str | None = None, parameter49_name: str | None = None, parameter49_value: str | None = None, parameter50_name: str | None = None, parameter50_value: str | None = None, parameter51_name: str | None = None, parameter51_value: str | None = None, parameter52_name: str | None = None, parameter52_value: str | None = None, parameter53_name: str | None = None, parameter53_value: str | None = None, parameter54_name: str | None = None, parameter54_value: str | None = None, parameter55_name: str | None = None, parameter55_value: str | None = None, parameter56_name: str | None = None, parameter56_value: str | None = None, parameter57_name: str | None = None, parameter57_value: str | None = None, parameter58_name: str | None = None, parameter58_value: str | None = None, parameter59_name: str | None = None, parameter59_value: str | None = None, parameter60_name: str | None = None, parameter60_value: str | None = None, parameter61_name: str | None = None, parameter61_value: str | None = None, parameter62_name: str | None = None, parameter62_value: str | None = None, parameter63_name: str | None = None, parameter63_value: str | None = None, parameter64_name: str | None = None, parameter64_value: str | None = None, parameter65_name: str | None = None, parameter65_value: str | None = None, parameter66_name: str | None = None, parameter66_value: str | None = None, parameter67_name: str | None = None, parameter67_value: str | None = None, parameter68_name: str | None = None, parameter68_value: str | None = None, parameter69_name: str | None = None, parameter69_value: str | None = None, parameter70_name: str | None = None, parameter70_value: str | None = None, parameter71_name: str | None = None, parameter71_value: str | None = None, parameter72_name: str | None = None, parameter72_value: str | None = None, parameter73_name: str | None = None, parameter73_value: str | None = None, parameter74_name: str | None = None, parameter74_value: str | None = None, parameter75_name: str | None = None, parameter75_value: str | None = None, parameter76_name: str | None = None, parameter76_value: str | None = None, parameter77_name: str | None = None, parameter77_value: str | None = None, parameter78_name: str | None = None, parameter78_value: str | None = None, parameter79_name: str | None = None, parameter79_value: str | None = None, parameter80_name: str | None = None, parameter80_value: str | None = None, parameter81_name: str | None = None, parameter81_value: str | None = None, parameter82_name: str | None = None, parameter82_value: str | None = None, parameter83_name: str | None = None, parameter83_value: str | None = None, parameter84_name: str | None = None, parameter84_value: str | None = None, parameter85_name: str | None = None, parameter85_value: str | None = None, parameter86_name: str | None = None, parameter86_value: str | None = None, parameter87_name: str | None = None, parameter87_value: str | None = None, parameter88_name: str | None = None, parameter88_value: str | None = None, parameter89_name: str | None = None, parameter89_value: str | None = None, parameter90_name: str | None = None, parameter90_value: str | None = None, parameter91_name: str | None = None, parameter91_value: str | None = None, parameter92_name: str | None = None, parameter92_value: str | None = None, parameter93_name: str | None = None, parameter93_value: str | None = None, parameter94_name: str | None = None, parameter94_value: str | None = None, parameter95_name: str | None = None, parameter95_value: str | None = None, parameter96_name: str | None = None, parameter96_value: str | None = None, parameter97_name: str | None = None, parameter97_value: str | None = None, parameter98_name: str | None = None, parameter98_value: str | None = None, parameter99_name: str | None = None, parameter99_value: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallStream, RawError]</code></summary>
+<summary><code>def create_stream(account_sid: str, call_sid: str, url: str, *, name: str | None = None, track: StreamEnumTrackOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodCreateStreamOrStr | None = None, parameter1_name: str | None = None, parameter1_value: str | None = None, parameter2_name: str | None = None, parameter2_value: str | None = None, parameter3_name: str | None = None, parameter3_value: str | None = None, parameter4_name: str | None = None, parameter4_value: str | None = None, parameter5_name: str | None = None, parameter5_value: str | None = None, parameter6_name: str | None = None, parameter6_value: str | None = None, parameter7_name: str | None = None, parameter7_value: str | None = None, parameter8_name: str | None = None, parameter8_value: str | None = None, parameter9_name: str | None = None, parameter9_value: str | None = None, parameter10_name: str | None = None, parameter10_value: str | None = None, parameter11_name: str | None = None, parameter11_value: str | None = None, parameter12_name: str | None = None, parameter12_value: str | None = None, parameter13_name: str | None = None, parameter13_value: str | None = None, parameter14_name: str | None = None, parameter14_value: str | None = None, parameter15_name: str | None = None, parameter15_value: str | None = None, parameter16_name: str | None = None, parameter16_value: str | None = None, parameter17_name: str | None = None, parameter17_value: str | None = None, parameter18_name: str | None = None, parameter18_value: str | None = None, parameter19_name: str | None = None, parameter19_value: str | None = None, parameter20_name: str | None = None, parameter20_value: str | None = None, parameter21_name: str | None = None, parameter21_value: str | None = None, parameter22_name: str | None = None, parameter22_value: str | None = None, parameter23_name: str | None = None, parameter23_value: str | None = None, parameter24_name: str | None = None, parameter24_value: str | None = None, parameter25_name: str | None = None, parameter25_value: str | None = None, parameter26_name: str | None = None, parameter26_value: str | None = None, parameter27_name: str | None = None, parameter27_value: str | None = None, parameter28_name: str | None = None, parameter28_value: str | None = None, parameter29_name: str | None = None, parameter29_value: str | None = None, parameter30_name: str | None = None, parameter30_value: str | None = None, parameter31_name: str | None = None, parameter31_value: str | None = None, parameter32_name: str | None = None, parameter32_value: str | None = None, parameter33_name: str | None = None, parameter33_value: str | None = None, parameter34_name: str | None = None, parameter34_value: str | None = None, parameter35_name: str | None = None, parameter35_value: str | None = None, parameter36_name: str | None = None, parameter36_value: str | None = None, parameter37_name: str | None = None, parameter37_value: str | None = None, parameter38_name: str | None = None, parameter38_value: str | None = None, parameter39_name: str | None = None, parameter39_value: str | None = None, parameter40_name: str | None = None, parameter40_value: str | None = None, parameter41_name: str | None = None, parameter41_value: str | None = None, parameter42_name: str | None = None, parameter42_value: str | None = None, parameter43_name: str | None = None, parameter43_value: str | None = None, parameter44_name: str | None = None, parameter44_value: str | None = None, parameter45_name: str | None = None, parameter45_value: str | None = None, parameter46_name: str | None = None, parameter46_value: str | None = None, parameter47_name: str | None = None, parameter47_value: str | None = None, parameter48_name: str | None = None, parameter48_value: str | None = None, parameter49_name: str | None = None, parameter49_value: str | None = None, parameter50_name: str | None = None, parameter50_value: str | None = None, parameter51_name: str | None = None, parameter51_value: str | None = None, parameter52_name: str | None = None, parameter52_value: str | None = None, parameter53_name: str | None = None, parameter53_value: str | None = None, parameter54_name: str | None = None, parameter54_value: str | None = None, parameter55_name: str | None = None, parameter55_value: str | None = None, parameter56_name: str | None = None, parameter56_value: str | None = None, parameter57_name: str | None = None, parameter57_value: str | None = None, parameter58_name: str | None = None, parameter58_value: str | None = None, parameter59_name: str | None = None, parameter59_value: str | None = None, parameter60_name: str | None = None, parameter60_value: str | None = None, parameter61_name: str | None = None, parameter61_value: str | None = None, parameter62_name: str | None = None, parameter62_value: str | None = None, parameter63_name: str | None = None, parameter63_value: str | None = None, parameter64_name: str | None = None, parameter64_value: str | None = None, parameter65_name: str | None = None, parameter65_value: str | None = None, parameter66_name: str | None = None, parameter66_value: str | None = None, parameter67_name: str | None = None, parameter67_value: str | None = None, parameter68_name: str | None = None, parameter68_value: str | None = None, parameter69_name: str | None = None, parameter69_value: str | None = None, parameter70_name: str | None = None, parameter70_value: str | None = None, parameter71_name: str | None = None, parameter71_value: str | None = None, parameter72_name: str | None = None, parameter72_value: str | None = None, parameter73_name: str | None = None, parameter73_value: str | None = None, parameter74_name: str | None = None, parameter74_value: str | None = None, parameter75_name: str | None = None, parameter75_value: str | None = None, parameter76_name: str | None = None, parameter76_value: str | None = None, parameter77_name: str | None = None, parameter77_value: str | None = None, parameter78_name: str | None = None, parameter78_value: str | None = None, parameter79_name: str | None = None, parameter79_value: str | None = None, parameter80_name: str | None = None, parameter80_value: str | None = None, parameter81_name: str | None = None, parameter81_value: str | None = None, parameter82_name: str | None = None, parameter82_value: str | None = None, parameter83_name: str | None = None, parameter83_value: str | None = None, parameter84_name: str | None = None, parameter84_value: str | None = None, parameter85_name: str | None = None, parameter85_value: str | None = None, parameter86_name: str | None = None, parameter86_value: str | None = None, parameter87_name: str | None = None, parameter87_value: str | None = None, parameter88_name: str | None = None, parameter88_value: str | None = None, parameter89_name: str | None = None, parameter89_value: str | None = None, parameter90_name: str | None = None, parameter90_value: str | None = None, parameter91_name: str | None = None, parameter91_value: str | None = None, parameter92_name: str | None = None, parameter92_value: str | None = None, parameter93_name: str | None = None, parameter93_value: str | None = None, parameter94_name: str | None = None, parameter94_value: str | None = None, parameter95_name: str | None = None, parameter95_value: str | None = None, parameter96_name: str | None = None, parameter96_value: str | None = None, parameter97_name: str | None = None, parameter97_value: str | None = None, parameter98_name: str | None = None, parameter98_value: str | None = None, parameter99_name: str | None = None, parameter99_value: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallStream, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -17609,7 +17620,7 @@ match result:
 | <code>name</code> | <code>str \| None</code> | The user-specified name of this Stream, if one was given when the Stream was created. This can be used to stop the Stream.<br>**Default**: <code>None</code> |
 | <code>track</code> | <code>[StreamEnumTrackOrStr](twilio_sdk/models/enums/stream_enum_track.py) \| None</code> | The tracks to be included in the Stream. Possible values are `inbound_track`, `outbound_track`, `both_tracks`. Default value is `inbound_track`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | Absolute URL to which Twilio sends status callback HTTP requests.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod19OrStr](twilio_sdk/models/enums/status_callback_method19.py) \| None</code> | The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET` and `POST`. Default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodCreateStreamOrStr](twilio_sdk/models/enums/status_callback_method_create_stream.py) \| None</code> | The HTTP method Twilio uses when sending `status_callback` requests. Possible values are `GET` and `POST`. Default is `POST`.<br>**Default**: <code>None</code> |
 | <code>parameter1_name</code> | <code>str \| None</code> | Parameter name<br>**Default**: <code>None</code> |
 | <code>parameter1_value</code> | <code>str \| None</code> | Parameter value<br>**Default**: <code>None</code> |
 | <code>parameter2_name</code> | <code>str \| None</code> | Parameter name<br>**Default**: <code>None</code> |
@@ -18542,7 +18553,7 @@ match result:
 > Source: [Api20100401Trigger](twilio_sdk/apis/api20100401_trigger.py)
 
 <details>
-<summary><code>def create_usage_trigger(account_sid: str, callback_url: str, trigger_value: str, usage_category: str, *, callback_method: CallbackMethod1OrStr | None = None, friendly_name: str | None = None, recurring: UsageTriggerEnumRecurringOrStr | None = None, trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]</code></summary>
+<summary><code>def create_usage_trigger(account_sid: str, callback_url: str, trigger_value: str, usage_category: str, *, callback_method: CallbackMethodVariantLspxyoOrStr | None = None, friendly_name: str | None = None, recurring: UsageTriggerEnumRecurringOrStr | None = None, trigger_by: UsageTriggerEnumTriggerFieldOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -18570,7 +18581,7 @@ result = client.api20100401_trigger.with_raw_response.create_usage_trigger(
     "https://example.com",
     "trigger_value",
     "calleridlookups",
-    callback_method=CallbackMethod1.GET,
+    callback_method=CallbackMethodVariantLspxyo.GET,
     friendly_name="friendly_name",
     recurring=UsageTriggerEnumRecurring.DAILY,
     trigger_by=UsageTriggerEnumTriggerField.COUNT,
@@ -18590,7 +18601,7 @@ result = await async_client.api20100401_trigger.with_raw_response.create_usage_t
     "https://example.com",
     "trigger_value",
     "calleridlookups",
-    callback_method=CallbackMethod1.GET,
+    callback_method=CallbackMethodVariantLspxyo.GET,
     friendly_name="friendly_name",
     recurring=UsageTriggerEnumRecurring.DAILY,
     trigger_by=UsageTriggerEnumTriggerField.COUNT,
@@ -18616,7 +18627,7 @@ match result:
 | <code>callback_url</code> | <code>str</code> | The URL we should call using `callback_method` when the trigger fires. |
 | <code>trigger_value</code> | <code>str</code> | The usage value at which the trigger should fire.  For convenience, you can use an offset value such as `+30` to specify a trigger_value that is 30 units more than the current usage value. Be sure to urlencode a `+` as `%2B`. |
 | <code>usage_category</code> | <code>str</code> | The usage category that the trigger should watch.  Use one of the supported [usage categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories) for this value. |
-| <code>callback_method</code> | <code>[CallbackMethod1OrStr](twilio_sdk/models/enums/callback_method1.py) \| None</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>callback_method</code> | <code>[CallbackMethodVariantLspxyoOrStr](twilio_sdk/models/enums/callback_method_variant_lspxyo.py) \| None</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
 | <code>recurring</code> | <code>[UsageTriggerEnumRecurringOrStr](twilio_sdk/models/enums/usage_trigger_enum_recurring.py) \| None</code> | The frequency of a recurring UsageTrigger.  Can be: `daily`, `monthly`, or `yearly` for recurring triggers or empty for non-recurring triggers. A trigger will only fire once during each period. Recurring times are in GMT.<br>**Default**: <code>None</code> |
 | <code>trigger_by</code> | <code>[UsageTriggerEnumTriggerFieldOrStr](twilio_sdk/models/enums/usage_trigger_enum_trigger_field.py) \| None</code> | The field in the [UsageRecord](https://www.twilio.com/docs/usage/api/usage-record) resource that fires the trigger.  Can be: `count`, `usage`, or `price`, as described in the [UsageRecords documentation](https://www.twilio.com/docs/usage/api/usage-record#usage-count-price).<br>**Default**: <code>None</code> |
@@ -18901,7 +18912,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_usage_trigger(account_sid: str, sid: str, *, callback_method: CallbackMethod1OrStr | None = None, callback_url: str | None = None, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]</code></summary>
+<summary><code>def update_usage_trigger(account_sid: str, sid: str, *, callback_method: CallbackMethodVariantLspxyoOrStr | None = None, callback_url: str | None = None, friendly_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountUsageUsageTrigger, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -18927,7 +18938,7 @@ Update an instance of a usage trigger
 result = client.api20100401_trigger.with_raw_response.update_usage_trigger(
     "some example string",
     "some example string",
-    callback_method=CallbackMethod1.GET,
+    callback_method=CallbackMethodVariantLspxyo.GET,
     callback_url="https://example.com",
     friendly_name="friendly_name",
 )
@@ -18944,7 +18955,7 @@ match result:
 result = await async_client.api20100401_trigger.with_raw_response.update_usage_trigger(
     "some example string",
     "some example string",
-    callback_method=CallbackMethod1.GET,
+    callback_method=CallbackMethodVariantLspxyo.GET,
     callback_url="https://example.com",
     friendly_name="friendly_name",
 )
@@ -18967,7 +18978,7 @@ match result:
 | --- | --- | --- |
 | <code>account_sid</code> | <code>str</code> | The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the UsageTrigger resources to update. |
 | <code>sid</code> | <code>str</code> | The Twilio-provided string that uniquely identifies the UsageTrigger resource to update. |
-| <code>callback_method</code> | <code>[CallbackMethod1OrStr](twilio_sdk/models/enums/callback_method1.py) \| None</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>callback_method</code> | <code>[CallbackMethodVariantLspxyoOrStr](twilio_sdk/models/enums/callback_method_variant_lspxyo.py) \| None</code> | The HTTP method we should use to call `callback_url`. Can be: `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>callback_url</code> | <code>str \| None</code> | The URL we should call using `callback_method` when the trigger fires.<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -19088,7 +19099,7 @@ match result:
 > Source: [Api20100401UserDefinedMessageSubscription](twilio_sdk/apis/api20100401_user_defined_message_subscription.py)
 
 <details>
-<summary><code>def create_user_defined_message_subscription(account_sid: str, call_sid: str, callback: str, *, idempotency_key: str | None = None, method: Method3OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallUserDefinedMessageSubscription, RawError]</code></summary>
+<summary><code>def create_user_defined_message_subscription(account_sid: str, call_sid: str, callback: str, *, idempotency_key: str | None = None, method: MethodCreateUserDefinedMessageSubscriptionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountCallUserDefinedMessageSubscription, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -19112,7 +19123,11 @@ Subscribe to User Defined Messages for a given Call SID.
 
 ```python
 result = client.api20100401_user_defined_message_subscription.with_raw_response.create_user_defined_message_subscription(
-    "some example string", "some example string", "http://www.example.com", idempotency_key="1", method=Method3.POST
+    "some example string",
+    "some example string",
+    "http://www.example.com",
+    idempotency_key="1",
+    method=MethodCreateUserDefinedMessageSubscription.POST,
 )
 match result:
     case Success(payload=payload):
@@ -19125,7 +19140,11 @@ match result:
 
 ```python
 result = await async_client.api20100401_user_defined_message_subscription.with_raw_response.create_user_defined_message_subscription(
-    "some example string", "some example string", "http://www.example.com", idempotency_key="1", method=Method3.POST
+    "some example string",
+    "some example string",
+    "http://www.example.com",
+    idempotency_key="1",
+    method=MethodCreateUserDefinedMessageSubscription.POST,
 )
 match result:
     case Success(payload=payload):
@@ -19148,7 +19167,7 @@ match result:
 | <code>call_sid</code> | <code>str</code> | The SID of the [Call](https://www.twilio.com/docs/voice/api/call-resource) the User Defined Messages subscription is associated with. This refers to the Call SID that is producing the user defined messages. |
 | <code>callback</code> | <code>str</code> | The URL we should call using the `method` to send user defined events to your application. URLs must contain a valid hostname (underscores are not permitted). |
 | <code>idempotency_key</code> | <code>str \| None</code> | A unique string value to identify API call. This should be a unique string value per API call and can be a randomly generated.<br>**Default**: <code>None</code> |
-| <code>method</code> | <code>[Method3OrStr](twilio_sdk/models/enums/method3.py) \| None</code> | The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`.<br>**Default**: <code>None</code> |
+| <code>method</code> | <code>[MethodCreateUserDefinedMessageSubscriptionOrStr](twilio_sdk/models/enums/method_create_user_defined_message_subscription.py) \| None</code> | The HTTP method Twilio will use when requesting the above `Url`. Either `GET` or `POST`. Default is `POST`.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -19262,7 +19281,7 @@ match result:
 > Source: [Api20100401ValidationRequest](twilio_sdk/apis/api20100401_validation_request.py)
 
 <details>
-<summary><code>def create_validation_request(account_sid: str, phone_number: str, *, friendly_name: str | None = None, call_delay: int | None = None, extension: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethod15OrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountValidationRequest, RawError]</code></summary>
+<summary><code>def create_validation_request(account_sid: str, phone_number: str, *, friendly_name: str | None = None, call_delay: int | None = None, extension: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodCreateValidationRequestOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ApiV2010AccountValidationRequest, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -19292,7 +19311,7 @@ result = client.api20100401_validation_request.with_raw_response.create_validati
     call_delay=100,
     extension="extension",
     status_callback="http://www.example.com",
-    status_callback_method=StatusCallbackMethod15.GET,
+    status_callback_method=StatusCallbackMethodCreateValidationRequest.GET,
 )
 match result:
     case Success(payload=payload):
@@ -19311,7 +19330,7 @@ result = await async_client.api20100401_validation_request.with_raw_response.cre
     call_delay=100,
     extension="extension",
     status_callback="http://www.example.com",
-    status_callback_method=StatusCallbackMethod15.GET,
+    status_callback_method=StatusCallbackMethodCreateValidationRequest.GET,
 )
 match result:
     case Success(payload=payload):
@@ -19336,7 +19355,7 @@ match result:
 | <code>call_delay</code> | <code>int \| None</code> | The number of seconds to delay before initiating the verification call. Can be an integer between `0` and `60`, inclusive. The default is `0`.<br>**Default**: <code>None</code> |
 | <code>extension</code> | <code>str \| None</code> | The digits to dial after connecting the verification call.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information about the verification process to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[StatusCallbackMethod15OrStr](twilio_sdk/models/enums/status_callback_method15.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodCreateValidationRequestOrStr](twilio_sdk/models/enums/status_callback_method_create_validation_request.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `GET` or `POST`, and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -21642,7 +21661,7 @@ match result:
 > Source: [ConversationsV1ConversationApi](twilio_sdk/apis/conversations_v1_conversation_api.py)
 
 <details>
-<summary><code>def create_conversation(*, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1Conversation, RawError]</code></summary>
+<summary><code>def create_conversation(*, x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1Conversation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -21718,7 +21737,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -21755,7 +21774,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def create_service_conversation(chat_service_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, state: ServiceConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]</code></summary>
+<summary><code>def create_service_conversation(chat_service_sid: str, *, x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, state: ServiceConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -21830,7 +21849,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | An optional string metadata field you can use to store any data you wish. The string value must contain structurally valid JSON if specified.  **Note** that if the attributes are not set "{}" will be returned.<br>**Default**: <code>None</code> |
@@ -21867,7 +21886,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_conversation(sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_conversation(sid: str, *, x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -21922,7 +21941,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -21948,7 +21967,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_service_conversation(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_service_conversation(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -22006,7 +22025,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -22364,7 +22383,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_conversation(sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, state: ConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, unique_name: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1Conversation, RawError]</code></summary>
+<summary><code>def update_conversation(sid: str, *, x_twilio_webhook_enabled: ConversationEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, state: ConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, unique_name: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1Conversation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -22439,7 +22458,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
 | <code>date_updated</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was last updated.<br>**Default**: <code>None</code> |
@@ -22476,7 +22495,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_service_conversation(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, state: ServiceConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, unique_name: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]</code></summary>
+<summary><code>def update_service_conversation(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_service_sid: str | None = None, state: ServiceConversationEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, unique_name: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -22554,7 +22573,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. Can also be the `unique_name` of the Conversation. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
 | <code>date_updated</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was last updated.<br>**Default**: <code>None</code> |
@@ -22595,7 +22614,7 @@ match result:
 > Source: [ConversationsV1ConversationWithParticipantsApi](twilio_sdk/apis/conversations_v1_conversation_with_participants_api.py)
 
 <details>
-<summary><code>def create_conversation_with_participants(*, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ConversationWithParticipantsEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, participant: list[str] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationWithParticipants, RawError]</code></summary>
+<summary><code>def create_conversation_with_participants(*, x_twilio_webhook_enabled: ConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ConversationWithParticipantsEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, participant: list[str] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationWithParticipants, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -22669,7 +22688,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationWithParticipantsEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_with_participants_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -22707,7 +22726,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def create_service_conversation_with_participants(chat_service_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ServiceConversationWithParticipantsEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, participant: list[str] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationWithParticipants, RawError]</code></summary>
+<summary><code>def create_service_conversation_with_participants(chat_service_sid: str, *, x_twilio_webhook_enabled: ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, unique_name: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, messaging_service_sid: str | None = None, attributes: str | None = None, state: ServiceConversationWithParticipantsEnumStateOrStr | None = None, timers_inactive: str | None = None, timers_closed: str | None = None, bindings_email_address: str | None = None, bindings_email_name: str | None = None, participant: list[str] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationWithParticipants, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -22784,7 +22803,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Conversation resource is associated with. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationWithParticipantsEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_with_participants_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The human-readable name of this conversation, limited to 256 characters. Optional.<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | An application-defined string that uniquely identifies the resource. It can be used to address the resource in place of the resource's `sid` in the URL.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -23587,7 +23606,7 @@ match result:
 > Source: [ConversationsV1Message](twilio_sdk/apis/conversations_v1_message.py)
 
 <details>
-<summary><code>def create_conversation_message(conversation_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, media_sid: str | None = None, content_sid: str | None = None, content_variables: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationMessage, RawError]</code></summary>
+<summary><code>def create_conversation_message(conversation_sid: str, *, x_twilio_webhook_enabled: ConversationMessageEnumWebhookEnabledTypeOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, media_sid: str | None = None, content_sid: str | None = None, content_variables: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationMessage, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -23662,7 +23681,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>author</code> | <code>str \| None</code> | The channel specific identifier of the message's author. Defaults to `system`.<br>**Default**: <code>None</code> |
 | <code>body</code> | <code>str \| None</code> | The content of the message, can be up to 1,600 characters long.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -23697,7 +23716,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def create_service_conversation_message(chat_service_sid: str, conversation_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, media_sid: str | None = None, content_sid: str | None = None, content_variables: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationMessage, RawError]</code></summary>
+<summary><code>def create_service_conversation_message(chat_service_sid: str, conversation_sid: str, *, x_twilio_webhook_enabled: ServiceConversationMessageEnumWebhookEnabledTypeOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, media_sid: str | None = None, content_sid: str | None = None, content_variables: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationMessage, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -23775,7 +23794,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>author</code> | <code>str \| None</code> | The channel specific identifier of the message's author. Defaults to `system`.<br>**Default**: <code>None</code> |
 | <code>body</code> | <code>str \| None</code> | The content of the message, can be up to 1,600 characters long.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -23810,7 +23829,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_conversation_message(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_conversation_message(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConversationMessageEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -23868,7 +23887,7 @@ match result:
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -23894,7 +23913,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_service_conversation_message(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_service_conversation_message(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationMessageEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -23953,7 +23972,7 @@ match result:
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -24146,7 +24165,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_conversation_message(conversation_sid: str, *, order: ChallengeEnumListOrdersOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListConversationMessageResponse, RawError]</code></summary>
+<summary><code>def list_conversation_message(conversation_sid: str, *, order: ConversationMessageEnumOrderTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListConversationMessageResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24170,7 +24189,7 @@ Retrieve a list of all messages in the conversation
 
 ```python
 result = client.conversations_v1_message.with_raw_response.list_conversation_message(
-    "some example string", order=ChallengeEnumListOrders.DESC
+    "some example string", order=ConversationMessageEnumOrderType.DESC
 )
 match result:
     case Success(payload=payload):
@@ -24183,7 +24202,7 @@ match result:
 
 ```python
 result = await async_client.conversations_v1_message.with_raw_response.list_conversation_message(
-    "some example string", order=ChallengeEnumListOrders.DESC
+    "some example string", order=ConversationMessageEnumOrderType.DESC
 )
 match result:
     case Success(payload=payload):
@@ -24203,7 +24222,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for messages. |
-| <code>order</code> | <code>[ChallengeEnumListOrdersOrStr](twilio_sdk/models/enums/challenge_enum_list_orders.py) \| None</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[ConversationMessageEnumOrderTypeOrStr](twilio_sdk/models/enums/conversation_message_enum_order_type.py) \| None</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 100.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | The page index. This value is simply for client state.<br>**Default**: <code>None</code> |
 | <code>page_token</code> | <code>str \| None</code> | The page token. This is provided by the API.<br>**Default**: <code>None</code> |
@@ -24232,7 +24251,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_service_conversation_message(chat_service_sid: str, conversation_sid: str, *, order: ChallengeEnumListOrdersOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceConversationMessageResponse, RawError]</code></summary>
+<summary><code>def list_service_conversation_message(chat_service_sid: str, conversation_sid: str, *, order: ServiceConversationMessageEnumOrderTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceConversationMessageResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24256,7 +24275,7 @@ Retrieve a list of all messages in the conversation
 
 ```python
 result = client.conversations_v1_message.with_raw_response.list_service_conversation_message(
-    "some example string", "some example string", order=ChallengeEnumListOrders.DESC
+    "some example string", "some example string", order=ServiceConversationMessageEnumOrderType.DESC
 )
 match result:
     case Success(payload=payload):
@@ -24269,7 +24288,7 @@ match result:
 
 ```python
 result = await async_client.conversations_v1_message.with_raw_response.list_service_conversation_message(
-    "some example string", "some example string", order=ChallengeEnumListOrders.DESC
+    "some example string", "some example string", order=ServiceConversationMessageEnumOrderType.DESC
 )
 match result:
     case Success(payload=payload):
@@ -24290,7 +24309,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for messages. |
-| <code>order</code> | <code>[ChallengeEnumListOrdersOrStr](twilio_sdk/models/enums/challenge_enum_list_orders.py) \| None</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[ServiceConversationMessageEnumOrderTypeOrStr](twilio_sdk/models/enums/service_conversation_message_enum_order_type.py) \| None</code> | The sort order of the returned messages. Can be: `asc` (ascending) or `desc` (descending), with `asc` as the default.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 100.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | The page index. This value is simply for client state.<br>**Default**: <code>None</code> |
 | <code>page_token</code> | <code>str \| None</code> | The page token. This is provided by the API.<br>**Default**: <code>None</code> |
@@ -24319,7 +24338,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_conversation_message(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationMessage, RawError]</code></summary>
+<summary><code>def update_conversation_message(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConversationMessageEnumWebhookEnabledTypeOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationMessage, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24389,7 +24408,7 @@ match result:
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>author</code> | <code>str \| None</code> | The channel specific identifier of the message's author. Defaults to `system`.<br>**Default**: <code>None</code> |
 | <code>body</code> | <code>str \| None</code> | The content of the message, can be up to 1,600 characters long.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -24421,7 +24440,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_service_conversation_message(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationMessage, RawError]</code></summary>
+<summary><code>def update_service_conversation_message(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationMessageEnumWebhookEnabledTypeOrStr | None = None, author: str | None = None, body: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, subject: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationMessage, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24494,7 +24513,7 @@ match result:
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this message. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationMessageEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_message_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>author</code> | <code>str \| None</code> | The channel specific identifier of the message's author. Defaults to `system`.<br>**Default**: <code>None</code> |
 | <code>body</code> | <code>str \| None</code> | The content of the message, can be up to 1,600 characters long.<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
@@ -24735,7 +24754,7 @@ match result:
 > Source: [ConversationsV1Participant](twilio_sdk/apis/conversations_v1_participant.py)
 
 <details>
-<summary><code>def create_conversation_participant(conversation_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, identity: str | None = None, messaging_binding_address: str | None = None, messaging_binding_proxy_address: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_binding_projected_address: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationParticipant, RawError]</code></summary>
+<summary><code>def create_conversation_participant(conversation_sid: str, *, x_twilio_webhook_enabled: ConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, identity: str | None = None, messaging_binding_address: str | None = None, messaging_binding_proxy_address: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_binding_projected_address: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24808,7 +24827,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>identity</code> | <code>str \| None</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the Conversations SDK to communicate. Limited to 256 characters.<br>**Default**: <code>None</code> |
 | <code>messaging_binding_address</code> | <code>str \| None</code> | The address of the participant's device, e.g. a phone or WhatsApp number. Together with the Proxy address, this determines a participant uniquely. This field (with proxy_address) is only null when the participant is interacting from an SDK endpoint (see the 'identity' field).<br>**Default**: <code>None</code> |
 | <code>messaging_binding_proxy_address</code> | <code>str \| None</code> | The address of the Twilio phone number (or WhatsApp number) that the participant is in contact with. This field, together with participant address, is only null when the participant is interacting from an SDK endpoint (see the 'identity' field).<br>**Default**: <code>None</code> |
@@ -24842,7 +24861,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def create_service_conversation_participant(chat_service_sid: str, conversation_sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, identity: str | None = None, messaging_binding_address: str | None = None, messaging_binding_proxy_address: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_binding_projected_address: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationParticipant, RawError]</code></summary>
+<summary><code>def create_service_conversation_participant(chat_service_sid: str, conversation_sid: str, *, x_twilio_webhook_enabled: ServiceConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, identity: str | None = None, messaging_binding_address: str | None = None, messaging_binding_proxy_address: str | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, messaging_binding_projected_address: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -24918,7 +24937,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>identity</code> | <code>str \| None</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the [Conversation SDK](https://www.twilio.com/docs/conversations/sdk-overview) to communicate. Limited to 256 characters.<br>**Default**: <code>None</code> |
 | <code>messaging_binding_address</code> | <code>str \| None</code> | The address of the participant's device, e.g. a phone or WhatsApp number. Together with the Proxy address, this determines a participant uniquely. This field (with `proxy_address`) is only null when the participant is interacting from an SDK endpoint (see the `identity` field).<br>**Default**: <code>None</code> |
 | <code>messaging_binding_proxy_address</code> | <code>str \| None</code> | The address of the Twilio phone number (or WhatsApp number) that the participant is in contact with. This field, together with participant address, is only null when the participant is interacting from an SDK endpoint (see the `identity` field).<br>**Default**: <code>None</code> |
@@ -24952,7 +24971,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_conversation_participant(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_conversation_participant(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -25010,7 +25029,7 @@ match result:
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -25036,7 +25055,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_service_conversation_participant(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_service_conversation_participant(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -25095,7 +25114,7 @@ match result:
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -25457,7 +25476,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_conversation_participant(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, role_sid: str | None = None, messaging_binding_proxy_address: str | None = None, messaging_binding_projected_address: str | None = None, identity: str | None = None, last_read_message_index: int | None = None, last_read_timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationParticipant, RawError]</code></summary>
+<summary><code>def update_conversation_participant(conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, attributes: str | None = None, role_sid: str | None = None, messaging_binding_proxy_address: str | None = None, messaging_binding_projected_address: str | None = None, identity: str | None = None, last_read_message_index: int | None = None, last_read_timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ConversationConversationParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -25527,7 +25546,7 @@ match result:
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was created.<br>**Default**: <code>None</code> |
 | <code>date_updated</code> | <code>RFC3339DateTime \| None</code> | The date that this resource was last updated.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | An optional string metadata field you can use to store any data you wish. The string value must contain structurally valid JSON if specified.  **Note** that if the attributes are not set "{}" will be returned.<br>**Default**: <code>None</code> |
@@ -25562,7 +25581,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_service_conversation_participant(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, identity: str | None = None, attributes: str | None = None, role_sid: str | None = None, messaging_binding_proxy_address: str | None = None, messaging_binding_projected_address: str | None = None, last_read_message_index: int | None = None, last_read_timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationParticipant, RawError]</code></summary>
+<summary><code>def update_service_conversation_participant(chat_service_sid: str, conversation_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceConversationParticipantEnumWebhookEnabledTypeOrStr | None = None, date_created: RFC3339DateTime | None = None, date_updated: RFC3339DateTime | None = None, identity: str | None = None, attributes: str | None = None, role_sid: str | None = None, messaging_binding_proxy_address: str | None = None, messaging_binding_projected_address: str | None = None, last_read_message_index: int | None = None, last_read_timestamp: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceConversationServiceConversationParticipant, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -25635,7 +25654,7 @@ match result:
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the Participant resource is associated with. |
 | <code>conversation_sid</code> | <code>str</code> | The unique ID of the [Conversation](https://www.twilio.com/docs/conversations/api/conversation-resource) for this participant. |
 | <code>sid</code> | <code>str</code> | A 34 character string that uniquely identifies this resource. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceConversationParticipantEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_conversation_participant_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>date_created</code> | <code>RFC3339DateTime \| None</code> | The date on which this resource was created.<br>**Default**: <code>None</code> |
 | <code>date_updated</code> | <code>RFC3339DateTime \| None</code> | The date on which this resource was last updated.<br>**Default**: <code>None</code> |
 | <code>identity</code> | <code>str \| None</code> | A unique string identifier for the conversation participant as [Conversation User](https://www.twilio.com/docs/conversations/api/user-resource). This parameter is non-null if (and only if) the participant is using the [Conversation SDK](https://www.twilio.com/docs/conversations/sdk-overview) to communicate. Limited to 256 characters.<br>**Default**: <code>None</code> |
@@ -26906,7 +26925,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_service3(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponse2, RawError]</code></summary>
+<summary><code>def list_service3(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponseTwilioConversations, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -26932,7 +26951,7 @@ Retrieve a list of all conversation services on your account
 result = client.conversations_v1_service_api.with_raw_response.list_service3()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse2
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioConversations
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -26943,7 +26962,7 @@ match result:
 result = await async_client.conversations_v1_service_api.with_raw_response.list_service3()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse2
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioConversations
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -26971,9 +26990,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponse2](twilio_sdk/models/list_service_response2.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponseTwilioConversations](twilio_sdk/models/list_service_response_twilio_conversations.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListServiceResponse2](twilio_sdk/models/list_service_response2.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListServiceResponseTwilioConversations](twilio_sdk/models/list_service_response_twilio_conversations.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -26990,7 +27009,7 @@ match result:
 > Source: [ConversationsV1UserApi](twilio_sdk/apis/conversations_v1_user_api.py)
 
 <details>
-<summary><code>def create_service_user(chat_service_sid: str, identity: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceUser, RawError]</code></summary>
+<summary><code>def create_service_user(chat_service_sid: str, identity: str, *, x_twilio_webhook_enabled: ServiceUserEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceUser, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27056,7 +27075,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the User resource is associated with. |
 | <code>identity</code> | <code>str</code> | The application-defined string that uniquely identifies the resource's User within the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource). This value is often a username or an email address, and is case-sensitive. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceUserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The string that you assigned to describe the resource.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned.<br>**Default**: <code>None</code> |
 | <code>role_sid</code> | <code>str \| None</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user.<br>**Default**: <code>None</code> |
@@ -27085,7 +27104,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def create_user(identity: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1User, RawError]</code></summary>
+<summary><code>def create_user(identity: str, *, x_twilio_webhook_enabled: UserEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1User, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27142,7 +27161,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>identity</code> | <code>str</code> | The application-defined string that uniquely identifies the resource's User within the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource). This value is often a username or an email address, and is case-sensitive. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[UserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The string that you assigned to describe the resource.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned.<br>**Default**: <code>None</code> |
 | <code>role_sid</code> | <code>str \| None</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user.<br>**Default**: <code>None</code> |
@@ -27171,7 +27190,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_service_user(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_service_user(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceUserEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27229,7 +27248,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) to delete the User resource from. |
 | <code>sid</code> | <code>str</code> | The SID of the User resource to delete. This value can be either the `sid` or the `identity` of the User resource to delete. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceUserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -27255,7 +27274,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_user(sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
+<summary><code>def delete_user(sid: str, *, x_twilio_webhook_enabled: UserEnumWebhookEnabledTypeOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[None, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27308,7 +27327,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | The SID of the User resource to delete. This value can be either the `sid` or the `identity` of the User resource to delete. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[UserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -27656,7 +27675,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_service_user(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceUser, RawError]</code></summary>
+<summary><code>def update_service_user(chat_service_sid: str, sid: str, *, x_twilio_webhook_enabled: ServiceUserEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1ServiceServiceUser, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27722,7 +27741,7 @@ match result:
 | --- | --- | --- |
 | <code>chat_service_sid</code> | <code>str</code> | The SID of the [Conversation Service](https://www.twilio.com/docs/conversations/api/service-resource) the User resource is associated with. |
 | <code>sid</code> | <code>str</code> | The SID of the User resource to update. This value can be either the `sid` or the `identity` of the User resource to update. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[ServiceUserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/service_user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The string that you assigned to describe the resource.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned.<br>**Default**: <code>None</code> |
 | <code>role_sid</code> | <code>str \| None</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user.<br>**Default**: <code>None</code> |
@@ -27751,7 +27770,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_user(sid: str, *, x_twilio_webhook_enabled: ConfirmationOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1User, RawError]</code></summary>
+<summary><code>def update_user(sid: str, *, x_twilio_webhook_enabled: UserEnumWebhookEnabledTypeOrStr | None = None, friendly_name: str | None = None, attributes: str | None = None, role_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV1User, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -27814,7 +27833,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | The SID of the User resource to update. This value can be either the `sid` or the `identity` of the User resource to update. |
-| <code>x_twilio_webhook_enabled</code> | <code>[ConfirmationOrStr](twilio_sdk/models/enums/confirmation.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
+| <code>x_twilio_webhook_enabled</code> | <code>[UserEnumWebhookEnabledTypeOrStr](twilio_sdk/models/enums/user_enum_webhook_enabled_type.py) \| None</code> | The X-Twilio-Webhook-Enabled HTTP request header<br>**Default**: <code>None</code> |
 | <code>friendly_name</code> | <code>str \| None</code> | The string that you assigned to describe the resource.<br>**Default**: <code>None</code> |
 | <code>attributes</code> | <code>str \| None</code> | The JSON Object string that stores application-specific data. If attributes have not been set, `{}` is returned.<br>**Default**: <code>None</code> |
 | <code>role_sid</code> | <code>str \| None</code> | The SID of a service-level [Role](https://www.twilio.com/docs/conversations/api/role-resource) to assign to the user.<br>**Default**: <code>None</code> |
@@ -29825,8 +29844,14 @@ result = client.conversations_v2_action_api.with_raw_response.create_conversatio
     ConversationsV2SendMessageActionRequest(
         type_="SEND_MESSAGE",
         payload=ConversationsV2SendMessagePayload(
-            from_=ConversationsV2SendMessageParticipant(address="+18005550100", channel=Channel3.SMS),
-            to=[ConversationsV2SendMessageParticipant(address="+18005550199", channel=Channel3.SMS)],
+            from_=ConversationsV2SendMessageParticipant(
+                address="+18005550100", channel=ChannelConversationsV2SendMessageParticipant.SMS
+            ),
+            to=[
+                ConversationsV2SendMessageParticipant(
+                    address="+18005550199", channel=ChannelConversationsV2SendMessageParticipant.SMS
+                ),
+            ],
             content=ConversationsV2SendMessageContent(text="Hello from the Actions API!"),
         ),
     ),
@@ -29846,8 +29871,14 @@ result = await async_client.conversations_v2_action_api.with_raw_response.create
     ConversationsV2SendMessageActionRequest(
         type_="SEND_MESSAGE",
         payload=ConversationsV2SendMessagePayload(
-            from_=ConversationsV2SendMessageParticipant(address="+18005550100", channel=Channel3.SMS),
-            to=[ConversationsV2SendMessageParticipant(address="+18005550199", channel=Channel3.SMS)],
+            from_=ConversationsV2SendMessageParticipant(
+                address="+18005550100", channel=ChannelConversationsV2SendMessageParticipant.SMS
+            ),
+            to=[
+                ConversationsV2SendMessageParticipant(
+                    address="+18005550199", channel=ChannelConversationsV2SendMessageParticipant.SMS
+                ),
+            ],
             content=ConversationsV2SendMessageContent(text="Hello from the Actions API!"),
         ),
     ),
@@ -29891,7 +29922,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -29981,7 +30016,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30075,7 +30114,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30165,7 +30208,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30257,7 +30304,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30351,7 +30402,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30441,7 +30496,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30528,7 +30587,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30623,7 +30685,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30635,7 +30701,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_configuration2(sid: str, *, idempotency_key: str | None = None, body: V2ControlPlaneConfigurationsRequest1 | V2ControlPlaneConfigurationsRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2OperationAccepted, UpdateConfiguration2ErrorBody]</code></summary>
+<summary><code>def update_configuration2(sid: str, *, idempotency_key: str | None = None, body: V2ControlPlaneConfigurationsRequestUpdateConfiguration | V2ControlPlaneConfigurationsRequestUpdateConfigurationDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2OperationAccepted, UpdateConfiguration2ErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -30693,7 +30759,7 @@ match result:
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | Value sent with the request. |
 | <code>idempotency_key</code> | <code>str \| None</code> | Client-generated UUID key to ensure idempotent behavior. Submitting the same key returns the original response without creating a duplicate operation. Keys are scoped to account + region with a 24-hour TTL.<br>**Default**: <code>None</code> |
-| <code>body</code> | <code>[V2ControlPlaneConfigurationsRequest1](twilio_sdk/models/v2_control_plane_configurations_request1.py) \| [V2ControlPlaneConfigurationsRequest1Dict](twilio_sdk/models/v2_control_plane_configurations_request1.py) \| None</code> | The configuration to update<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[V2ControlPlaneConfigurationsRequestUpdateConfiguration](twilio_sdk/models/v2_control_plane_configurations_request_update_configuration.py) \| [V2ControlPlaneConfigurationsRequestUpdateConfigurationDict](twilio_sdk/models/v2_control_plane_configurations_request_update_configuration.py) \| None</code> | The configuration to update<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -30714,7 +30780,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30803,7 +30874,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30894,7 +30970,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30981,7 +31062,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -30993,7 +31078,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_conversation_by_account(*, status: list[Status31OrStr] | None = None, channel_id: str | None = None, page_size: int | None = 50, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V2ConversationsResponse, ListConversationByAccountErrorBody]</code></summary>
+<summary><code>def list_conversation_by_account(*, status: list[StatusListConversationByAccountOrStr] | None = None, channel_id: str | None = None, page_size: int | None = 50, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V2ConversationsResponse, ListConversationByAccountErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31049,7 +31134,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>list&#91;[Status31OrStr](twilio_sdk/models/enums/status31.py)&#93; \| None</code> | Filters for specific statuses<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>list&#91;[StatusListConversationByAccountOrStr](twilio_sdk/models/enums/status_list_conversation_by_account.py)&#93; \| None</code> | Filters for specific statuses<br>**Default**: <code>None</code> |
 | <code>channel_id</code> | <code>str \| None</code> | The resource identifier (such as callSid or messageSid) to filter conversations.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | Maximum number of items to return in a single response<br>**Default**: <code>50</code> |
 | <code>page_token</code> | <code>str \| None</code> | A URL-safe, base64-encoded token representing the page of results to return<br>**Default**: <code>None</code> |
@@ -31073,7 +31158,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31085,7 +31174,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def patch_conversation_by_id(sid: str, *, body: V2ConversationsRequest2 | V2ConversationsRequest2Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Conversation, PatchConversationByIdErrorBody]</code></summary>
+<summary><code>def patch_conversation_by_id(sid: str, *, body: V2ConversationsRequestPatchConversationById | V2ConversationsRequestPatchConversationByIdDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Conversation, PatchConversationByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31140,7 +31229,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | Value sent with the request. |
-| <code>body</code> | <code>[V2ConversationsRequest2](twilio_sdk/models/v2_conversations_request2.py) \| [V2ConversationsRequest2Dict](twilio_sdk/models/v2_conversations_request2.py) \| None</code> | The conversation fields to update<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[V2ConversationsRequestPatchConversationById](twilio_sdk/models/v2_conversations_request_patch_conversation_by_id.py) \| [V2ConversationsRequestPatchConversationByIdDict](twilio_sdk/models/v2_conversations_request_patch_conversation_by_id.py) \| None</code> | The conversation fields to update<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -31161,7 +31250,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31173,7 +31266,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_conversation_by_id(sid: str, *, body: V2ConversationsRequest1 | V2ConversationsRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Conversation, UpdateConversationByIdErrorBody]</code></summary>
+<summary><code>def update_conversation_by_id(sid: str, *, body: V2ConversationsRequestUpdateConversationById | V2ConversationsRequestUpdateConversationByIdDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Conversation, UpdateConversationByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31228,7 +31321,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | Value sent with the request. |
-| <code>body</code> | <code>[V2ConversationsRequest1](twilio_sdk/models/v2_conversations_request1.py) \| [V2ConversationsRequest1Dict](twilio_sdk/models/v2_conversations_request1.py) \| None</code> | The conversation to update<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[V2ConversationsRequestUpdateConversationById](twilio_sdk/models/v2_conversations_request_update_conversation_by_id.py) \| [V2ConversationsRequestUpdateConversationByIdDict](twilio_sdk/models/v2_conversations_request_update_conversation_by_id.py) \| None</code> | The conversation to update<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -31249,7 +31342,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31339,7 +31436,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31433,7 +31534,12 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 409, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 409 | <code>[ConflictModel](twilio_sdk/models/conflict_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31523,7 +31629,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31614,7 +31724,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -31626,7 +31740,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_participant_in_conversation(conversation_sid: str, sid: str, *, body: V2ConversationsParticipantsRequest1 | V2ConversationsParticipantsRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Participant, UpdateParticipantInConversationErrorBody]</code></summary>
+<summary><code>def update_participant_in_conversation(conversation_sid: str, sid: str, *, body: V2ConversationsParticipantsRequestUpdateParticipantInConversation | V2ConversationsParticipantsRequestUpdateParticipantInConversationDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConversationsV2Participant, UpdateParticipantInConversationErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -31684,7 +31798,7 @@ match result:
 | --- | --- | --- |
 | <code>conversation_sid</code> | <code>str</code> | Value sent with the request. |
 | <code>sid</code> | <code>str</code> | Value sent with the request. |
-| <code>body</code> | <code>[V2ConversationsParticipantsRequest1](twilio_sdk/models/v2_conversations_participants_request1.py) \| [V2ConversationsParticipantsRequest1Dict](twilio_sdk/models/v2_conversations_participants_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[V2ConversationsParticipantsRequestUpdateParticipantInConversation](twilio_sdk/models/v2_conversations_participants_request_update_participant_in_conversation.py) \| [V2ConversationsParticipantsRequestUpdateParticipantInConversationDict](twilio_sdk/models/v2_conversations_participants_request_update_participant_in_conversation.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -31705,7 +31819,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 429, 500, 503 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[BadRequestModel](twilio_sdk/models/bad_request_model.py)</code> |
+| 404 | <code>[NotFoundModel](twilio_sdk/models/not_found_model.py)</code> |
+| 429 | <code>[TooManyRequestsModel](twilio_sdk/models/too_many_requests_model.py)</code> |
+| 500 | <code>[InternalServerErrorModel](twilio_sdk/models/internal_server_error_model.py)</code> |
+| 503 | <code>[ServiceUnavailableModel](twilio_sdk/models/service_unavailable_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -32434,7 +32552,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_configuration3(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1Configuration, RawError]</code></summary>
+<summary><code>def update_configuration3(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1Configuration, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -32486,7 +32604,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -35988,7 +36106,7 @@ match result:
 > Source: [FlexV1InteractionTransfer](twilio_sdk/apis/flex_v1_interaction_transfer.py)
 
 <details>
-<summary><code>def create_interaction_transfer(interaction_sid: str, channel_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]</code></summary>
+<summary><code>def create_interaction_transfer(interaction_sid: str, channel_sid: str, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -36046,7 +36164,7 @@ match result:
 | --- | --- | --- |
 | <code>interaction_sid</code> | <code>str</code> | The Interaction Sid for the Interaction |
 | <code>channel_sid</code> | <code>str</code> | The Channel Sid for the Channel. |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -36156,7 +36274,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_interaction_transfer(interaction_sid: str, channel_sid: str, sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]</code></summary>
+<summary><code>def update_interaction_transfer(interaction_sid: str, channel_sid: str, sid: str, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[FlexV1InteractionInteractionChannelInteractionTransfer, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -36215,7 +36333,7 @@ match result:
 | <code>interaction_sid</code> | <code>str</code> | The Interaction Sid for this channel. |
 | <code>channel_sid</code> | <code>str</code> | The Channel Sid for this Transfer. |
 | <code>sid</code> | <code>str</code> | The unique string created by Twilio to identify a Transfer resource. |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -36687,7 +36805,7 @@ Send a `POST` request.
 ```python
 result = client.flex_v1_plugin_configuration_api.with_raw_response.create_plugin_configuration(
     "some name",
-    plugins=[{"plugin_version": "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "phase": 3}],
+    plugins=["{\"plugin_version\": \"FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"phase\": 3}"],
     description="description",
 )
 match result:
@@ -36702,7 +36820,7 @@ match result:
 ```python
 result = await async_client.flex_v1_plugin_configuration_api.with_raw_response.create_plugin_configuration(
     "some name",
-    plugins=[{"plugin_version": "FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "phase": 3}],
+    plugins=["{\"plugin_version\": \"FVaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"phase\": 3}"],
     description="description",
 )
 match result:
@@ -38952,7 +39070,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_conference2(*, conference_sid: str | None = None, friendly_name: str | None = None, status: str | None = None, created_after: str | None = None, created_before: str | None = None, mixer_region: str | None = None, tags: str | None = None, subaccount: str | None = None, detected_issues: str | None = None, end_reason: str | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListConferenceResponse1, RawError]</code></summary>
+<summary><code>def list_conference2(*, conference_sid: str | None = None, friendly_name: str | None = None, status: str | None = None, created_after: str | None = None, created_before: str | None = None, mixer_region: str | None = None, tags: str | None = None, subaccount: str | None = None, detected_issues: str | None = None, end_reason: str | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListConferenceResponseTwilioInsights, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -38987,7 +39105,7 @@ result = client.insights_v1_conference_api.with_raw_response.list_conference2(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListConferenceResponse1
+        ...  # TODO: Handle 'payload' of type ListConferenceResponseTwilioInsights
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -39007,7 +39125,7 @@ result = await async_client.insights_v1_conference_api.with_raw_response.list_co
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListConferenceResponse1
+        ...  # TODO: Handle 'payload' of type ListConferenceResponseTwilioInsights
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -39045,9 +39163,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListConferenceResponse1](twilio_sdk/models/list_conference_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListConferenceResponseTwilioInsights](twilio_sdk/models/list_conference_response_twilio_insights.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListConferenceResponse1](twilio_sdk/models/list_conference_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListConferenceResponseTwilioInsights](twilio_sdk/models/list_conference_response_twilio_insights.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -39487,7 +39605,7 @@ match result:
 > Source: [InsightsV1Event](twilio_sdk/apis/insights_v1_event.py)
 
 <details>
-<summary><code>def list_event2(call_sid: str, *, edge: EventEnumTwilioEdgeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEventResponse1, RawError]</code></summary>
+<summary><code>def list_event2(call_sid: str, *, edge: EventEnumTwilioEdgeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEventResponseTwilioInsights, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -39513,7 +39631,7 @@ Get a list of Call Insight Events for a Call.
 result = client.insights_v1_event.with_raw_response.list_event2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEventResponse1
+        ...  # TODO: Handle 'payload' of type ListEventResponseTwilioInsights
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -39524,7 +39642,7 @@ match result:
 result = await async_client.insights_v1_event.with_raw_response.list_event2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEventResponse1
+        ...  # TODO: Handle 'payload' of type ListEventResponseTwilioInsights
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -39554,9 +39672,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEventResponse1](twilio_sdk/models/list_event_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEventResponseTwilioInsights](twilio_sdk/models/list_event_response_twilio_insights.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListEventResponse1](twilio_sdk/models/list_event_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListEventResponseTwilioInsights](twilio_sdk/models/list_event_response_twilio_insights.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -40427,7 +40545,7 @@ match result:
 > Source: [LookupsV1PhoneNumberApi](twilio_sdk/apis/lookups_v1_phone_number_api.py)
 
 <details>
-<summary><code>def fetch_phone_number2(phone_number: str, *, country_code: str | None = None, type_: list[str] | None = None, add_ons: list[str] | None = None, add_ons_data: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[LookupsV1PhoneNumber, RawError]</code></summary>
+<summary><code>def fetch_phone_number2(phone_number: str, *, country_code: str | None = None, type_: list[str] | None = None, add_ons: list[str] | None = None, add_ons_data: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[LookupsV1PhoneNumber, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -40487,7 +40605,7 @@ match result:
 | <code>country_code</code> | <code>str \| None</code> | The [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the phone number to fetch. This is used to specify the country when the phone number is provided in a national format.<br>**Default**: <code>None</code> |
 | <code>type_</code> | <code>list&#91;str&#93; \| None</code> | The type of information to return. Can be: `carrier` or `caller-name`. The default is null. To retrieve both types of information, specify this parameter twice; once with `carrier` and once with `caller-name` as the value.<br>**Default**: <code>None</code> |
 | <code>add_ons</code> | <code>list&#91;str&#93; \| None</code> | The `unique_name` of an Add-on you would like to invoke. Can be the `unique_name` of an Add-on that is installed on your account. You can specify multiple instances of this parameter to invoke multiple Add-ons. For more information about  Add-ons, see the [Add-ons documentation](https://www.twilio.com/docs/add-ons).<br>**Default**: <code>None</code> |
-| <code>add_ons_data</code> | <code>Any \| None</code> | Data specific to the add-on you would like to invoke. The content and format of this value depends on the add-on.<br>**Default**: <code>None</code> |
+| <code>add_ons_data</code> | <code>dict&#91;str, Any&#93; \| None</code> | Data specific to the add-on you would like to invoke. The content and format of this value depends on the add-on.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -43767,7 +43885,7 @@ match result:
 > Source: [MessagingV1ServiceApi](twilio_sdk/apis/messaging_v1_service_api.py)
 
 <details>
-<summary><code>def create_service(friendly_name: str, *, inbound_request_url: str | None = None, inbound_method: AmdStatusCallbackMethodOrStr | None = None, fallback_url: str | None = None, fallback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback: str | None = None, sticky_sender: bool | None = None, mms_converter: bool | None = None, smart_encoding: bool | None = None, scan_message_content: ServiceEnumScanMessageContentOrStr | None = None, fallback_to_long_code: bool | None = None, area_code_geomatch: bool | None = None, validity_period: int | None = None, synchronous_validation: bool | None = None, usecase: str | None = None, use_inbound_webhook_on_number: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessagingV1Service, RawError]</code></summary>
+<summary><code>def create_service(friendly_name: str, *, inbound_request_url: str | None = None, inbound_method: InboundMethodVariantZzbjkaOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodVariantOpplbmOrStr | None = None, status_callback: str | None = None, sticky_sender: bool | None = None, mms_converter: bool | None = None, smart_encoding: bool | None = None, scan_message_content: ServiceEnumScanMessageContentOrStr | None = None, fallback_to_long_code: bool | None = None, area_code_geomatch: bool | None = None, validity_period: int | None = None, synchronous_validation: bool | None = None, usecase: str | None = None, use_inbound_webhook_on_number: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessagingV1Service, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -43793,9 +43911,9 @@ A Messaging Service resource to create, fetch, update, delete or add/remove send
 result = client.messaging_v1_service_api.with_raw_response.create_service(
     "My Service!",
     inbound_request_url="https://www.example.com",
-    inbound_method=AmdStatusCallbackMethod.POST,
+    inbound_method=InboundMethodVariantZzbjka.POST,
     fallback_url="https://www.example.com",
-    fallback_method=AmdStatusCallbackMethod.GET,
+    fallback_method=FallbackMethodVariantOpplbm.GET,
     status_callback="https://www.example.com",
     sticky_sender=True,
     mms_converter=True,
@@ -43821,9 +43939,9 @@ match result:
 result = await async_client.messaging_v1_service_api.with_raw_response.create_service(
     "My Service!",
     inbound_request_url="https://www.example.com",
-    inbound_method=AmdStatusCallbackMethod.POST,
+    inbound_method=InboundMethodVariantZzbjka.POST,
     fallback_url="https://www.example.com",
-    fallback_method=AmdStatusCallbackMethod.GET,
+    fallback_method=FallbackMethodVariantOpplbm.GET,
     status_callback="https://www.example.com",
     sticky_sender=True,
     mms_converter=True,
@@ -43855,9 +43973,9 @@ match result:
 | --- | --- | --- |
 | <code>friendly_name</code> | <code>str</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long. |
 | <code>inbound_request_url</code> | <code>str \| None</code> | The URL we call using `inbound_method` when a message is received by any phone number or short code in the Service. When this property is `null`, receiving inbound messages is disabled. All messages sent to the Twilio phone number or short code will not be logged and received on the Account. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `inbound_request_url` defined for the Messaging Service.<br>**Default**: <code>None</code> |
-| <code>inbound_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>inbound_method</code> | <code>[InboundMethodVariantZzbjkaOrStr](twilio_sdk/models/enums/inbound_method_variant_zzbjka.py) \| None</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>fallback_url</code> | <code>str \| None</code> | The URL that we call using `fallback_method` if an error occurs while retrieving or executing the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `fallback_url` defined for the Messaging Service.<br>**Default**: <code>None</code> |
-| <code>fallback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>fallback_method</code> | <code>[FallbackMethodVariantOpplbmOrStr](twilio_sdk/models/enums/fallback_method_variant_opplbm.py) \| None</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call to [pass status updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about message delivery.<br>**Default**: <code>None</code> |
 | <code>sticky_sender</code> | <code>bool \| None</code> | Whether to enable [Sticky Sender](https://www.twilio.com/docs/messaging/services#sticky-sender) on the Service instance.<br>**Default**: <code>None</code> |
 | <code>mms_converter</code> | <code>bool \| None</code> | Whether to enable the [MMS Converter](https://www.twilio.com/docs/messaging/services#mms-converter) for messages sent through the Service instance.<br>**Default**: <code>None</code> |
@@ -44130,7 +44248,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_service(sid: str, *, friendly_name: str | None = None, inbound_request_url: str | None = None, inbound_method: AmdStatusCallbackMethodOrStr | None = None, fallback_url: str | None = None, fallback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback: str | None = None, sticky_sender: bool | None = None, mms_converter: bool | None = None, smart_encoding: bool | None = None, scan_message_content: ServiceEnumScanMessageContentOrStr | None = None, fallback_to_long_code: bool | None = None, area_code_geomatch: bool | None = None, validity_period: int | None = None, synchronous_validation: bool | None = None, usecase: str | None = None, use_inbound_webhook_on_number: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessagingV1Service, RawError]</code></summary>
+<summary><code>def update_service(sid: str, *, friendly_name: str | None = None, inbound_request_url: str | None = None, inbound_method: InboundMethodVariantZzbjkaOrStr | None = None, fallback_url: str | None = None, fallback_method: FallbackMethodVariantOpplbmOrStr | None = None, status_callback: str | None = None, sticky_sender: bool | None = None, mms_converter: bool | None = None, smart_encoding: bool | None = None, scan_message_content: ServiceEnumScanMessageContentOrStr | None = None, fallback_to_long_code: bool | None = None, area_code_geomatch: bool | None = None, validity_period: int | None = None, synchronous_validation: bool | None = None, usecase: str | None = None, use_inbound_webhook_on_number: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessagingV1Service, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -44187,9 +44305,9 @@ match result:
 | <code>sid</code> | <code>str</code> | The SID of the Service resource to update. |
 | <code>friendly_name</code> | <code>str \| None</code> | A descriptive string that you create to describe the resource. It can be up to 64 characters long.<br>**Default**: <code>None</code> |
 | <code>inbound_request_url</code> | <code>str \| None</code> | The URL we call using `inbound_method` when a message is received by any phone number or short code in the Service. When this property is `null`, receiving inbound messages is disabled. All messages sent to the Twilio phone number or short code will not be logged and received on the Account. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `inbound_request_url` defined for the Messaging Service.<br>**Default**: <code>None</code> |
-| <code>inbound_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>inbound_method</code> | <code>[InboundMethodVariantZzbjkaOrStr](twilio_sdk/models/enums/inbound_method_variant_zzbjka.py) \| None</code> | The HTTP method we should use to call `inbound_request_url`. Can be `GET` or `POST` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>fallback_url</code> | <code>str \| None</code> | The URL that we call using `fallback_method` if an error occurs while retrieving or executing the TwiML from the Inbound Request URL. If the `use_inbound_webhook_on_number` field is enabled then the webhook url defined on the phone number will override the `fallback_url` defined for the Messaging Service.<br>**Default**: <code>None</code> |
-| <code>fallback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
+| <code>fallback_method</code> | <code>[FallbackMethodVariantOpplbmOrStr](twilio_sdk/models/enums/fallback_method_variant_opplbm.py) \| None</code> | The HTTP method we should use to call `fallback_url`. Can be: `GET` or `POST`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call to [pass status updates](https://www.twilio.com/docs/sms/api/message-resource#message-status-values) about message delivery.<br>**Default**: <code>None</code> |
 | <code>sticky_sender</code> | <code>bool \| None</code> | Whether to enable [Sticky Sender](https://www.twilio.com/docs/messaging/services#sticky-sender) on the Service instance.<br>**Default**: <code>None</code> |
 | <code>mms_converter</code> | <code>bool \| None</code> | Whether to enable the [MMS Converter](https://www.twilio.com/docs/messaging/services#mms-converter) for messages sent through the Service instance.<br>**Default**: <code>None</code> |
@@ -44479,7 +44597,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_short_code2(service_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListShortCodeResponse1, RawError]</code></summary>
+<summary><code>def list_short_code2(service_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListShortCodeResponseTwilioMessaging, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -44505,7 +44623,7 @@ A Messaging Service resource to add, fetch or remove short code numbers from a M
 result = client.messaging_v1_short_code.with_raw_response.list_short_code2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListShortCodeResponse1
+        ...  # TODO: Handle 'payload' of type ListShortCodeResponseTwilioMessaging
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -44516,7 +44634,7 @@ match result:
 result = await async_client.messaging_v1_short_code.with_raw_response.list_short_code2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListShortCodeResponse1
+        ...  # TODO: Handle 'payload' of type ListShortCodeResponseTwilioMessaging
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -44545,9 +44663,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListShortCodeResponse1](twilio_sdk/models/list_short_code_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListShortCodeResponseTwilioMessaging](twilio_sdk/models/list_short_code_response_twilio_messaging.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListShortCodeResponse1](twilio_sdk/models/list_short_code_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListShortCodeResponseTwilioMessaging](twilio_sdk/models/list_short_code_response_twilio_messaging.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -45904,9 +46022,9 @@ result = client.messaging_v2_channels_sender.with_raw_response.create_channels_s
         ),
         webhook=MessagingV2ChannelsSenderWebhook(
             callback_url="https://callback.example.com",
-            callback_method=CallbackMethod2.POST,
+            callback_method=CallbackMethodTwilioMessaging.POST,
             fallback_url="https://fallback.example.com",
-            fallback_method=FallbackMethod1.POST,
+            fallback_method=FallbackMethodTwilioMessagingPut.POST,
             status_callback_url="https://statuscallback.example.com",
             status_callback_method="POST",
         ),
@@ -45917,8 +46035,14 @@ result = client.messaging_v2_channels_sender.with_raw_response.create_channels_s
             description="This is an example description.",
             logo_url="https://logo_url.example.com",
             vertical="Automotive",
-            websites={},
-            emails={},
+            websites=[
+                {"website": "https://website1.example.com", "label": "Website1"},
+                {"website": "http://website2.example.com", "label": "Website2"},
+            ],
+            emails=[
+                {"email": "example1@example.com", "label": "Email"},
+                {"email": "example2@example.com", "label": "Email"},
+            ],
         ),
     ),
 )
@@ -45940,9 +46064,9 @@ result = await async_client.messaging_v2_channels_sender.with_raw_response.creat
         ),
         webhook=MessagingV2ChannelsSenderWebhook(
             callback_url="https://callback.example.com",
-            callback_method=CallbackMethod2.POST,
+            callback_method=CallbackMethodTwilioMessaging.POST,
             fallback_url="https://fallback.example.com",
-            fallback_method=FallbackMethod1.POST,
+            fallback_method=FallbackMethodTwilioMessagingPut.POST,
             status_callback_url="https://statuscallback.example.com",
             status_callback_method="POST",
         ),
@@ -45953,8 +46077,14 @@ result = await async_client.messaging_v2_channels_sender.with_raw_response.creat
             description="This is an example description.",
             logo_url="https://logo_url.example.com",
             vertical="Automotive",
-            websites={},
-            emails={},
+            websites=[
+                {"website": "https://website1.example.com", "label": "Website1"},
+                {"website": "http://website2.example.com", "label": "Website2"},
+            ],
+            emails=[
+                {"email": "example1@example.com", "label": "Email"},
+                {"email": "example2@example.com", "label": "Email"},
+            ],
         ),
     ),
 )
@@ -46269,9 +46399,9 @@ result = client.messaging_v2_channels_sender.with_raw_response.update_channels_s
         ),
         webhook=MessagingV2ChannelsSenderWebhook(
             callback_url="https://callback.example.com",
-            callback_method=CallbackMethod2.POST,
+            callback_method=CallbackMethodTwilioMessaging.POST,
             fallback_url="https://fallback.example.com",
-            fallback_method=FallbackMethod1.POST,
+            fallback_method=FallbackMethodTwilioMessagingPut.POST,
             status_callback_url="https://statuscallback.example.com",
             status_callback_method="POST",
         ),
@@ -46282,8 +46412,11 @@ result = client.messaging_v2_channels_sender.with_raw_response.update_channels_s
             description="Example description",
             logo_url="https://logo_url.example.com",
             vertical="Automotive",
-            websites={},
-            emails={},
+            websites=[
+                {"website": "https://website1.example.com", "label": "Website"},
+                {"website": "http://website2.example.com", "label": "Website"},
+            ],
+            emails=[{"email": "email@email.com", "label": "Email"}],
         ),
     ),
 )
@@ -46305,9 +46438,9 @@ result = await async_client.messaging_v2_channels_sender.with_raw_response.updat
         ),
         webhook=MessagingV2ChannelsSenderWebhook(
             callback_url="https://callback.example.com",
-            callback_method=CallbackMethod2.POST,
+            callback_method=CallbackMethodTwilioMessaging.POST,
             fallback_url="https://fallback.example.com",
-            fallback_method=FallbackMethod1.POST,
+            fallback_method=FallbackMethodTwilioMessagingPut.POST,
             status_callback_url="https://statuscallback.example.com",
             status_callback_method="POST",
         ),
@@ -46318,8 +46451,11 @@ result = await async_client.messaging_v2_channels_sender.with_raw_response.updat
             description="Example description",
             logo_url="https://logo_url.example.com",
             vertical="Automotive",
-            websites={},
-            emails={},
+            websites=[
+                {"website": "https://website1.example.com", "label": "Website"},
+                {"website": "http://website2.example.com", "label": "Website"},
+            ],
+            emails=[{"email": "email@email.com", "label": "Email"}],
         ),
     ),
 )
@@ -46540,7 +46676,7 @@ match result:
 > Source: [MessagingV3TypingIndicator](twilio_sdk/apis/messaging_v3_typing_indicator.py)
 
 <details>
-<summary><code>def create_v3_typing_indicator(body: TypingIndicatorRequest | TypingIndicatorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V2IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]</code></summary>
+<summary><code>def create_v3_typing_indicator(body: TypingIndicatorRequest | TypingIndicatorRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[V3IndicatorsTypingJsonResponse, CreateV3TypingIndicatorErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -46564,16 +46700,11 @@ Send a typing indicator to notify the recipient that you are composing a message
 
 ```python
 result = client.messaging_v3_typing_indicator.with_raw_response.create_v3_typing_indicator(
-    AppleTypingIndicatorRequest(
-        channel="APPLE",
-        from_="apple:a89a691c-15c0-4fd1-a589-1ded34b59c39",
-        to="apple:urn:mbid:AQAAYyUbut6E4B3T9FLv5EbG",
-        event=Event.START,
-    ),
+    WhatsAppTypingIndicatorRequest(channel="WHATSAPP", message_id="SM1234567890abcdef1234567890abcdef")
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type V2IndicatorsTypingJsonResponse
+        ...  # TODO: Handle 'payload' of type V3IndicatorsTypingJsonResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateV3TypingIndicatorErrorBody
 ```
@@ -46582,16 +46713,11 @@ match result:
 
 ```python
 result = await async_client.messaging_v3_typing_indicator.with_raw_response.create_v3_typing_indicator(
-    AppleTypingIndicatorRequest(
-        channel="APPLE",
-        from_="apple:a89a691c-15c0-4fd1-a589-1ded34b59c39",
-        to="apple:urn:mbid:AQAAYyUbut6E4B3T9FLv5EbG",
-        event=Event.START,
-    ),
+    WhatsAppTypingIndicatorRequest(channel="WHATSAPP", message_id="SM1234567890abcdef1234567890abcdef")
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type V2IndicatorsTypingJsonResponse
+        ...  # TODO: Handle 'payload' of type V3IndicatorsTypingJsonResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateV3TypingIndicatorErrorBody
 ```
@@ -46617,9 +46743,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[V2IndicatorsTypingJsonResponse](twilio_sdk/models/v2_indicators_typing_json_response.py), [CreateV3TypingIndicatorErrorBody](twilio_sdk/errors/create_v3_typing_indicator_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[V3IndicatorsTypingJsonResponse](twilio_sdk/models/v3_indicators_typing_json_response.py), [CreateV3TypingIndicatorErrorBody](twilio_sdk/errors/create_v3_typing_indicator_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[V2IndicatorsTypingJsonResponse](twilio_sdk/models/v2_indicators_typing_json_response.py)</code> -- Typing indicator was successfully sent to the recipient.
+**On `Success`**: `payload` is <code>[V3IndicatorsTypingJsonResponse](twilio_sdk/models/v3_indicators_typing_json_response.py)</code> -- Typing indicator was successfully sent to the recipient.
 
 **On `Failure`**: `error` is <code>[CreateV3TypingIndicatorErrorBody](twilio_sdk/errors/create_v3_typing_indicator_error.py)</code>
 
@@ -46627,7 +46753,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 403 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V3IndicatorsTypingJson400ErrorCreateV3TypingIndicator](twilio_sdk/models/v3_indicators_typing_json400_error_create_v3_typing_indicator.py)</code> |
+| 401 | <code>[V3IndicatorsTypingJson401ErrorCreateV3TypingIndicator](twilio_sdk/models/v3_indicators_typing_json401_error_create_v3_typing_indicator.py)</code> |
+| 403 | <code>[V3IndicatorsTypingJson403ErrorCreateV3TypingIndicator](twilio_sdk/models/v3_indicators_typing_json403_error_create_v3_typing_indicator.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -46643,7 +46771,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [NumbersV1BulkEligibilityApi](twilio_sdk/apis/numbers_v1_bulk_eligibility_api.py)
 
 <details>
-<summary><code>def create_bulk_eligibility(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1BulkEligibility, RawError]</code></summary>
+<summary><code>def create_bulk_eligibility(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1BulkEligibility, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -46695,7 +46823,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -46805,7 +46933,7 @@ match result:
 > Source: [NumbersV1EligibilityApi](twilio_sdk/apis/numbers_v1_eligibility_api.py)
 
 <details>
-<summary><code>def create_eligibility(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1Eligibility, RawError]</code></summary>
+<summary><code>def create_eligibility(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1Eligibility, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -46857,7 +46985,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -47508,7 +47636,7 @@ match result:
 > Source: [NumbersV1PortingWebhookConfigurationApi](twilio_sdk/apis/numbers_v1_porting_webhook_configuration_api.py)
 
 <details>
-<summary><code>def create_porting_webhook_configuration(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1PortingWebhookConfiguration, RawError]</code></summary>
+<summary><code>def create_porting_webhook_configuration(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1PortingWebhookConfiguration, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -47560,7 +47688,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -47782,7 +47910,7 @@ Creates a new sender ID registration and initializes an embedded Persona inquiry
 ```python
 result = client.numbers_v1_sender_id_registration.with_raw_response.create_sender_id_registration(
     NumbersV1CreateEmbeddedRegistrationRequest(
-        regulation_id="some example string", regulation_version=1, friendly_name="some example string", data={}
+        regulation_id="some example string", regulation_version=1, friendly_name="some example string", data={"key": {}}
     ),
 )
 match result:
@@ -47797,7 +47925,7 @@ match result:
 ```python
 result = await async_client.numbers_v1_sender_id_registration.with_raw_response.create_sender_id_registration(
     NumbersV1CreateEmbeddedRegistrationRequest(
-        regulation_id="some example string", regulation_version=1, friendly_name="some example string", data={}
+        regulation_id="some example string", regulation_version=1, friendly_name="some example string", data={"key": {}}
     ),
 )
 match result:
@@ -47838,7 +47966,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 500 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V1SenderIdRegistrations400ErrorCreateSenderIdRegistration](twilio_sdk/models/v1_sender_id_registrations400_error_create_sender_id_registration.py)</code> |
+| 500 | <code>[V1SenderIdRegistrations500ErrorCreateSenderIdRegistration](twilio_sdk/models/v1_sender_id_registrations500_error_create_sender_id_registration.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -47932,7 +48061,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 409, 500 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 400 | <code>[V1SenderIdRegistrationsEmbeddedSessions400ErrorCreateSenderIdRegistrationEmbeddedSession](twilio_sdk/models/v1_sender_id_registrations_embedded_sessions400_error_create_sender_id_registration_embedded_session.py)</code> |
+| 404 | <code>[V1SenderIdRegistrationsEmbeddedSessions404ErrorCreateSenderIdRegistrationEmbeddedSession](twilio_sdk/models/v1_sender_id_registrations_embedded_sessions404_error_create_sender_id_registration_embedded_session.py)</code> |
+| 409 | <code>[V1SenderIdRegistrationsEmbeddedSessions409ErrorCreateSenderIdRegistrationEmbeddedSession](twilio_sdk/models/v1_sender_id_registrations_embedded_sessions409_error_create_sender_id_registration_embedded_session.py)</code> |
+| 500 | <code>[V1SenderIdRegistrationsEmbeddedSessions500ErrorCreateSenderIdRegistrationEmbeddedSession](twilio_sdk/models/v1_sender_id_registrations_embedded_sessions500_error_create_sender_id_registration_embedded_session.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -47948,7 +48080,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [NumbersV1SigningRequestConfigurationApi](twilio_sdk/apis/numbers_v1_signing_request_configuration_api.py)
 
 <details>
-<summary><code>def create_signing_request_configuration(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1SigningRequestConfiguration, RawError]</code></summary>
+<summary><code>def create_signing_request_configuration(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV1SigningRequestConfiguration, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -48000,7 +48132,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -48377,7 +48509,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_authorization_document(*, email: str | None = None, status: AuthorizationDocumentEnumStatusOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListAuthorizationDocumentResponse, RawError]</code></summary>
+<summary><code>def list_authorization_document(*, email: str | None = None, status: AuthorizationDocumentEnumStatusTwilioNumbersOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListAuthorizationDocumentResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -48401,7 +48533,7 @@ Retrieve a list of AuthorizationDocuments belonging to the account initiating th
 
 ```python
 result = client.numbers_v2_authorization_document_api.with_raw_response.list_authorization_document(
-    email="test+hosted@twilio.com", status=AuthorizationDocumentEnumStatus.SIGNED
+    email="test+hosted@twilio.com", status=AuthorizationDocumentEnumStatusTwilioNumbers.SIGNED
 )
 match result:
     case Success(payload=payload):
@@ -48414,7 +48546,7 @@ match result:
 
 ```python
 result = await async_client.numbers_v2_authorization_document_api.with_raw_response.list_authorization_document(
-    email="test+hosted@twilio.com", status=AuthorizationDocumentEnumStatus.SIGNED
+    email="test+hosted@twilio.com", status=AuthorizationDocumentEnumStatusTwilioNumbers.SIGNED
 )
 match result:
     case Success(payload=payload):
@@ -48434,7 +48566,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>email</code> | <code>str \| None</code> | Email that this AuthorizationDocument will be sent to for signing.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[AuthorizationDocumentEnumStatusOrStr](twilio_sdk/models/enums/authorization_document_enum_status.py) \| None</code> | Status of an instance resource. It can hold one of the values: 1. opened 2. signing, 3. signed LOA, 4. canceled, 5. failed. See the section entitled [Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values) for more information on each of these statuses.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[AuthorizationDocumentEnumStatusTwilioNumbersOrStr](twilio_sdk/models/enums/authorization_document_enum_status_twilio_numbers.py) \| None</code> | Status of an instance resource. It can hold one of the values: 1. opened 2. signing, 3. signed LOA, 4. canceled, 5. failed. See the section entitled [Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/authorization-document-resource#status-values) for more information on each of these statuses.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 1000.<br>**Default**: <code>None</code> |
 | <code>page</code> | <code>int \| None</code> | The page index. This value is simply for client state.<br>**Default**: <code>None</code> |
 | <code>page_token</code> | <code>str \| None</code> | The page token. This is provided by the API.<br>**Default**: <code>None</code> |
@@ -48467,7 +48599,7 @@ match result:
 > Source: [NumbersV2BulkHostedNumberOrderApi](twilio_sdk/apis/numbers_v2_bulk_hosted_number_order_api.py)
 
 <details>
-<summary><code>def create_bulk_hosted_number_order(*, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2BulkHostedNumberOrder, RawError]</code></summary>
+<summary><code>def create_bulk_hosted_number_order(*, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2BulkHostedNumberOrder, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -48519,7 +48651,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -50264,7 +50396,7 @@ match result:
 > Source: [NumbersV2HostedNumberOrderApi](twilio_sdk/apis/numbers_v2_hosted_number_order_api.py)
 
 <details>
-<summary><code>def create_hosted_number_order(phone_number: str, contact_phone_number: str, address_sid: str, email: str, *, account_sid: str | None = None, friendly_name: str | None = None, cc_emails: list[str] | None = None, sms_url: str | None = None, sms_method: AmdStatusCallbackMethodOrStr | None = None, sms_fallback_url: str | None = None, sms_capability: bool | None = None, sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback_url: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, sms_application_sid: str | None = None, contact_title: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2HostedNumberOrder, RawError]</code></summary>
+<summary><code>def create_hosted_number_order(phone_number: str, contact_phone_number: str, address_sid: str, email: str, *, account_sid: str | None = None, friendly_name: str | None = None, cc_emails: list[str] | None = None, sms_url: str | None = None, sms_method: SmsMethodTwilioNumbersOrStr | None = None, sms_fallback_url: str | None = None, sms_capability: bool | None = None, sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None, status_callback_url: str | None = None, status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None, sms_application_sid: str | None = None, contact_title: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2HostedNumberOrder, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -50336,12 +50468,12 @@ match result:
 | <code>friendly_name</code> | <code>str \| None</code> | A 128 character string that is a human readable text that describes this resource.<br>**Default**: <code>None</code> |
 | <code>cc_emails</code> | <code>list&#91;str&#93; \| None</code> | Optional. A list of emails that the LOA document for this HostedNumberOrder will be carbon copied to.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL that Twilio should request when somebody sends an SMS to the phone number. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodTwilioNumbersOrStr](twilio_sdk/models/enums/sms_method_twilio_numbers.py) \| None</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by SmsUrl. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>sms_capability</code> | <code>bool \| None</code> | Used to specify that the SMS capability will be hosted on Twilio's platform.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodTwilioNumbersOrStr](twilio_sdk/models/enums/sms_fallback_method_twilio_numbers.py) \| None</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>status_callback_url</code> | <code>str \| None</code> | Optional. The Status Callback URL attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodTwilioNumbersOrStr](twilio_sdk/models/enums/status_callback_method_twilio_numbers.py) \| None</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | Optional. The 34 character sid of the application Twilio should use to handle SMS messages sent to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS urls above and use those set on the application.<br>**Default**: <code>None</code> |
 | <code>contact_title</code> | <code>str \| None</code> | The title of the person authorized to sign the Authorization Document for this phone number.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -50529,7 +50661,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_hosted_number_order(*, status: DependentOrderEnumStatusOrStr | None = None, sms_capability: bool | None = None, phone_number: str | None = None, incoming_phone_number_sid: str | None = None, friendly_name: str | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListHostedNumberOrderResponse, RawError]</code></summary>
+<summary><code>def list_hosted_number_order(*, status: HostedNumberOrderEnumStatusTwilioNumbersOrStr | None = None, sms_capability: bool | None = None, phone_number: str | None = None, incoming_phone_number_sid: str | None = None, friendly_name: str | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListHostedNumberOrderResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -50553,7 +50685,7 @@ Retrieve a list of HostedNumberOrders belonging to the account initiating the re
 
 ```python
 result = client.numbers_v2_hosted_number_order_api.with_raw_response.list_hosted_number_order(
-    status=DependentOrderEnumStatus.COMPLETED,
+    status=HostedNumberOrderEnumStatusTwilioNumbers.COMPLETED,
     phone_number="+19193608000",
     incoming_phone_number_sid="PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     friendly_name="example",
@@ -50569,7 +50701,7 @@ match result:
 
 ```python
 result = await async_client.numbers_v2_hosted_number_order_api.with_raw_response.list_hosted_number_order(
-    status=DependentOrderEnumStatus.COMPLETED,
+    status=HostedNumberOrderEnumStatusTwilioNumbers.COMPLETED,
     phone_number="+19193608000",
     incoming_phone_number_sid="PNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     friendly_name="example",
@@ -50591,7 +50723,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>[DependentOrderEnumStatusOrStr](twilio_sdk/models/enums/dependent_order_enum_status.py) \| None</code> | The Status of this HostedNumberOrder. One of `received`, `pending-verification`, `verified`, `pending-loa`, `carrier-processing`, `testing`, `completed`, `failed`, or `action-required`.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[HostedNumberOrderEnumStatusTwilioNumbersOrStr](twilio_sdk/models/enums/hosted_number_order_enum_status_twilio_numbers.py) \| None</code> | The Status of this HostedNumberOrder. One of `received`, `pending-verification`, `verified`, `pending-loa`, `carrier-processing`, `testing`, `completed`, `failed`, or `action-required`.<br>**Default**: <code>None</code> |
 | <code>sms_capability</code> | <code>bool \| None</code> | Whether the SMS capability will be hosted on our platform. Can be `true` of `false`.<br>**Default**: <code>None</code> |
 | <code>phone_number</code> | <code>str \| None</code> | An E164 formatted phone number hosted by this HostedNumberOrder.<br>**Default**: <code>None</code> |
 | <code>incoming_phone_number_sid</code> | <code>str \| None</code> | A 34 character string that uniquely identifies the IncomingPhoneNumber resource created by this HostedNumberOrder.<br>**Default**: <code>None</code> |
@@ -50624,7 +50756,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_hosted_number_order(sid: str, status: DependentOrderEnumStatusOrStr, *, verification_call_delay: int | None = None, verification_call_extension: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2HostedNumberOrder, RawError]</code></summary>
+<summary><code>def update_hosted_number_order(sid: str, status: HostedNumberOrderEnumStatusTwilioNumbersOrStr, *, verification_call_delay: int | None = None, verification_call_extension: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2HostedNumberOrder, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -50649,7 +50781,7 @@ Updates a specific HostedNumberOrder.
 ```python
 result = client.numbers_v2_hosted_number_order_api.with_raw_response.update_hosted_number_order(
     "some example string",
-    DependentOrderEnumStatus.PENDING_VERIFICATION,
+    HostedNumberOrderEnumStatusTwilioNumbers.PENDING_VERIFICATION,
     verification_call_delay=15,
     verification_call_extension="789",
 )
@@ -50665,7 +50797,7 @@ match result:
 ```python
 result = await async_client.numbers_v2_hosted_number_order_api.with_raw_response.update_hosted_number_order(
     "some example string",
-    DependentOrderEnumStatus.PENDING_VERIFICATION,
+    HostedNumberOrderEnumStatusTwilioNumbers.PENDING_VERIFICATION,
     verification_call_delay=15,
     verification_call_extension="789",
 )
@@ -50687,7 +50819,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | The SID of the HostedNumberOrder resource to update. |
-| <code>status</code> | <code>[DependentOrderEnumStatusOrStr](twilio_sdk/models/enums/dependent_order_enum_status.py)</code> | Status of this resource. It can hold one of the values: 1. Twilio Processing 2. Received, 3. Pending LOA, 4. Carrier Processing, 5. Completed, 6. Action Required, 7. Failed. See the [HostedNumberOrders Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values) section for more information on each of these statuses. |
+| <code>status</code> | <code>[HostedNumberOrderEnumStatusTwilioNumbersOrStr](twilio_sdk/models/enums/hosted_number_order_enum_status_twilio_numbers.py)</code> | Status of this resource. It can hold one of the values: 1. Twilio Processing 2. Received, 3. Pending LOA, 4. Carrier Processing, 5. Completed, 6. Action Required, 7. Failed. See the [HostedNumberOrders Status Values](https://www.twilio.com/docs/phone-numbers/hosted-numbers/hosted-numbers-api/hosted-number-order-resource#status-values) section for more information on each of these statuses. |
 | <code>verification_call_delay</code> | <code>int \| None</code> | The number of seconds to wait before initiating the ownership verification call. Can be a value between 0 and 60, inclusive.<br>**Default**: <code>None</code> |
 | <code>verification_call_extension</code> | <code>str \| None</code> | The numerical extension to dial when making the ownership verification call.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -51893,7 +52025,7 @@ match result:
 > Source: [NumbersV3HostedNumbersHostedNumberOrderApi](twilio_sdk/apis/numbers_v3_hosted_numbers_hosted_number_order_api.py)
 
 <details>
-<summary><code>def create_hosted_numbers_hosted_number_order(phone_number: str, sms_capability: bool, *, account_sid: str | None = None, friendly_name: str | None = None, unique_name: str | None = None, cc_emails: list[str] | None = None, sms_url: str | None = None, sms_method: AmdStatusCallbackMethodOrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback_url: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, sms_application_sid: str | None = None, address_sid: str | None = None, email: str | None = None, verification_type: DependentOrderEnumVerificationTypeOrStr | None = None, verification_document_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV3HostedNumbersHostedNumberOrder, RawError]</code></summary>
+<summary><code>def create_hosted_numbers_hosted_number_order(phone_number: str, sms_capability: bool, *, account_sid: str | None = None, friendly_name: str | None = None, unique_name: str | None = None, cc_emails: list[str] | None = None, sms_url: str | None = None, sms_method: SmsMethodTwilioNumbersOrStr | None = None, sms_fallback_url: str | None = None, sms_fallback_method: SmsFallbackMethodTwilioNumbersOrStr | None = None, status_callback_url: str | None = None, status_callback_method: StatusCallbackMethodTwilioNumbersOrStr | None = None, sms_application_sid: str | None = None, address_sid: str | None = None, email: str | None = None, verification_type: HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr | None = None, verification_document_sid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV3HostedNumbersHostedNumberOrder, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -51956,15 +52088,15 @@ match result:
 | <code>unique_name</code> | <code>str \| None</code> | Optional. Provides a unique and addressable name to be assigned to this HostedNumberOrder, assigned by the developer, to be optionally used in addition to SID.<br>**Default**: <code>None</code> |
 | <code>cc_emails</code> | <code>list&#91;str&#93; \| None</code> | Optional. A list of emails that the LOA document for this HostedNumberOrder will be carbon copied to.<br>**Default**: <code>None</code> |
 | <code>sms_url</code> | <code>str \| None</code> | The URL that Twilio should request when somebody sends an SMS to the phone number. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
-| <code>sms_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>sms_method</code> | <code>[SmsMethodTwilioNumbersOrStr](twilio_sdk/models/enums/sms_method_twilio_numbers.py) \| None</code> | The HTTP method that should be used to request the SmsUrl. Must be either `GET` or `POST`.  This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>sms_fallback_url</code> | <code>str \| None</code> | A URL that Twilio will request if an error occurs requesting or executing the TwiML defined by SmsUrl. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
-| <code>sms_fallback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>sms_fallback_method</code> | <code>[SmsFallbackMethodTwilioNumbersOrStr](twilio_sdk/models/enums/sms_fallback_method_twilio_numbers.py) \| None</code> | The HTTP method that should be used to request the SmsFallbackUrl. Must be either `GET` or `POST`. This will be copied onto the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>status_callback_url</code> | <code>str \| None</code> | Optional. The Status Callback URL attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodTwilioNumbersOrStr](twilio_sdk/models/enums/status_callback_method_twilio_numbers.py) \| None</code> | Optional. The Status Callback Method attached to the IncomingPhoneNumber resource.<br>**Default**: <code>None</code> |
 | <code>sms_application_sid</code> | <code>str \| None</code> | Optional. The 34 character sid of the application Twilio should use to handle SMS messages sent to this number. If a `SmsApplicationSid` is present, Twilio will ignore all of the SMS urls above and use those set on the application.<br>**Default**: <code>None</code> |
 | <code>address_sid</code> | <code>str \| None</code> | Optional. A 34 character string that uniquely identifies the Address resource that represents the address of the owner of this phone number.<br>**Default**: <code>None</code> |
 | <code>email</code> | <code>str \| None</code> | Optional. Email of the owner of this phone number that is being hosted.<br>**Default**: <code>None</code> |
-| <code>verification_type</code> | <code>[DependentOrderEnumVerificationTypeOrStr](twilio_sdk/models/enums/dependent_order_enum_verification_type.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>verification_type</code> | <code>[HostedNumberOrderEnumVerificationTypeTwilioNumbersPhonebillOrStr](twilio_sdk/models/enums/hosted_number_order_enum_verification_type_twilio_numbers_phonebill.py) \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>verification_document_sid</code> | <code>str \| None</code> | Optional. The unique sid identifier of the Identity Document that represents the document for verifying ownership of the number to be hosted. Required when VerificationType is phone-bill.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -52776,7 +52908,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_participant2(service_sid: str, session_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListParticipantResponse1, RawError]</code></summary>
+<summary><code>def list_participant2(service_sid: str, session_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListParticipantResponseTwilioProxy, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -52802,7 +52934,7 @@ Retrieve a list of all Participants in a Session.
 result = client.proxy_v1_participant.with_raw_response.list_participant2("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListParticipantResponse1
+        ...  # TODO: Handle 'payload' of type ListParticipantResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -52815,7 +52947,7 @@ result = await async_client.proxy_v1_participant.with_raw_response.list_particip
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListParticipantResponse1
+        ...  # TODO: Handle 'payload' of type ListParticipantResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -52845,9 +52977,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListParticipantResponse1](twilio_sdk/models/list_participant_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListParticipantResponseTwilioProxy](twilio_sdk/models/list_participant_response_twilio_proxy.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListParticipantResponse1](twilio_sdk/models/list_participant_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListParticipantResponseTwilioProxy](twilio_sdk/models/list_participant_response_twilio_proxy.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -53115,7 +53247,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_phone_number2(service_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListPhoneNumberResponse1, RawError]</code></summary>
+<summary><code>def list_phone_number2(service_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListPhoneNumberResponseTwilioProxy, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -53141,7 +53273,7 @@ Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A m
 result = client.proxy_v1_phone_number.with_raw_response.list_phone_number2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListPhoneNumberResponse1
+        ...  # TODO: Handle 'payload' of type ListPhoneNumberResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -53152,7 +53284,7 @@ match result:
 result = await async_client.proxy_v1_phone_number.with_raw_response.list_phone_number2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListPhoneNumberResponse1
+        ...  # TODO: Handle 'payload' of type ListPhoneNumberResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -53181,9 +53313,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListPhoneNumberResponse1](twilio_sdk/models/list_phone_number_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListPhoneNumberResponseTwilioProxy](twilio_sdk/models/list_phone_number_response_twilio_proxy.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListPhoneNumberResponse1](twilio_sdk/models/list_phone_number_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListPhoneNumberResponseTwilioProxy](twilio_sdk/models/list_phone_number_response_twilio_proxy.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -53535,7 +53667,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_service4(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponse3, RawError]</code></summary>
+<summary><code>def list_service4(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponseTwilioProxy, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -53561,7 +53693,7 @@ Retrieve a list of all Services for Twilio Proxy. A maximum of 100 records will 
 result = client.proxy_v1_service_api.with_raw_response.list_service4()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse3
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -53572,7 +53704,7 @@ match result:
 result = await async_client.proxy_v1_service_api.with_raw_response.list_service4()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse3
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioProxy
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -53600,9 +53732,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponse3](twilio_sdk/models/list_service_response3.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponseTwilioProxy](twilio_sdk/models/list_service_response_twilio_proxy.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListServiceResponse3](twilio_sdk/models/list_service_response3.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListServiceResponseTwilioProxy](twilio_sdk/models/list_service_response_twilio_proxy.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56069,7 +56201,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_execution2(flow_sid: str, *, status: EngagementEnumStatusOrStr | None = None, date_created_from: RFC3339DateTime | None = None, date_created_to: RFC3339DateTime | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListExecutionResponse1, RawError]</code></summary>
+<summary><code>def list_execution2(flow_sid: str, *, status: ExecutionEnumStatusOrStr | None = None, date_created_from: RFC3339DateTime | None = None, date_created_to: RFC3339DateTime | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListExecutionResponseTwilioStudio, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56095,7 +56227,7 @@ Retrieve a list of all Executions for the Flow.
 result = client.studio_v2_execution.with_raw_response.list_execution2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListExecutionResponse1
+        ...  # TODO: Handle 'payload' of type ListExecutionResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56106,7 +56238,7 @@ match result:
 result = await async_client.studio_v2_execution.with_raw_response.list_execution2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListExecutionResponse1
+        ...  # TODO: Handle 'payload' of type ListExecutionResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56122,7 +56254,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>flow_sid</code> | <code>str</code> | The SID of the Flow with the Execution resources to read. |
-| <code>status</code> | <code>[EngagementEnumStatusOrStr](twilio_sdk/models/enums/engagement_enum_status.py) \| None</code> | Only show Execution resources with the given status. Can be: `active` or `ended`.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[ExecutionEnumStatusOrStr](twilio_sdk/models/enums/execution_enum_status.py) \| None</code> | Only show Execution resources with the given status. Can be: `active` or `ended`.<br>**Default**: <code>None</code> |
 | <code>date_created_from</code> | <code>RFC3339DateTime \| None</code> | Only show Execution resources starting on or after this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time, given as `YYYY-MM-DDThh:mm:ss-hh:mm`.<br>**Default**: <code>None</code> |
 | <code>date_created_to</code> | <code>RFC3339DateTime \| None</code> | Only show Execution resources starting before this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time, given as `YYYY-MM-DDThh:mm:ss-hh:mm`.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 1000.<br>**Default**: <code>None</code> |
@@ -56138,9 +56270,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListExecutionResponse1](twilio_sdk/models/list_execution_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListExecutionResponseTwilioStudio](twilio_sdk/models/list_execution_response_twilio_studio.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListExecutionResponse1](twilio_sdk/models/list_execution_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListExecutionResponseTwilioStudio](twilio_sdk/models/list_execution_response_twilio_studio.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56153,7 +56285,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_execution2(flow_sid: str, sid: str, status: EngagementEnumStatusOrStr, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowExecution, RawError]</code></summary>
+<summary><code>def update_execution2(flow_sid: str, sid: str, status: ExecutionEnumStatusOrStr, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowExecution, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56177,7 +56309,7 @@ Update the status of an Execution to `ended`.
 
 ```python
 result = client.studio_v2_execution.with_raw_response.update_execution2(
-    "some example string", "some example string", EngagementEnumStatus.ENDED
+    "some example string", "some example string", ExecutionEnumStatus.ENDED
 )
 match result:
     case Success(payload=payload):
@@ -56190,7 +56322,7 @@ match result:
 
 ```python
 result = await async_client.studio_v2_execution.with_raw_response.update_execution2(
-    "some example string", "some example string", EngagementEnumStatus.ENDED
+    "some example string", "some example string", ExecutionEnumStatus.ENDED
 )
 match result:
     case Success(payload=payload):
@@ -56211,7 +56343,7 @@ match result:
 | --- | --- | --- |
 | <code>flow_sid</code> | <code>str</code> | The SID of the Flow with the Execution resources to update. |
 | <code>sid</code> | <code>str</code> | The SID of the Execution resource to update. |
-| <code>status</code> | <code>[EngagementEnumStatusOrStr](twilio_sdk/models/enums/engagement_enum_status.py)</code> | The status of the Execution. Can be: `active` or `ended`. |
+| <code>status</code> | <code>[ExecutionEnumStatusOrStr](twilio_sdk/models/enums/execution_enum_status.py)</code> | The status of the Execution. Can be: `active` or `ended`. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -56241,7 +56373,7 @@ match result:
 > Source: [StudioV2ExecutionContext](twilio_sdk/apis/studio_v2_execution_context.py)
 
 <details>
-<summary><code>def fetch_execution_context2(flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV1FlowExecutionExecutionContext, RawError]</code></summary>
+<summary><code>def fetch_execution_context2(flow_sid: str, execution_sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowExecutionExecutionContext, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56269,7 +56401,7 @@ result = client.studio_v2_execution_context.with_raw_response.fetch_execution_co
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionContext
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionContext
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56282,7 +56414,7 @@ result = await async_client.studio_v2_execution_context.with_raw_response.fetch_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionContext
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionContext
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56309,9 +56441,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV1FlowExecutionExecutionContext](twilio_sdk/models/studio_v1_flow_execution_execution_context.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV2FlowExecutionExecutionContext](twilio_sdk/models/studio_v2_flow_execution_execution_context.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[StudioV1FlowExecutionExecutionContext](twilio_sdk/models/studio_v1_flow_execution_execution_context.py)</code> -- OK
+**On `Success`**: `payload` is <code>[StudioV2FlowExecutionExecutionContext](twilio_sdk/models/studio_v2_flow_execution_execution_context.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56328,7 +56460,7 @@ match result:
 > Source: [StudioV2ExecutionStep](twilio_sdk/apis/studio_v2_execution_step.py)
 
 <details>
-<summary><code>def fetch_execution_step2(flow_sid: str, execution_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV1FlowExecutionExecutionStep, RawError]</code></summary>
+<summary><code>def fetch_execution_step2(flow_sid: str, execution_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowExecutionExecutionStep, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56356,7 +56488,7 @@ result = client.studio_v2_execution_step.with_raw_response.fetch_execution_step2
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionStep
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionStep
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56369,7 +56501,7 @@ result = await async_client.studio_v2_execution_step.with_raw_response.fetch_exe
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionStep
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionStep
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56397,9 +56529,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV1FlowExecutionExecutionStep](twilio_sdk/models/studio_v1_flow_execution_execution_step.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV2FlowExecutionExecutionStep](twilio_sdk/models/studio_v2_flow_execution_execution_step.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[StudioV1FlowExecutionExecutionStep](twilio_sdk/models/studio_v1_flow_execution_execution_step.py)</code> -- OK
+**On `Success`**: `payload` is <code>[StudioV2FlowExecutionExecutionStep](twilio_sdk/models/studio_v2_flow_execution_execution_step.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56412,7 +56544,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_execution_step2(flow_sid: str, execution_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListExecutionStepResponse, RawError]</code></summary>
+<summary><code>def list_execution_step2(flow_sid: str, execution_sid: str, *, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListExecutionStepResponseTwilioStudio, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56440,7 +56572,7 @@ result = client.studio_v2_execution_step.with_raw_response.list_execution_step2(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListExecutionStepResponse
+        ...  # TODO: Handle 'payload' of type ListExecutionStepResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56453,7 +56585,7 @@ result = await async_client.studio_v2_execution_step.with_raw_response.list_exec
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListExecutionStepResponse
+        ...  # TODO: Handle 'payload' of type ListExecutionStepResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56483,9 +56615,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListExecutionStepResponse](twilio_sdk/models/list_execution_step_response.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListExecutionStepResponseTwilioStudio](twilio_sdk/models/list_execution_step_response_twilio_studio.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListExecutionStepResponse](twilio_sdk/models/list_execution_step_response.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListExecutionStepResponseTwilioStudio](twilio_sdk/models/list_execution_step_response_twilio_studio.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56502,7 +56634,7 @@ match result:
 > Source: [StudioV2ExecutionStepContext](twilio_sdk/apis/studio_v2_execution_step_context.py)
 
 <details>
-<summary><code>def fetch_execution_step_context2(flow_sid: str, execution_sid: str, step_sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV1FlowExecutionExecutionStepExecutionStepContext, RawError]</code></summary>
+<summary><code>def fetch_execution_step_context2(flow_sid: str, execution_sid: str, step_sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowExecutionExecutionStepExecutionStepContext, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56530,7 +56662,7 @@ result = client.studio_v2_execution_step_context.with_raw_response.fetch_executi
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionStepExecutionStepContext
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionStepExecutionStepContext
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56543,7 +56675,7 @@ result = await async_client.studio_v2_execution_step_context.with_raw_response.f
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StudioV1FlowExecutionExecutionStepExecutionStepContext
+        ...  # TODO: Handle 'payload' of type StudioV2FlowExecutionExecutionStepExecutionStepContext
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56571,9 +56703,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV1FlowExecutionExecutionStepExecutionStepContext](twilio_sdk/models/studio_v1_flow_execution_execution_step_execution_step_context.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[StudioV2FlowExecutionExecutionStepExecutionStepContext](twilio_sdk/models/studio_v2_flow_execution_execution_step_execution_step_context.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[StudioV1FlowExecutionExecutionStepExecutionStepContext](twilio_sdk/models/studio_v1_flow_execution_execution_step_execution_step_context.py)</code> -- OK
+**On `Success`**: `payload` is <code>[StudioV2FlowExecutionExecutionStepExecutionStepContext](twilio_sdk/models/studio_v2_flow_execution_execution_step_execution_step_context.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -56832,7 +56964,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_flow2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListFlowResponse1, RawError]</code></summary>
+<summary><code>def list_flow2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListFlowResponseTwilioStudio, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -56858,7 +56990,7 @@ Retrieve a list of all Flows.
 result = client.studio_v2_flow_api.with_raw_response.list_flow2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListFlowResponse1
+        ...  # TODO: Handle 'payload' of type ListFlowResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56869,7 +57001,7 @@ match result:
 result = await async_client.studio_v2_flow_api.with_raw_response.list_flow2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListFlowResponse1
+        ...  # TODO: Handle 'payload' of type ListFlowResponseTwilioStudio
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -56897,9 +57029,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListFlowResponse1](twilio_sdk/models/list_flow_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListFlowResponseTwilioStudio](twilio_sdk/models/list_flow_response_twilio_studio.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListFlowResponse1](twilio_sdk/models/list_flow_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListFlowResponseTwilioStudio](twilio_sdk/models/list_flow_response_twilio_studio.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -57336,7 +57468,7 @@ match result:
 > Source: [StudioV2FlowValidateApi](twilio_sdk/apis/studio_v2_flow_validate_api.py)
 
 <details>
-<summary><code>def update_flow_validate(friendly_name: str, status: FlowEnumStatusOrStr, definition: Any, *, commit_message: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowValidate, RawError]</code></summary>
+<summary><code>def update_flow_validate(friendly_name: str, status: FlowValidateEnumStatusOrStr, definition: Any, *, commit_message: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StudioV2FlowValidate, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -57360,7 +57492,7 @@ Validate flow JSON definition
 
 ```python
 result = client.studio_v2_flow_validate_api.with_raw_response.update_flow_validate(
-    "Test Flow", FlowEnumStatus.PUBLISHED, {"initial_state": "Trigger"}
+    "Test Flow", FlowValidateEnumStatus.PUBLISHED, {"initial_state": "Trigger"}
 )
 match result:
     case Success(payload=payload):
@@ -57373,7 +57505,7 @@ match result:
 
 ```python
 result = await async_client.studio_v2_flow_validate_api.with_raw_response.update_flow_validate(
-    "Test Flow", FlowEnumStatus.PUBLISHED, {"initial_state": "Trigger"}
+    "Test Flow", FlowValidateEnumStatus.PUBLISHED, {"initial_state": "Trigger"}
 )
 match result:
     case Success(payload=payload):
@@ -57393,7 +57525,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>friendly_name</code> | <code>str</code> | The string that you assigned to describe the Flow. |
-| <code>status</code> | <code>[FlowEnumStatusOrStr](twilio_sdk/models/enums/flow_enum_status.py)</code> | The status of the Flow. Can be: `draft` or `published`. |
+| <code>status</code> | <code>[FlowValidateEnumStatusOrStr](twilio_sdk/models/enums/flow_validate_enum_status.py)</code> | The status of the Flow. Can be: `draft` or `published`. |
 | <code>definition</code> | <code>Any</code> | JSON representation of flow definition. |
 | <code>commit_message</code> | <code>str \| None</code> | Description of change made in the revision.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -58438,7 +58570,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_service5(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponse4, RawError]</code></summary>
+<summary><code>def list_service5(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponseTwilioSync, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -58464,7 +58596,7 @@ Containers for sync objects
 result = client.sync_v1_service_api.with_raw_response.list_service5()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse4
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioSync
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -58475,7 +58607,7 @@ match result:
 result = await async_client.sync_v1_service_api.with_raw_response.list_service5()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse4
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioSync
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -58503,9 +58635,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponse4](twilio_sdk/models/list_service_response4.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponseTwilioSync](twilio_sdk/models/list_service_response_twilio_sync.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListServiceResponse4](twilio_sdk/models/list_service_response4.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListServiceResponseTwilioSync](twilio_sdk/models/list_service_response_twilio_sync.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -59372,7 +59504,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_sync_list_item(service_sid: str, list_sid: str, *, order: ChallengeEnumListOrdersOrStr | None = None, from_: str | None = None, bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSyncListItemResponse, RawError]</code></summary>
+<summary><code>def list_sync_list_item(service_sid: str, list_sid: str, *, order: SyncListItemEnumQueryResultOrderOrStr | None = None, from_: str | None = None, bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSyncListItemResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -59398,7 +59530,7 @@ Items in a sync list
 result = client.sync_v1_sync_list_item.with_raw_response.list_sync_list_item(
     "some example string",
     "some example string",
-    order=ChallengeEnumListOrders.ASC,
+    order=SyncListItemEnumQueryResultOrder.ASC,
     from_="from",
     bounds=SyncListItemEnumQueryFromBoundType.INCLUSIVE,
 )
@@ -59415,7 +59547,7 @@ match result:
 result = await async_client.sync_v1_sync_list_item.with_raw_response.list_sync_list_item(
     "some example string",
     "some example string",
-    order=ChallengeEnumListOrders.ASC,
+    order=SyncListItemEnumQueryResultOrder.ASC,
     from_="from",
     bounds=SyncListItemEnumQueryFromBoundType.INCLUSIVE,
 )
@@ -59438,7 +59570,7 @@ match result:
 | --- | --- | --- |
 | <code>service_sid</code> | <code>str</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the List Item resources to read. |
 | <code>list_sid</code> | <code>str</code> | The SID of the Sync List with the List Items to read. Can be the Sync List resource's `sid` or its `unique_name`. |
-| <code>order</code> | <code>[ChallengeEnumListOrdersOrStr](twilio_sdk/models/enums/challenge_enum_list_orders.py) \| None</code> | How to order the List Items returned by their `index` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[SyncListItemEnumQueryResultOrderOrStr](twilio_sdk/models/enums/sync_list_item_enum_query_result_order.py) \| None</code> | How to order the List Items returned by their `index` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending.<br>**Default**: <code>None</code> |
 | <code>from_</code> | <code>str \| None</code> | The `index` of the first Sync List Item resource to read. See also `bounds`.<br>**Default**: <code>None</code> |
 | <code>bounds</code> | <code>[SyncListItemEnumQueryFromBoundTypeOrStr](twilio_sdk/models/enums/sync_list_item_enum_query_from_bound_type.py) \| None</code> | Whether to include the List Item referenced by the `from` parameter. Can be: `inclusive` to include the List Item referenced by the `from` parameter or `exclusive` to start with the next List Item. The default value is `inclusive`.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 100.<br>**Default**: <code>None</code> |
@@ -60581,7 +60713,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_sync_map_item(service_sid: str, map_sid: str, *, order: ChallengeEnumListOrdersOrStr | None = None, from_: str | None = None, bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSyncMapItemResponse, RawError]</code></summary>
+<summary><code>def list_sync_map_item(service_sid: str, map_sid: str, *, order: SyncMapItemEnumQueryResultOrderOrStr | None = None, from_: str | None = None, bounds: SyncMapItemEnumQueryFromBoundTypeOrStr | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSyncMapItemResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -60607,7 +60739,7 @@ Keys in a sync map
 result = client.sync_v1_sync_map_item.with_raw_response.list_sync_map_item(
     "some example string",
     "some example string",
-    order=ChallengeEnumListOrders.ASC,
+    order=SyncMapItemEnumQueryResultOrder.ASC,
     from_="from",
     bounds=SyncMapItemEnumQueryFromBoundType.INCLUSIVE,
 )
@@ -60624,7 +60756,7 @@ match result:
 result = await async_client.sync_v1_sync_map_item.with_raw_response.list_sync_map_item(
     "some example string",
     "some example string",
-    order=ChallengeEnumListOrders.ASC,
+    order=SyncMapItemEnumQueryResultOrder.ASC,
     from_="from",
     bounds=SyncMapItemEnumQueryFromBoundType.INCLUSIVE,
 )
@@ -60647,7 +60779,7 @@ match result:
 | --- | --- | --- |
 | <code>service_sid</code> | <code>str</code> | The SID of the [Sync Service](https://www.twilio.com/docs/sync/api/service) with the Map Item resources to read. |
 | <code>map_sid</code> | <code>str</code> | The SID of the Sync Map with the Sync Map Item resource to fetch. Can be the Sync Map resource's `sid` or its `unique_name`. |
-| <code>order</code> | <code>[ChallengeEnumListOrdersOrStr](twilio_sdk/models/enums/challenge_enum_list_orders.py) \| None</code> | How to order the Map Items returned by their `key` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. Map Items are [ordered lexicographically](https://en.wikipedia.org/wiki/Lexicographical_order) by Item key.<br>**Default**: <code>None</code> |
+| <code>order</code> | <code>[SyncMapItemEnumQueryResultOrderOrStr](twilio_sdk/models/enums/sync_map_item_enum_query_result_order.py) \| None</code> | How to order the Map Items returned by their `key` value. Can be: `asc` (ascending) or `desc` (descending) and the default is ascending. Map Items are [ordered lexicographically](https://en.wikipedia.org/wiki/Lexicographical_order) by Item key.<br>**Default**: <code>None</code> |
 | <code>from_</code> | <code>str \| None</code> | The `key` of the first Sync Map Item resource to read. See also `bounds`.<br>**Default**: <code>None</code> |
 | <code>bounds</code> | <code>[SyncMapItemEnumQueryFromBoundTypeOrStr](twilio_sdk/models/enums/sync_map_item_enum_query_from_bound_type.py) \| None</code> | Whether to include the Map Item referenced by the `from` parameter. Can be: `inclusive` to include the Map Item referenced by the `from` parameter or `exclusive` to start with the next Map Item. The default value is `inclusive`.<br>**Default**: <code>None</code> |
 | <code>page_size</code> | <code>int \| None</code> | How many resources to return in each list page. The default is 50, and the maximum is 100.<br>**Default**: <code>None</code> |
@@ -63515,7 +63647,7 @@ match result:
 > Source: [TaskrouterV1TaskQueueBulkRealTimeStatistics](twilio_sdk/apis/taskrouter_v1_task_queue_bulk_real_time_statistics.py)
 
 <details>
-<summary><code>def create_task_queue_bulk_real_time_statistics(workspace_sid: str, *, body: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics, RawError]</code></summary>
+<summary><code>def create_task_queue_bulk_real_time_statistics(workspace_sid: str, *, body: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceTaskQueueTaskQueueBulkRealTimeStatistics, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -63572,7 +63704,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workspace_sid</code> | <code>str</code> | The unique SID identifier of the Workspace. |
-| <code>body</code> | <code>Any \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>dict&#91;str, Any&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -64163,7 +64295,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_task_reservation(workspace_sid: str, task_sid: str, sid: str, *, if_match: str | None = None, reservation_status: TaskReservationEnumStatusOrStr | None = None, worker_activity_sid: str | None = None, instruction: str | None = None, dequeue_post_work_activity_sid: str | None = None, dequeue_from: str | None = None, dequeue_record: str | None = None, dequeue_timeout: int | None = None, dequeue_to: str | None = None, dequeue_status_callback_url: str | None = None, call_from: str | None = None, call_record: str | None = None, call_timeout: int | None = None, call_to: str | None = None, call_url: str | None = None, call_status_callback_url: str | None = None, call_accept: bool | None = None, redirect_call_sid: str | None = None, redirect_accept: bool | None = None, redirect_url: str | None = None, to: str | None = None, from_: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback_event: list[CallEnumEventOrStr] | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: AmdStatusCallbackMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_status_callback: str | None = None, conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[TaskReservationEnumConferenceEventOrStr] | None = None, conference_record: str | None = None, conference_trim: str | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, region: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, dequeue_status_callback_event: list[str] | None = None, post_work_activity_sid: str | None = None, supervisor_mode: TaskReservationEnumSupervisorModeOrStr | None = None, supervisor: str | None = None, end_conference_on_customer_exit: bool | None = None, beep_on_customer_entrance: bool | None = None, jitter_buffer_size: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceTaskTaskReservation, RawError]</code></summary>
+<summary><code>def update_task_reservation(workspace_sid: str, task_sid: str, sid: str, *, if_match: str | None = None, reservation_status: TaskReservationEnumStatusOrStr | None = None, worker_activity_sid: str | None = None, instruction: str | None = None, dequeue_post_work_activity_sid: str | None = None, dequeue_from: str | None = None, dequeue_record: str | None = None, dequeue_timeout: int | None = None, dequeue_to: str | None = None, dequeue_status_callback_url: str | None = None, call_from: str | None = None, call_record: str | None = None, call_timeout: int | None = None, call_to: str | None = None, call_url: str | None = None, call_status_callback_url: str | None = None, call_accept: bool | None = None, redirect_call_sid: str | None = None, redirect_accept: bool | None = None, redirect_url: str | None = None, to: str | None = None, from_: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None, status_callback_event: list[TaskReservationEnumCallStatusOrStr] | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_status_callback: str | None = None, conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[TaskReservationEnumConferenceEventOrStr] | None = None, conference_record: str | None = None, conference_trim: str | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None, region: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, dequeue_status_callback_event: list[str] | None = None, post_work_activity_sid: str | None = None, supervisor_mode: TaskReservationEnumSupervisorModeOrStr | None = None, supervisor: str | None = None, end_conference_on_customer_exit: bool | None = None, beep_on_customer_entrance: bool | None = None, jitter_buffer_size: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceTaskTaskReservation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -64257,8 +64389,8 @@ match result:
 | <code>to</code> | <code>str \| None</code> | The Contact URI of the worker when executing a Conference instruction. Can be the URI of the Twilio Client, the SIP URI for Programmable SIP, or the [E.164](https://www.twilio.com/docs/glossary/what-e164) formatted phone number, depending on the destination.<br>**Default**: <code>None</code> |
 | <code>from_</code> | <code>str \| None</code> | The Caller ID of the call to the worker when executing a Conference instruction.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
-| <code>status_callback_event</code> | <code>list&#91;[CallEnumEventOrStr](twilio_sdk/models/enums/call_enum_event.py)&#93; \| None</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantXpqrofOrStr](twilio_sdk/models/enums/status_callback_method_variant_xpqrof.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_event</code> | <code>list&#91;[TaskReservationEnumCallStatusOrStr](twilio_sdk/models/enums/task_reservation_enum_call_status.py)&#93; \| None</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`.<br>**Default**: <code>None</code> |
 | <code>timeout</code> | <code>int \| None</code> | Timeout for call when executing a Conference instruction.<br>**Default**: <code>None</code> |
 | <code>record</code> | <code>bool \| None</code> | Whether to record the participant and their conferences, including the time between conferences. The default is `false`.<br>**Default**: <code>None</code> |
 | <code>muted</code> | <code>bool \| None</code> | Whether the agent is muted in the conference. The default is `false`.<br>**Default**: <code>None</code> |
@@ -64266,19 +64398,19 @@ match result:
 | <code>start_conference_on_enter</code> | <code>bool \| None</code> | Whether to start the conference when the participant joins, if it has not already started. The default is `true`. If `false` and the conference has not started, the participant is muted and hears background music until another participant starts the conference.<br>**Default**: <code>None</code> |
 | <code>end_conference_on_exit</code> | <code>bool \| None</code> | Whether to end the conference when the agent leaves.<br>**Default**: <code>None</code> |
 | <code>wait_url</code> | <code>str \| None</code> | The URL we should call using the `wait_method` for the music to play while participants are waiting for the conference to start. The default value is the URL of our standard hold music. [Learn more about hold music](https://www.twilio.com/labs/twimlets/holdmusic).<br>**Default**: <code>None</code> |
-| <code>wait_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.<br>**Default**: <code>None</code> |
+| <code>wait_method</code> | <code>[WaitMethodOrStr](twilio_sdk/models/enums/wait_method.py) \| None</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.<br>**Default**: <code>None</code> |
 | <code>early_media</code> | <code>bool \| None</code> | Whether to allow an agent to hear the state of the outbound call, including ringing or disconnect messages. The default is `true`.<br>**Default**: <code>None</code> |
 | <code>max_participants</code> | <code>int \| None</code> | The maximum number of participants in the conference. Can be a positive integer from `2` to `250`. The default value is `250`.<br>**Default**: <code>None</code> |
 | <code>conference_status_callback</code> | <code>str \| None</code> | The URL we should call using the `conference_status_callback_method` when the conference events in `conference_status_callback_event` occur. Only the value set by the first participant to join the conference is used. Subsequent `conference_status_callback` values are ignored.<br>**Default**: <code>None</code> |
-| <code>conference_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>conference_status_callback_method</code> | <code>[ConferenceStatusCallbackMethodOrStr](twilio_sdk/models/enums/conference_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>conference_status_callback_event</code> | <code>list&#91;[TaskReservationEnumConferenceEventOrStr](twilio_sdk/models/enums/task_reservation_enum_conference_event.py)&#93; \| None</code> | The conference status events that we will send to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `speaker`.<br>**Default**: <code>None</code> |
 | <code>conference_record</code> | <code>str \| None</code> | Whether to record the conference the participant is joining or when to record the conference. Can be: `true`, `false`, `record-from-start`, and `do-not-record`. The default value is `false`.<br>**Default**: <code>None</code> |
 | <code>conference_trim</code> | <code>str \| None</code> | How to trim the leading and trailing silence from your recorded conference audio files. Can be: `trim-silence` or `do-not-trim` and defaults to `trim-silence`.<br>**Default**: <code>None</code> |
 | <code>recording_channels</code> | <code>str \| None</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`.<br>**Default**: <code>None</code> |
 | <code>recording_status_callback</code> | <code>str \| None</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes.<br>**Default**: <code>None</code> |
-| <code>recording_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethodCreateParticipantOrStr](twilio_sdk/models/enums/recording_status_callback_method_create_participant.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>conference_recording_status_callback</code> | <code>str \| None</code> | The URL we should call using the `conference_recording_status_callback_method` when the conference recording is available.<br>**Default**: <code>None</code> |
-| <code>conference_recording_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>conference_recording_status_callback_method</code> | <code>[ConferenceRecordingStatusCallbackMethodOrStr](twilio_sdk/models/enums/conference_recording_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>region</code> | <code>str \| None</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`.<br>**Default**: <code>None</code> |
 | <code>sip_auth_username</code> | <code>str \| None</code> | The SIP username used for authentication.<br>**Default**: <code>None</code> |
 | <code>sip_auth_password</code> | <code>str \| None</code> | The SIP password for authentication.<br>**Default**: <code>None</code> |
@@ -65204,7 +65336,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_worker_reservation(workspace_sid: str, worker_sid: str, sid: str, *, if_match: str | None = None, reservation_status: WorkerReservationEnumStatusOrStr | None = None, worker_activity_sid: str | None = None, instruction: str | None = None, dequeue_post_work_activity_sid: str | None = None, dequeue_from: str | None = None, dequeue_record: str | None = None, dequeue_timeout: int | None = None, dequeue_to: str | None = None, dequeue_status_callback_url: str | None = None, call_from: str | None = None, call_record: str | None = None, call_timeout: int | None = None, call_to: str | None = None, call_url: str | None = None, call_status_callback_url: str | None = None, call_accept: bool | None = None, redirect_call_sid: str | None = None, redirect_accept: bool | None = None, redirect_url: str | None = None, to: str | None = None, from_: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, status_callback_event: list[CallEnumEventOrStr] | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: AmdStatusCallbackMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_status_callback: str | None = None, conference_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None, conference_record: str | None = None, conference_trim: str | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: AmdStatusCallbackMethodOrStr | None = None, region: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, dequeue_status_callback_event: list[str] | None = None, post_work_activity_sid: str | None = None, end_conference_on_customer_exit: bool | None = None, beep_on_customer_entrance: bool | None = None, jitter_buffer_size: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkerReservation, RawError]</code></summary>
+<summary><code>def update_worker_reservation(workspace_sid: str, worker_sid: str, sid: str, *, if_match: str | None = None, reservation_status: WorkerReservationEnumStatusOrStr | None = None, worker_activity_sid: str | None = None, instruction: str | None = None, dequeue_post_work_activity_sid: str | None = None, dequeue_from: str | None = None, dequeue_record: str | None = None, dequeue_timeout: int | None = None, dequeue_to: str | None = None, dequeue_status_callback_url: str | None = None, call_from: str | None = None, call_record: str | None = None, call_timeout: int | None = None, call_to: str | None = None, call_url: str | None = None, call_status_callback_url: str | None = None, call_accept: bool | None = None, redirect_call_sid: str | None = None, redirect_accept: bool | None = None, redirect_url: str | None = None, to: str | None = None, from_: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None, status_callback_event: list[WorkerReservationEnumCallStatusOrStr] | None = None, timeout: int | None = None, record: bool | None = None, muted: bool | None = None, beep: str | None = None, start_conference_on_enter: bool | None = None, end_conference_on_exit: bool | None = None, wait_url: str | None = None, wait_method: WaitMethodOrStr | None = None, early_media: bool | None = None, max_participants: int | None = None, conference_status_callback: str | None = None, conference_status_callback_method: ConferenceStatusCallbackMethodOrStr | None = None, conference_status_callback_event: list[WorkerReservationEnumConferenceEventOrStr] | None = None, conference_record: str | None = None, conference_trim: str | None = None, recording_channels: str | None = None, recording_status_callback: str | None = None, recording_status_callback_method: RecordingStatusCallbackMethodCreateParticipantOrStr | None = None, conference_recording_status_callback: str | None = None, conference_recording_status_callback_method: ConferenceRecordingStatusCallbackMethodOrStr | None = None, region: str | None = None, sip_auth_username: str | None = None, sip_auth_password: str | None = None, dequeue_status_callback_event: list[str] | None = None, post_work_activity_sid: str | None = None, end_conference_on_customer_exit: bool | None = None, beep_on_customer_entrance: bool | None = None, jitter_buffer_size: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkerReservation, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -65292,8 +65424,8 @@ match result:
 | <code>to</code> | <code>str \| None</code> | The Contact URI of the worker when executing a Conference instruction. Can be the URI of the Twilio Client, the SIP URI for Programmable SIP, or the [E.164](https://www.twilio.com/docs/glossary/what-e164) formatted phone number, depending on the destination.<br>**Default**: <code>None</code> |
 | <code>from_</code> | <code>str \| None</code> | The caller ID of the call to the worker when executing a Conference instruction.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
-| <code>status_callback_event</code> | <code>list&#91;[CallEnumEventOrStr](twilio_sdk/models/enums/call_enum_event.py)&#93; \| None</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantXpqrofOrStr](twilio_sdk/models/enums/status_callback_method_variant_xpqrof.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_event</code> | <code>list&#91;[WorkerReservationEnumCallStatusOrStr](twilio_sdk/models/enums/worker_reservation_enum_call_status.py)&#93; \| None</code> | The call progress events that we will send to `status_callback`. Can be: `initiated`, `ringing`, `answered`, or `completed`.<br>**Default**: <code>None</code> |
 | <code>timeout</code> | <code>int \| None</code> | The timeout for a call when executing a Conference instruction.<br>**Default**: <code>None</code> |
 | <code>record</code> | <code>bool \| None</code> | Whether to record the participant and their conferences, including the time between conferences. Can be `true` or `false` and the default is `false`.<br>**Default**: <code>None</code> |
 | <code>muted</code> | <code>bool \| None</code> | Whether the agent is muted in the conference. Defaults to `false`.<br>**Default**: <code>None</code> |
@@ -65301,19 +65433,19 @@ match result:
 | <code>start_conference_on_enter</code> | <code>bool \| None</code> | Whether to start the conference when the participant joins, if it has not already started. Can be: `true` or `false` and the default is `true`. If `false` and the conference has not started, the participant is muted and hears background music until another participant starts the conference.<br>**Default**: <code>None</code> |
 | <code>end_conference_on_exit</code> | <code>bool \| None</code> | Whether to end the conference when the agent leaves.<br>**Default**: <code>None</code> |
 | <code>wait_url</code> | <code>str \| None</code> | The URL we should call using the `wait_method` for the music to play while participants are waiting for the conference to start. The default value is the URL of our standard hold music. [Learn more about hold music](https://www.twilio.com/labs/twimlets/holdmusic).<br>**Default**: <code>None</code> |
-| <code>wait_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.<br>**Default**: <code>None</code> |
+| <code>wait_method</code> | <code>[WaitMethodOrStr](twilio_sdk/models/enums/wait_method.py) \| None</code> | The HTTP method we should use to call `wait_url`. Can be `GET` or `POST` and the default is `POST`. When using a static audio file, this should be `GET` so that we can cache the file.<br>**Default**: <code>None</code> |
 | <code>early_media</code> | <code>bool \| None</code> | Whether to allow an agent to hear the state of the outbound call, including ringing or disconnect messages. The default is `true`.<br>**Default**: <code>None</code> |
 | <code>max_participants</code> | <code>int \| None</code> | The maximum number of participants allowed in the conference. Can be a positive integer from `2` to `250`. The default value is `250`.<br>**Default**: <code>None</code> |
 | <code>conference_status_callback</code> | <code>str \| None</code> | The URL we should call using the `conference_status_callback_method` when the conference events in `conference_status_callback_event` occur. Only the value set by the first participant to join the conference is used. Subsequent `conference_status_callback` values are ignored.<br>**Default**: <code>None</code> |
-| <code>conference_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>conference_status_callback_method</code> | <code>[ConferenceStatusCallbackMethodOrStr](twilio_sdk/models/enums/conference_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>conference_status_callback_event</code> | <code>list&#91;[WorkerReservationEnumConferenceEventOrStr](twilio_sdk/models/enums/worker_reservation_enum_conference_event.py)&#93; \| None</code> | The conference status events that we will send to `conference_status_callback`. Can be: `start`, `end`, `join`, `leave`, `mute`, `hold`, `speaker`.<br>**Default**: <code>None</code> |
 | <code>conference_record</code> | <code>str \| None</code> | Whether to record the conference the participant is joining or when to record the conference. Can be: `true`, `false`, `record-from-start`, and `do-not-record`. The default value is `false`.<br>**Default**: <code>None</code> |
 | <code>conference_trim</code> | <code>str \| None</code> | Whether to trim leading and trailing silence from your recorded conference audio files. Can be: `trim-silence` or `do-not-trim` and defaults to `trim-silence`.<br>**Default**: <code>None</code> |
 | <code>recording_channels</code> | <code>str \| None</code> | The recording channels for the final recording. Can be: `mono` or `dual` and the default is `mono`.<br>**Default**: <code>None</code> |
 | <code>recording_status_callback</code> | <code>str \| None</code> | The URL that we should call using the `recording_status_callback_method` when the recording status changes.<br>**Default**: <code>None</code> |
-| <code>recording_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>recording_status_callback_method</code> | <code>[RecordingStatusCallbackMethodCreateParticipantOrStr](twilio_sdk/models/enums/recording_status_callback_method_create_participant.py) \| None</code> | The HTTP method we should use when we call `recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>conference_recording_status_callback</code> | <code>str \| None</code> | The URL we should call using the `conference_recording_status_callback_method` when the conference recording is available.<br>**Default**: <code>None</code> |
-| <code>conference_recording_status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
+| <code>conference_recording_status_callback_method</code> | <code>[ConferenceRecordingStatusCallbackMethodOrStr](twilio_sdk/models/enums/conference_recording_status_callback_method.py) \| None</code> | The HTTP method we should use to call `conference_recording_status_callback`. Can be: `GET` or `POST` and defaults to `POST`.<br>**Default**: <code>None</code> |
 | <code>region</code> | <code>str \| None</code> | The [region](https://support.twilio.com/hc/en-us/articles/223132167-How-global-low-latency-routing-and-region-selection-work-for-conferences-and-Client-calls) where we should mix the recorded audio. Can be:`us1`, `us2`, `ie1`, `de1`, `sg1`, `br1`, `au1`, or `jp1`.<br>**Default**: <code>None</code> |
 | <code>sip_auth_username</code> | <code>str \| None</code> | The SIP username used for authentication.<br>**Default**: <code>None</code> |
 | <code>sip_auth_password</code> | <code>str \| None</code> | The SIP password for authentication.<br>**Default**: <code>None</code> |
@@ -67348,7 +67480,7 @@ match result:
 > Source: [TrusthubV1ComplianceRegistrationInquiries](twilio_sdk/apis/trusthub_v1_compliance_registration_inquiries.py)
 
 <details>
-<summary><code>def create_compliance_registration(end_user_type: CustomerTypeOrStr, phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr, *, business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None, business_registration_authority: ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None = None, business_legal_name: str | None = None, notification_email: str | None = None, accepted_notification_receipt: bool | None = None, business_registration_number: str | None = None, business_website_url: str | None = None, friendly_name: str | None = None, authorized_representative1_first_name: str | None = None, authorized_representative1_last_name: str | None = None, authorized_representative1_phone: str | None = None, authorized_representative1_email: str | None = None, authorized_representative1_date_of_birth: str | None = None, address_street: str | None = None, address_street_secondary: str | None = None, address_city: str | None = None, address_subdivision: str | None = None, address_postal_code: str | None = None, address_country_code: str | None = None, emergency_address_street: str | None = None, emergency_address_street_secondary: str | None = None, emergency_address_city: str | None = None, emergency_address_subdivision: str | None = None, emergency_address_postal_code: str | None = None, emergency_address_country_code: str | None = None, use_address_as_emergency_address: bool | None = None, file_name: str | None = None, file: str | None = None, first_name: str | None = None, last_name: str | None = None, date_of_birth: str | None = None, individual_email: str | None = None, individual_phone: str | None = None, is_isv_embed: bool | None = None, isv_registering_for_self_or_tenant: str | None = None, status_callback_url: str | None = None, theme_set_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1ComplianceRegistration, RawError]</code></summary>
+<summary><code>def create_compliance_registration(end_user_type: ComplianceRegistrationEnumEndUserTypeOrStr, phone_number_type: ComplianceRegistrationEnumPhoneNumberTypeOrStr, *, business_identity_type: ComplianceRegistrationEnumBusinessIdentityTypeOrStr | None = None, business_registration_authority: ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr | None = None, business_legal_name: str | None = None, notification_email: str | None = None, accepted_notification_receipt: bool | None = None, business_registration_number: str | None = None, business_website_url: str | None = None, friendly_name: str | None = None, authorized_representative1_first_name: str | None = None, authorized_representative1_last_name: str | None = None, authorized_representative1_phone: str | None = None, authorized_representative1_email: str | None = None, authorized_representative1_date_of_birth: str | None = None, address_street: str | None = None, address_street_secondary: str | None = None, address_city: str | None = None, address_subdivision: str | None = None, address_postal_code: str | None = None, address_country_code: str | None = None, emergency_address_street: str | None = None, emergency_address_street_secondary: str | None = None, emergency_address_city: str | None = None, emergency_address_subdivision: str | None = None, emergency_address_postal_code: str | None = None, emergency_address_country_code: str | None = None, use_address_as_emergency_address: bool | None = None, file_name: str | None = None, file: str | None = None, first_name: str | None = None, last_name: str | None = None, date_of_birth: str | None = None, individual_email: str | None = None, individual_phone: str | None = None, is_isv_embed: bool | None = None, isv_registering_for_self_or_tenant: str | None = None, status_callback_url: str | None = None, theme_set_id: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1ComplianceRegistration, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -67372,7 +67504,7 @@ Create a new Compliance Registration Inquiry for the authenticated account. This
 
 ```python
 result = client.trusthub_v1_compliance_registration_inquiries.with_raw_response.create_compliance_registration(
-    CustomerType.INDIVIDUAL,
+    ComplianceRegistrationEnumEndUserType.INDIVIDUAL,
     ComplianceRegistrationEnumPhoneNumberType.NATIONAL,
     business_identity_type=ComplianceRegistrationEnumBusinessIdentityType.DIRECT_CUSTOMER,
     business_registration_authority=ComplianceRegistrationEnumBusinessRegistrationAuthority.UK_CRN,
@@ -67423,7 +67555,7 @@ match result:
 
 ```python
 result = await async_client.trusthub_v1_compliance_registration_inquiries.with_raw_response.create_compliance_registration(
-    CustomerType.INDIVIDUAL,
+    ComplianceRegistrationEnumEndUserType.INDIVIDUAL,
     ComplianceRegistrationEnumPhoneNumberType.NATIONAL,
     business_identity_type=ComplianceRegistrationEnumBusinessIdentityType.DIRECT_CUSTOMER,
     business_registration_authority=ComplianceRegistrationEnumBusinessRegistrationAuthority.UK_CRN,
@@ -67480,7 +67612,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>end_user_type</code> | <code>[CustomerTypeOrStr](twilio_sdk/models/enums/customer_type.py)</code> | The type of End User the regulation requires - can be `Individual` or `Business`. |
+| <code>end_user_type</code> | <code>[ComplianceRegistrationEnumEndUserTypeOrStr](twilio_sdk/models/enums/compliance_registration_enum_end_user_type.py)</code> | The type of End User the regulation requires - can be `Individual` or `Business`. |
 | <code>phone_number_type</code> | <code>[ComplianceRegistrationEnumPhoneNumberTypeOrStr](twilio_sdk/models/enums/compliance_registration_enum_phone_number_type.py)</code> | The type of phone number of the Bundle's ownership request.  Can be `local`, `mobile`, `national`, or `toll-free`. |
 | <code>business_identity_type</code> | <code>[ComplianceRegistrationEnumBusinessIdentityTypeOrStr](twilio_sdk/models/enums/compliance_registration_enum_business_identity_type.py) \| None</code> | The type of business identity.  Can be `direct customer` or `ISV`.<br>**Default**: <code>None</code> |
 | <code>business_registration_authority</code> | <code>[ComplianceRegistrationEnumBusinessRegistrationAuthorityOrStr](twilio_sdk/models/enums/compliance_registration_enum_business_registration_authority.py) \| None</code> | The authority that registered the business<br>**Default**: <code>None</code> |
@@ -67632,7 +67764,7 @@ match result:
 > Source: [TrusthubV1ComplianceTollfreeInquiries](twilio_sdk/apis/trusthub_v1_compliance_tollfree_inquiries.py)
 
 <details>
-<summary><code>def create_compliance_tollfree_inquiry(tollfree_phone_number: str, notification_email: str, *, customer_profile_sid: str | None = None, business_name: str | None = None, business_website: str | None = None, use_case_categories: list[str] | None = None, use_case_summary: str | None = None, production_message_sample: str | None = None, opt_in_image_urls: list[str] | None = None, opt_in_type: ComplianceTollfreeInquiryEnumOptInTypeOrStr | None = None, message_volume: str | None = None, business_street_address: str | None = None, business_street_address2: str | None = None, business_city: str | None = None, business_state_province_region: str | None = None, business_postal_code: str | None = None, business_country: str | None = None, additional_information: str | None = None, business_contact_first_name: str | None = None, business_contact_last_name: str | None = None, business_contact_email: str | None = None, business_contact_phone: str | None = None, theme_set_id: str | None = None, skip_messaging_use_case: bool | None = None, business_registration_number: str | None = None, business_registration_authority: str | None = None, business_registration_country: str | None = None, business_type: TollfreeVerificationEnumBusinessTypeOrStr | None = None, doing_business_as: str | None = None, opt_in_confirmation_message: str | None = None, help_message_sample: str | None = None, privacy_policy_url: str | None = None, terms_and_conditions_url: str | None = None, age_gated_content: bool | None = None, external_reference_id: str | None = None, opt_in_keywords: list[str] | None = None, vetting_id: str | None = None, vetting_provider: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1ComplianceTollfreeInquiry, RawError]</code></summary>
+<summary><code>def create_compliance_tollfree_inquiry(tollfree_phone_number: str, notification_email: str, *, customer_profile_sid: str | None = None, business_name: str | None = None, business_website: str | None = None, use_case_categories: list[str] | None = None, use_case_summary: str | None = None, production_message_sample: str | None = None, opt_in_image_urls: list[str] | None = None, opt_in_type: ComplianceTollfreeInquiryEnumOptInTypeOrStr | None = None, message_volume: str | None = None, business_street_address: str | None = None, business_street_address2: str | None = None, business_city: str | None = None, business_state_province_region: str | None = None, business_postal_code: str | None = None, business_country: str | None = None, additional_information: str | None = None, business_contact_first_name: str | None = None, business_contact_last_name: str | None = None, business_contact_email: str | None = None, business_contact_phone: str | None = None, theme_set_id: str | None = None, skip_messaging_use_case: bool | None = None, business_registration_number: str | None = None, business_registration_authority: str | None = None, business_registration_country: str | None = None, business_type: ComplianceTollfreeInquiryEnumBusinessTypeOrStr | None = None, doing_business_as: str | None = None, opt_in_confirmation_message: str | None = None, help_message_sample: str | None = None, privacy_policy_url: str | None = None, terms_and_conditions_url: str | None = None, age_gated_content: bool | None = None, external_reference_id: str | None = None, opt_in_keywords: list[str] | None = None, vetting_id: str | None = None, vetting_provider: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1ComplianceTollfreeInquiry, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -67683,7 +67815,7 @@ result = client.trusthub_v1_compliance_tollfree_inquiries.with_raw_response.crea
     business_registration_number="BRN123456",
     business_registration_authority="Some Authority",
     business_registration_country="US",
-    business_type=TollfreeVerificationEnumBusinessType.NON_PROFIT,
+    business_type=ComplianceTollfreeInquiryEnumBusinessType.NON_PROFIT,
     doing_business_as="John's Coffee Shop",
     opt_in_confirmation_message="Thank you for opting in!",
     help_message_sample="Reply HELP for help, STOP to unsubscribe.",
@@ -67733,7 +67865,7 @@ result = await async_client.trusthub_v1_compliance_tollfree_inquiries.with_raw_r
     business_registration_number="BRN123456",
     business_registration_authority="Some Authority",
     business_registration_country="US",
-    business_type=TollfreeVerificationEnumBusinessType.NON_PROFIT,
+    business_type=ComplianceTollfreeInquiryEnumBusinessType.NON_PROFIT,
     doing_business_as="John's Coffee Shop",
     opt_in_confirmation_message="Thank you for opting in!",
     help_message_sample="Reply HELP for help, STOP to unsubscribe.",
@@ -67789,7 +67921,7 @@ match result:
 | <code>business_registration_number</code> | <code>str \| None</code> | The Business Registration Number of the business or organization.<br>**Default**: <code>None</code> |
 | <code>business_registration_authority</code> | <code>str \| None</code> | The Business Registration Authority of the business or organization.<br>**Default**: <code>None</code> |
 | <code>business_registration_country</code> | <code>str \| None</code> | The Business Registration Country of the business or organization.<br>**Default**: <code>None</code> |
-| <code>business_type</code> | <code>[TollfreeVerificationEnumBusinessTypeOrStr](twilio_sdk/models/enums/tollfree_verification_enum_business_type.py) \| None</code> | Type of Business.<br>**Default**: <code>None</code> |
+| <code>business_type</code> | <code>[ComplianceTollfreeInquiryEnumBusinessTypeOrStr](twilio_sdk/models/enums/compliance_tollfree_inquiry_enum_business_type.py) \| None</code> | Type of Business.<br>**Default**: <code>None</code> |
 | <code>doing_business_as</code> | <code>str \| None</code> | Trade name, sub entity, or downstream business name of business being submitted for verification.<br>**Default**: <code>None</code> |
 | <code>opt_in_confirmation_message</code> | <code>str \| None</code> | The confirmation message sent to users when they opt in to receive messages.<br>**Default**: <code>None</code> |
 | <code>help_message_sample</code> | <code>str \| None</code> | A sample help message provided to users.<br>**Default**: <code>None</code> |
@@ -69438,7 +69570,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_end_user2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEndUserResponse1, RawError]</code></summary>
+<summary><code>def list_end_user2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEndUserResponseTwilioTrusthub, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -69464,7 +69596,7 @@ Retrieve a list of all End User for an account.
 result = client.trusthub_v1_end_user_api.with_raw_response.list_end_user2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEndUserResponse1
+        ...  # TODO: Handle 'payload' of type ListEndUserResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69475,7 +69607,7 @@ match result:
 result = await async_client.trusthub_v1_end_user_api.with_raw_response.list_end_user2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEndUserResponse1
+        ...  # TODO: Handle 'payload' of type ListEndUserResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69503,9 +69635,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEndUserResponse1](twilio_sdk/models/list_end_user_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEndUserResponseTwilioTrusthub](twilio_sdk/models/list_end_user_response_twilio_trusthub.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListEndUserResponse1](twilio_sdk/models/list_end_user_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListEndUserResponseTwilioTrusthub](twilio_sdk/models/list_end_user_response_twilio_trusthub.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -69601,12 +69733,12 @@ match result:
 
 </details>
 
-## TrusthubV1EndUserType
+## TrusthubV1EndUserTypeApi
 
-> Source: [TrusthubV1EndUserType](twilio_sdk/apis/trusthub_v1_end_user_type.py)
+> Source: [TrusthubV1EndUserTypeApi](twilio_sdk/apis/trusthub_v1_end_user_type_api.py)
 
 <details>
-<summary><code>def fetch_end_user_type2(sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2RegulatoryComplianceEndUserType, RawError]</code></summary>
+<summary><code>def fetch_end_user_type2(sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1EndUserType, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -69629,10 +69761,10 @@ Fetch a specific End-User Type Instance.
 **Sync**
 
 ```python
-result = client.trusthub_v1_end_user_type.with_raw_response.fetch_end_user_type2("some example string")
+result = client.trusthub_v1_end_user_type_api.with_raw_response.fetch_end_user_type2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type NumbersV2RegulatoryComplianceEndUserType
+        ...  # TODO: Handle 'payload' of type TrusthubV1EndUserType
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69640,10 +69772,10 @@ match result:
 **Async**
 
 ```python
-result = await async_client.trusthub_v1_end_user_type.with_raw_response.fetch_end_user_type2("some example string")
+result = await async_client.trusthub_v1_end_user_type_api.with_raw_response.fetch_end_user_type2("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type NumbersV2RegulatoryComplianceEndUserType
+        ...  # TODO: Handle 'payload' of type TrusthubV1EndUserType
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69669,9 +69801,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[NumbersV2RegulatoryComplianceEndUserType](twilio_sdk/models/numbers_v2_regulatory_compliance_end_user_type.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[TrusthubV1EndUserType](twilio_sdk/models/trusthub_v1_end_user_type.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[NumbersV2RegulatoryComplianceEndUserType](twilio_sdk/models/numbers_v2_regulatory_compliance_end_user_type.py)</code> -- OK
+**On `Success`**: `payload` is <code>[TrusthubV1EndUserType](twilio_sdk/models/trusthub_v1_end_user_type.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -69684,7 +69816,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_end_user_type2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEndUserTypeResponse, RawError]</code></summary>
+<summary><code>def list_end_user_type2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListEndUserTypeResponseTwilioTrusthub, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -69707,10 +69839,10 @@ Retrieve a list of all End-User Types.
 **Sync**
 
 ```python
-result = client.trusthub_v1_end_user_type.with_raw_response.list_end_user_type2()
+result = client.trusthub_v1_end_user_type_api.with_raw_response.list_end_user_type2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEndUserTypeResponse
+        ...  # TODO: Handle 'payload' of type ListEndUserTypeResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69718,10 +69850,10 @@ match result:
 **Async**
 
 ```python
-result = await async_client.trusthub_v1_end_user_type.with_raw_response.list_end_user_type2()
+result = await async_client.trusthub_v1_end_user_type_api.with_raw_response.list_end_user_type2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListEndUserTypeResponse
+        ...  # TODO: Handle 'payload' of type ListEndUserTypeResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -69749,9 +69881,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEndUserTypeResponse](twilio_sdk/models/list_end_user_type_response.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListEndUserTypeResponseTwilioTrusthub](twilio_sdk/models/list_end_user_type_response_twilio_trusthub.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListEndUserTypeResponse](twilio_sdk/models/list_end_user_type_response.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListEndUserTypeResponseTwilioTrusthub](twilio_sdk/models/list_end_user_type_response_twilio_trusthub.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -70174,7 +70306,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_supporting_document2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSupportingDocumentResponse1, RawError]</code></summary>
+<summary><code>def list_supporting_document2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSupportingDocumentResponseTwilioTrusthub, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -70200,7 +70332,7 @@ Retrieve a list of all Supporting Document for an account.
 result = client.trusthub_v1_supporting_document_api.with_raw_response.list_supporting_document2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListSupportingDocumentResponse1
+        ...  # TODO: Handle 'payload' of type ListSupportingDocumentResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70211,7 +70343,7 @@ match result:
 result = await async_client.trusthub_v1_supporting_document_api.with_raw_response.list_supporting_document2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListSupportingDocumentResponse1
+        ...  # TODO: Handle 'payload' of type ListSupportingDocumentResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70239,9 +70371,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListSupportingDocumentResponse1](twilio_sdk/models/list_supporting_document_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListSupportingDocumentResponseTwilioTrusthub](twilio_sdk/models/list_supporting_document_response_twilio_trusthub.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListSupportingDocumentResponse1](twilio_sdk/models/list_supporting_document_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListSupportingDocumentResponseTwilioTrusthub](twilio_sdk/models/list_supporting_document_response_twilio_trusthub.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -70337,12 +70469,12 @@ match result:
 
 </details>
 
-## TrusthubV1SupportingDocumentType
+## TrusthubV1SupportingDocumentTypeApi
 
-> Source: [TrusthubV1SupportingDocumentType](twilio_sdk/apis/trusthub_v1_supporting_document_type.py)
+> Source: [TrusthubV1SupportingDocumentTypeApi](twilio_sdk/apis/trusthub_v1_supporting_document_type_api.py)
 
 <details>
-<summary><code>def fetch_supporting_document_type2(sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[NumbersV2RegulatoryComplianceEndUserType, RawError]</code></summary>
+<summary><code>def fetch_supporting_document_type2(sid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[TrusthubV1SupportingDocumentType, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -70365,12 +70497,12 @@ Fetch a specific Supporting Document Type Instance.
 **Sync**
 
 ```python
-result = client.trusthub_v1_supporting_document_type.with_raw_response.fetch_supporting_document_type2(
+result = client.trusthub_v1_supporting_document_type_api.with_raw_response.fetch_supporting_document_type2(
     "some example string"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type NumbersV2RegulatoryComplianceEndUserType
+        ...  # TODO: Handle 'payload' of type TrusthubV1SupportingDocumentType
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70378,12 +70510,12 @@ match result:
 **Async**
 
 ```python
-result = await async_client.trusthub_v1_supporting_document_type.with_raw_response.fetch_supporting_document_type2(
+result = await async_client.trusthub_v1_supporting_document_type_api.with_raw_response.fetch_supporting_document_type2(
     "some example string"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type NumbersV2RegulatoryComplianceEndUserType
+        ...  # TODO: Handle 'payload' of type TrusthubV1SupportingDocumentType
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70409,9 +70541,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[NumbersV2RegulatoryComplianceEndUserType](twilio_sdk/models/numbers_v2_regulatory_compliance_end_user_type.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[TrusthubV1SupportingDocumentType](twilio_sdk/models/trusthub_v1_supporting_document_type.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[NumbersV2RegulatoryComplianceEndUserType](twilio_sdk/models/numbers_v2_regulatory_compliance_end_user_type.py)</code> -- OK
+**On `Success`**: `payload` is <code>[TrusthubV1SupportingDocumentType](twilio_sdk/models/trusthub_v1_supporting_document_type.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -70424,7 +70556,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_supporting_document_type2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSupportingDocumentTypeResponse1, RawError]</code></summary>
+<summary><code>def list_supporting_document_type2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListSupportingDocumentTypeResponseTwilioTrusthub, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -70447,10 +70579,10 @@ Retrieve a list of all Supporting Document Types.
 **Sync**
 
 ```python
-result = client.trusthub_v1_supporting_document_type.with_raw_response.list_supporting_document_type2()
+result = client.trusthub_v1_supporting_document_type_api.with_raw_response.list_supporting_document_type2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListSupportingDocumentTypeResponse1
+        ...  # TODO: Handle 'payload' of type ListSupportingDocumentTypeResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70458,10 +70590,10 @@ match result:
 **Async**
 
 ```python
-result = await async_client.trusthub_v1_supporting_document_type.with_raw_response.list_supporting_document_type2()
+result = await async_client.trusthub_v1_supporting_document_type_api.with_raw_response.list_supporting_document_type2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListSupportingDocumentTypeResponse1
+        ...  # TODO: Handle 'payload' of type ListSupportingDocumentTypeResponseTwilioTrusthub
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -70489,9 +70621,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListSupportingDocumentTypeResponse1](twilio_sdk/models/list_supporting_document_type_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListSupportingDocumentTypeResponseTwilioTrusthub](twilio_sdk/models/list_supporting_document_type_response_twilio_trusthub.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListSupportingDocumentTypeResponse1](twilio_sdk/models/list_supporting_document_type_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListSupportingDocumentTypeResponseTwilioTrusthub](twilio_sdk/models/list_supporting_document_type_response_twilio_trusthub.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -71953,9 +72085,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[V3InsightsDomainsConversationsQuery400Error1](twilio_sdk/models/v3_insights_domains_conversations_query400_error1.py)</code> |
-| 429 | <code>[V3InsightsDomainsConversationsQuery429Error1](twilio_sdk/models/v3_insights_domains_conversations_query429_error1.py)</code> |
-| 500 | <code>[V3InsightsDomainsConversationsQuery500Error1](twilio_sdk/models/v3_insights_domains_conversations_query500_error1.py)</code> |
+| 400 | <code>[V3InsightsDomainsConversationsQuery400ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query400_error_model.py)</code> |
+| 429 | <code>[V3InsightsDomainsConversationsQuery429ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query429_error_model.py)</code> |
+| 500 | <code>[V3InsightsDomainsConversationsQuery500ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -72039,9 +72171,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[V3InsightsDomainsConversationsMetadata400Error1](twilio_sdk/models/v3_insights_domains_conversations_metadata400_error1.py)</code> |
-| 429 | <code>[V3InsightsDomainsConversationsMetadata429Error1](twilio_sdk/models/v3_insights_domains_conversations_metadata429_error1.py)</code> |
-| 500 | <code>[V3InsightsDomainsConversationsMetadata500Error1](twilio_sdk/models/v3_insights_domains_conversations_metadata500_error1.py)</code> |
+| 400 | <code>[V3InsightsDomainsConversationsMetadata400ErrorFetchMetadata](twilio_sdk/models/v3_insights_domains_conversations_metadata400_error_fetch_metadata.py)</code> |
+| 429 | <code>[V3InsightsDomainsConversationsMetadata429ErrorFetchMetadata](twilio_sdk/models/v3_insights_domains_conversations_metadata429_error_fetch_metadata.py)</code> |
+| 500 | <code>[V3InsightsDomainsConversationsMetadata500ErrorFetchMetadata](twilio_sdk/models/v3_insights_domains_conversations_metadata500_error_fetch_metadata.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -72128,9 +72260,9 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[V3InsightsDomainsConversationsQuery400Error1](twilio_sdk/models/v3_insights_domains_conversations_query400_error1.py)</code> |
-| 429 | <code>[V3InsightsDomainsConversationsQuery429Error1](twilio_sdk/models/v3_insights_domains_conversations_query429_error1.py)</code> |
-| 500 | <code>[V3InsightsDomainsConversationsQuery500Error1](twilio_sdk/models/v3_insights_domains_conversations_query500_error1.py)</code> |
+| 400 | <code>[V3InsightsDomainsConversationsQuery400ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query400_error_model.py)</code> |
+| 429 | <code>[V3InsightsDomainsConversationsQuery429ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query429_error_model.py)</code> |
+| 500 | <code>[V3InsightsDomainsConversationsQuery500ErrorModel](twilio_sdk/models/v3_insights_domains_conversations_query500_error_model.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -73039,7 +73171,7 @@ result = client.verify_v2_challenge.with_raw_response.create_challenge(
     "YF03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     expiration_date=datetime(2015, 7, 30, 20, 0, 0, tzinfo=timezone.utc),
     details_message="Hi! Mr. John Doe, would you like to sign up?",
-    details_fields=[{"label": "Action", "value": "Sign up in portal"}],
+    details_fields=["{\"label\": \"Action\", \"value\": \"Sign up in portal\"}"],
     hidden_details={"ip": "172.168.1.234"},
     auth_payload="12345678",
 )
@@ -73059,7 +73191,7 @@ result = await async_client.verify_v2_challenge.with_raw_response.create_challen
     "YF03aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     expiration_date=datetime(2015, 7, 30, 20, 0, 0, tzinfo=timezone.utc),
     details_message="Hi! Mr. John Doe, would you like to sign up?",
-    details_fields=[{"label": "Action", "value": "Sign up in portal"}],
+    details_fields=["{\"label\": \"Action\", \"value\": \"Sign up in portal\"}"],
     hidden_details={"ip": "172.168.1.234"},
     auth_payload="12345678",
 )
@@ -74818,7 +74950,7 @@ result = client.verify_v2_new_factor.with_raw_response.create_new_factor_passkey
         identity="ff483d1ff591898a9942916050d2ca3f",
         config=ConfigModel(
             relying_party=RelyingParty(id="example.com", name="Example", origins=["https://example.com"]),
-            authenticator_attachment=AuthenticatorAttachment1.PLATFORM,
+            authenticator_attachment=AuthenticatorAttachmentConfig.PLATFORM,
             discoverable_credentials=DiscoverableCredentials.PREFERRED,
             user_verification=UserVerification.PREFERRED,
         ),
@@ -74841,7 +74973,7 @@ result = await async_client.verify_v2_new_factor.with_raw_response.create_new_fa
         identity="ff483d1ff591898a9942916050d2ca3f",
         config=ConfigModel(
             relying_party=RelyingParty(id="example.com", name="Example", origins=["https://example.com"]),
-            authenticator_attachment=AuthenticatorAttachment1.PLATFORM,
+            authenticator_attachment=AuthenticatorAttachmentConfig.PLATFORM,
             discoverable_credentials=DiscoverableCredentials.PREFERRED,
             user_verification=UserVerification.PREFERRED,
         ),
@@ -75930,7 +76062,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_service2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponse1, RawError]</code></summary>
+<summary><code>def list_service2(*, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListServiceResponseTwilioVerify, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -75956,7 +76088,7 @@ Retrieve a list of all Verification Services for an account.
 result = client.verify_v2_service_api.with_raw_response.list_service2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse1
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioVerify
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -75967,7 +76099,7 @@ match result:
 result = await async_client.verify_v2_service_api.with_raw_response.list_service2()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListServiceResponse1
+        ...  # TODO: Handle 'payload' of type ListServiceResponseTwilioVerify
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -75995,9 +76127,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponse1](twilio_sdk/models/list_service_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListServiceResponseTwilioVerify](twilio_sdk/models/list_service_response_twilio_verify.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListServiceResponse1](twilio_sdk/models/list_service_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListServiceResponseTwilioVerify](twilio_sdk/models/list_service_response_twilio_verify.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -76241,7 +76373,7 @@ match result:
 > Source: [VerifyV2Verification](twilio_sdk/apis/verify_v2_verification.py)
 
 <details>
-<summary><code>def create_verification(service_sid: str, to: str, channel: str, *, custom_friendly_name: str | None = None, custom_message: str | None = None, send_digits: str | None = None, locale: str | None = None, custom_code: str | None = None, amount: str | None = None, payee: str | None = None, rate_limits: Any | None = None, channel_configuration: Any | None = None, app_hash: str | None = None, template_sid: str | None = None, template_custom_substitutions: str | None = None, device_ip: str | None = None, enable_sna_client_token: bool | None = None, risk_check: MessageEnumRiskCheckOrStr | None = None, tags: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VerifyV2ServiceVerification, CreateVerificationErrorBody]</code></summary>
+<summary><code>def create_verification(service_sid: str, to: str, channel: str, *, custom_friendly_name: str | None = None, custom_message: str | None = None, send_digits: str | None = None, locale: str | None = None, custom_code: str | None = None, amount: str | None = None, payee: str | None = None, rate_limits: Any | None = None, channel_configuration: Any | None = None, app_hash: str | None = None, template_sid: str | None = None, template_custom_substitutions: str | None = None, device_ip: str | None = None, enable_sna_client_token: bool | None = None, risk_check: VerificationEnumRiskCheckOrStr | None = None, tags: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VerifyV2ServiceVerification, CreateVerificationErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -76286,7 +76418,7 @@ result = client.verify_v2_verification.with_raw_response.create_verification(
     template_sid="HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     template_custom_substitutions="{\"AppName\": \"MyApp\", \"Contact\":\"12345689\"}",
     device_ip="0.000.00.000",
-    risk_check=MessageEnumRiskCheck.ENABLE,
+    risk_check=VerificationEnumRiskCheck.ENABLE,
     tags="{\"tenant_id\": \"12345\"}",
 )
 match result:
@@ -76321,7 +76453,7 @@ result = await async_client.verify_v2_verification.with_raw_response.create_veri
     template_sid="HJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     template_custom_substitutions="{\"AppName\": \"MyApp\", \"Contact\":\"12345689\"}",
     device_ip="0.000.00.000",
-    risk_check=MessageEnumRiskCheck.ENABLE,
+    risk_check=VerificationEnumRiskCheck.ENABLE,
     tags="{\"tenant_id\": \"12345\"}",
 )
 match result:
@@ -76358,7 +76490,7 @@ match result:
 | <code>template_custom_substitutions</code> | <code>str \| None</code> | A stringified JSON object in which the keys are the template's special variables and the values are the variables substitutions.<br>**Default**: <code>None</code> |
 | <code>device_ip</code> | <code>str \| None</code> | Strongly encouraged if using the auto channel. The IP address of the client's device. If provided, it has to be a valid IPv4 or IPv6 address.<br>**Default**: <code>None</code> |
 | <code>enable_sna_client_token</code> | <code>bool \| None</code> | An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.<br>**Default**: <code>None</code> |
-| <code>risk_check</code> | <code>[MessageEnumRiskCheckOrStr](twilio_sdk/models/enums/message_enum_risk_check.py) \| None</code> | Risk_check overrides Fraud Prevention measures like Fraud Guard, Geo Permissions etc per verification attempt basis, allowing Verify to block traffic considered fraudulent if enabled or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS channel only.<br>**Default**: <code>None</code> |
+| <code>risk_check</code> | <code>[VerificationEnumRiskCheckOrStr](twilio_sdk/models/enums/verification_enum_risk_check.py) \| None</code> | Risk_check overrides Fraud Prevention measures like Fraud Guard, Geo Permissions etc per verification attempt basis, allowing Verify to block traffic considered fraudulent if enabled or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS channel only.<br>**Default**: <code>None</code> |
 | <code>tags</code> | <code>str \| None</code> | A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -76380,7 +76512,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 429 | <code>[AccountsCallsRecordingsSidJson201041408Error1](twilio_sdk/models/accounts_calls_recordings_sid_json201041408_error1.py)</code> |
+| 429 | <code>[V2ServicesVerifications429ErrorCreateVerification](twilio_sdk/models/v2_services_verifications429_error_create_verification.py)</code> |
 | anything unmapped | <code>[RawError](twilio_sdk/core/results.py)</code> |
 
 </dd>
@@ -77467,7 +77599,7 @@ match result:
 > Source: [VideoV1CompositionApi](twilio_sdk/apis/video_v1_composition_api.py)
 
 <details>
-<summary><code>def create_composition(room_sid: str, *, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Composition, RawError]</code></summary>
+<summary><code>def create_composition(room_sid: str, *, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Composition, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -77542,7 +77674,7 @@ match result:
 | <code>resolution</code> | <code>str \| None</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info.<br>**Default**: <code>None</code> |
 | <code>format_</code> | <code>[CompositionEnumFormatOrStr](twilio_sdk/models/enums/composition_enum_format.py) \| None</code> | The container format of the composition's media files as specified in the POST request that created the Composition resource. See [POST Parameters](https://www.twilio.com/docs/video/api/compositions-resource#http-post-parameters) for more information.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantXpqrofOrStr](twilio_sdk/models/enums/status_callback_method_variant_xpqrof.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>trim</code> | <code>bool \| None</code> | Whether to clip the intervals where there is no active media in the composition. The default is `true`. Compositions with `trim` enabled are shorter when the Room is created and no Participant joins for a while as well as if all the Participants leave the room and join later, because those gaps will be removed. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -77823,7 +77955,7 @@ match result:
 > Source: [VideoV1CompositionHookApi](twilio_sdk/apis/video_v1_composition_hook_api.py)
 
 <details>
-<summary><code>def create_composition_hook(friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionHookEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1CompositionHook, RawError]</code></summary>
+<summary><code>def create_composition_hook(friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, resolution: str | None = None, format_: CompositionHookEnumFormatOrStr | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None, trim: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1CompositionHook, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -77855,7 +77987,7 @@ result = client.video_v1_composition_hook_api.with_raw_response.create_compositi
     resolution="1280x720",
     format_=CompositionHookEnumFormat.MP4,
     status_callback="http://www.example.com",
-    status_callback_method=AmdStatusCallbackMethod.POST,
+    status_callback_method=StatusCallbackMethodVariantXpqrof.POST,
     trim=True,
 )
 match result:
@@ -77877,7 +78009,7 @@ result = await async_client.video_v1_composition_hook_api.with_raw_response.crea
     resolution="1280x720",
     format_=CompositionHookEnumFormat.MP4,
     status_callback="http://www.example.com",
-    status_callback_method=AmdStatusCallbackMethod.POST,
+    status_callback_method=StatusCallbackMethodVariantXpqrof.POST,
     trim=True,
 )
 match result:
@@ -77905,7 +78037,7 @@ match result:
 | <code>resolution</code> | <code>str \| None</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info.<br>**Default**: <code>None</code> |
 | <code>format_</code> | <code>[CompositionHookEnumFormatOrStr](twilio_sdk/models/enums/composition_hook_enum_format.py) \| None</code> | The container format of the media files used by the compositions created by the composition hook. If `mp4` or `webm`, `audio_sources` must have one or more tracks and/or a `video_layout` element must contain a valid `video_sources` list, otherwise an error occurs.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantXpqrofOrStr](twilio_sdk/models/enums/status_callback_method_variant_xpqrof.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>trim</code> | <code>bool \| None</code> | Whether to clip the intervals where there is no active media in the Compositions triggered by the composition hook. The default is `true`. Compositions with `trim` enabled are shorter when the Room is created and no Participant joins for a while as well as if all the Participants leave the room and join later, because those gaps will be removed. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
@@ -78186,7 +78318,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_composition_hook(sid: str, friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, trim: bool | None = None, format_: CompositionHookEnumFormatOrStr | None = None, resolution: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1CompositionHook, RawError]</code></summary>
+<summary><code>def update_composition_hook(sid: str, friendly_name: str, *, enabled: bool | None = None, video_layout: Any | None = None, audio_sources: list[str] | None = None, audio_sources_excluded: list[str] | None = None, trim: bool | None = None, format_: CompositionHookEnumFormatOrStr | None = None, resolution: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodVariantXpqrofOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1CompositionHook, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -78220,7 +78352,7 @@ result = client.video_v1_composition_hook_api.with_raw_response.update_compositi
     format_=CompositionHookEnumFormat.MP4,
     resolution="1280x720",
     status_callback="http://www.example.com",
-    status_callback_method=AmdStatusCallbackMethod.POST,
+    status_callback_method=StatusCallbackMethodVariantXpqrof.POST,
 )
 match result:
     case Success(payload=payload):
@@ -78243,7 +78375,7 @@ result = await async_client.video_v1_composition_hook_api.with_raw_response.upda
     format_=CompositionHookEnumFormat.MP4,
     resolution="1280x720",
     status_callback="http://www.example.com",
-    status_callback_method=AmdStatusCallbackMethod.POST,
+    status_callback_method=StatusCallbackMethodVariantXpqrof.POST,
 )
 match result:
     case Success(payload=payload):
@@ -78272,7 +78404,7 @@ match result:
 | <code>format_</code> | <code>[CompositionHookEnumFormatOrStr](twilio_sdk/models/enums/composition_hook_enum_format.py) \| None</code> | The container format of the media files used by the compositions created by the composition hook. If `mp4` or `webm`, `audio_sources` must have one or more tracks and/or a `video_layout` element must contain a valid `video_sources` list, otherwise an error occurs.<br>**Default**: <code>None</code> |
 | <code>resolution</code> | <code>str \| None</code> | A string that describes the columns (width) and rows (height) of the generated composed video in pixels. Defaults to `640x480`. <br>The string's format is `{width}x{height}` where: <br><br>* 16 <= `{width}` <= 1280<br>* 16 <= `{height}` <= 1280<br>* `{width}` * `{height}` <= 921,600<br><br>Typical values are: <br><br>* HD = `1280x720`<br>* PAL = `1024x576`<br>* VGA = `640x480`<br>* CIF = `320x240`<br><br>Note that the `resolution` imposes an aspect ratio to the resulting composition. When the original video tracks are constrained by the aspect ratio, they are scaled to fit. See [Specifying Video Layouts](https://www.twilio.com/docs/video/api/compositions-resource#specifying-video-layouts) for more info.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL we should call using the `status_callback_method` to send status information to your application on every composition event. If not provided, status callback events will not be dispatched.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodVariantXpqrofOrStr](twilio_sdk/models/enums/status_callback_method_variant_xpqrof.py) \| None</code> | The HTTP method we should use to call `status_callback`. Can be: `POST` or `GET` and the default is `POST`.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -79078,7 +79210,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_recording2(*, status: RecordingEnumStatus1OrStr | None = None, source_sid: str | None = None, grouping_sid: list[str] | None = None, date_created_after: RFC3339DateTime | None = None, date_created_before: RFC3339DateTime | None = None, media_type: RecordingEnumTypeOrStr | None = None, page_size: int | None = 50, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListRecordingResponse1, RawError]</code></summary>
+<summary><code>def list_recording2(*, status: RecordingEnumStatusTwilioVideoOrStr | None = None, source_sid: str | None = None, grouping_sid: list[str] | None = None, date_created_after: RFC3339DateTime | None = None, date_created_before: RFC3339DateTime | None = None, media_type: RecordingEnumTypeOrStr | None = None, page_size: int | None = 50, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListRecordingResponseTwilioVideo, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -79102,7 +79234,7 @@ List of all Track recordings.
 
 ```python
 result = client.video_v1_recording_api.with_raw_response.list_recording2(
-    status=RecordingEnumStatus1.COMPLETED,
+    status=RecordingEnumStatusTwilioVideo.COMPLETED,
     source_sid="MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     grouping_sid=["RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
     date_created_after=datetime(2017, 1, 1, 0, 0, 1, tzinfo=timezone.utc),
@@ -79111,7 +79243,7 @@ result = client.video_v1_recording_api.with_raw_response.list_recording2(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListRecordingResponse1
+        ...  # TODO: Handle 'payload' of type ListRecordingResponseTwilioVideo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -79120,7 +79252,7 @@ match result:
 
 ```python
 result = await async_client.video_v1_recording_api.with_raw_response.list_recording2(
-    status=RecordingEnumStatus1.COMPLETED,
+    status=RecordingEnumStatusTwilioVideo.COMPLETED,
     source_sid="MTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     grouping_sid=["RMaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
     date_created_after=datetime(2017, 1, 1, 0, 0, 1, tzinfo=timezone.utc),
@@ -79129,7 +79261,7 @@ result = await async_client.video_v1_recording_api.with_raw_response.list_record
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ListRecordingResponse1
+        ...  # TODO: Handle 'payload' of type ListRecordingResponseTwilioVideo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -79144,7 +79276,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>[RecordingEnumStatus1OrStr](twilio_sdk/models/enums/recording_enum_status1.py) \| None</code> | Read only the recordings that have this status. Can be: `processing`, `completed`, or `deleted`.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[RecordingEnumStatusTwilioVideoOrStr](twilio_sdk/models/enums/recording_enum_status_twilio_video.py) \| None</code> | Read only the recordings that have this status. Can be: `processing`, `completed`, or `deleted`.<br>**Default**: <code>None</code> |
 | <code>source_sid</code> | <code>str \| None</code> | Read only the recordings that have this `source_sid`.<br>**Default**: <code>None</code> |
 | <code>grouping_sid</code> | <code>list&#91;str&#93; \| None</code> | Read only recordings with this `grouping_sid`, which may include a `participant_sid` and/or a `room_sid`.<br>**Default**: <code>None</code> |
 | <code>date_created_after</code> | <code>RFC3339DateTime \| None</code> | Read only recordings that started on or after this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time with time zone.<br>**Default**: <code>None</code> |
@@ -79163,9 +79295,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListRecordingResponse1](twilio_sdk/models/list_recording_response1.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](twilio_sdk/core/results.py)&#91;[ListRecordingResponseTwilioVideo](twilio_sdk/models/list_recording_response_twilio_video.py), [RawError](twilio_sdk/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ListRecordingResponse1](twilio_sdk/models/list_recording_response1.py)</code> -- OK
+**On `Success`**: `payload` is <code>[ListRecordingResponseTwilioVideo](twilio_sdk/models/list_recording_response_twilio_video.py)</code> -- OK
 
 **On `Failure`**: `error` is <code>[RawError](twilio_sdk/core/results.py)</code>
 
@@ -79525,7 +79657,7 @@ match result:
 > Source: [VideoV1RoomApi](twilio_sdk/apis/video_v1_room_api.py)
 
 <details>
-<summary><code>def create_room(*, enable_turn: bool | None = None, type_: RoomEnumRoomTypeOrStr | None = None, unique_name: str | None = None, status_callback: str | None = None, status_callback_method: AmdStatusCallbackMethodOrStr | None = None, max_participants: int | None = None, record_participants_on_connect: bool | None = None, transcribe_participants_on_connect: bool | None = None, video_codecs: list[RoomEnumVideoCodecOrStr] | None = None, media_region: str | None = None, recording_rules: Any | None = None, transcriptions_configuration: Any | None = None, audio_only: bool | None = None, max_participant_duration: int | None = None, empty_room_timeout: int | None = None, unused_room_timeout: int | None = None, large_room: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Room, RawError]</code></summary>
+<summary><code>def create_room(*, enable_turn: bool | None = None, type_: RoomEnumRoomTypeOrStr | None = None, unique_name: str | None = None, status_callback: str | None = None, status_callback_method: StatusCallbackMethodCreateRoomOrStr | None = None, max_participants: int | None = None, record_participants_on_connect: bool | None = None, transcribe_participants_on_connect: bool | None = None, video_codecs: list[RoomEnumVideoCodecOrStr] | None = None, media_region: str | None = None, recording_rules: Any | None = None, transcriptions_configuration: dict[str, Any] | None = None, audio_only: bool | None = None, max_participant_duration: int | None = None, empty_room_timeout: int | None = None, unused_room_timeout: int | None = None, large_room: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Room, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -79593,14 +79725,14 @@ match result:
 | <code>type_</code> | <code>[RoomEnumRoomTypeOrStr](twilio_sdk/models/enums/room_enum_room_type.py) \| None</code> | Type of room. Use `group` for new implementations. `go`, `peer-to-peer`, and `group-small` are deprecated.<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | An application-defined string that uniquely identifies the resource. It can be used as a `room_sid` in place of the resource's `sid` in the URL to address the resource, assuming it does not contain any [reserved characters](https://tools.ietf.org/html/rfc3986#section-2.2) that would need to be URL encoded. This value is unique for `in-progress` rooms. SDK clients can use this name to connect to the room. REST API clients can use this name in place of the Room SID to interact with the room as long as the room is `in-progress`.<br>**Default**: <code>None</code> |
 | <code>status_callback</code> | <code>str \| None</code> | The URL Twilio should call using the `status_callback_method` to send status information to your application on every room event. See [Status Callbacks](https://www.twilio.com/docs/video/api/status-callbacks) for more info.<br>**Default**: <code>None</code> |
-| <code>status_callback_method</code> | <code>[AmdStatusCallbackMethodOrStr](twilio_sdk/models/enums/amd_status_callback_method.py) \| None</code> | The HTTP method Twilio should use to call `status_callback`. Can be `POST` or `GET`.<br>**Default**: <code>None</code> |
+| <code>status_callback_method</code> | <code>[StatusCallbackMethodCreateRoomOrStr](twilio_sdk/models/enums/status_callback_method_create_room.py) \| None</code> | The HTTP method Twilio should use to call `status_callback`. Can be `POST` or `GET`.<br>**Default**: <code>None</code> |
 | <code>max_participants</code> | <code>int \| None</code> | The maximum number of concurrent Participants allowed in the room. The maximum allowed value is 50.<br>**Default**: <code>None</code> |
 | <code>record_participants_on_connect</code> | <code>bool \| None</code> | Whether to start recording when Participants connect.<br>**Default**: <code>None</code> |
 | <code>transcribe_participants_on_connect</code> | <code>bool \| None</code> | Whether to start transcriptions when Participants connect. If TranscriptionsConfiguration is not provided, default settings will be used.<br>**Default**: <code>None</code> |
 | <code>video_codecs</code> | <code>list&#91;[RoomEnumVideoCodecOrStr](twilio_sdk/models/enums/room_enum_video_codec.py)&#93; \| None</code> | An array of the video codecs that are supported when publishing a track in the room.  Can be: `VP8` and `H264`.<br>**Default**: <code>None</code> |
 | <code>media_region</code> | <code>str \| None</code> | The region for the Room's media server.  Can be one of the [available Media Regions](https://www.twilio.com/docs/video/ip-addresses#group-rooms-media-servers).<br>**Default**: <code>None</code> |
 | <code>recording_rules</code> | <code>Any \| None</code> | A collection of Recording Rules that describe how to include or exclude matching tracks for recording<br>**Default**: <code>None</code> |
-| <code>transcriptions_configuration</code> | <code>Any \| None</code> | A collection of properties that describe transcription behaviour. If TranscribeParticipantsOnConnect is set to true and TranscriptionsConfiguration is not provided, default settings will be used.<br>**Default**: <code>None</code> |
+| <code>transcriptions_configuration</code> | <code>dict&#91;str, Any&#93; \| None</code> | A collection of properties that describe transcription behaviour. If TranscribeParticipantsOnConnect is set to true and TranscriptionsConfiguration is not provided, default settings will be used.<br>**Default**: <code>None</code> |
 | <code>audio_only</code> | <code>bool \| None</code> | When set to true, indicates that the participants in the room will only publish audio. No video tracks will be allowed.<br>**Default**: <code>None</code> |
 | <code>max_participant_duration</code> | <code>int \| None</code> | The maximum number of seconds a Participant can be connected to the room. The maximum possible value is 86400 seconds (24 hours). The default is 14400 seconds (4 hours).<br>**Default**: <code>None</code> |
 | <code>empty_room_timeout</code> | <code>int \| None</code> | Configures how long (in minutes) a room will remain active after last participant leaves. Valid values range from 1 to 60 minutes (no fractions).<br>**Default**: <code>None</code> |
@@ -79709,7 +79841,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def list_room(*, status: RecordingTranscriptionEnumStatusOrStr | None = None, unique_name: str | None = None, date_created_after: RFC3339DateTime | None = None, date_created_before: RFC3339DateTime | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListRoomResponse, RawError]</code></summary>
+<summary><code>def list_room(*, status: RoomEnumRoomStatusOrStr | None = None, unique_name: str | None = None, date_created_after: RFC3339DateTime | None = None, date_created_before: RFC3339DateTime | None = None, page_size: int | None = None, page: int | None = None, page_token: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ListRoomResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -79732,7 +79864,7 @@ Video rooms with one or more participants
 **Sync**
 
 ```python
-result = client.video_v1_room_api.with_raw_response.list_room(status=RecordingTranscriptionEnumStatus.COMPLETED)
+result = client.video_v1_room_api.with_raw_response.list_room(status=RoomEnumRoomStatus.COMPLETED)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ListRoomResponse
@@ -79743,9 +79875,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.video_v1_room_api.with_raw_response.list_room(
-    status=RecordingTranscriptionEnumStatus.COMPLETED
-)
+result = await async_client.video_v1_room_api.with_raw_response.list_room(status=RoomEnumRoomStatus.COMPLETED)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type ListRoomResponse
@@ -79763,7 +79893,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>status</code> | <code>[RecordingTranscriptionEnumStatusOrStr](twilio_sdk/models/enums/recording_transcription_enum_status.py) \| None</code> | Read only the rooms with this status. Can be: `in-progress` (default) or `completed`<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[RoomEnumRoomStatusOrStr](twilio_sdk/models/enums/room_enum_room_status.py) \| None</code> | Read only the rooms with this status. Can be: `in-progress` (default) or `completed`<br>**Default**: <code>None</code> |
 | <code>unique_name</code> | <code>str \| None</code> | Read only rooms with the this `unique_name`.<br>**Default**: <code>None</code> |
 | <code>date_created_after</code> | <code>RFC3339DateTime \| None</code> | Read only rooms that started on or after this date, given as `YYYY-MM-DD`.<br>**Default**: <code>None</code> |
 | <code>date_created_before</code> | <code>RFC3339DateTime \| None</code> | Read only rooms that started before this date, given as `YYYY-MM-DD`.<br>**Default**: <code>None</code> |
@@ -79795,7 +79925,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_room(sid: str, status: RecordingTranscriptionEnumStatusOrStr, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Room, RawError]</code></summary>
+<summary><code>def update_room(sid: str, status: RoomEnumRoomStatusOrStr, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1Room, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -79818,9 +79948,7 @@ Video rooms with one or more participants
 **Sync**
 
 ```python
-result = client.video_v1_room_api.with_raw_response.update_room(
-    "some example string", RecordingTranscriptionEnumStatus.COMPLETED
-)
+result = client.video_v1_room_api.with_raw_response.update_room("some example string", RoomEnumRoomStatus.COMPLETED)
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type VideoV1Room
@@ -79832,7 +79960,7 @@ match result:
 
 ```python
 result = await async_client.video_v1_room_api.with_raw_response.update_room(
-    "some example string", RecordingTranscriptionEnumStatus.COMPLETED
+    "some example string", RoomEnumRoomStatus.COMPLETED
 )
 match result:
     case Success(payload=payload):
@@ -79852,7 +79980,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sid</code> | <code>str</code> | The SID of the Room resource to update. |
-| <code>status</code> | <code>[RecordingTranscriptionEnumStatusOrStr](twilio_sdk/models/enums/recording_transcription_enum_status.py)</code> | Value sent with the request. |
+| <code>status</code> | <code>[RoomEnumRoomStatusOrStr](twilio_sdk/models/enums/room_enum_room_status.py)</code> | Value sent with the request. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -80494,7 +80622,7 @@ match result:
 > Source: [VideoV1Transcriptions](twilio_sdk/apis/video_v1_transcriptions.py)
 
 <details>
-<summary><code>def create_room_transcriptions(room_sid: str, *, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]</code></summary>
+<summary><code>def create_room_transcriptions(room_sid: str, *, configuration: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -80551,7 +80679,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>room_sid</code> | <code>str</code> | The SID of the room new transcriptions resource to be created. |
-| <code>configuration</code> | <code>Any \| None</code> | A collection of properties that describe transcription behaviour.<br>**Default**: <code>None</code> |
+| <code>configuration</code> | <code>dict&#91;str, Any&#93; \| None</code> | A collection of properties that describe transcription behaviour.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -80741,7 +80869,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_room_transcriptions(room_sid: str, ttid: str, *, status: RoomTranscriptionsEnumStatusOrStr | None = None, configuration: Any | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]</code></summary>
+<summary><code>def update_room_transcriptions(room_sid: str, ttid: str, *, status: RoomTranscriptionsEnumStatusOrStr | None = None, configuration: dict[str, Any] | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[VideoV1RoomRoomTranscriptions, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -80806,7 +80934,7 @@ match result:
 | <code>room_sid</code> | <code>str</code> | The SID of the room with the transcriptions resource to update. |
 | <code>ttid</code> | <code>str</code> | The Twilio type id of the transcriptions resource to update. |
 | <code>status</code> | <code>[RoomTranscriptionsEnumStatusOrStr](twilio_sdk/models/enums/room_transcriptions_enum_status.py) \| None</code> | The status of the transcriptions resource.<br>**Default**: <code>None</code> |
-| <code>configuration</code> | <code>Any \| None</code> | A collection of properties that describe transcription behaviour.<br>**Default**: <code>None</code> |
+| <code>configuration</code> | <code>dict&#91;str, Any&#93; \| None</code> | A collection of properties that describe transcription behaviour.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](twilio_sdk/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>

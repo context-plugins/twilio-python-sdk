@@ -6,18 +6,18 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
 from .enums.recording_enum_codec import RecordingEnumCodecOrStr
 from .enums.recording_enum_format import RecordingEnumFormatOrStr
-from .enums.recording_enum_status1 import RecordingEnumStatus1OrStr
+from .enums.recording_enum_status_twilio_video import RecordingEnumStatusTwilioVideoOrStr
 from .enums.recording_enum_type import RecordingEnumTypeOrStr
+from .enums.status_callback_method_twilio_video import StatusCallbackMethodTwilioVideoOrStr
 
 
 class VideoV1Recording(SdkBaseModel):
     account_sid: OptionalNullable[str] = UNSET
     """The SID of the `Account <https://www.twilio.com/docs/iam/api/account>`__ that created the Recording resource."""
 
-    status: Optional[RecordingEnumStatus1OrStr] = UNSET
+    status: Optional[RecordingEnumStatusTwilioVideoOrStr] = UNSET
     """The status of the recording. Can be: ``processing``, ``completed``, or ``deleted``. ``processing`` indicates the
     recording is still being captured; ``completed`` indicates the recording has been captured and is now available for
     download. ``deleted`` means the recording media has been deleted from the system, but its metadata is still
@@ -68,16 +68,16 @@ class VideoV1Recording(SdkBaseModel):
     status_callback: OptionalNullable[str] = UNSET
     """The URL called using the ``status_callback_method`` to send status information on every recording event."""
 
-    status_callback_method: OptionalNullable[AmdStatusCallbackMethodOrStr] = UNSET
+    status_callback_method: OptionalNullable[StatusCallbackMethodTwilioVideoOrStr] = UNSET
     """The HTTP method used to call ``status_callback``. Can be: ``POST`` or ``GET``, defaults to ``POST``."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """The URLs of related resources."""
 
 
 class VideoV1RecordingDict(TypedDict):
     account_sid: NotRequired[str | None]
-    status: NotRequired[RecordingEnumStatus1OrStr]
+    status: NotRequired[RecordingEnumStatusTwilioVideoOrStr]
     date_created: NotRequired[RFC3339DateTime | None]
     sid: NotRequired[str | None]
     source_sid: NotRequired[str | None]
@@ -92,5 +92,5 @@ class VideoV1RecordingDict(TypedDict):
     offset: NotRequired[int | None]
     media_external_location: NotRequired[str | None]
     status_callback: NotRequired[str | None]
-    status_callback_method: NotRequired[AmdStatusCallbackMethodOrStr | None]
-    links: NotRequired[Any | None]
+    status_callback_method: NotRequired[StatusCallbackMethodTwilioVideoOrStr | None]
+    links: NotRequired[dict[str, Any] | None]

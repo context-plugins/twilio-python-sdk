@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -20,8 +21,8 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.challenge_enum_list_orders import ChallengeEnumListOrdersOrStr
 from ..models.enums.sync_list_item_enum_query_from_bound_type import SyncListItemEnumQueryFromBoundTypeOrStr
+from ..models.enums.sync_list_item_enum_query_result_order import SyncListItemEnumQueryResultOrderOrStr
 from ..models.list_sync_list_item_response import ListSyncListItemResponse
 from ..models.sync_v1_service_sync_list_sync_list_item import SyncV1ServiceSyncListSyncListItem
 from ..server.server import Server
@@ -138,7 +139,7 @@ class SyncV1SyncListItem:
         service_sid: str,
         list_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncListItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
@@ -256,7 +257,7 @@ class AsyncSyncV1SyncListItem:
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncListSyncListItem:
         """Items in a sync list
 
@@ -299,7 +300,7 @@ class AsyncSyncV1SyncListItem:
         index: int,
         *,
         if_match: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Items in a sync list
 
@@ -327,7 +328,7 @@ class AsyncSyncV1SyncListItem:
         )
 
     async def fetch_sync_list_item(
-        self, service_sid: str, list_sid: str, index: int, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, list_sid: str, index: int, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SyncV1ServiceSyncListSyncListItem:
         """Items in a sync list
 
@@ -356,13 +357,13 @@ class AsyncSyncV1SyncListItem:
         service_sid: str,
         list_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncListItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSyncListItemResponse:
         """Items in a sync list
 
@@ -413,7 +414,7 @@ class AsyncSyncV1SyncListItem:
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SyncV1ServiceSyncListSyncListItem:
         """Items in a sync list
 
@@ -494,7 +495,7 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -536,9 +537,11 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -565,9 +568,11 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[SyncV1ServiceSyncListSyncListItem],
@@ -580,7 +585,7 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         service_sid: str,
         list_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncListItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
@@ -611,10 +616,10 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             query_params=[
-                param[ChallengeEnumListOrdersOrStr | None]("Order", order),
+                param[SyncListItemEnumQueryResultOrderOrStr | None]("Order", order),
                 param[str | None]("From", from_),
                 param[SyncListItemEnumQueryFromBoundTypeOrStr | None]("Bounds", bounds),
                 param[int | None]("PageSize", page_size),
@@ -666,9 +671,11 @@ class SyncV1SyncListItemWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -694,7 +701,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncListSyncListItem, RawError]:
         """Items in a sync list
 
@@ -717,7 +724,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -739,7 +746,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         index: int,
         *,
         if_match: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Items in a sync list
 
@@ -759,9 +766,11 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -771,7 +780,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_sync_list_item(
-        self, service_sid: str, list_sid: str, index: int, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, list_sid: str, index: int, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SyncV1ServiceSyncListSyncListItem, RawError]:
         """Items in a sync list
 
@@ -788,9 +797,11 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[SyncV1ServiceSyncListSyncListItem],
@@ -803,13 +814,13 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         service_sid: str,
         list_sid: str,
         *,
-        order: ChallengeEnumListOrdersOrStr | None = None,
+        order: SyncListItemEnumQueryResultOrderOrStr | None = None,
         from_: str | None = None,
         bounds: SyncListItemEnumQueryFromBoundTypeOrStr | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSyncListItemResponse, RawError]:
         """Items in a sync list
 
@@ -834,10 +845,10 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid)],
             query_params=[
-                param[ChallengeEnumListOrdersOrStr | None]("Order", order),
+                param[SyncListItemEnumQueryResultOrderOrStr | None]("Order", order),
                 param[str | None]("From", from_),
                 param[SyncListItemEnumQueryFromBoundTypeOrStr | None]("Bounds", bounds),
                 param[int | None]("PageSize", page_size),
@@ -861,7 +872,7 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         ttl: int | None = None,
         item_ttl: int | None = None,
         collection_ttl: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SyncV1ServiceSyncListSyncListItem, RawError]:
         """Items in a sync list
 
@@ -889,9 +900,11 @@ class AsyncSyncV1SyncListItemWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default12("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
+            url_template=self._server.default_twilio_sync("/v1/Services/{ServiceSid}/Lists/{ListSid}/Items/{Index}"),
             path_params=[
-                param[str]("ServiceSid", service_sid), param[str]("ListSid", list_sid), param[int]("Index", index)
+                param[str]("ServiceSid", service_sid),
+                param[str]("ListSid", list_sid),
+                param[int]("Index", index),
             ],
             headers=[param[str | None]("If-Match", if_match), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

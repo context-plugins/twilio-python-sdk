@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -81,7 +82,7 @@ class AsyncStudioV2FlowRevision:
         self._with_raw_response = AsyncStudioV2FlowRevisionWithRawResponse(client, server, auth)
 
     async def fetch_flow_revision(
-        self, sid: str, revision: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, revision: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> StudioV2FlowFlowRevision:
         """Retrieve a specific Flow revision.
 
@@ -105,7 +106,7 @@ class AsyncStudioV2FlowRevision:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListFlowRevisionResponse:
         """Retrieve a list of all Flows revisions.
 
@@ -149,7 +150,7 @@ class StudioV2FlowRevisionWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/Revisions/{Revision}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/Revisions/{Revision}"),
             path_params=[param[str]("Sid", sid), param[str]("Revision", revision)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[StudioV2FlowFlowRevision],
@@ -180,7 +181,7 @@ class StudioV2FlowRevisionWithRawResponse(SecuredRawResponse[RawClient, Server, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/Revisions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/Revisions"),
             path_params=[param[str]("Sid", sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -196,7 +197,7 @@ class StudioV2FlowRevisionWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
 class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_flow_revision(
-        self, sid: str, revision: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, revision: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[StudioV2FlowFlowRevision, RawError]:
         """Retrieve a specific Flow revision.
 
@@ -210,7 +211,7 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/Revisions/{Revision}"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/Revisions/{Revision}"),
             path_params=[param[str]("Sid", sid), param[str]("Revision", revision)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[StudioV2FlowFlowRevision],
@@ -225,7 +226,7 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListFlowRevisionResponse, RawError]:
         """Retrieve a list of all Flows revisions.
 
@@ -241,7 +242,7 @@ class AsyncStudioV2FlowRevisionWithRawResponse(SecuredRawResponse[AsyncRawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default11("/v2/Flows/{Sid}/Revisions"),
+            url_template=self._server.default_twilio_studio("/v2/Flows/{Sid}/Revisions"),
             path_params=[param[str]("Sid", sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),

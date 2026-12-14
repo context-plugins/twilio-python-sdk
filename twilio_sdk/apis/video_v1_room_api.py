@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,10 +20,10 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.enums.amd_status_callback_method import AmdStatusCallbackMethodOrStr
-from ..models.enums.recording_transcription_enum_status import RecordingTranscriptionEnumStatusOrStr
+from ..models.enums.room_enum_room_status import RoomEnumRoomStatusOrStr
 from ..models.enums.room_enum_room_type import RoomEnumRoomTypeOrStr
 from ..models.enums.room_enum_video_codec import RoomEnumVideoCodecOrStr
+from ..models.enums.status_callback_method_create_room import StatusCallbackMethodCreateRoomOrStr
 from ..models.list_room_response import ListRoomResponse
 from ..models.video_v1_room import VideoV1Room
 from ..server.server import Server
@@ -39,14 +40,14 @@ class VideoV1RoomApi:
         type_: RoomEnumRoomTypeOrStr | None = None,
         unique_name: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateRoomOrStr | None = None,
         max_participants: int | None = None,
         record_participants_on_connect: bool | None = None,
         transcribe_participants_on_connect: bool | None = None,
         video_codecs: list[RoomEnumVideoCodecOrStr] | None = None,
         media_region: str | None = None,
         recording_rules: Any | None = None,
-        transcriptions_configuration: Any | None = None,
+        transcriptions_configuration: dict[str, Any] | None = None,
         audio_only: bool | None = None,
         max_participant_duration: int | None = None,
         empty_room_timeout: int | None = None,
@@ -143,7 +144,7 @@ class VideoV1RoomApi:
     def list_room(
         self,
         *,
-        status: RecordingTranscriptionEnumStatusOrStr | None = None,
+        status: RoomEnumRoomStatusOrStr | None = None,
         unique_name: str | None = None,
         date_created_after: RFC3339DateTime | None = None,
         date_created_before: RFC3339DateTime | None = None,
@@ -184,11 +185,7 @@ class VideoV1RoomApi:
         )
 
     def update_room(
-        self,
-        sid: str,
-        status: RecordingTranscriptionEnumStatusOrStr,
-        *,
-        request_options: RequestOptionsOrDict | None = None,
+        self, sid: str, status: RoomEnumRoomStatusOrStr, *, request_options: RequestOptionsOrDict | None = None
     ) -> VideoV1Room:
         """Video rooms with one or more participants
 
@@ -221,20 +218,20 @@ class AsyncVideoV1RoomApi:
         type_: RoomEnumRoomTypeOrStr | None = None,
         unique_name: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateRoomOrStr | None = None,
         max_participants: int | None = None,
         record_participants_on_connect: bool | None = None,
         transcribe_participants_on_connect: bool | None = None,
         video_codecs: list[RoomEnumVideoCodecOrStr] | None = None,
         media_region: str | None = None,
         recording_rules: Any | None = None,
-        transcriptions_configuration: Any | None = None,
+        transcriptions_configuration: dict[str, Any] | None = None,
         audio_only: bool | None = None,
         max_participant_duration: int | None = None,
         empty_room_timeout: int | None = None,
         unused_room_timeout: int | None = None,
         large_room: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VideoV1Room:
         """Video rooms with one or more participants
 
@@ -307,7 +304,7 @@ class AsyncVideoV1RoomApi:
             ),
         )
 
-    async def fetch_room(self, sid: str, *, request_options: RequestOptionsOrDict | None = None) -> VideoV1Room:
+    async def fetch_room(self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> VideoV1Room:
         """Video rooms with one or more participants
 
         Args:
@@ -325,14 +322,14 @@ class AsyncVideoV1RoomApi:
     async def list_room(
         self,
         *,
-        status: RecordingTranscriptionEnumStatusOrStr | None = None,
+        status: RoomEnumRoomStatusOrStr | None = None,
         unique_name: str | None = None,
         date_created_after: RFC3339DateTime | None = None,
         date_created_before: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListRoomResponse:
         """Video rooms with one or more participants
 
@@ -366,11 +363,7 @@ class AsyncVideoV1RoomApi:
         )
 
     async def update_room(
-        self,
-        sid: str,
-        status: RecordingTranscriptionEnumStatusOrStr,
-        *,
-        request_options: RequestOptionsOrDict | None = None,
+        self, sid: str, status: RoomEnumRoomStatusOrStr, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VideoV1Room:
         """Video rooms with one or more participants
 
@@ -400,14 +393,14 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         type_: RoomEnumRoomTypeOrStr | None = None,
         unique_name: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateRoomOrStr | None = None,
         max_participants: int | None = None,
         record_participants_on_connect: bool | None = None,
         transcribe_participants_on_connect: bool | None = None,
         video_codecs: list[RoomEnumVideoCodecOrStr] | None = None,
         media_region: str | None = None,
         recording_rules: Any | None = None,
-        transcriptions_configuration: Any | None = None,
+        transcriptions_configuration: dict[str, Any] | None = None,
         audio_only: bool | None = None,
         max_participant_duration: int | None = None,
         empty_room_timeout: int | None = None,
@@ -462,21 +455,21 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms"),
+            url_template=self._server.default_twilio_video("/v1/Rooms"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[bool | None]("EnableTurn", enable_turn),
                 param[RoomEnumRoomTypeOrStr | None]("Type", type_),
                 param[str | None]("UniqueName", unique_name),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateRoomOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[int | None]("MaxParticipants", max_participants),
                 param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
                 param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
                 param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
                 param[str | None]("MediaRegion", media_region),
                 param[Any | None]("RecordingRules", recording_rules),
-                param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
+                param[dict[str, Any] | None]("TranscriptionsConfiguration", transcriptions_configuration),
                 param[bool | None]("AudioOnly", audio_only),
                 param[int | None]("MaxParticipantDuration", max_participant_duration),
                 param[int | None]("EmptyRoomTimeout", empty_room_timeout),
@@ -503,7 +496,7 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Room],
@@ -514,7 +507,7 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
     def list_room(
         self,
         *,
-        status: RecordingTranscriptionEnumStatusOrStr | None = None,
+        status: RoomEnumRoomStatusOrStr | None = None,
         unique_name: str | None = None,
         date_created_after: RFC3339DateTime | None = None,
         date_created_before: RFC3339DateTime | None = None,
@@ -540,9 +533,9 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms"),
+            url_template=self._server.default_twilio_video("/v1/Rooms"),
             query_params=[
-                param[RecordingTranscriptionEnumStatusOrStr | None]("Status", status),
+                param[RoomEnumRoomStatusOrStr | None]("Status", status),
                 param[str | None]("UniqueName", unique_name),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
                 param[RFC3339DateTime | None]("DateCreatedBefore", date_created_before),
@@ -557,11 +550,7 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         )
 
     def update_room(
-        self,
-        sid: str,
-        status: RecordingTranscriptionEnumStatusOrStr,
-        *,
-        request_options: RequestOptionsOrDict | None = None,
+        self, sid: str, status: RoomEnumRoomStatusOrStr, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1Room, RawError]:
         """Video rooms with one or more participants
 
@@ -575,10 +564,10 @@ class VideoV1RoomApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[RecordingTranscriptionEnumStatusOrStr]("Status", status)),
+            body=form_body(param[RoomEnumRoomStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[VideoV1Room],
             error_mapper=raw_error_response,
@@ -594,20 +583,20 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         type_: RoomEnumRoomTypeOrStr | None = None,
         unique_name: str | None = None,
         status_callback: str | None = None,
-        status_callback_method: AmdStatusCallbackMethodOrStr | None = None,
+        status_callback_method: StatusCallbackMethodCreateRoomOrStr | None = None,
         max_participants: int | None = None,
         record_participants_on_connect: bool | None = None,
         transcribe_participants_on_connect: bool | None = None,
         video_codecs: list[RoomEnumVideoCodecOrStr] | None = None,
         media_region: str | None = None,
         recording_rules: Any | None = None,
-        transcriptions_configuration: Any | None = None,
+        transcriptions_configuration: dict[str, Any] | None = None,
         audio_only: bool | None = None,
         max_participant_duration: int | None = None,
         empty_room_timeout: int | None = None,
         unused_room_timeout: int | None = None,
         large_room: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VideoV1Room, RawError]:
         """Video rooms with one or more participants
 
@@ -656,21 +645,21 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms"),
+            url_template=self._server.default_twilio_video("/v1/Rooms"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[bool | None]("EnableTurn", enable_turn),
                 param[RoomEnumRoomTypeOrStr | None]("Type", type_),
                 param[str | None]("UniqueName", unique_name),
                 param[str | None]("StatusCallback", status_callback),
-                param[AmdStatusCallbackMethodOrStr | None]("StatusCallbackMethod", status_callback_method),
+                param[StatusCallbackMethodCreateRoomOrStr | None]("StatusCallbackMethod", status_callback_method),
                 param[int | None]("MaxParticipants", max_participants),
                 param[bool | None]("RecordParticipantsOnConnect", record_participants_on_connect),
                 param[bool | None]("TranscribeParticipantsOnConnect", transcribe_participants_on_connect),
                 param[list[RoomEnumVideoCodecOrStr] | None]("VideoCodecs", video_codecs),
                 param[str | None]("MediaRegion", media_region),
                 param[Any | None]("RecordingRules", recording_rules),
-                param[Any | None]("TranscriptionsConfiguration", transcriptions_configuration),
+                param[dict[str, Any] | None]("TranscriptionsConfiguration", transcriptions_configuration),
                 param[bool | None]("AudioOnly", audio_only),
                 param[int | None]("MaxParticipantDuration", max_participant_duration),
                 param[int | None]("EmptyRoomTimeout", empty_room_timeout),
@@ -684,7 +673,7 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_room(
-        self, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1Room, RawError]:
         """Video rooms with one or more participants
 
@@ -697,7 +686,7 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1Room],
@@ -708,14 +697,14 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
     async def list_room(
         self,
         *,
-        status: RecordingTranscriptionEnumStatusOrStr | None = None,
+        status: RoomEnumRoomStatusOrStr | None = None,
         unique_name: str | None = None,
         date_created_after: RFC3339DateTime | None = None,
         date_created_before: RFC3339DateTime | None = None,
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListRoomResponse, RawError]:
         """Video rooms with one or more participants
 
@@ -734,9 +723,9 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default6("/v1/Rooms"),
+            url_template=self._server.default_twilio_video("/v1/Rooms"),
             query_params=[
-                param[RecordingTranscriptionEnumStatusOrStr | None]("Status", status),
+                param[RoomEnumRoomStatusOrStr | None]("Status", status),
                 param[str | None]("UniqueName", unique_name),
                 param[RFC3339DateTime | None]("DateCreatedAfter", date_created_after),
                 param[RFC3339DateTime | None]("DateCreatedBefore", date_created_before),
@@ -751,11 +740,7 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def update_room(
-        self,
-        sid: str,
-        status: RecordingTranscriptionEnumStatusOrStr,
-        *,
-        request_options: RequestOptionsOrDict | None = None,
+        self, sid: str, status: RoomEnumRoomStatusOrStr, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VideoV1Room, RawError]:
         """Video rooms with one or more participants
 
@@ -769,10 +754,10 @@ class AsyncVideoV1RoomApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default6("/v1/Rooms/{Sid}"),
+            url_template=self._server.default_twilio_video("/v1/Rooms/{Sid}"),
             path_params=[param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=form_body(param[RecordingTranscriptionEnumStatusOrStr]("Status", status)),
+            body=form_body(param[RoomEnumRoomStatusOrStr]("Status", status)),
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[VideoV1Room],
             error_mapper=raw_error_response,

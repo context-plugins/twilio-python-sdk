@@ -36,7 +36,7 @@ class TaskrouterV1WorkspaceActivity(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """The absolute URL of the Activity resource."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
 
 
 class TaskrouterV1WorkspaceActivityDict(TypedDict):
@@ -48,4 +48,4 @@ class TaskrouterV1WorkspaceActivityDict(TypedDict):
     sid: NotRequired[str | None]
     workspace_sid: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

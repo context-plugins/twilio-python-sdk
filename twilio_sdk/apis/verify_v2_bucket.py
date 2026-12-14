@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -190,7 +191,7 @@ class AsyncVerifyV2Bucket:
         max_: int,
         interval: int,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimitBucket:
         """Create a new Bucket for a Rate Limit
 
@@ -215,7 +216,12 @@ class AsyncVerifyV2Bucket:
         )
 
     async def delete_bucket(
-        self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        rate_limit_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Delete a specific Bucket.
 
@@ -239,7 +245,12 @@ class AsyncVerifyV2Bucket:
         )
 
     async def fetch_bucket(
-        self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        rate_limit_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimitBucket:
         """Fetch a specific Bucket.
 
@@ -270,7 +281,7 @@ class AsyncVerifyV2Bucket:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBucketResponse:
         """Retrieve a list of all Buckets for a Rate Limit.
 
@@ -308,7 +319,7 @@ class AsyncVerifyV2Bucket:
         *,
         max_: int | None = None,
         interval: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> VerifyV2ServiceRateLimitBucket:
         """Update a specific Bucket.
 
@@ -363,7 +374,9 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int]("Max", max_), param[int]("Interval", interval)),
@@ -390,7 +403,9 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),
@@ -420,7 +435,9 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),
@@ -458,7 +475,9 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -497,7 +516,9 @@ class VerifyV2BucketWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),
@@ -520,7 +541,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         max_: int,
         interval: int,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimitBucket, RawError]:
         """Create a new Bucket for a Rate Limit
 
@@ -537,7 +558,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[int]("Max", max_), param[int]("Interval", interval)),
@@ -548,7 +571,12 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_bucket(
-        self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        rate_limit_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, RawError]:
         """Delete a specific Bucket.
 
@@ -564,7 +592,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),
@@ -578,7 +608,12 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def fetch_bucket(
-        self, service_sid: str, rate_limit_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        service_sid: str,
+        rate_limit_sid: str,
+        sid: str,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimitBucket, RawError]:
         """Fetch a specific Bucket.
 
@@ -594,7 +629,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),
@@ -614,7 +651,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBucketResponse, RawError]:
         """Retrieve a list of all Buckets for a Rate Limit.
 
@@ -632,7 +669,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets"
+            ),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("RateLimitSid", rate_limit_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -653,7 +692,7 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         *,
         max_: int | None = None,
         interval: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[VerifyV2ServiceRateLimitBucket, RawError]:
         """Update a specific Bucket.
 
@@ -671,7 +710,9 @@ class AsyncVerifyV2BucketWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default3("/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"),
+            url_template=self._server.default_twilio_verify(
+                "/v2/Services/{ServiceSid}/RateLimits/{RateLimitSid}/Buckets/{Sid}"
+            ),
             path_params=[
                 param[str]("ServiceSid", service_sid),
                 param[str]("RateLimitSid", rate_limit_sid),

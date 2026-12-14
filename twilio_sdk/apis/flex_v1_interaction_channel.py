@@ -7,6 +7,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -120,7 +121,7 @@ class AsyncFlexV1InteractionChannel:
         self._with_raw_response = AsyncFlexV1InteractionChannelWithRawResponse(client, server, auth)
 
     async def fetch_interaction_channel(
-        self, interaction_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, interaction_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> FlexV1InteractionInteractionChannel:
         """Fetch a Channel for an Interaction.
 
@@ -148,7 +149,7 @@ class AsyncFlexV1InteractionChannel:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInteractionChannelResponse:
         """List all Channels for an Interaction.
 
@@ -178,7 +179,7 @@ class AsyncFlexV1InteractionChannel:
         status: InteractionChannelEnumUpdateChannelStatusOrStr,
         *,
         routing: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InteractionInteractionChannel:
         """Update an existing Interaction Channel.
 
@@ -224,7 +225,7 @@ class FlexV1InteractionChannelWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[FlexV1InteractionInteractionChannel],
@@ -255,7 +256,7 @@ class FlexV1InteractionChannelWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels"),
             path_params=[param[str]("InteractionSid", interaction_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -293,7 +294,7 @@ class FlexV1InteractionChannelWithRawResponse(SecuredRawResponse[RawClient, Serv
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -309,7 +310,7 @@ class FlexV1InteractionChannelWithRawResponse(SecuredRawResponse[RawClient, Serv
 
 class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def fetch_interaction_channel(
-        self, interaction_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, interaction_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[FlexV1InteractionInteractionChannel, RawError]:
         """Fetch a Channel for an Interaction.
 
@@ -323,7 +324,7 @@ class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[FlexV1InteractionInteractionChannel],
@@ -338,7 +339,7 @@ class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawCl
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInteractionChannelResponse, RawError]:
         """List all Channels for an Interaction.
 
@@ -354,7 +355,7 @@ class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels"),
             path_params=[param[str]("InteractionSid", interaction_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -374,7 +375,7 @@ class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawCl
         status: InteractionChannelEnumUpdateChannelStatusOrStr,
         *,
         routing: Any | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InteractionInteractionChannel, RawError]:
         """Update an existing Interaction Channel.
 
@@ -392,7 +393,7 @@ class AsyncFlexV1InteractionChannelWithRawResponse(SecuredRawResponse[AsyncRawCl
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
+            url_template=self._server.default_twilio_flex("/v1/Interactions/{InteractionSid}/Channels/{Sid}"),
             path_params=[param[str]("InteractionSid", interaction_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

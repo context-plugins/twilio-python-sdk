@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -84,7 +85,7 @@ class AsyncTaskrouterV1WorkersCumulativeStatistics:
         minutes: int | None = None,
         start_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics:
         """Send a ``GET`` request.
 
@@ -154,7 +155,9 @@ class TaskrouterV1WorkersCumulativeStatisticsWithRawResponse(SecuredRawResponse[
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),
@@ -180,7 +183,7 @@ class AsyncTaskrouterV1WorkersCumulativeStatisticsWithRawResponse(
         minutes: int | None = None,
         start_date: RFC3339DateTime | None = None,
         task_channel: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TaskrouterV1WorkspaceWorkerWorkersCumulativeStatistics, RawError]:
         """Send a ``GET`` request.
 
@@ -202,7 +205,9 @@ class AsyncTaskrouterV1WorkersCumulativeStatisticsWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default8("/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics"),
+            url_template=self._server.default_twilio_taskrouter(
+                "/v1/Workspaces/{WorkspaceSid}/Workers/CumulativeStatistics"
+            ),
             path_params=[param[str]("WorkspaceSid", workspace_sid)],
             query_params=[
                 param[RFC3339DateTime | None]("EndDate", end_date),

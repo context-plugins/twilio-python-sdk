@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -128,7 +129,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
         offset: float,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InsightsAssessmentsComment:
         """To create a comment assessment for a conversation
 
@@ -170,7 +171,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApi:
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInsightsAssessmentsCommentResponse:
         """To create a comment assessment for a conversation
 
@@ -236,7 +237,7 @@ class FlexV1InsightsAssessmentsCommentApiWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/Comments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategoryId", category_id),
@@ -279,7 +280,7 @@ class FlexV1InsightsAssessmentsCommentApiWithRawResponse(SecuredRawResponse[RawC
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/Comments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[str | None]("AgentId", agent_id),
@@ -308,7 +309,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
         offset: float,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InsightsAssessmentsComment, RawError]:
         """To create a comment assessment for a conversation
 
@@ -327,7 +328,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/Comments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategoryId", category_id),
@@ -352,7 +353,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInsightsAssessmentsCommentResponse, RawError]:
         """To create a comment assessment for a conversation
 
@@ -370,7 +371,7 @@ class AsyncFlexV1InsightsAssessmentsCommentApiWithRawResponse(
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/Comments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/Comments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[str | None]("AgentId", agent_id),

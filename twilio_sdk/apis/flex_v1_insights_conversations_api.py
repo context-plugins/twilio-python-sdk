@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -76,7 +77,7 @@ class AsyncFlexV1InsightsConversationsApi:
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInsightsConversationsResponse:
         """To get conversation with segment id
 
@@ -136,7 +137,7 @@ class FlexV1InsightsConversationsApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/Conversations"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Conversations"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[int | None]("PageSize", page_size),
@@ -160,7 +161,7 @@ class AsyncFlexV1InsightsConversationsApiWithRawResponse(SecuredRawResponse[Asyn
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInsightsConversationsResponse, RawError]:
         """To get conversation with segment id
 
@@ -177,7 +178,7 @@ class AsyncFlexV1InsightsConversationsApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/Conversations"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/Conversations"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[int | None]("PageSize", page_size),

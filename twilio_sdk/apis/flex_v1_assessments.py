@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -179,7 +180,7 @@ class AsyncFlexV1Assessments:
         questionnaire_sid: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InsightsAssessments:
         """Add assessments against conversation to dynamo db. Used in assessments screen by user. Users can select the
         questionnaire and pick up answers for each and every question.
@@ -229,7 +230,7 @@ class AsyncFlexV1Assessments:
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInsightsAssessmentsResponse:
         """Get assessments done for a conversation by logged in user
 
@@ -266,7 +267,7 @@ class AsyncFlexV1Assessments:
         answer_id: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FlexV1InsightsAssessments:
         """Update a specific Assessment assessed earlier
 
@@ -339,7 +340,7 @@ class FlexV1AssessmentsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategorySid", category_sid),
@@ -384,7 +385,7 @@ class FlexV1AssessmentsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[int | None]("PageSize", page_size),
@@ -423,7 +424,7 @@ class FlexV1AssessmentsWithRawResponse(SecuredRawResponse[RawClient, Server, Aut
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/{AssessmentSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/{AssessmentSid}"),
             path_params=[param[str]("AssessmentSid", assessment_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -451,7 +452,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         questionnaire_sid: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InsightsAssessments, RawError]:
         """Add assessments against conversation to dynamo db. Used in assessments screen by user. Users can select the
         questionnaire and pick up answers for each and every question.
@@ -475,7 +476,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments"),
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CategorySid", category_sid),
@@ -503,7 +504,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         page: int | None = None,
         page_token: str | None = None,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInsightsAssessmentsResponse, RawError]:
         """Get assessments done for a conversation by logged in user
 
@@ -520,7 +521,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments"),
             query_params=[
                 param[str | None]("SegmentId", segment_id),
                 param[int | None]("PageSize", page_size),
@@ -542,7 +543,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
         answer_id: str,
         *,
         authorization: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FlexV1InsightsAssessments, RawError]:
         """Update a specific Assessment assessed earlier
 
@@ -559,7 +560,7 @@ class AsyncFlexV1AssessmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, S
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default13("/v1/Insights/QualityManagement/Assessments/{AssessmentSid}"),
+            url_template=self._server.default_twilio_flex("/v1/Insights/QualityManagement/Assessments/{AssessmentSid}"),
             path_params=[param[str]("AssessmentSid", assessment_sid)],
             headers=[param[str | None]("Authorization", authorization), param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(

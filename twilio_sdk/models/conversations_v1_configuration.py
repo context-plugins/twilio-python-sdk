@@ -30,7 +30,7 @@ class ConversationsV1Configuration(SdkBaseModel):
     url: OptionalNullable[str] = UNSET
     """An absolute API resource URL for this global configuration."""
 
-    links: OptionalNullable[Any] = UNSET
+    links: OptionalNullable[dict[str, Any]] = UNSET
     """Contains absolute API resource URLs to access the webhook and default service configurations."""
 
 
@@ -41,4 +41,4 @@ class ConversationsV1ConfigurationDict(TypedDict):
     default_inactive_timer: NotRequired[str | None]
     default_closed_timer: NotRequired[str | None]
     url: NotRequired[str | None]
-    links: NotRequired[Any | None]
+    links: NotRequired[dict[str, Any] | None]

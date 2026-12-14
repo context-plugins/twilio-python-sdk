@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -74,7 +75,7 @@ class AsyncApi20100401Feedback:
         message_sid: str,
         *,
         outcome: MessageFeedbackEnumOutcomeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiV2010AccountMessageMessageFeedback:
         """Create Message Feedback to confirm a tracked user action was performed by the recipient of the associated
         Message
@@ -151,7 +152,7 @@ class AsyncApi20100401FeedbackWithRawResponse(SecuredRawResponse[AsyncRawClient,
         message_sid: str,
         *,
         outcome: MessageFeedbackEnumOutcomeOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ApiV2010AccountMessageMessageFeedback, RawError]:
         """Create Message Feedback to confirm a tracked user action was performed by the recipient of the associated
         Message

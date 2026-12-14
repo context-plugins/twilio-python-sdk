@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -19,7 +20,7 @@ from ..core import (
     raw_error_response,
     unwrap,
 )
-from ..models.list_phone_number_response1 import ListPhoneNumberResponse1
+from ..models.list_phone_number_response_twilio_proxy import ListPhoneNumberResponseTwilioProxy
 from ..models.proxy_v1_service_phone_number import ProxyV1ServicePhoneNumber
 from ..server.server import Server
 
@@ -115,7 +116,7 @@ class ProxyV1PhoneNumber:
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ListPhoneNumberResponse1:
+    ) -> ListPhoneNumberResponseTwilioProxy:
         """Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A maximum of 100 records will be
         returned per page.
 
@@ -186,7 +187,7 @@ class AsyncProxyV1PhoneNumber:
         sid: str | None = None,
         phone_number: str | None = None,
         is_reserved: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServicePhoneNumber:
         """Add a Phone Number to a Service's Proxy Number Pool.
 
@@ -221,7 +222,7 @@ class AsyncProxyV1PhoneNumber:
         )
 
     async def delete_phone_number2(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> None:
         """Delete a specific Phone Number from a Service.
 
@@ -242,7 +243,7 @@ class AsyncProxyV1PhoneNumber:
         )
 
     async def fetch_phone_number4(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ProxyV1ServicePhoneNumber:
         """Fetch a specific Phone Number.
 
@@ -269,8 +270,8 @@ class AsyncProxyV1PhoneNumber:
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ListPhoneNumberResponse1:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ListPhoneNumberResponseTwilioProxy:
         """Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A maximum of 100 records will be
         returned per page.
 
@@ -300,7 +301,7 @@ class AsyncProxyV1PhoneNumber:
         sid: str,
         *,
         is_reserved: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ProxyV1ServicePhoneNumber:
         """Update a specific Proxy Number.
 
@@ -361,7 +362,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -391,7 +392,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -416,7 +417,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=json_decoder[ProxyV1ServicePhoneNumber],
@@ -432,7 +433,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         page: int | None = None,
         page_token: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListPhoneNumberResponse1, RawError]:
+    ) -> ApiResult[ListPhoneNumberResponseTwilioProxy, RawError]:
         """Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A maximum of 100 records will be
         returned per page.
 
@@ -449,7 +450,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -457,7 +458,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=json_decoder[ListPhoneNumberResponse1],
+            decoder=json_decoder[ListPhoneNumberResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -486,7 +487,7 @@ class ProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool | None]("IsReserved", is_reserved)),
@@ -505,7 +506,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         sid: str | None = None,
         phone_number: str | None = None,
         is_reserved: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServicePhoneNumber, RawError]:
         """Add a Phone Number to a Service's Proxy Number Pool.
 
@@ -528,7 +529,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
@@ -543,7 +544,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def delete_phone_number2(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[None, RawError]:
         """Delete a specific Phone Number from a Service.
 
@@ -558,7 +559,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.account_sid_auth_token,
@@ -568,7 +569,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         )
 
     async def fetch_phone_number4(
-        self, service_sid: str, sid: str, *, request_options: RequestOptionsOrDict | None = None
+        self, service_sid: str, sid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ProxyV1ServicePhoneNumber, RawError]:
         """Fetch a specific Phone Number.
 
@@ -583,7 +584,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             auth_scheme=self._auth.account_sid_auth_token,
             decoder=async_json_decoder[ProxyV1ServicePhoneNumber],
@@ -598,8 +599,8 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         page_size: int | None = None,
         page: int | None = None,
         page_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ListPhoneNumberResponse1, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[ListPhoneNumberResponseTwilioProxy, RawError]:
         """Retrieve a list of all Phone Numbers in the Proxy Number Pool for a Service. A maximum of 100 records will be
         returned per page.
 
@@ -616,7 +617,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers"),
             path_params=[param[str]("ServiceSid", service_sid)],
             query_params=[
                 param[int | None]("PageSize", page_size),
@@ -624,7 +625,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
                 param[str | None]("PageToken", page_token),
             ],
             auth_scheme=self._auth.account_sid_auth_token,
-            decoder=async_json_decoder[ListPhoneNumberResponse1],
+            decoder=async_json_decoder[ListPhoneNumberResponseTwilioProxy],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -635,7 +636,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         sid: str,
         *,
         is_reserved: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ProxyV1ServicePhoneNumber, RawError]:
         """Update a specific Proxy Number.
 
@@ -653,7 +654,7 @@ class AsyncProxyV1PhoneNumberWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default10("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
+            url_template=self._server.default_twilio_proxy("/v1/Services/{ServiceSid}/PhoneNumbers/{Sid}"),
             path_params=[param[str]("ServiceSid", service_sid), param[str]("Sid", sid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[bool | None]("IsReserved", is_reserved)),

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -72,7 +73,7 @@ class AsyncMessagingV1ExternalCampaignApi:
         messaging_service_sid: str,
         *,
         cnp_migration: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MessagingV1ExternalCampaign:
         """Resource to associate preregistered campaign with Messaging Service.
 
@@ -129,7 +130,7 @@ class MessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[RawClient
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/PreregisteredUsa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/PreregisteredUsa2p"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CampaignId", campaign_id),
@@ -150,7 +151,7 @@ class AsyncMessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[Asyn
         messaging_service_sid: str,
         *,
         cnp_migration: bool | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MessagingV1ExternalCampaign, RawError]:
         """Resource to associate preregistered campaign with Messaging Service.
 
@@ -169,7 +170,7 @@ class AsyncMessagingV1ExternalCampaignApiWithRawResponse(SecuredRawResponse[Asyn
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default1("/v1/Services/PreregisteredUsa2p"),
+            url_template=self._server.default_twilio_messaging("/v1/Services/PreregisteredUsa2p"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(
                 param[str]("CampaignId", campaign_id),
